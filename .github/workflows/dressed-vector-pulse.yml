@@ -1,0 +1,86 @@
+name: Elastic spin-one corrections in the shell pulse
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &inputs
+      - 'research/HDBLAST_DRESSED_VECTOR_20261129/**'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/study.py'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/live/**'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/spin/waves.py'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/repair/*.py'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/analysis/measure.py'
+      - 'research/HDBLAST_AXIAL_CURRENT_20261121/fields/extract.py'
+      - 'research/HDBLAST_AXIAL_CURRENT_20261121/live/evolve.py'
+      - 'research/HDBLAST_AXIAL_CURRENT_20261121/live/solver.cpp'
+      - 'research/HDBLAST_AXIAL_CURRENT_20261121/triad/diagnose.py'
+      - 'research/HDBLAST_SCATTERING_20261121/kinetic/scatter.py'
+      - 'research/HDBLAST_POLARIZATION_20261121/feedback/homogeneous.cpp'
+      - 'research/HDBLAST_POLARIZATION_20261121/fields/**'
+      - 'research/HDBLAST_POLARIZATION_20261121/orbits/pairs.py'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/**'
+      - '.github/workflows/dressed-vector-pulse.yml'
+  pull_request:
+    branches: [main]
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Rebuild the two corrected interactions and their live histories
+    runs-on: ubuntu-latest
+    container: python:3.12.14-trixie@sha256:6dc02694c53fde08b0e39de9273a708d2f2a612f77dc173a64835c3f7a40ee35
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: research/HDBLAST_DRESSED_VECTOR_20261129
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/HDBLAST_POLARIZATION_20261121/
+            /research/HDBLAST_SCATTERING_20261121/kinetic/scatter.py
+            /research/HDBLAST_AXIAL_CURRENT_20261121/fields/extract.py
+            /research/HDBLAST_AXIAL_CURRENT_20261121/live/evolve.py
+            /research/HDBLAST_AXIAL_CURRENT_20261121/live/solver.cpp
+            /research/HDBLAST_AXIAL_CURRENT_20261121/triad/diagnose.py
+            /research/HDBLAST_VECTOR_PULSE_20261129/
+            /research/HDBLAST_DRESSED_VECTOR_20261129/
+      - name: Reproduce the reported measurements
+        id: replay
+        run: |
+          echo "directory=$RUNNER_TEMP/dressed-vector-pulse-results" >> "$GITHUB_OUTPUT"
+          python -m pip install --no-cache-dir --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+          python -I -B study.py --verify --output-dir "$RUNNER_TEMP/dressed-vector-pulse-results" --jobs 2
+          output="$RUNNER_TEMP/dressed-vector-pulse-results"
+          (cd "$output" && find . -type f -name '*.json' -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/dressed-json.sha256"
+          if sha256sum --quiet -c "$RUNNER_TEMP/dressed-json.sha256"; then
+            echo "identical=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "identical=false" >> "$GITHUB_OUTPUT"
+          fi
+          if test "$(cut -d ' ' -f 1 "$output/table-rebuild.sha256")" = "$(sha256sum live/DRESSED.txt | cut -d ' ' -f 1)"; then
+            echo "table_identical=true" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$output/table-rebuild.sha256" "$RUNNER_TEMP/dressed-json.sha256" >> "$GITHUB_STEP_SUMMARY"
+      - name: Every rebuilt numerical JSON matches its committed SHA-256
+        if: steps.replay.outputs.identical == 'true'
+        run: cat "$RUNNER_TEMP/dressed-json.sha256"
+      - name: Regenerated production coefficient table matches the archived SHA-256
+        if: steps.replay.outputs.table_identical == 'true'
+        run: cat "$RUNNER_TEMP/dressed-vector-pulse-results/table-rebuild.sha256"
+      - name: Retain the numerical outputs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: dressed-vector-pulse-results
+          path: ${{ steps.replay.outputs.directory }}/**/*.json
+          if-no-files-found: ignore
+          retention-days: 14
