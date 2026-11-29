@@ -34,6 +34,8 @@ Each prescription gives an exactly unitary, finite-mass opposite-charge $J=1$ el
 
 An independently implemented angular projection checks the continuous cross sections at 123 energies. The production implementation reproduced the total and angular transport cross sections within 3.27 parts per million on that grid. A separate probability bound covers the rejection sampler throughout its interpolation domain. The code checks the energy of all possible pairs during each collision step and after each scattering. The conservative ceiling stayed below 101 mediator rest energies in the finest runs, within the table’s upper limit of 256. Doubling the table resolution in two paired seeds for each correction reproduced the reported endpoint pressure, 20-cell distance and accepted event counts with the same proposal clock. [Independent validation](validation/) · [Table-refinement runs](live/REFINEMENT.json)
 
+Different CPU math libraries can change the last digits of near-threshold spinor and quadrature comparisons. The replay checks the physical cross sections and trajectory quantities, tests the small diagnostic residuals against their numerical accuracy, and reports file hashes so exact matches are visible.
+
 The replay uses Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and a C++17 compiler. Run the following from the study directory with its pinned predecessor files available. Choose a new or empty output directory. Matplotlib is optional for the figure.
 
 ~~~sh
