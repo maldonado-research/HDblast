@@ -1,0 +1,38 @@
+# Live scattering on the driven shell
+
+The code evolves an equal-weight sample of charged daughters of one representative species. The scale factor, birth rate, daughter momenta at birth and three incoming electromagnetic characteristics are inherited from the dedicated HDblast pulse. The particle current updates the electric field along all three axes at each timestep. The electric and magnetic fields in turn accelerate the particles, and every accepted collision changes their momenta for subsequent evolution. The measurements follow this population continuously to wall time 7.05. The fixed geometry and incoming data leave the effect of the revised matter stress on gravity and bulk return open. [Parent solver](../../HDBLAST_AXIAL_CURRENT_20261121/live/README.md)
+
+## Collision law and Monte Carlo sampling
+
+Both models use $m=1$, $M=8300$ and $g^2=12\pi w$ with $w=0.035$. In the dedicated vector model the opposite-charge differential cross section includes the interference of the $s$ and $t$ amplitudes. The equal-charge differential cross section includes direct and exchange terms with the fermionic relative sign. It integrates over the full final sphere with a factor of one half for identical outgoing particles. The control keeps only the opposite-charge resonance at the same width. The parent study gives the spin traces and the running on-shell width used for the timelike propagator. [Spin sums](../../HDBLAST_CROSSED_VECTOR_20261121/crossed-exploration/README.md)
+
+For a pair of physical momenta in the shell frame, let $s$ be its invariant mass squared, $z$ the CM scattering cosine, $E_1,E_2$ its energies and $\beta=\sqrt{1-4/s}$. The sampling target is $d(v_{\rm M}\sigma)/dz$, given by the squared spin trace times $g^4\beta/(64\pi E_1 E_2)$. The uniform azimuth completes the outgoing direction. Each accepted event conserves the total three-momentum by construction and checks the total energy. The like-charge collision clocks include the incoming unordered-pair factor of one half for each of the positive and negative populations. Like self-pairs are rejected. Particles can interact only after both birth times. [Angular law](angular.hpp) · [Pair selection and outgoing momenta](collide.hpp)
+
+The step samples an upper rate with a Poisson clock and accepts each proposed pair and angle using its exact differential rate. For the two interfering amplitudes, Cauchy's inequality bounds the squared sum by twice the sum of individual squares. For a transfer amplitude at fixed $s$, its numerator is bounded by $4(s-2)^2$, and its angular denominator is $[M^2+(s-4)(1-z)/2]^2$. The code samples the inverse-square envelope analytically, using the reflected angle for the exchange pole. The isolated resonance samples its own CM angular law, proportional to $s^2+8s+(s-4)^2 z^2$. Local and global acceptance ratios are checked for every proposal that reaches the corresponding stage. [Numerical implementation](angular.hpp)
+
+The shell-frame rate of one transfer envelope is bounded by $g^4/(2\pi M^2)$. This follows from $v_{\rm M}\le 2\beta$, the angular integral of the inverse-square envelope and $(s-2)^2\le s(M^2+s-4)$. For the pole, split at $s_0=0.96 M^2$. Below $s_0$ use $(s-M^2)^2\ge(s_0-M^2)^2$ and monotonicity of $(s+2)^2/s$. Above $s_0$ retain the running-width contribution to the denominator. The resulting upper bounds on $v_{\rm M}\sigma_{\rm pole}$ are $24\pi w^2(s_0+2)^2/[s_0(s_0-M^2)^2]$ and $24\pi/[s_0\sqrt{1-4/s_0}]$ on their respective intervals. The global proposal rates combine these bounds according to the same Cauchy inequality.
+
+## Outputs and sensitivity test
+
+Each run writes the final physical momenta in units of the daughter mass, the shell-frame pressure history $P_{ij}/\rho$, field histories and the integrated field and gas energy budgets. Directional pressure is $Q=(P_{zz}-{\rm tr} P/3)/\rho$. Sampled eigendirections can rotate, so the largest eigenpressure and $Q$ are recorded separately. The 20-cell total variation compares with a common thermal gas fitted to the same energy and momentum. The post-collision stress trace and final matched gas describe a finite homogeneous particle sample. [Runner](evolve.py) · [Stress sums](stress.hpp)
+
+The binary event tape uses seven float64 columns in native byte order on the replay host. These are wall time, charge channel (0 opposite, 1 positive pair, 2 negative pair), $\sqrt{s}/M$, shell radius $a$, incoming pair energy in units of the daughter mass, change in the sum of $(p_z^2-|p|^2/3)/E$ across the encounter, and CM cosine. Multiplying the energy or shear by $a$ converts it to comoving units. The common simulation particle weight cancels in ratios of event sums. Events carry Poisson times within a split step, with momenta frozen at its collision substep. Summed incident energies count repeated encounters.
+
+The optional `veto` model sets the full opposite-charge rate to zero for $0.97851692957<\sqrt{s}/M<0.98650347527$. This interval contains an identified failure of a necessary probability check in a coherent angular mode. The simulation follows all subsequent changes of the population and fields. The veto removes every unlike-channel process within those energies, including angular components that could survive a physical correction. It therefore measures sensitivity to one specified change. A physical unitary correction and the contributions outside this interval require their own calculations. The pole-control tape also reports event counts within the same interval so that the sampled energies can be compared. Five matched collision-seed pairs at fixed low-resolution birth tags estimate sensitivity to finite collision sampling. [Paired comparison](sensitivity.py)
+
+To regenerate the input history and run the published suite, use the study's top-level runner. A single full evolution can also be run with `python -IB live/evolve.py --research /path/to/research --history /path/to/dedicated_half.npz --output /tmp/case --model full --power 12 --steps 2048 --seed 18431`.
+
+## Which process keeps the beam directional?
+
+For a particle with comoving momentum $u=ap$, the comoving directional-stress contribution is $F(a,u)=(u_z^2-|u|^2/3)/\sqrt{a^2+|u|^2}$. Its equal-weight sum over the particle sample equals the comoving gas energy times $Q$. The supplemental runner records $F$ at birth and its change across each radius update, magnetic rotation and electric impulse. A separate sum uses the recorded incoming and outgoing states of every accepted collision. The two instrumented runs reproduce every primary field, particle and event output on the replay host. [Instrumentation](pressure_budget.py) · [Directional-stress budget](PRESSURE_BUDGET.json)
+
+| Comoving directional-stress contribution at wall time 7.05 | Full model | Isolated resonance |
+|---|---:|---:|
+| Electric acceleration | +336.3720 | +336.7366 |
+| Magnetic rotation | −0.0021 | +0.0071 |
+| Particle births | −6.70 × 10⁻¹⁰ | −6.70 × 10⁻¹⁰ |
+| Expansion at fixed comoving momentum | −9.79 × 10⁻⁷ | −4.19 × 10⁻⁷ |
+| Elastic collisions | −111.5496 | −27.5146 |
+| Final directional stress | 224.8202 | 309.2290 |
+
+The electric force continually adds directional pressure. At this endpoint the full interaction offsets **33.16%** of the net directional stress produced by the other processes. The isolated pole offsets **8.17%**. The absolute difference between the final stress and the sum of all five contributions is below $6\times10^{-12}$ in both runs. These are signed integrals over a specified driven pulse. They depend on the field history, currents, interaction and birth prescription.
