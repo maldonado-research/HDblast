@@ -1,5 +1,8 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-pulse-memory="20261201" -->
+**When did the particles get their energy?** We repeated the same shell simulation with the stored axial field and the later incoming wave switched on or off independently. Removing only the later wave preserved 99.965% of the final particle kinetic energy in the finest run. Removing the stored axial field cut that energy by a factor of about 1,060. Energy conservation sets a minimum amount the earlier source must have stored to reproduce this benchmark. [Four-way comparison and energy budget](research/HDBLAST_PULSE_MEMORY_20261201/) · [Zenodo archive](https://doi.org/10.5281/zenodo.24738907)
+
 <!-- data-hdb-vector-pulse="20261129" -->
 **Can collisions turn a particle beam into a hot gas?** Through the simulated birth and acceleration of 32,768 particles, vector exchange reduced the final directional pressure imbalance by 27% relative to the isolated resonance at the same coupling. The largest pressure still reached 78% of the gas energy density. A spin-one probability check identified a narrow range of energies where the collision law needs correction. Following both corrected interactions through the pulse gives a largest directional pressure of about 79% of the gas energy density. [Study, figure and replay](research/HDBLAST_VECTOR_PULSE_20261129/) · [Both corrected pulse evolutions](research/HDBLAST_DRESSED_VECTOR_20261129/)
 
