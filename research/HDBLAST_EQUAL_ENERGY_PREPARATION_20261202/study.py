@@ -85,6 +85,7 @@ def main():
     def run(component, script, options, filename="results.json"):
         relative = Path(component) / filename
         target = output / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             [
                 sys.executable,
