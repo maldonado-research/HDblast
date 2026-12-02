@@ -1,0 +1,74 @@
+name: Stored shell field and incoming axial wave
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &inputs
+      - 'research/HDBLAST_PULSE_MEMORY_20261201/**'
+      - 'research/HDBLAST_DRESSED_VECTOR_20261129/study.py'
+      - 'research/HDBLAST_DRESSED_VECTOR_20261129/parent-inputs.sha256'
+      - 'research/HDBLAST_DRESSED_VECTOR_20261129/live/**'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/study.py'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/live/**'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/spin/waves.py'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/repair/*.py'
+      - 'research/HDBLAST_VECTOR_PULSE_20261129/analysis/measure.py'
+      - 'research/HDBLAST_AXIAL_CURRENT_20261121/fields/extract.py'
+      - 'research/HDBLAST_AXIAL_CURRENT_20261121/live/evolve.py'
+      - 'research/HDBLAST_AXIAL_CURRENT_20261121/live/solver.cpp'
+      - 'research/HDBLAST_AXIAL_CURRENT_20261121/triad/diagnose.py'
+      - 'research/HDBLAST_SCATTERING_20261121/kinetic/scatter.py'
+      - 'research/HDBLAST_POLARIZATION_20261121/feedback/homogeneous.cpp'
+      - 'research/HDBLAST_POLARIZATION_20261121/fields/**'
+      - 'research/HDBLAST_POLARIZATION_20261121/orbits/pairs.py'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/**'
+      - '.github/workflows/pulse-memory.yml'
+  pull_request:
+    branches: [main]
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Rebuild the matched pulses and energy bounds
+    runs-on: ubuntu-latest
+    container: python:3.12.14-trixie@sha256:6dc02694c53fde08b0e39de9273a708d2f2a612f77dc173a64835c3f7a40ee35
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: research/HDBLAST_PULSE_MEMORY_20261201
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/HDBLAST_PULSE_MEMORY_20261201/
+            /research/HDBLAST_POLARIZATION_20261121/
+            /research/HDBLAST_SCATTERING_20261121/kinetic/scatter.py
+            /research/HDBLAST_AXIAL_CURRENT_20261121/fields/extract.py
+            /research/HDBLAST_AXIAL_CURRENT_20261121/live/evolve.py
+            /research/HDBLAST_AXIAL_CURRENT_20261121/live/solver.cpp
+            /research/HDBLAST_AXIAL_CURRENT_20261121/triad/diagnose.py
+            /research/HDBLAST_VECTOR_PULSE_20261129/
+            /research/HDBLAST_DRESSED_VECTOR_20261129/study.py
+            /research/HDBLAST_DRESSED_VECTOR_20261129/parent-inputs.sha256
+            /research/HDBLAST_DRESSED_VECTOR_20261129/live/
+      - name: Regenerate and verify all numerical records
+        id: replay
+        run: |
+          echo "directory=$RUNNER_TEMP/pulse-memory-results" >> "$GITHUB_OUTPUT"
+          python -m pip install --no-cache-dir --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+          python -I -B run.py --verify --jobs 2 --output-dir "$RUNNER_TEMP/pulse-memory-results"
+      - name: Retain the verified numerical outputs
+        uses: actions/upload-artifact@v6
+        with:
+          name: pulse-memory-results
+          path: ${{ steps.replay.outputs.directory }}/**/*.json
+          if-no-files-found: error
+          retention-days: 14
