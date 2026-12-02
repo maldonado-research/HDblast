@@ -20,7 +20,7 @@ Each pair starts with matched radius and expansion rate. All quantities are dime
 
 ## Why the expansion changes
 
-The earlier prescribed shell missed its gravitational energy constraint by about 2.12% of the squared expansion rate. In the finest original responsive run, the maximum absolute mismatch was under 1.5 parts in 100 million of the squared rate. We checked the radius a second way by eliminating the bulk mass from the homogeneous gravity equations. With total shell density and mean pressure denoted by e and p, and with N the pressure exerted across the shell in the extra dimension, the squared radius obeys
+When we kept the earlier shell trajectory and replaced its charged fluid with individual particles, the gravitational energy constraint missed by about 2.12% of the squared expansion rate in the original launch. In the finest original responsive run, the maximum absolute mismatch was under 1.5 parts in 100 million of the squared rate. We checked the radius a second way by eliminating the bulk mass from the homogeneous gravity equations. With total shell density and mean pressure denoted by e and p, and with N the pressure exerted across the shell in the extra dimension, the squared radius obeys
 
 $$
 \frac{d^2(a^2)}{dt^2}=2a^2\left[e-3p-e(e+3p)-2N\right]-2 .
