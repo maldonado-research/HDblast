@@ -1,5 +1,8 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-postbirth-launch="20261202" -->
+**Can a stronger wave give particles more energy as the gas grows more dilute?** We compared two simulated waves at the same elapsed time after charged particles first formed. On the finest grid, raising the launch amplitude by 0.1% gave each particle 4.15 times as much energy on average. The particles formed on a larger shell, and their kinetic energy per unit volume reached only 13.2% of the original value. For that stronger launch, the available energy and the current the particles could carry put an upper limit of 0.00335 model units on the kinetic energy density throughout the interval. The original launch reached 0.01902 at the end. These numbers test how well the modeled pulse can concentrate energy. Whether it can produce a hot early universe remains open. [Study, figure and replay](research/HDBLAST_POSTBIRTH_LAUNCH_20261202/) · [Zenodo archive](https://doi.org/10.5281/zenodo.24754450)
+
 <!-- data-hdb-axial-origin="20261202" -->
 **Where did the shell get its energy?** In one simulated history, an incoming wave seeded a scalar field. As the shell expanded, the field gained energy through its negative pressure and later transferred much of it to the electric field. A live simulation with a 0.1% larger launch amplitude produced charged particles later, at more than three times the original shell radius. The local electromagnetic energy density at first formation fell to about one fifth of its original value. [Energy budgets, source tests and replay](research/HDBLAST_AXIAL_ENERGY_ORIGIN_20261202/) · [Zenodo archive](https://doi.org/10.5281/zenodo.24740500)
 
