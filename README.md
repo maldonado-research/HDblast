@@ -1,5 +1,8 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-axial-origin="20261202" -->
+**Where did the shell get its energy?** In one simulated history, an incoming wave seeded a scalar field. As the shell expanded, the field gained energy through its negative pressure and later transferred much of it to the electric field. A live simulation with a 0.1% larger launch amplitude produced charged particles later, at more than three times the original shell radius. The local electromagnetic energy density at first formation fell to about one fifth of its original value. [Energy budgets, source tests and replay](research/HDBLAST_AXIAL_ENERGY_ORIGIN_20261202/) · [Zenodo archive](https://doi.org/10.5281/zenodo.24740500)
+
 <!-- data-hdb-pulse-memory="20261201" -->
 **When did the particles get their energy?** We repeated the same shell simulation with the stored axial field and the later incoming wave switched on or off independently. Removing only the later wave preserved 99.965% of the final particle kinetic energy in the finest run. Removing the stored axial field cut that energy by a factor of about 1,060. Energy conservation sets a minimum amount the earlier source must have stored to reproduce this benchmark. [Four-way comparison and energy budget](research/HDBLAST_PULSE_MEMORY_20261201/) · [Zenodo archive](https://doi.org/10.5281/zenodo.24738907)
 
