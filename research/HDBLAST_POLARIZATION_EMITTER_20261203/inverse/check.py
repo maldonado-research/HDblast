@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 import numpy as np
-from scipy.integrate import cumulative_trapezoid, simpson, solve_ivp
+from scipy.integrate import cumulative_trapezoid, simpson
 
 
 STUDY = Path(__file__).resolve().parents[1]
@@ -63,26 +63,35 @@ def least_return(data, grid, omega, coupling):
     # column zero is driven. The other two span all differences of initial data.
     sigma, radius, _, outgoing = data[:4]
     reference_radius = np.interp(grid[0], sigma, radius)
-    initial = np.array([[0., 1., 0.], [0., 0., 1.]])
-
-    def evolve(time, variables):
-        r = np.interp(time, sigma, radius)
-        o = np.interp(time, sigma, outgoing)
-        z, p = variables.reshape(2, 3)  # z = omega*q/reference_radius
+    def evolve(variables, r, o):
+        z, p = variables  # z = omega*q/reference_radius
         dz = omega * (r / reference_radius) * p
         dp = -omega * (reference_radius / r) * z - 0.5 * coupling**2 * p
         dp[0] += coupling * r * o
-        return np.concatenate((dz, dp))
+        return np.array([dz, dp])
 
-    solution = solve_ivp(
-        evolve, (grid[0], grid[-1]), initial.ravel(), t_eval=grid,
-        method="DOP853", rtol=2e-10, atol=1e-12,
-        max_step=(grid[-1] - grid[0]) / (grid.size - 1),
-    )
-    if not solution.success:
-        raise RuntimeError(solution.message)
+    # Use the fixed fourth-order 3/8-rule between successive forcing knots
+    # and requested output times. No adaptive decision crosses an interpolation kink.
+    native = sigma[(sigma > grid[0]) & (sigma < grid[-1])]
+    knots = np.union1d(grid, native)
+    steps = np.diff(knots)
+    phase = np.array([0., 1./3, 2./3, 1.])
+    stage_times = knots[:-1, None] + steps[:, None] * phase
+    stage_r = np.interp(stage_times, sigma, radius)
+    stage_o = np.interp(stage_times, sigma, outgoing)
+    v = np.array([[0., 1., 0.], [0., 0., 1.]])
+    momenta = np.empty((knots.size, 3))
+    momenta[0] = v[1]
+    for j, h in enumerate(steps):
+        rr, oo = stage_r[j], stage_o[j]
+        k1 = evolve(v, rr[0], oo[0])
+        k2 = evolve(v + h*k1/3, rr[1], oo[1])
+        k3 = evolve(v + h*(k2 - k1/3), rr[2], oo[2])
+        k4 = evolve(v + h*(k1 - k2 + k3), rr[3], oo[3])
+        v += h * (k1 + 3*k2 + 3*k3 + k4) / 8
+        momenta[j+1] = v[1]
     r = np.interp(grid, sigma, radius)
-    waves = -(coupling / (2 * r[:, None])) * solution.y[3:].T
+    waves = -(coupling / (2 * r[:, None])) * momenta[np.searchsorted(knots, grid)]
     weights = 2 * r**3 * quadrature_weights(grid)
     weighted_waves = np.sqrt(weights)[:, None] * waves
     forced = weighted_waves[:, 0]
@@ -136,15 +145,16 @@ def fixed_step_minima(data, grid, depth):
         momentum[j+1] = v[1]
     # Form the three-by-three Gram matrix by direct integration, then eliminate
     # the two freely fitted initial data via its Schur complement.
-    energies = {}
+    fits = {}
     for j, scale in enumerate(scales):
         p = momentum[:, j, :]
         weight = g[j, 0]**2 * r / 2
         gram = simpson(weight[:, None, None] * p[:, :, None] * p[:, None, :],
                        x=clock, axis=0)
-        energies[str(scale)] = float(gram[0, 0] - gram[0, 1:] @
-                                     np.linalg.solve(gram[1:, 1:], gram[1:, 0]))
-    return energies
+        coordinates = np.linalg.solve(gram[1:, 1:], -gram[1:, 0])
+        fits[str(scale)] = (float(gram[0, 0] + gram[0, 1:] @ coordinates),
+                            float(coordinates[0]), float(coordinates[1]))
+    return fits
 
 
 def source_load(data):
@@ -229,12 +239,15 @@ def main():
             rows[mesh], curves[mesh] = examine(data, grid, depth)
             if mesh == "quad_mesh":
                 fixed = fixed_step_minima(data, grid, depth)
-                for scale, energy in fixed.items():
+                for scale, (energy, q, p) in fixed.items():
                     case = rows[mesh]["critical_oscillators_by_omega_depth"][scale]
-                    reference = case["minimum_inward_energy_on_recorded_history"]
-                    if not np.isclose(energy, reference, rtol=2e-5, atol=1e-12):
-                        raise ValueError("Independent least-energy check disagrees")
+                    reference = [case[k] for k in ("minimum_inward_energy_on_recorded_history",
+                                                   "best_initial_q", "best_initial_p")]
+                    if not np.allclose([energy, q, p], reference, rtol=2e-5, atol=1e-12):
+                        raise ValueError("Independent least-energy fit disagrees")
                     case["fixed_step_check_minimum_energy"] = energy
+                    case["fixed_step_check_initial_q"] = q
+                    case["fixed_step_check_initial_p"] = p
             if args.traces:
                 np.savez_compressed(args.traces / (mesh + ".npz"),
                                     **dict(zip(("sigma", "r", "I", "O", "emitted", "returned"), data)))
