@@ -1,0 +1,91 @@
+name: Coherent emitter interference
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &inputs
+      - 'research/HDBLAST_EMITTER_INTERFERENCE_20261203/**'
+      - 'research/HDBLAST_AXIAL_ENERGY_ORIGIN_20261202/launch/scan.py'
+      - 'research/HDBLAST_AXIAL_ENERGY_ORIGIN_20261202/study.py'
+      - 'research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/events.hpp'
+      - 'research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/results.json'
+      - 'research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/run.py'
+      - 'research/HDBLAST_CONTRACTING_CONTINUATION_20261203/study.py'
+      - 'research/HDBLAST_EQUAL_ENERGY_PREPARATION_20261202/emitter/check.py'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/history/dedicated_half.npz'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/history/markers.json'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/BOOST_TABLE.dat'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/evolve.py'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/lookup.hpp'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/feedback/angular.hpp'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/feedback/feedback.py'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/prior/coupled/joined.py'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/prior/coupled/joined_forward.cpp'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/prior/envelope/ENVELOPE.json'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/prior/envelope/build.py'
+      - 'research/HDBLAST_POLARIZATION_EMITTER_20261203/barrier/results.json'
+      - 'research/HDBLAST_POLARIZATION_EMITTER_20261203/live/emitter.hpp'
+      - 'research/HDBLAST_POLARIZATION_EMITTER_20261203/live/run.py'
+      - 'research/HDBLAST_POLARIZATION_EMITTER_20261203/moments/two_mode.json'
+      - 'research/HDBLAST_POLARIZATION_EMITTER_20261203/moments/two_mode.py'
+      - '.github/workflows/emitter-interference.yml'
+  pull_request:
+    branches: [main]
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Reproduce the equal-energy emitter interference study
+    runs-on: ubuntu-latest
+    container: python:3.12.14-trixie@sha256:6dc02694c53fde08b0e39de9273a708d2f2a612f77dc173a64835c3f7a40ee35
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: research/HDBLAST_EMITTER_INTERFERENCE_20261203
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/HDBLAST_EMITTER_INTERFERENCE_20261203/
+            /research/HDBLAST_AXIAL_ENERGY_ORIGIN_20261202/launch/scan.py
+            /research/HDBLAST_AXIAL_ENERGY_ORIGIN_20261202/study.py
+            /research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/events.hpp
+            /research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/results.json
+            /research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/run.py
+            /research/HDBLAST_CONTRACTING_CONTINUATION_20261203/study.py
+            /research/HDBLAST_EQUAL_ENERGY_PREPARATION_20261202/emitter/check.py
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/history/dedicated_half.npz
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/history/markers.json
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/BOOST_TABLE.dat
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/evolve.py
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/lookup.hpp
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/feedback/angular.hpp
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/feedback/feedback.py
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/prior/coupled/joined.py
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/prior/coupled/joined_forward.cpp
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/prior/envelope/ENVELOPE.json
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/prior/envelope/build.py
+            /research/HDBLAST_POLARIZATION_EMITTER_20261203/barrier/results.json
+            /research/HDBLAST_POLARIZATION_EMITTER_20261203/live/emitter.hpp
+            /research/HDBLAST_POLARIZATION_EMITTER_20261203/live/run.py
+            /research/HDBLAST_POLARIZATION_EMITTER_20261203/moments/two_mode.json
+            /research/HDBLAST_POLARIZATION_EMITTER_20261203/moments/two_mode.py
+      - name: Rebuild and verify the numerical results
+        run: |
+          python -m pip install --no-cache-dir --disable-pip-version-check numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8
+          python -I -B study.py --verify --jobs 2 --output-dir "$RUNNER_TEMP/emitter-interference"
+      - name: Retain the regenerated records
+        uses: actions/upload-artifact@v6
+        with:
+          name: emitter-interference
+          path: ${{ runner.temp }}/emitter-interference/
+          if-no-files-found: error
+          retention-days: 14
