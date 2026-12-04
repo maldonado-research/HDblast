@@ -75,16 +75,12 @@ def compare(actual, expected, path):
         )
         diagnostic = any(word in metric for word in ("error", "residual", "discrepancy"))
         absolute = 5e-13 if diagnostic or "max_scaled_errors" in path else 0.0
-        # The response section reports resolved mesh/decimation convergence
-        # as differences between two O(1) ratios of separately integrated responses.
+        # These ratios compare very close values; their subtraction loses
+        # significant digits. The shared fixed grid resolves thinning near 1e-8.
         if path[0].startswith("response/") and any(
             x.startswith("relative_") and "difference" in x for x in path
         ):
-            absolute = 2e-10
-        # Thinning the response history changes which knots are used by a second
-        # integration. Its small difference of two estimates varies across SciPy.
-        if "relative_every_fourth_knot_difference_in_final_response" in path:
-            absolute = 4e-9
+            absolute = 5e-13
         # This diagnostic is the difference of two independently located events.
         if "comparison_relative_errors" in path:
             absolute = 2e-8

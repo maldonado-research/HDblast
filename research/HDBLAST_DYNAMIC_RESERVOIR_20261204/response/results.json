@@ -4,7 +4,7 @@
     "coupling_magnitude": 0.01,
     "q_over_qb_negative": -0.01659509871502719,
     "q_over_qb_positive": 0.016595412377068183,
-    "relative_difference_from_variation": 7.296718784743916e-11
+    "relative_difference_from_variation": 2.2286283929418005e-10
   },
   "meshes": {
     "oct_mesh": {
@@ -18,26 +18,26 @@
       "samples": [
         {
           "S": 0.022164980632517966,
-          "dq_per_lambda_over_qb": 2.5080511791479812e-05,
-          "dq_per_seed": 0.9999999336505305,
+          "dq_per_lambda_over_qb": 2.508051179368275e-05,
+          "dq_per_seed": 0.9999999336505304,
           "t": 0.015
         },
         {
           "S": 0.43011165940611124,
-          "dq_per_lambda_over_qb": 0.00972768046033392,
-          "dq_per_seed": 0.9999725715996582,
+          "dq_per_lambda_over_qb": 0.009727680459885353,
+          "dq_per_seed": 0.9999725715996599,
           "t": 0.02
         },
         {
           "S": 0.9477482197352988,
-          "dq_per_lambda_over_qb": 0.23721342668980042,
-          "dq_per_seed": 0.9992815040037639,
+          "dq_per_lambda_over_qb": 0.23721342710081855,
+          "dq_per_seed": 0.9992815040037641,
           "t": 0.03
         },
         {
           "S": 1.0,
-          "dq_per_lambda_over_qb": 1.6595256359507706,
-          "dq_per_seed": 0.9936002798986461,
+          "dq_per_lambda_over_qb": 1.659525632563541,
+          "dq_per_seed": 0.9936002798986453,
           "t": 0.05
         }
       ]
@@ -53,26 +53,26 @@
       "samples": [
         {
           "S": 0.02216497893788541,
-          "dq_per_lambda_over_qb": 2.5080508721686854e-05,
-          "dq_per_seed": 0.9999999336505377,
+          "dq_per_lambda_over_qb": 2.508050873683063e-05,
+          "dq_per_seed": 0.9999999336505376,
           "t": 0.015
         },
         {
           "S": 0.4301116495021978,
-          "dq_per_lambda_over_qb": 0.009727679931279017,
-          "dq_per_seed": 0.9999725716007607,
+          "dq_per_lambda_over_qb": 0.009727679930612272,
+          "dq_per_seed": 0.999972571600759,
           "t": 0.02
         },
         {
           "S": 0.947748207862877,
-          "dq_per_lambda_over_qb": 0.23721341640172636,
-          "dq_per_seed": 0.9992815040213244,
+          "dq_per_lambda_over_qb": 0.23721341662994924,
+          "dq_per_seed": 0.9992815040213231,
           "t": 0.03
         },
         {
           "S": 1.0,
-          "dq_per_lambda_over_qb": 1.6595255544836776,
-          "dq_per_seed": 0.9936002800200925,
+          "dq_per_lambda_over_qb": 1.659525554974615,
+          "dq_per_seed": 0.9936002800200955,
           "t": 0.05
         }
       ]
@@ -80,9 +80,18 @@
   },
   "q_saddle": 1.4996997898498904e-06,
   "relative_every_fourth_knot_difference_in_final_response": {
-    "oct_mesh": 7.750425856656307e-09,
-    "quad_mesh": 7.705639237798323e-09
+    "oct_mesh": 8.92953622155801e-09,
+    "quad_mesh": 9.700918512933754e-09
   },
-  "relative_mesh_difference_in_final_response": 4.9090590259481814e-08,
-  "t_end": 0.05
+  "relative_mesh_difference_in_final_response": 4.6753677374056224e-08,
+  "t_end": 0.05,
+  "time_integration": {
+    "adaptive_comparison_limit": 3e-08,
+    "rk4_step_counts": [
+      8000,
+      16000,
+      32000
+    ],
+    "step_refinement_limit": 2e-12
+  }
 }

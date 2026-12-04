@@ -21,6 +21,9 @@ DAMPING = 4.0
 QB = BARRIER * np.sqrt(12 * HEIGHT * BARRIER / (1 - 2 * BARRIER)) / MASS
 END = 0.05
 TIMES = [0.015, 0.02, 0.03, END]
+STEP_COUNTS = (8_000, 16_000, 32_000)
+REFINEMENT_LIMIT = 2e-12
+ADAPTIVE_LIMIT = 3e-8
 
 
 def ramp(phi):
@@ -28,6 +31,43 @@ def ramp(phi):
     x = (phi - 0.004) / 0.008
     y = np.clip(x, 1e-12, 1 - 1e-12)
     return np.where(x <= 0, 0.0, np.where(x >= 1, 1.0, expit(1 / (1 - y) - 1 / y)))
+
+
+def slopes(state, coefficients):
+    z, dz, c, dc = state
+    forcing, friction, restoring = coefficients
+    return dz, forcing - friction * dz - restoring * z, dc, -friction * dc - restoring * c
+
+
+def shifted(state, rates, interval):
+    return tuple(x + interval * dx for x, dx in zip(state, rates))
+
+
+def fixed_grid(field, steps):
+    """Integrate both first variations with classical RK4 on the same proper-time grid."""
+    grid = np.linspace(0., END, 2*steps + 1)
+    _, H, phi, X, B = field(grid).T
+    activated = ramp(phi)
+    coefficients = np.column_stack((
+        2 * activated * X * B / QB, 3 * H + DAMPING, MASS**2 * activated,
+    )).tolist()
+    step = END / steps
+    sample_steps = {round(t / step) for t in TIMES}
+    if len(sample_steps) != len(TIMES) or any(abs(round(t/step)*step-t) > 1e-15 for t in TIMES):
+        raise ValueError("Requested times must be on the integration grid")
+    state = (0., 0., 1., 0.)
+    samples = []
+    for i in range(steps):
+        left, middle, right = coefficients[2*i:2*i+3]
+        k1 = slopes(state, left)
+        k2 = slopes(shifted(state, k1, step/2), middle)
+        k3 = slopes(shifted(state, k2, step/2), middle)
+        k4 = slopes(shifted(state, k3, step), right)
+        state = tuple(x + (step/6) * (a + 2*(b+c) + d)
+                      for x, a, b, c, d in zip(state, k1, k2, k3, k4))
+        if i+1 in sample_steps:
+            samples.append((state[0], state[2]))
+    return np.asarray(samples)
 
 
 def calculate(trace):
@@ -54,13 +94,22 @@ def calculate(trace):
             dc, -(3 * H + DAMPING) * dc - MASS**2 * S * c,
         ]
 
+    # The thinned and full trajectories use identical RK abscissas; an adaptive
+    # step controller cannot contribute a second interpolation effect.
+    trials = [fixed_grid(field, count) for count in STEP_COUNTS]
+    for coarse, fine in zip(trials, trials[1:]):
+        if np.max(np.abs(fine - coarse) / (1 + np.abs(fine))) > REFINEMENT_LIMIT:
+            raise ArithmeticError("Fixed-time-grid response failed step refinement")
+    samples = trials[-1]
     sol = solve_ivp(rhs, (onset, END), (0., 0., 1., 0.), method="DOP853",
-                    dense_output=True, rtol=2e-11, atol=2e-12, max_step=0.00012)
+                    t_eval=TIMES, rtol=2e-11, atol=2e-12, max_step=0.00012)
     if not sol.success:
         raise RuntimeError(sol.message)
+    adaptive = sol.y[[0, 2], :].T
+    if np.max(np.abs(adaptive - samples) / (1 + np.abs(samples))) > ADAPTIVE_LIMIT:
+        raise ArithmeticError("Independent adaptive and fixed-grid responses disagree")
     rows = []
-    for time in TIMES:
-        z, _, c, _ = sol.sol(time)
+    for time, (z, c) in zip(TIMES, samples):
         rows.append({"t": time, "S": float(ramp(field(time)[2])),
                      "dq_per_lambda_over_qb": float(z), "dq_per_seed": float(c)})
 
@@ -136,6 +185,9 @@ def main():
     def final_response(row):
         return row["samples"][-1]["dq_per_lambda_over_qb"]
     result = {"t_end": END, "q_saddle": float(QB), "meshes": meshes,
+              "time_integration": {"rk4_step_counts": list(STEP_COUNTS),
+                                   "step_refinement_limit": REFINEMENT_LIMIT,
+                                   "adaptive_comparison_limit": ADAPTIVE_LIMIT},
               "relative_mesh_difference_in_final_response":
               abs(final_response(meshes["quad_mesh"])/final_response(meshes["oct_mesh"])-1),
               "relative_every_fourth_knot_difference_in_final_response":
