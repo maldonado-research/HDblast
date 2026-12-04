@@ -1,0 +1,57 @@
+name: Pulse-triggered release on the expanding shell
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &inputs
+      - 'research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204/**'
+      - 'research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json'
+      - 'research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json'
+      - 'research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/events.hpp'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/BOOST_TABLE.dat'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/lookup.hpp'
+      - 'research/HDBLAST_POLARIZATION_EMITTER_20261203/live/emitter.hpp'
+      - '.github/workflows/pulse-triggered-release.yml'
+  pull_request:
+    branches: [main]
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Reproduce finite pulse activation and energy transfer
+    runs-on: ubuntu-latest
+    container: python:3.12.14-trixie@sha256:6dc02694c53fde08b0e39de9273a708d2f2a612f77dc173a64835c3f7a40ee35
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204/
+            /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
+            /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
+            /research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/events.hpp
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/BOOST_TABLE.dat
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/lookup.hpp
+            /research/HDBLAST_POLARIZATION_EMITTER_20261203/live/emitter.hpp
+      - name: Rebuild and verify the numerical results
+        run: |
+          if ! command -v g++ >/dev/null; then
+            apt-get update
+            apt-get install -y --no-install-recommends g++
+          fi
+          python -m pip install --no-cache-dir --disable-pip-version-check numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8
+          python -I -B study.py --verify --output-dir "$RUNNER_TEMP/pulse-triggered-release"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pulse-triggered-release
+          path: ${{ runner.temp }}/pulse-triggered-release/
+          if-no-files-found: error
+          retention-days: 14
