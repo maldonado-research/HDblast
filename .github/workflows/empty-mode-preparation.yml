@@ -1,0 +1,75 @@
+name: Charge an initially empty slow oscillator
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: &inputs
+      - 'research/HDBLAST_EMPTY_MODE_PREPARATION_20261204/**'
+      - 'research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json'
+      - 'research/HDBLAST_DYNAMIC_RESERVOIR_20261204/supply/allocated.json'
+      - 'research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204/native/check.py'
+      - 'research/HDBLAST_DYNAMIC_RESERVOIR_20261204/supply/carry.py'
+      - 'research/HDBLAST_DYNAMIC_RESERVOIR_20261204/native/check.py'
+      - 'research/HDBLAST_DYNAMIC_RESERVOIR_20261204/native/prepare.py'
+      - 'research/HDBLAST_DYNAMIC_RESERVOIR_20261204/density/check.py'
+      - 'research/HDBLAST_DYNAMIC_RESERVOIR_20261204/density/wall.py'
+      - 'research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204/native/parent.cpp.gz'
+      - 'research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204/transition/model.py'
+      - 'research/HDBLAST_POLARIZATION_EMITTER_20261203/live/emitter.hpp'
+      - 'research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/events.hpp'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/lookup.hpp'
+      - 'research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/BOOST_TABLE.dat'
+      - 'research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json'
+      - '.github/workflows/empty-mode-preparation.yml'
+  push:
+    branches: [main]
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify phase-preserving preparation, native launch and independent receiver
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container: python:3.12.14-trixie@sha256:6dc02694c53fde08b0e39de9273a708d2f2a612f77dc173a64835c3f7a40ee35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/HDBLAST_EMPTY_MODE_PREPARATION_20261204/
+            /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
+            /research/HDBLAST_DYNAMIC_RESERVOIR_20261204/supply/allocated.json
+            /research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204/native/check.py
+            /research/HDBLAST_DYNAMIC_RESERVOIR_20261204/supply/carry.py
+            /research/HDBLAST_DYNAMIC_RESERVOIR_20261204/native/check.py
+            /research/HDBLAST_DYNAMIC_RESERVOIR_20261204/native/prepare.py
+            /research/HDBLAST_DYNAMIC_RESERVOIR_20261204/density/check.py
+            /research/HDBLAST_DYNAMIC_RESERVOIR_20261204/density/wall.py
+            /research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204/native/parent.cpp.gz
+            /research/HDBLAST_PULSE_TRIGGERED_RELEASE_20261204/transition/model.py
+            /research/HDBLAST_POLARIZATION_EMITTER_20261203/live/emitter.hpp
+            /research/HDBLAST_CONTRACTING_CONTINUATION_20261203/live/events.hpp
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/lookup.hpp
+            /research/HDBLAST_POLARIZATION_20261121/parent/parent/parent/prior/boost/BOOST_TABLE.dat
+            /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
+      - name: Check conserved quantities, energy transfer and source data
+        working-directory: research/HDBLAST_EMPTY_MODE_PREPARATION_20261204
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          if ! command -v g++ >/dev/null; then
+            apt-get update
+            apt-get install -y --no-install-recommends g++
+          fi
+          python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+          python -I -B verify.py --output-dir "$RUNNER_TEMP/empty-mode-products"
+      - name: Retain rebuilt scientific products
+        uses: actions/upload-artifact@v6
+        with:
+          name: empty-mode-products
+          path: ${{ runner.temp }}/empty-mode-products/*.json
+          if-no-files-found: error
