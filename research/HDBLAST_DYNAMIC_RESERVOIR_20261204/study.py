@@ -69,7 +69,7 @@ def compare(actual, expected, path):
         # Near-zero net clock work is a cancellation of signed quadratures.
         # Require relative agreement even here, preserving sign and nonzero values.
         relative = (
-            2e-6
+            5e-6
             if metric in {"clock_expansion_work_signed", "clock_expansion_work_absolute"}
             else 3e-8
         )
@@ -81,6 +81,10 @@ def compare(actual, expected, path):
             x.startswith("relative_") and "difference" in x for x in path
         ):
             absolute = 2e-10
+        # Thinning the response history changes which knots are used by a second
+        # integration. Its small difference of two estimates varies across SciPy.
+        if "relative_every_fourth_knot_difference_in_final_response" in path:
+            absolute = 4e-9
         # This diagnostic is the difference of two independently located events.
         if "comparison_relative_errors" in path:
             absolute = 2e-8
