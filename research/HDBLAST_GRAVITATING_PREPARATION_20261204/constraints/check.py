@@ -1,4 +1,4 @@
-"""Closed-shell rest budgets and two instantaneous donor-removal projections.
+"""Closed-shell rest budgets, donor-removal projections and a massive emitting tube.
 
 All energies U are dimensionless and per source copy per unit solid angle.
 The mass parameter belongs to the AdS-Schwarzschild metric at the wall.
@@ -107,6 +107,86 @@ def projected_open(row):
                 outgoing_null_post_mu=mu+null_mass)
 
 
+def emitter_capacity(radius, speed, gap_mass):
+    """Largest ordinary-branch proper energy per angular volume for nonnegative inner mass."""
+    inner_sq = 1 + radius**2 + speed**2
+    gap_sq = inner_sq - gap_mass/radius**2
+    if gap_sq < 0 or gap_mass < 0:
+        raise ValueError("Tube junction requires real ordinary roots and nonnegative gap mass")
+    return gap_mass/(2*(math.sqrt(inner_sq) + math.sqrt(gap_sq)))
+
+
+def separate_emitter(ref):
+    a, gap_mass = 2., 4.
+    radius = ref["continuations"]["center"]["native_source_radius"]
+    energy = ref["retained_energy_unit"]
+    for row in ref["continuations"].values():
+        ensure_close(row["native_source_radius"], radius)
+    gap_f = 1 + radius**2 - gap_mass/radius**2
+    beta_gap = math.sqrt(gap_f)
+    cap = emitter_capacity(radius, 0., gap_mass)
+
+    def required_inner(stored):
+        return gap_mass - 4*stored*beta_gap - 4*(stored/radius)**2
+
+    inner_mass = required_inner(energy)
+    beta_inner = math.sqrt(1 + radius**2 - inner_mass/radius**2)
+    ensure_close(beta_inner-beta_gap, 2*energy/radius**2)
+    ensure_close(required_inner(cap), 0.)
+
+    # With mu_inner=0 the UNSQUARED exterior root must remain nonnegative.
+    min_gap_beta = math.sqrt(1 + radius**2) - 2*energy/radius**2
+    if min_gap_beta < 0:
+        raise ArithmeticError("No ordinary exterior at the trial empty-interior threshold")
+    min_gap_mass = 4*energy*(math.sqrt(1+radius**2)-energy/radius**2)
+    ensure_close(math.sqrt(1+radius**2-min_gap_mass/radius**2), min_gap_beta)
+    ensure_close(emitter_capacity(radius, 0., min_gap_mass), energy)
+
+    # At v=0 capacity decreases strictly with radius on the static exterior.
+    horizon = math.sqrt(2*gap_mass/(1+math.sqrt(1+4*gap_mass)))
+    low, high = math.nextafter(horizon, math.inf), radius
+    if not emitter_capacity(low, 0., gap_mass) > energy > cap:
+        raise ArithmeticError("Missing radius threshold outside the gap horizon")
+    for _ in range(80):
+        mid = (low+high)/2
+        if emitter_capacity(mid, 0., gap_mass) >= energy:
+            low = mid
+        else:
+            high = mid
+    largest = (low+high)/2
+    ensure_close(emitter_capacity(largest, 0., gap_mass), energy)
+
+    def depth(r):
+        den = math.sqrt(1+4*gap_mass)
+        return (math.acosh((1+2*a*a)/den)-math.acosh((1+2*r*r)/den))/2
+
+    native_depth = depth(radius)
+    ensure_close(native_depth, .002)
+    speeds = {}
+    for gamma in (1., .5, .45):
+        stored = gamma*energy
+        # beta_gap <= mu_gap/(4E)-E/R². Check its sign before squaring.
+        beta_bound = gap_mass/(4*stored)-stored/radius**2
+        vmax_sq = beta_bound**2-gap_f
+        max_speed = math.sqrt(vmax_sq) if beta_bound >= 0 and vmax_sq >= 0 else None
+        if max_speed is not None:
+            ensure_close(emitter_capacity(radius, max_speed, gap_mass), stored)
+        speeds[str(gamma)] = dict(gamma=gamma, maximum_abs_proper_radial_speed=max_speed)
+    h_needed = math.sqrt(min_gap_mass/a**4-1/a**2)
+    ensure_close(mass_from_constraint(a, h_needed, 0.), min_gap_mass)
+    return dict(
+        radius=radius, wall_radius=a, energy_per_tube=energy, gap_mass=gap_mass,
+        native_cap=cap, maximum_gamma=cap/energy, native_beta_gap=beta_gap,
+        required_inner_mass_full_energy=inner_mass, required_beta_inner_full_energy=beta_inner,
+        minimum_gap_mass_full_energy=min_gap_mass, required_bare_wall_abs_H=h_needed,
+        horizon_radius=horizon, maximum_untrapped_radius_full_energy=largest,
+        proper_depth_to_native_emitter=native_depth, proper_depth_to_maximum_radius=depth(largest),
+        minimum_depth_ratio=depth(largest)/native_depth, speed_examples=speeds,
+        donor_only_required_inner_mass={prep: required_inner(row["high_energy_total"])
+                                      for prep, row in ref["continuations"].items()},
+    )
+
+
 def calculate(research, moving):
     ref = json.loads((research/INHERITED).read_text())
     source = ref["retained_energy_unit"]
@@ -127,7 +207,7 @@ def calculate(research, moving):
     if not projections or set(fixed) != {"k1", "k2"}:
         raise ArithmeticError("Missing gravitating data")
     return dict(rest_by_source_count=fixed, inverse_impulse_at_a2_using_frozen_221_energies=inverse,
-                actual_opening_projections=projections)
+                actual_opening_projections=projections, separate_emitter=separate_emitter(ref))
 
 
 def main():

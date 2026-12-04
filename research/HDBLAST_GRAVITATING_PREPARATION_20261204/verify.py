@@ -13,6 +13,8 @@ import sys
 import tempfile
 from types import SimpleNamespace
 
+from scipy.integrate import quad
+
 
 HERE = Path(__file__).resolve().parent
 DONORS = "HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json"
@@ -271,6 +273,53 @@ def verify_projections(core, independent, constraints):
         close(projection["mu_before"], mu, "opening bulk mass")
 
 
+def verify_separate_emitter(constraints, handoff):
+    row = constraints["separate_emitter"]
+    radius, wall, mass = row["radius"], row["wall_radius"], row["gap_mass"]
+    energy = handoff["retained_energy_unit"]
+    close(energy, row["energy_per_tube"], "separate tube source energy")
+    for record in handoff["continuations"].values():
+        close(radius, record["native_source_radius"], "actual distinct tube radius")
+
+    # Unsquared ordinary-orientation Israel junction for a single emitting tube.
+    def stored(r, inner_mass, outer_mass, speed=0.):
+        base = 1 + r*r + speed*speed
+        return .5*r*r*(math.sqrt(base-inner_mass/r**2)-math.sqrt(base-outer_mass/r**2))
+
+    cap = stored(radius, 0., mass)
+    close(cap, row["native_cap"], "empty-interior capacity")
+    close(cap/energy, row["maximum_gamma"], "maximum stored fraction")
+    close(stored(radius, row["required_inner_mass_full_energy"], mass), energy,
+          "full loading with the native gap mass")
+    close(stored(radius, 0., row["minimum_gap_mass_full_energy"]), energy,
+          "minimum gap mass with a nonnegative interior")
+    close(wall**4 * (row["required_bare_wall_abs_H"]**2 + 1/wall**2),
+          row["minimum_gap_mass_full_energy"], "adjusted bare-wall expansion rate")
+    for case, m in row["donor_only_required_inner_mass"].items():
+        close(stored(radius, m, mass), handoff["continuations"][case]["high_energy_total"],
+              "parent high-frequency source energy")
+    for sample in row["speed_examples"].values():
+        speed, load = sample["maximum_abs_proper_radial_speed"], sample["gamma"]*energy
+        if speed is None:
+            if load <= cap:
+                raise ValueError("A real rest junction was rejected by the speed test")
+        else:
+            close(stored(radius, 0., mass, speed), load, "limiting radial speed")
+
+    boundary, horizon = row["maximum_untrapped_radius_full_energy"], row["horizon_radius"]
+    if not horizon < boundary < radius < wall:
+        raise ValueError("Distinct emitter outside the permitted radial ordering")
+    close(horizon**2*(1+horizon**2), mass, "static gap horizon")
+    close(stored(boundary, 0., mass), energy, "largest untrapped full-energy radius")
+    def proper_distance(r):
+        return quad(lambda x: 1/math.sqrt(1+x*x-mass/x**2), r, wall,
+                    epsabs=1e-13, epsrel=1e-13)[0]
+    close(proper_distance(radius), row["proper_depth_to_native_emitter"], "native proper depth")
+    close(proper_distance(boundary), row["proper_depth_to_maximum_radius"], "required proper depth")
+    close(proper_distance(boundary)/proper_distance(radius), row["minimum_depth_ratio"],
+          "proper-depth ratio")
+
+
 def verify_port(core, port, geometry_input):
     emitting = {k: v for k, v in core["cases"].items()
                 if v["mu"] is not None and v["operator"] == "smooth_even"}
@@ -375,6 +424,7 @@ def run(output, workspace):
     independent = produce("independent/check.py", "--primary", primary_file)
     constraints = produce("constraints/check.py", "--research", research, "--moving", primary_file)
     verify_projections(core, independent, constraints)
+    verify_separate_emitter(constraints, handoff)
     port = produce("port/check.py", "--research", research, "--moving", primary_file)
     verify_port(core, port, inputs[GEOMETRY])
     inverse = produce("inverse/check.py", "--input", inputs[RECTIFIER])
