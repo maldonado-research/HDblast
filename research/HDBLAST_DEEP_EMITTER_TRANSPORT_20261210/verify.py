@@ -226,6 +226,46 @@ def verify_ray(ray, finite, initial):
         raise ValueError('Averaged tracer energy transfer outside the measured interval')
 
 
+def verify_pressure(finite, initial):
+    """Differentiate the junction independently with four isotropic pressures at fixed cuts."""
+    radius=initial['R']
+    B0=math.sqrt(1+radius**2-initial['mu']/radius**2)
+    mass_floor=initial['mu']-2*initial['energy']*B0
+    a1=initial['a']
+    if initial['H']>=0 or not 0<a1**2<2*mass_floor:
+        raise ValueError('General-pressure no-turnaround hypotheses failed')
+    limit=(a1**2-2*mass_floor)/a1**4
+    close(limit,-.31636746154,'uniform upper bound on dH/dtau')
+    profile=finite['cases']['N8_f0.9']
+    def friedmann(a,e,mu):
+        return e*(2+e)+mu/a**4-1/a**2
+    for index in (8,16,24):
+        cut=profile['trace'][index]
+        a,h,e,mu=(cut[k] for k in ('a','H','e','mu'))
+        r,z,g=(cut[k] for k in ('r','z','redshift'))
+        E=initial['energy']*(1-cut['emitted_fraction'])
+        power=140*profile['fraction']*initial['energy']*z**3*(1-z)**3/profile['duration']
+        # Solve the source junction for beta_i, taking the contracting velocity.
+        beta_inner=(mu+4*E**2/r**2)/(4*E)
+        v=-math.sqrt(beta_inner**2-1-r**2)
+        B=beta_inner+v-2*E/r**2
+        close(h*h,friedmann(a,e,mu),'pressure test cut constraint')
+        for P in (0.,power):
+            F=2*P*g*g/a**3
+            mass_rate=-4*P*B*g
+            close(mass_rate,-2*F*a**4*(1+e+h),'single-gap mass rate from two-face flux')
+            for ratio in (-1.,0.,1/3,1.):
+                pressure=ratio*e
+                density_rate=-3*h*(e+pressure)+F
+                rate=1/a**2-3*(1+e)*(e+pressure)-2*mu/a**4-F
+                dt=1e-6
+                forward=friedmann(a+dt*a*h,e+dt*density_rate,mu+dt*mass_rate)
+                backward=friedmann(a-dt*a*h,e-dt*density_rate,mu-dt*mass_rate)
+                close((forward-backward)/(4*dt*h),rate,'finite difference of isotropic pressure identity')
+                if rate>limit or not mass_floor<=mu or not 0<a<=a1 or e+pressure<0:
+                    raise ValueError('General-pressure contraction bound violated')
+
+
 def verify_independent(record, finite, initial):
     cases = {(r['periods'],r['fraction']):r for r in record['rows']}
     if len(cases)!=len(record['rows']) or {f'N{n}_f{f:g}' for n,f in cases}!=finite['cases'].keys():
@@ -369,6 +409,7 @@ def run(output, temp):
     finite=produce(study,'finite',research,output)
     verify_ray(ray,finite,initial)
     verify_finite(finite,initial)
+    verify_pressure(finite,initial)
     independent=produce(study,'independent',research,output,('--primary',output/'finite/results.json'))
     verify_independent(independent,finite,initial)
     native=produce(study,'native',research,output)
