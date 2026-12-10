@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-deep-emitter="20261210" -->
+**Can a source deep inside the model send enough radiation to restart expansion?** We placed the source as close to the receiving shell as its full stored energy and gravity allowed. Both started at rest. The first light reached the shell at time 0.911576 on its own clock. By then its radius had shrunk from 2 to 1.78018. In earlier simulations with a nearby source, the field had crossed its release threshold by time 0.00216–0.00235. Even the first light from the deeper source took 387–421 times as long to arrive.
+
+We then used the power over time from the project’s earlier two-oscillator source. In the central run, each source emitted half its stored energy toward the shell. The two sides together sent 0.978115 model energy units per unit solid angle. The shell absorbed 0.243565 in its own frame, or 24.90% of the emitted energy. Even perfect absorption leaves a gap because gravity and the motion of the source and shell change the energy that the shell measures.
+
+We also found a limit that applies to any outward pulse with positive power in this setup. If each source emits a fraction $f$ of its initial energy, the shell can receive at most $A(2f-f^2)$, where $A \approx 0.32603255$ in the same model units.
+
+Could changing the pressure of the material that absorbed the pulse restart expansion? With the same starting conditions and pressureless source, the shell keeps contracting outside the horizon as long as the absorbed fluid’s energy density plus its pressure stays at or above zero and the radial energy flow from the source toward the shell stays at or above zero. How an actual wave in the surrounding space would make particles and bring them to a common temperature remains open. [Study and reproduction files](research/HDBLAST_DEEP_EMITTER_TRANSPORT_20261210/) · [Derivation of the limit](research/HDBLAST_DEEP_EMITTER_TRANSPORT_20261210/proof.md) · [Effect of fluid pressure](research/HDBLAST_DEEP_EMITTER_TRANSPORT_20261210/pressure.md) · [Source and timing calculations](research/HDBLAST_DEEP_EMITTER_TRANSPORT_20261210/native/README.md) · [Zenodo edition](https://doi.org/10.5281/zenodo.25040388)
+
 <!-- data-hdb-gravitating-preparation="20261204" -->
 **Can a source that gravitates stop the shell and start it expanding again?** We placed the source on the shell so that its stored energy, pressure and outgoing radiation all affect the shell’s motion. With one source population, the center run began expanding at radius 1.995739. After eight periods of emission it reached radius 2 at rest, with 0.00065791 units of energy per unit solid angle still in the slow oscillator. The shell then began contracting. A second initial distribution of energy between the fast oscillators also reached the target.
 
