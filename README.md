@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-first-screening="20261212" -->
+**What stops the first electric surge on a contracting shell?**
+
+In two simulations a growing electric field creates charged particles. Their current opposes the field and stops its rise near **3.19% of the reference strength**. The field then falls through zero. With the current switched off, it passes 10%. Holding the drive fixed gives nearly the same peak but a small positive minimum.
+
+Over 99.95% of the field’s work on the particles goes into accelerating them. Their pressure is concentrated along the field. How that motion could become heat remains open. The calculations assume a uniform patch, one electron-like species, a local rule for creating pairs and no collisions. They do not establish a higher-dimensional origin of the Big Bang.
+
+[Illustrated summary](research/HDBLAST_FIRST_SCREENING_20261212/brief.pdf) · [Study and data](research/HDBLAST_FIRST_SCREENING_20261212/) · [Conditional quantum bound](research/HDBLAST_FIRST_SCREENING_20261212/rise.md) · [Zenodo edition](https://doi.org/10.5281/zenodo.25137494)
+
 <!-- data-hdb-shell-current="20261212" -->
 **Can a quantum current fit the energy budget of a shrinking shell?**
 
