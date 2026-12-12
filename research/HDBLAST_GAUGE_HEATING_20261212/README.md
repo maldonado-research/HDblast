@@ -36,6 +36,8 @@ The mathematical results assume the given post-pulse laws and starting intervals
 
 [One gauge wave](vacuum.md) already exposes a problem with leaving the pulse unchanged through particle production. If the same interaction was active from first contact, an unscreened linear wave would demand more energy than the cold trajectory allows. The calculation tells us the approximation must fail. It cannot predict how much of that energy becomes heat.
 
+A [nonlinear follow-up](uniform.md) tests a single spatially uniform gauge configuration that can transfer energy continuously to radiation. Under the measured bounds on the interpolated driving motion, even full conversion supplies less than **one part in 5.77 billion** of the energy needed for the thermal formula at the tested speeds. This excludes that particular route to the initial gas. Spatially varying waves and strong changes to the incoming motion remain open.
+
 The next test should evolve the field and gauge waves together **during** arrival. Subtract work from the field as the waves grow, allow interactions to stop the growth, and check whether a nearly thermal bath appears before the first climb fails. If a separate mechanism switches the coupling on only after arrival, its energy cost and timing must be included. [Research context](context.md) lists the closest comparisons and limits on using a pure gauge gas.
 
 ## Repeat the study
@@ -47,6 +49,7 @@ export OPENBLAS_NUM_THREADS=1
 python -I -B weak.py
 python -I -B ascent.py
 python -I -B vacuum.py
+python -I -B uniform.py
 python -I -B verify.py
 python -I -B verify.py all
 ~~~

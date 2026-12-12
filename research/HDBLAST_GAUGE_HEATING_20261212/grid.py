@@ -13,7 +13,11 @@ check = runpy.run_path(str(HERE/'checkthermal.py'))['check']
 
 def grid(n,mix,variant='main'):
     tail = launch(n,mix,True)
-    bounds = window(tail.pop('history'))
+    history = tail.pop('history')
+    bounds = window(history)
+    uniform = runpy.run_path(str(HERE/'uniform.py'))
+    uniform['threshold']()
+    uniform['check'](history)
     if variant == 'cut':
         rows = []
     elif variant == 'collocation':
