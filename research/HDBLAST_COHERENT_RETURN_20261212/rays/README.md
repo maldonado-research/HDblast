@@ -31,6 +31,8 @@ $$
 
 We relocate these fronts at each iteration of the two-stream equations. In these six runs the first six returns fit before cutoff, dividing the calculation into seven windows. We fit the signed amplitude and attenuation separately on each window. Quintic interpolation of the integrals on outgoing cuts also stays inside a single window. A quartic quadrature takes four cells at a time on locally uniform subintervals. Within each window the first quarter of the cells cover 9% of the window and the first half cover 35%. The two moving surfaces use adaptive DOP853 integration.
 
+The solver stops within 15 iterations. Both the change in the grid variables and the change in the terminal state must be below $10^{-8}$, with the amplitude change below $10^{-7}$. Different processors can reach those tolerances on different iterations. The verifier checks the stopping errors and compares the physical outputs on both meshes.
+
 ## Numerical agreement
 
 For six cases, changing from 64 to 96 cells per window (448 to 672 intervals in each direction) changed $W$ by at most $3.2\times10^{-8}$ and the last-ray scalar excess by less than $1.9\times10^{-11}$. Reconstructing the mass on both families of rays gave maximum absolute differences below $3.5\times10^{-5}$ and $5.4\times10^{-6}$ respectively. The maximum radius discrepancy on the finer mesh was below $4.3\times10^{-10}$. The independent [outgoing calculation](../4096.json) at 4,096 steps agreed with the finer mesh to within $1.9\times10^{-9}$ in scalar excess. These comparisons measure numerical agreement and provide no rigorous error bound on the initial states.

@@ -27,12 +27,16 @@ def compare(value, old, path):
         require(len(value)==len(old),path)
         for i, item in enumerate(old):
             compare(value[i],item,path+f"/{i}")
+    elif path.endswith("/iterations"):
+        # The adaptive ray solve can converge a step earlier on another CPU.
+        # Check its cap here and all stopping residuals in verify().
+        require(2 <= value <= 15, path)
     elif isinstance(old,float):
         # Iteration and constraint residuals are less stable than the waveform.
         tol = 1e-7 if "/max_error/" in path or path.endswith("/radial_error") else 2e-10
         if path.endswith(("/turn","/elapsed","/advanced","/turn_clock_lower")):
             tol = 2e-7
-        require(isfinite(value) and isfinite(old) and abs(value-old) <= tol+2e-7*abs(old), path)
+        require(isfinite(value) and isfinite(old) and abs(value-old) <= tol+2e-7*abs(old), f"{path}: {value} vs {old}")
     else:
         require(value == old,path)
 
@@ -93,6 +97,10 @@ def verify(root):
             premise(r)
             z = r["tail"]
             require(max(z["max_error"].values())<(5e-5 if n==448 else 1e-5),"Ray residuals")
+            residuals = z["max_error"]
+            require(0 <= residuals["amp_err"] < 1e-7 and
+                    0 <= residuals["fixed_point"] < 1e-8 and
+                    0 <= residuals["last_step"] < 1e-8, "Ray convergence")
             ref = data[8192][k]["tail"]
             for field,limit in (("phi",3e-10),("u",7e-8),("W",3e-7),("returned",3e-7),("mu",5e-6)):
                 require(abs(ref[field]-z[field]) < limit,"Cross-method "+field)
