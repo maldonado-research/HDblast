@@ -1,0 +1,7 @@
+# Try to falsify the later sign rule with a spreading pattern
+
+12 December 2026. The [local source study](../HDBLAST_LOCAL_TENSOR_20261212/) used a common time multiplier for all angular orders. Keep the same 47 standard axial profiles, geometry, two channel laws and echo signs. At the onset of the directional stress let its angular pattern evolve from rest by a local wave equation on the material three-sphere. Use conformal time measured from onset and the spatial operator $3-\Delta$ on TT fields, so that order $\ell$ picks up the multiplier $\cos[(\ell+1)v\eta]$. Fix $v=1/2$ in local light-speed units as a subluminal test value. No fitted speed. The point of this test is to let different angular sizes oscillate at different rates.
+
+Before computing this variant, take as the hypothesis to challenge **growth with the fixed end and decay with the free end** throughout the same interval [0.016137, 0.016463] for all 47 profiles. Report how many retain both signs, how many clearly fail, and how many need further resolution. Use the same linear solver in radial coordinates at 2048 and 4096 steps, angular samples with spacing 192 in $n=\ell+1$ through 49152, and compare the two disjoint subgrids. Verify the zero-speed limit and sample the result with a second solver. Do not search for a replacement time if this fails.
+
+This tests a prescribed evolving stress in a contracting shell model. The initial pattern is still assumed, and its internal dynamics need not describe any real material.
