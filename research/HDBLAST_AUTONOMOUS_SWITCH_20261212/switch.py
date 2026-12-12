@@ -36,7 +36,7 @@ def switch(position, end, taper):
 
 
 def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1.25,
-          prescribed=False, trace=False):
+          prescribed=False, trace=False, line=False):
     """Use a fixed comparison cut after the switch. Closure is an event, not a deadline."""
     at_radius, cumulative = gap["at_radius"], gap["cumulative"]
     source, target, R0, alpha0, front, mu0 = launch
@@ -56,11 +56,13 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
     # Then y, emitted energy, Z, V, load heat, work on controller and mode work.
     # The last two slots integrate signed area and the squared force coefficient.
     initial_D = se*np.dot(displacement,source.y0[:2])
-    z = np.zeros(29)
+    # In the second-line variant slot 28 is the integrated absolute impulse,
+    # followed by the internal line displacement and its work on the switch.
+    z = np.zeros(31 if line else 29)
     z[17:21] = source.y0
     z[23] = 1.
     z[:6] = R0, alpha0, 0., 0., front["a"], front["H"]
-    f = np.zeros((4,29))
+    f = np.zeros((4,len(z)))
     rays = np.zeros((2,n+1))
     slopes = np.zeros((4,2,n+1))
     Q = np.zeros(n+1)
@@ -113,13 +115,21 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
             U = eta*incoming
             D = se*np.dot(displacement,y[:2])
             Dspeed = se*np.dot(c,y)
-            w = (2*U-gate*Dspeed-slope_gate*speed*D)/(1+gamma)
+            l = (Z-(1-taper)*target)/(taper*target)
+            coupling = slope_gate*D
+            if line:
+                # Evaluate 1-h through the reflected polynomial near onset.
+                gamma = l**3*(10-15*l+6*l*l)/(1+gate) if 0 < l < 1 else gamma
+                kappa = sqrt(gamma)
+                slope_kappa = -slope_gate/(kappa*(1+gate)**2) if 0 < l < 1 else 0.
+                coupling += slope_kappa*guess[29]
+            switch_rate = coupling*speed if line else slope_gate*speed*D
+            w = (2*U-gate*Dspeed-switch_rate)/(1+gamma)
             signed = w-U
             Ps = signed**2
-            force = slope_gate*D*w
+            force = coupling*w
             acc = 0. if prescribed else force/(2*energy)
             # h_Z²/gamma has a finite limit (zero) at both endpoints.
-            l = (Z-(1-taper)*target)/(taper*target)
             norm = 0.
             if 0 < l < 1:
                 norm = (900*l*(1-l)**4*(1+gate)/(10-15*l+6*l*l))*(D/(taper*target))**2
@@ -151,6 +161,9 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
             deriv = np.r_[ds,wall, -4*Ps*bp+4*received*bm, 4*Ps*(bp-C[-1]),a**3*aw*L/g,
                           dy,Ps,speed,acc,gamma*w*w,force*speed,gate*Dspeed*w,
                           U-signed-gamma*w,norm]
+            if line:
+                deriv[27:29] = U-signed, abs(force)
+                deriv = np.r_[deriv,kappa*w,slope_kappa*guess[29]*w*speed]
             deriv *= scale[k]
             edges = scale[k]*np.array([-.5*metric/C,4*Ps*A*C/denom])
             if k and it<2:
@@ -179,7 +192,7 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
                 predicted = .5*metric[lo:k-1]*delay_rate[lo:k-1]/A[lo:k-1]
                 radial_error = max(radial_error,float(np.max(abs(derivative/predicted-1))))
         W,ret,damp,work,dmu_w,dmu_s,cross,I = z[9:17]
-        errors = dict(area=abs(z[27]+initial_D-gate*D),controller=abs(controller-energy-work_switch),
+        errors = dict(area=abs(z[27]+initial_D-gate*D-(kappa*z[29] if line else 0)),controller=abs(controller-energy-work_switch),
                       modes=abs(stored-se**2-work_modes),
                       proper=abs(E-source.energy-absorbed+z[21]),energy=abs(a**3*e-W+ret-work),
                       wall_mass=abs(mw-mu0-dmu_w), donor_mass=abs(ms-mu0-dmu_s),
@@ -231,9 +244,12 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
                   signed_area=z[27],initial_D=initial_D,switch_norm2=z[28],
                   speed_bound=sqrt(max(0.,heat*z[28]))/(2*energy),
                   first_hit=first_hit,last_label=hit(labels),max_error=diag,radial_error=radial_error,
-                  min_gap=np.min(table[:,2]-table[:,3]),peak_depth=np.max(table[:,12]),
+                  min_gap=np.min(table[:,2]-table[:,3]),peak_signed=np.max(table[:,12]),
                   max_H=np.max(table[:,16]),min_u=np.min(table[:,17]),min_rad=np.min(table[:,18]),
                   peak_return_power=np.max(table[:,19]))
+    if line:
+        del result["switch_norm2"], result["speed_bound"]
+        result.update(load_displacement=z[29],line_work=z[30],impulse=z[28])
     if trace:
         result["history"]=table
     return result

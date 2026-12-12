@@ -1,5 +1,16 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-autonomous-switch="20261212" -->
+**Can a pulse source switch itself off?**
+
+In earlier simulations we chose when the pulse ended. Now a moving part inside each source uses some of the source’s own energy to switch it off. A wave reflected from the shrinking shell can push that part backward.
+
+In one test, the switch reversed and stayed open. We then changed how the source stored the returning energy. An internal wave pushed back on the switch, which reversed a second time and closed. The field on the shell still fell short of the energy barrier on its first climb.
+
+We also recorded predictions for four nearby starting conditions before testing the new switch on them. With one interaction, the switch closed and the shell began expanding in all four cases. With the other, the switch stayed open in all four. The shell’s later motion in those open cases remains unresolved.
+
+These are tests of a model with a shell and excited sources already in place. Whether a higher-dimensional blast occurred or could produce a hot universe remains open. [Two-page brief](research/HDBLAST_AUTONOMOUS_SWITCH_20261212/brief.pdf) · [Study and results](research/HDBLAST_AUTONOMOUS_SWITCH_20261212/) · [Switch motion](research/HDBLAST_AUTONOMOUS_SWITCH_20261212/switch.png) · [Predictions](https://github.com/maldonado-research/HDblast/commit/100c415216ca2188673d7ec97f9f6eff7ef80a46) · [Zenodo edition](https://doi.org/10.5281/zenodo.25113503)
+
 <!-- data-hdb-return-feedback="20261212" -->
 **What changes when the reflected wave reaches the source?**
 
