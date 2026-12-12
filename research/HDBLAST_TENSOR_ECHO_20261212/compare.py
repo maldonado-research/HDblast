@@ -32,7 +32,20 @@ def check(main, radial):
     original = json.loads((HERE/"results.json").read_text())
     compare(original, main)
     mixtures(original["rows"])
-    compare(json.loads((HERE/"radial/results.json").read_text()), radial)
+    ref = json.loads((HERE/"radial/results.json").read_text())
+    # The exact-wave jump is a difference of numerical derivatives. The
+    # 128-cell result moves by 1.42e-13 across NumPy SIMD paths. Compare this
+    # diagnostic separately and still require a tenfold reduction at each level.
+    prior = float("inf")
+    for a, b in zip(ref["manufactured"], radial["manufactured"], strict=True):
+        ref_jump = a["error_jump"]
+        jump = b["error_jump"]
+        if not (0 <= jump <= prior/10 and abs(jump-ref_jump) <= 5e-13):
+            raise ArithmeticError(("Vacuum junction error", jump, ref_jump))
+        prior = jump
+        compare({k:v for k,v in a.items() if k != "error_jump"},
+                {k:v for k,v in b.items() if k != "error_jump"})
+    compare(ref["rows"], radial["rows"])
     limits = dict(epoch=2e-10, peak_time=1e-7, peak_H=2e-12, H=2e-12, shear=2e-10)
     errors = {key: 0. for key in limits}
     for a, b in zip(main["rows"], radial["rows"], strict=True):
