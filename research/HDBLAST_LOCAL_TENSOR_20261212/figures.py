@@ -1,5 +1,4 @@
 """Generate the comparison chart and a two-page summary from the 4096-step record."""
-from io import BytesIO
 import json
 from pathlib import Path
 import matplotlib as mpl
@@ -75,7 +74,7 @@ def brief():
         t(.157, "In the simulation, a wave reflects inside a source. A fixed end reverses the\n"
           "wave’s sign. A free end preserves it. We asked whether a small patch pushing\n"
           "in different directions could reveal which kind of echo had returned.", 12)
-        t(.255, "The time of the reading matters", 14, BLUE, True)
+        t(.255, "First test with a fixed spatial pattern", 14, BLUE, True)
         t(.293, "The earlier test selected 49 ripple sizes. When we included the rest of the\n"
           "pattern, a wider patch made both signals fade. A search in the model suggested\n"
           "a later time to look. We recorded a prediction before testing 23 new patch sizes.")
@@ -104,11 +103,11 @@ def brief():
           "signs when they shared the same center, orientation and time history. Reversing\n"
           "one profile changed the result. Subtracting the narrowest standard patch from\n"
           "the widest, with each first set to equal strength, made both signals grow.")
-        t(.668, "What would make the next test stronger?", 14, BLUE, True)
-        t(.712, "A material model should predict how the stress spreads and whether different\n"
-          "regions push together. Its energy budget and the echo should follow from the\n"
-          "same equations. The next test is whether those predicted patterns still give\n"
-          "different signals without choosing the source by hand.")
+        t(.668, "When the patch spreads, the distinction fails", 14, BLUE, True)
+        t(.712, "We then let the pattern spread at half the local speed of light, a chosen test\n"
+          "value. At the middle reading, only 9 of the 47 standard sizes still distinguished\n"
+          "the echoes. By the last reading both signals faded for all 47 sizes. We need a\n"
+          "material model that predicts how far and how fast the pattern spreads.")
         t(.85, "The simulated receiving shell is contracting. No hot Big Bang has been produced.", 10.5, ORANGE, True)
         pdf.savefig(f)
         plt.close(f)
