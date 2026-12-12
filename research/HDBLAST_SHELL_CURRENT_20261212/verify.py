@@ -7,9 +7,9 @@ import sys
 
 ROOT=Path(__file__).resolve().parent
 TASKS={
-    'bounds':[('impulse.py',),('endpoints.py',),('annuli.py',),('precursor.py',),('linear.py',),('tail.py',)],
+    'bounds':[('impulse.py',),('endpoints.py',),('annuli.py',),('early/cost.py',),('early/early.py',),('early/spin.py',),('precursor.py',),('linear.py',),('tail.py',)],
     'patch':[('prepare.py',),('patch.py','base/base')],
-    'histories':[('prepare.py',),('precursor.py','base/base'),('history.py',)],
+    'histories':[('prepare.py',),('precursor.py','base/base'),('history.py',),('early/early.py','base/base')],
     'release':[('release/release.py',),('release/extend.py',),('release/spinor.py',)],
     **{key:[('current.py',key)] for key in ['bands','grids','controls','dense']}
 }

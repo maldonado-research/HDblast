@@ -7,6 +7,8 @@
 
 We added two readings of energy density, one at the beginning of a short interval and one at the end. The old model had **less than 16.6** available on that test. The particles alone would need **more than 30.9** by a simple bound. A sharper calculation including more particle momenta raises the minimum to **over 68.54**. At least one reading must be over budget. The sum tests whether both readings can fit. It does not measure energy produced.
 
+**The discrepancy appears earlier too.** We repeated the test when the wave held only 1% of the reference density. At that earlier scale the particles need more than 39.9 against less than 18 available. The units and intervals differ, so compare each required sum with its own budget. See [the earlier test](early/README.md) and [the input checks](early/early.md).
+
 ## What follows
 
 The calculation treats the wave as a uniform electric field in a local region. It assumes one electron-like species, a specified range of momenta, free quantum evolution in that field, no collisions, escape or magnetic deflection and no additional energy supply. Energy is a spatial average above the instantaneous negative levels. We use scaled densities, physical density times the fourth power of the relative shell radius divided by the square of the reference field. All these choices matter.

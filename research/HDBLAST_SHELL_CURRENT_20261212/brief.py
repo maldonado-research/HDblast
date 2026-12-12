@@ -105,5 +105,5 @@ with PdfPages(ROOT/'brief.pdf',metadata={'Title':'HDblast | Can the charged part
     note(.349,'About 16 times less sensitive in this comparison',
          'We adjusted the calculation so a slow, weak field has the same response at\neach cutoff. The shift in reversal time fell from about 0.0121 to 0.00074 pulse\nwidths. We still cannot say how precise the instantaneous current is.')
     note(.207,'What this changes for HDblast',
-         'The next shell calculation needs to let the current change the field before the\nwave grows so strong. It also needs a physical starting state. These tests leave\nopen whether a hot gas forms and whether a higher-dimensional event occurred.')
+         'The budget already fails when the wave has only 1% of the reference energy\nper volume. We need to let the current act earlier. These tests leave open\nwhether a hot gas forms and whether a higher-dimensional event occurred.')
     save()

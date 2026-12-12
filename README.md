@@ -5,7 +5,7 @@
 
 We checked two moments in an earlier simulation. Even choosing the starting state that costs the least across both moments, the charged particles would need more energy than the wave and its entire reserve could provide. The sum of the two required readings exceeds 30.9 in the model’s units. The sum available is below 16.6. At least one reading must exceed its budget.
 
-This rules out keeping that electric history unchanged with our assumed collisionless particle model. It tells us to let the current change the field earlier. A separate short simulation shows how the local electric field can reverse and receive energy back from charged particles. Both calculations leave the formation of a hot gas and the origin of the universe open.
+We also found an energy shortfall [much earlier](research/HDBLAST_SHELL_CURRENT_20261212/early/), when the wave held just 1% of the energy per volume used for the original comparison. This rules out keeping that electric history unchanged with our assumed collisionless particle model. It tells us to let the current change the field earlier. A separate short simulation shows how the local electric field can reverse and receive energy back from charged particles. Both calculations leave the formation of a hot gas and the origin of the universe open.
 
 [Illustrated summary](research/HDBLAST_SHELL_CURRENT_20261212/brief.pdf) · [Study and data](research/HDBLAST_SHELL_CURRENT_20261212/) · [Two-time energy proof](research/HDBLAST_SHELL_CURRENT_20261212/endpoints.md) · [Zenodo edition](https://doi.org/10.5281/zenodo.25136221)
 
