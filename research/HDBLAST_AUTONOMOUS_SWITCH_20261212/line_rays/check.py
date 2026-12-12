@@ -34,7 +34,26 @@ def on_rows(x, values, at, cells):
     return out
 
 
+class EchoConvergenceError(ArithmeticError):
+    """The null-grid fixed point did not meet its convergence criteria."""
+
+
 def calculate(inputs, n, sign, taper, cumulative, runs=20, K=0.01, horizon=1.25):
+    """Keep the same convergence checks when finer ODE integration is needed."""
+    # The open exit can have a square-root cusp. Resolve it on the first pass.
+    start_tight = K == 0.001 and sign == 1
+    try:
+        return solve(inputs, n, sign, taper, cumulative, runs, K, horizon, start_tight)
+    except EchoConvergenceError:
+        if start_tight:
+            raise
+    # On some SciPy builds, adaptive step choices give a small oscillation
+    # in the terminal state even after the moving fronts have settled.
+    print("Repeating with tighter ODE integration", n, horizon, K, sign, flush=True)
+    return solve(inputs, n, sign, taper, cumulative, runs, K, horizon, True)
+
+
+def solve(inputs, n, sign, taper, cumulative, runs, K, horizon, tight):
     """Iterate the bulk metric and delayed signed amplitude through the emission cut."""
     mod, omega, g1, g2, itheta, e0, a1, h1, r0, v0 = inputs
     Zf = 4 * pi / omega
@@ -45,9 +64,7 @@ def calculate(inputs, n, sign, taper, cumulative, runs=20, K=0.01, horizon=1.25)
         raise ValueError("Use at least 64 intervals per front, in multiples of 32")
     opts = dict(method="DOP853", rtol=2e-12, atol=5e-16, dense_output=True, max_step=S / 100)
 
-    # The reverse crossing at the open edge can have a square-root cusp.
-    # Resolve it below the tolerance for updating the moving grid.
-    if K == 0.001 and sign == 1:
+    if tight:
         opts.update(rtol=3e-13, atol=2e-16)
 
     se = sqrt(0.5 * e0)
@@ -382,7 +399,7 @@ def calculate(inputs, n, sign, taper, cumulative, runs=20, K=0.01, horizon=1.25)
         ds = np.diff(grid)
         yd = clocknew
     else:
-        raise ArithmeticError("Echo iteration did not settle")
+        raise EchoConvergenceError("Echo iteration did not settle")
 
     # Both null directions can reconstruct each radius and mass on the physical strip.
     physical = (Y[None, :] >= yd[:, None]) & (Y[None, :] <= Y[:, None])

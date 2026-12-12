@@ -1,6 +1,6 @@
 # When can a pulse source switch itself off?
 
-**A wave returning from the shell can reverse the part of the source that is trying to end the pulse.** In one numerical experiment, two ways of storing the returning energy give the same response with the switch held still. Let the switch move and one source stays coupled while the other shuts off. In the second case the shell's field still falls short on its first climb. Closing the source and starting expansion are separate tests.
+**A wave returning from the shell can reverse the part of the source that is trying to end the pulse.** In one numerical experiment, two ways of storing the returning energy give the same response with the switch held still. Before any internal echo, letting the switch move leaves one source coupled and shuts off the other. In the second case the shell's field still falls short on its first climb. Closing the source and starting expansion are separate tests.
 
 [Two-page introduction](brief.pdf) · [Earlier calculation](../HDBLAST_COHERENT_RETURN_20261212/) · [Predictions made before testing the new switch on four mixtures](https://github.com/maldonado-research/HDblast/commit/100c415216ca2188673d7ec97f9f6eff7ef80a46) · [Zenodo edition](https://doi.org/10.5281/zenodo.25113503)
 
@@ -52,7 +52,7 @@ The exit times refer to the donor clock. Time to turn starts when the last direc
 
 ## How to check the calculation
 
-Use Python 3.12, NumPy 2.3.5 and SciPy 1.17.0. Work in this directory with the [pinned inputs](inputs.sha256) in their original research folders. The full run builds all ten numerical files in a new directory and runs the additional [16-interval test](segments.py). Drawing the figure separately uses Matplotlib 3.10.8.
+Use Python 3.12, NumPy 2.3.5 and SciPy 1.17.0. Work in this directory with the [pinned inputs](inputs.sha256) in their original research folders. The full run builds all eleven numerical files in a new directory and runs the additional [16-interval test](segments.py). Drawing the figure separately uses Matplotlib 3.10.8.
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -62,7 +62,7 @@ python -I -B figure.py --output /tmp/switch-plot.png
 ~~~
 
 * [switch.py](switch.py) advances outgoing cuts, evolves both moving surfaces, and integrates along the returning rays. The [2,048](2048.json), [4,096](4096.json) and [8,192](8192.json) tables each have 24 records including two imposed-motion controls and an extended run. The solver now labels the peak signed amplitude as **peak_signed** and supports a separate wave variant. The original resistive law and predictions are unchanged. [load.py](load.py) runs 14 wave comparisons per resolution ([2,048](line-2048.json), [4,096](line-4096.json), [8,192](line-8192.json)).
-* The **tail** is evaluated at a common comparison cut. The **after** events include the interval from arrival of the last direct ray to this cut. The H25 diagnostic is evaluated 25 time units after the cut. Open and unresolved switches have no post-pulse test. We stop a failed climb at its first reversal. A later attempt remains possible.
+* The **tail** is evaluated at a common comparison cut. The **after** events include the interval from arrival of the last direct ray to this cut. The H25 diagnostic is evaluated 25 time units after the cut. Open and unresolved switches have no post-pulse test. The separate short-channel experiment also has no post-pulse test because the source can keep emitting echoes. We stop a failed climb at its first reversal. A later attempt remains possible.
 * From 4,096 to 8,192 steps the largest changes across the two loads were below 0.00000014 in either exit time, 0.000002 in gross incoming or returning energy, and 0.000018 in turn time. On the finest grid the maximum donor energy error was below $4.6\times10^{-9}$ and the receiver junction residual in mass units was below $2.2\times10^{-6}$. These are numerical diagnostics.
 * Separate double-null calculations for the [resistive load](rays/results.json) and [internal channel](line_rays/results.json) check eight resistive and five wave histories at two resolutions. All thirteen agree with the outgoing solver on switch status and reversal count. On the finer grids the switch event times agree within $1.1\times10^{-7}$ model units. The implementations share the physical assumptions, launch preparation and some quadrature code. This is an internal cross-check.
 * [cost.py](cost.py) checks the post-pulse inequalities and records [receiver results](cost.json). [finite.py](finite.py) verifies the [timing comparisons](finite.json). [verify.py](verify.py) checks the distributed data or rebuilds them for comparison. The counts above include overlapping settings and repeated resolutions.
@@ -71,4 +71,4 @@ python -I -B figure.py --output /tmp/switch-plot.png
 
 We assume prepared oscillators, a moving switch, spherical symmetry, sign transport on the rays, a chosen potential, and phenomenological conversion into a radiation fluid. The two interactions are possible local models. Neither follows from the squared gravitational flux alone. No thermal spectrum, origin of the sources, creation of spacetime or astronomical signal has been established.
 
-A useful next test is to let the internal channel return a signal **during** switching. For the illustrated launch, choose a shorter length with $s_i+2L$ inside the transition and evolve both reflected signs from the same initial data. Track transmitted energy and the first shell turn without imposing zero incoming flux at closure. That would test how much of the present result depends on delaying all internal echoes.
+The [short-channel test](short.md) brings an internal echo back while the switch is moving. At length 0.0015 a fixed reflecting end gives two reversals and closure. A free reflecting end gives five reversals and an open exit. Even after the oscillators disconnect, the source transmits a delayed copy of its input. Neither history permits a zero-input calculation at the shell. [All six records](echoes.json) use the outgoing solver. Testing this effect with dispersion, losses and an independently evolved internal field remains open.

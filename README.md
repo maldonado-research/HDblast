@@ -5,7 +5,7 @@
 
 In earlier simulations we chose when the pulse ended. Now a moving part inside each source uses some of the source’s own energy to switch it off. A wave reflected from the shrinking shell can push that part backward.
 
-In one test, the switch reversed and stayed open. We then changed how the source stored the returning energy. An internal wave pushed back on the switch, which reversed a second time and closed. The field on the shell still fell short of the energy barrier on its first climb.
+In one test, the switch reversed and stayed open. We then changed how the source stored the returning energy. An internal wave pushed back on the switch, which reversed a second time and closed. The field on the shell still fell short of the energy barrier on its first climb. In a separate test with a shorter internal channel, an echo could leave the source and travel back toward the shell even after the switch closed.
 
 We also recorded predictions for four nearby starting conditions before testing the new switch on them. With one interaction, the switch closed and the shell began expanding in all four cases. With the other, the switch stayed open in all four. The shell’s later motion in those open cases remains unresolved.
 

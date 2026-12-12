@@ -35,7 +35,7 @@ def compare(new, old, path):
         require(2 <= new <= 20, path)
     elif isinstance(old, float):
         tol = 3e-10
-        if "/max_error/" in path or path.endswith(("/radial_error", "_shift", "_change", "clock_discrepancy")):
+        if "/max_error/" in path or path.endswith(("_error", "_shift", "_change", "clock_discrepancy")):
             tol = 1e-7
         if path.endswith(("/turn", "/turn_clock_lower", "_from_closure", "_from_cut", "_after_closure")):
             tol = 2e-7
@@ -161,6 +161,7 @@ def independent(root, prefix, fine):
 def verify(root):
     cost = runpy.run_path(str(HERE/"cost.py"))
     cost["check_ascent"]()
+    runpy.run_path(str(HERE/"short.py"))["check"](table(root,"echoes.json"))
     for prefix in ("","line-"):
         grids = [primary(root,prefix,n) for n in MESHES]
         for low, high in zip(grids,grids[1:]):
@@ -213,6 +214,7 @@ def rebuild(root):
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs = [pool.submit(execute,args) for args in commands]
+        jobs.append(pool.submit(execute,[HERE/"short.py","--output",root/"echoes.json"]))
         jobs.append(pool.submit(execute,[HERE/"segments.py"]))
         for job,script,prefix,extra in ((jobs[0],"cost","",["--research",HERE.parent]),
                                         (jobs[1],"finite","line-",[])):

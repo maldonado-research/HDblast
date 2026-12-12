@@ -29,6 +29,8 @@ This form avoids division by $\kappa$ near the open edge. On the plateaus the de
 
 For the observed open exit we place a moving grid node there and shorten the neighboring intervals within its echo window. The solver estimates the exit anew on every iteration. It checks the final node positions against the next iteration. On the finer mesh the spacing just before exit is about $3.4\times10^{-6}$ in donor time. The moving surfaces use separate adaptive DOP853 steps. On the positive-sign $K_0=.001$ case, a second software environment failed to settle the moving grid with the original integration tolerances. Both meshes for this case now use relative tolerance $3\times10^{-13}$ and absolute tolerance $2\times10^{-16}$. The change shifted the open exit by less than $3\times10^{-14}$ on the original system. The echo grid controls characteristic propagation and interpolation.
 
+On the second system the $K_0=.003$ positive-sign case also exhibited small oscillations in the last iterate. If the echo iteration fails to converge at the default ODE tolerances, the script reports this and restarts from the launch once at the tighter settings. The convergence requirements on the fields, clocks and signed amplitude stay the same. A second failure stops the calculation. Other errors propagate directly.
+
 ## Checks on force and signed signal
 
 Writing $F=(h_ZD+\kappa_ZY)w$ for the force, we evolve the absolute impulse and compare it with the total variation of speed,

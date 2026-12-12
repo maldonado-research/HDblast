@@ -36,7 +36,7 @@ def switch(position, end, taper):
 
 
 def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1.25,
-          prescribed=False, trace=False, line=False):
+          prescribed=False, trace=False, line=False, mirror=None):
     """Use a fixed comparison cut after the switch. Closure is an event, not a deadline."""
     at_radius, cumulative = gap["at_radius"], gap["cumulative"]
     source, target, R0, alpha0, front, mu0 = launch
@@ -67,6 +67,25 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
     slopes = np.zeros((4,2,n+1))
     Q = np.zeros(n+1)
     J = np.zeros(n+1)
+    if mirror:
+        # Perfect reflection at fixed internal distance L. The round trip is 2L.
+        length, sign = mirror
+        shift = 2*length
+        if not line or abs(sign)!=1 or shift < 5*np.max(np.diff(labels)):
+            raise ValueError("Unresolved delay")
+        outgoing = np.zeros(n+1)
+        source_times = labels-shift
+        onset = (1-taper)*target
+        times = np.flatnonzero(source_times>onset)
+        idx = np.searchsorted(labels,source_times[times])[:,None] + np.arange(-2,2)
+        knots = labels[idx]
+        weights = np.ones_like(knots)
+        for j in range(4):
+            for i in range(4):
+                if i != j:
+                    weights[:,j] *= (source_times[times]-knots[:,i])/(knots[:,j]-knots[:,i])
+        if (idx[:,3] >= times).any():
+            raise ArithmeticError("Delay requires future data")
     rec = []
     radial_error = 0.
     delay_rate = np.zeros(n+1)
@@ -83,6 +102,10 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
                 trial[:,-2] = rays[:,k-2]+h*(1.5*slopes[0,:,k-2]-.5*slopes[1,:,k-2])
         else:
             guess, trial = z, rays[:,:0]
+        I_line = 0.
+        if mirror and source_times[k]>onset:
+            m = k-times[0]
+            I_line = sign*(weights[m] @ outgoing[idx[m]])
         for it in range(3 if k else 1):
             R,alpha,absorbed,t,a,H,phi,u,rad = guess[:9]
             y = guess[17:21]
@@ -125,6 +148,9 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
                 coupling += slope_kappa*guess[29]
             switch_rate = coupling*speed if line else slope_gate*speed*D
             w = (2*U-gate*Dspeed-switch_rate)/(1+gamma)
+            if mirror:
+                w -= 2*kappa*I_line/(1+gamma)
+                outgoing[k] = I_line+kappa*w
             signed = w-U
             Ps = signed**2
             force = coupling*w
@@ -163,7 +189,8 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
                           U-signed-gamma*w,norm]
             if line:
                 deriv[27:29] = U-signed, abs(force)
-                deriv = np.r_[deriv,kappa*w,slope_kappa*guess[29]*w*speed]
+                deriv[24] = gamma*w*w+2*kappa*w*I_line
+                deriv = np.r_[deriv,2*I_line+kappa*w,slope_kappa*guess[29]*w*speed]
             deriv *= scale[k]
             edges = scale[k]*np.array([-.5*metric/C,4*Ps*A*C/denom])
             if k and it<2:
@@ -250,13 +277,20 @@ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1
     if line:
         del result["switch_norm2"], result["speed_bound"]
         result.update(load_displacement=z[29],line_work=z[30],impulse=z[28])
+    if mirror:
+        # An empty line stores one round trip of outgoing power.
+        from scipy.integrate import cumulative_simpson
+        integrated = cumulative_simpson(outgoing**2, x=labels, initial=0.)
+        old = CubicHermiteSpline(labels,integrated,outgoing**2)(np.maximum(0.,source_times))
+        error = np.max(abs(integrated-old-table[:,10]))
+        result.update(line_energy_error=error, min_load=np.min(table[:,10]), front=onset+shift)
     if trace:
         result["history"]=table
     return result
 
 
 def classify(exp,tail):
-    if tail["closure"] is None or tail["speed"]<=0 or tail["final_power"]>1e-18:
+    if "front" in tail or tail["closure"] is None or tail["speed"]<=0 or tail["final_power"]>1e-18:
         return dict(status="no_postpulse_test")
     after = exp.classify([tail[k] for k in ("a","H","phi","u","r","mu","W","returned")])
     for key in ("turn","crest","reversal","gate"):
