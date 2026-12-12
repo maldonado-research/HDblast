@@ -1,5 +1,16 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-return-feedback="20261212" -->
+**What changes when the reflected wave reaches the source?**
+
+A pulse hits a shrinking shell that represents our universe. A field on the shell stores some of the energy and sends a wave back. In the earlier reflection test we held the incoming wave fixed. Now the source absorbs the returning energy and changes speed. Both waves affect gravity in the space between the source and the shell.
+
+The original 17 tests kept their outcomes. Twelve shells started expanding, all slightly earlier after the pulse ended. In five tests the field fell back on its first attempt to cross an energy barrier.
+
+Two extra tests near the boundary gave a different answer. With the incoming wave fixed, both shells started expanding. When the source could respond, the field fell short in both. The received energy dropped by just 0.028% and 0.115%. The timing changed too.
+
+This tells us where ignoring the returning wave can give a misleading prediction. It remains to explain what could make the source, how real matter would absorb the returning energy and whether this process could produce a hot universe. [Study and results](research/HDBLAST_RETURN_FEEDBACK_20261212/) · [Energy limits](research/HDBLAST_RETURN_FEEDBACK_20261212/donor.md) · [Pulse tests](research/HDBLAST_RETURN_FEEDBACK_20261212/scan/) · [Independent check](research/HDBLAST_RETURN_FEEDBACK_20261212/rays/) · [Zenodo edition](https://doi.org/10.5281/zenodo.25112620)
+
 <!-- data-hdb-resonant-capture="20261212" -->
 **Can a pulse start expansion without first making particles?**
 

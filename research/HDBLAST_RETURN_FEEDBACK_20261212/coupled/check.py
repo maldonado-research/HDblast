@@ -62,6 +62,8 @@ def march(launch, potential, port, n, escape=1., trace=False):
     Q = np.zeros(n+1)
     J = np.zeros(n+1)
     rec = []
+    radial_error = 0.
+    delay_rate = np.zeros(n+1)
     optical = 0.
     diag = {}
     for k in range(n+1):
@@ -138,6 +140,15 @@ def march(launch, potential, port, n, escape=1., trace=False):
         if (bp<=0 or bm<=0 or min(a-R,g,aw,bw)<=0 or np.min(metric)<=0 or
                 np.any(np.diff(radius)<=0) or received < -1e-7):
             raise ArithmeticError(("Bad ray",k,R,a,g,received))
+        delay_rate[k] = scale[k]/g
+        if k>=8 and k%32==0:
+            # Cross-check the radial null constraint away from one-sided endpoints.
+            lo = max(2, np.searchsorted(radius,R)+2)
+            if k-lo >= 2:
+                derivative = ((radius[lo-2:k-3]-radius[lo+2:k+1])
+                              +8*(radius[lo+1:k]-radius[lo-1:k-2]))/(12*h)
+                predicted = .5*metric[lo:k-1]*delay_rate[lo:k-1]/A[lo:k-1]
+                radial_error = max(radial_error,float(np.max(abs(derivative/predicted-1))))
         W,ret,damp,work,dmu_w,dmu_s,cross,I = z[9:]
         errors = dict(energy=abs(a**3*e-W+ret-work),
                       wall_mass=abs(mw-mu0-dmu_w), donor_mass=abs(ms-mu0-dmu_s),
@@ -152,10 +163,30 @@ def march(launch, potential, port, n, escape=1., trace=False):
     first_hit = at_radius(-segment[:,4],0.)(segment[:,0])
     result = dict(steps=n, a=a,H=H,phi=phi,u=u,r=rad,mu=mw,R=R,v=v,E=E,mu_s=ms,
                   g=g,t=t,W=W,returned=ret,damping=damp,work=work,absorbed=absorbed,cross=cross,I=I,
-                  first_hit=first_hit,last_label=hit(labels),max_error=diag,
+                  first_hit=first_hit,last_label=hit(labels),max_error=diag,radial_error=radial_error,
                   min_gap=np.min(table[:,2]-table[:,3]),peak_depth=np.max(table[:,12]),
                   max_H=np.max(table[:,15]),min_u=np.min(table[:,16]),min_rad=np.min(table[:,17]),
                   peak_return_power=np.max(table[:,7]))
     if trace:
         result["profile"] = table[::max(1,n//128)].tolist()
     return result
+
+
+def calculate(research):
+    live, old = setup(research)
+    p,port = old["Parameters"](),live["Port"]()
+    cases = {}
+    for name in ("center","half_positive"):
+        launch = old["prepare"](research,name)
+        cases[name] = {label:march(launch,p,port,steps,trace=label=="fine")
+                       for label,steps in (("coarse",2048),("medium",4096),("fine",8192))}
+        cases[name]["retained"] = march(launch,p,port,2048,escape=0.)
+    return cases
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--research", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(calculate(args.research),indent=2,sort_keys=True,allow_nan=False)+"\n")
