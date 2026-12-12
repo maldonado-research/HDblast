@@ -52,7 +52,7 @@ def material(z, p, port, mu, j):
                      a**3*friction, -3*h*pressure*a**3])
 
 
-def pulse(launch, p, port, fine, trace=False):
+def pulse(launch, p, port, fine, trace=False, trace_stride=8):
     source, duration, r0, alpha0, front, mu0 = launch
     if source.fraction != .5 or not 0 <= port.orthogonal <= 1:
         raise ValueError("Check mode and power normalization")
@@ -101,11 +101,11 @@ def pulse(launch, p, port, fine, trace=False):
                mu=mu[-1], first_light=tau[0], last_light=tau[-1], donor_end=duration,
                donor_speed=v[-1], donor_radius=R[-1], min_gap=min(a-R), min_g=min(g),
                max_mass_error=mass_error, max_energy_error=energy_error, max_phi=max(phi),
-               min_phi=min(phi), min_velocity=min(u), max_H=max(h),
+               min_phi=min(phi), min_velocity=min(u), max_H=max(h), min_H=min(h),
                mismatch_fraction=q[-1]/w[-1], damping_fraction=loss[-1]/w[-1])
     if trace:
         rec["profile"] = [[tau[i]-tau[0], j[i], port.b(phi[i])*u[i], phi[i], w[i], q[i]]
-                          for i in range(0, len(grid), 8)]
+                          for i in range(0, len(grid), trace_stride)]
     return rec, sol.y[:9, -1]
 
 

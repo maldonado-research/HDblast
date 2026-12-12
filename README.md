@@ -1,5 +1,16 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-resonant-capture="20261212" -->
+**Can a pulse start expansion without first making particles?**
+
+In this simulation, a pulse from the surrounding space pushes a field on a contracting shell. The field can store energy as it climbs a barrier. If it keeps enough energy, the shell can slow down and start expanding.
+
+The same interaction that pushes the field also slows it down. For either of the two reference pulses, we calculated that the interaction must weaken more than fivefold while the pulse is arriving for expansion to begin. A constant interaction strength fails this test.
+
+We designed one response that weakens as the field moves. Both reference cases turned outward. We then kept that response fixed and tested 15 new mixtures of the two source vibrations. In 10 cases the shell turned outward. In five, the field fell back on its first climb.
+
+The result depends on how the shell absorbs the pulse. Diverting just 1% of the incoming power straight into radiation stopped the field short of the barrier in one reference case. We still need a physical explanation for the interaction and for how the shell retains the energy. These calculations do not establish what caused the Big Bang. [Study and results](research/HDBLAST_RESONANT_CAPTURE_20261212/) · [Coupling bound](research/HDBLAST_RESONANT_CAPTURE_20261212/constant/) · [Pulse tests](research/HDBLAST_RESONANT_CAPTURE_20261212/scan/) · [Wave propagation](research/HDBLAST_RESONANT_CAPTURE_20261212/robustness/) · [Zenodo edition](https://doi.org/10.5281/zenodo.25110959)
+
 <!-- data-hdb-particle-injection="20261212" -->
 **Can the pulse make the particles that help the shell expand?**
 
