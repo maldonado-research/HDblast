@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-wave-current="20261212" -->
+**Can a pulse make the first hot particles and still push the field over a barrier?**
+
+The waves reached our energy target in both main calculations. The field lost so much energy to them that it turned back about 31% of the way to the top. We then tested 30 immediate and 12 delayed current responses. None both transferred the target energy by the comparison time and let the field cross on its first attempt.
+
+A separate calculation asks how the waves could pay for creating charged particles. For one assumed production law and the specified long waves, even a current that adjusts as the waves grow cannot supply the chosen energy. Other spectra and particle sources remain open. These are model tests of one proposed way to start heating.
+
+[Illustrated brief](research/HDBLAST_WAVE_CURRENT_20261212/study/HDblast_Cloud_5.pdf) · [Study and data](research/HDBLAST_WAVE_CURRENT_20261212/) · [Energy bound](research/HDBLAST_WAVE_CURRENT_20261212/study/budget.md) · [Zenodo edition](https://doi.org/10.5281/zenodo.25134675)
+
 <!-- data-hdb-tensor-echo="20261212" -->
 **Can an echo change when a ripple peaks?**
 
