@@ -1,0 +1,87 @@
+--- switch.py
++++ switch.py
+@@ -36,7 +36,7 @@
+
+
+ def march(launch, potential, port, n, eta, gap, energy=.01, taper=1/3, horizon=1.25,
+-          prescribed=False, trace=False, line=False, mirror=None):
++          prescribed=False, trace=False, line=False, mirror=None, wave=None):
+     """Use a fixed comparison cut after the switch. Closure is an event, not a deadline."""
+     at_radius, cumulative = gap["at_radius"], gap["cumulative"]
+     source, target, R0, alpha0, front, mu0 = launch
+@@ -58,7 +58,14 @@
+     initial_D = se*np.dot(displacement,source.y0[:2])
+     # In the second-line variant slot 28 is the integrated absolute impulse,
+     # followed by the internal line displacement and its work on the switch.
+-    z = np.zeros(31 if line else 29)
++    if wave is None or prescribed or line or mirror or not trace:
++        raise ValueError("Autonomous switch with a traced wave sector only")
++    # Slot 8 accumulates conformal wave work, 29 the external scalar impulse,
++    # 30 conformal elapsed time. X and Y quadratures follow.
++    seed = wave.start(front["a"])
++    z = np.zeros(31+len(seed))
++    z[31:] = seed
++    wall_states = []
+     z[17:21] = source.y0
+     z[23] = 1.
+     z[:6] = R0, alpha0, 0., 0., front["a"], front["H"]
+@@ -107,7 +114,7 @@
+             m = k-times[0]
+             I_line = sign*(weights[m] @ outgoing[idx[m]])
+         for it in range(3 if k else 1):
+-            R,alpha,absorbed,t,a,H,phi,u,rad = guess[:9]
++            R,alpha,absorbed,t,a,H,phi,u,integral = guess[:9]
+             y = guess[17:21]
+             Z, speed, heat, work_switch, work_modes = guess[22:27]
+             gate, slope_gate = switch(Z,target,taper)
+@@ -122,6 +129,7 @@
+             ms = 4*E*(beta-E/R**2)
+             bp, bm = beta-2*E/R**2+v, beta-2*E/R**2-v
+             V, slope = potential.potential(phi)[:2]
++            rad, drag, dxy = wave.rate(a, u, guess[31:])
+             e, p = V+.5*u*u+rad, -V+.5*u*u+rad/3
+             bw, aw = a*(1+e+H), a*(1+e-H)
+             b = port.b(phi)
+@@ -180,13 +188,14 @@
+             mw = mass[-1]
+             ds = np.array([v, -R*beta/(1+R**2)-2*E/R**3-2*received/E,received])
+             wall = np.array([1., a*H, a**-2-2*mw/a**4-(1+e)*(3*u*u+4*rad)-F-L,
+-                             u, 2*b*j-(b*b+1+3*H)*u-slope,
+-                             u*u-4*H*rad,
+-                             a**3*F, a**3*L, a**3*u*u, -3*H*a**3*p,
++                             u, 2*b*j-(b*b+3*H)*u-slope-drag,
++                             a**4*u*drag,
++                             a**3*F, a**3*L, a**3*u*drag, -3*H*a**3*p,
+                              -2*a**3*(bw*F-aw*L)])/g
+             deriv = np.r_[ds,wall, -4*Ps*bp+4*received*bm, 4*Ps*(bp-C[-1]),a**3*aw*L/g,
+                           dy,Ps,speed,acc,gamma*w*w,force*speed,gate*Dspeed*w,
+-                          U-signed-gamma*w,norm]
++                          U-signed-gamma*w,norm,
++                          a**3*(2*b*j-b*b*u-slope)/g, 1/(a*g), dxy/g]
+             if line:
+                 deriv[27:29] = U-signed, abs(force)
+                 deriv[24] = gamma*w*w+2*kappa*w*I_line
+@@ -221,13 +230,22 @@
+         W,ret,damp,work,dmu_w,dmu_s,cross,I = z[9:17]
+         errors = dict(area=abs(z[27]+initial_D-gate*D-(kappa*z[29] if line else 0)),controller=abs(controller-energy-work_switch),
+                       modes=abs(stored-se**2-work_modes),
+-                      proper=abs(E-source.energy-absorbed+z[21]),energy=abs(a**3*e-W+ret-work),
++                      proper=abs(E-source.energy-absorbed+z[21]),energy=abs(a**3*e-W+ret-work-wave.initial/front["a"]),
++                      wave=abs(a**4*rad-integral-wave.initial),
++                      impulse=abs(a**3*u+wave.momentum(z[31:])-z[29]),
+                       wall_mass=abs(mw-mu0-dmu_w), donor_mass=abs(ms-mu0-dmu_s),
+                       junction=abs(a**4*(H*H+a**-2-e*(2+e))-mw))
+         for key, val in errors.items():
+             diag[key] = max(val,diag.get(key,0.))
+         rec.append((labels[k], t, a, R, radius[0]-R, Z, speed, controller,
+                     work_switch, gate, heat, stored, signed, W, ret, phi, H, u, rad, received, g, incoming, D))
++        wall_states.append(np.r_[t,j,a,H,phi,u,mw,integral,z[29:31],z[31:],W,ret,work])
++        if len(wall_states)>1 and ((wall_states[-2][5]>0 and u<=0) or phi>=.0012 or H>=0):
++            break
++    return dict(table=np.array(wall_states), diag=diag, radial=radial_error,
++                gap=min(row[2]-row[3] for row in rec), control=min(row[7] for row in rec),
++                max_H=max(row[16] for row in rec), power=Ps, steps=k, mu0=mu0,
++                status="closed" if Z>=target and speed>0 else "active")
+     table = np.asarray(rec)
+     def event_position(position):
+         interval = np.flatnonzero(table[:,5]>=position)
