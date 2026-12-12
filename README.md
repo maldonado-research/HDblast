@@ -1,5 +1,16 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-particle-injection="20261212" -->
+**Can the pulse make the particles that help the shell expand?**
+
+The previous simulation assumed that a pulse created slow particles on a contracting shell. As the particles lost mass, they transferred energy to a field that helped the shell turn outward. We tested what happens if two incoming quanta have to make each pair of particles directly.
+
+Too little energy per quantum prevents a pair from forming. Too much leaves the particles moving fast, with less energy available to the field. In both simulated pulse shapes, a source choosing among 23 or fewer fixed energies cannot reverse contraction under these rules. If the field must also climb its energy barrier by the time the shell turns, the limit rises to 37. More energy choices may still fail.
+
+A pulse whose energy per quantum changes continuously can produce a turn in both simulations. The timing and energy matter. With the same total source power, increasing each quantum’s energy by 0.007% still let the field reach the barrier. At 0.008% above the design, it fell back on the first attempt.
+
+These are tests of a specific model. We still need a physical source that could produce such a pulse and an interaction that could convert enough of it into particles. The results do not establish how the Big Bang began. [Study and results](research/HDBLAST_PARTICLE_INJECTION_20261212/) · [Energy bounds](research/HDBLAST_PARTICLE_INJECTION_20261212/obstruction/) · [Programmed pulse](research/HDBLAST_PARTICLE_INJECTION_20261212/detune/) · [Conversion rates](research/HDBLAST_PARTICLE_INJECTION_20261212/rate/) · [Zenodo edition](https://doi.org/10.5281/zenodo.25110042)
+
 <!-- data-hdb-pulse-storage="20261212" -->
 **How could a pulse store enough energy to reverse contraction?** We tested a field that can keep gaining potential energy after the pulse ends. In the simulation, the incoming energy first creates cold particles on the shell. Their mass decreases as the field changes, transferring energy to the field. Its resulting negative pressure helps the shell begin expanding.
 
