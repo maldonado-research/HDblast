@@ -1,0 +1,5 @@
+# Follow-up design · 12 December 2026
+
+The T=8 finite-momentum calculation in the quantum pulse study gives an electric zero at about 1.6445 pulse widths. The externally prescribed driving term is negative around the zero. Does the field still reverse after that term becomes identically zero?
+
+Test T=8 only, fixing the starting state, drive and charged modes to those of the published calculation before the change. Freeze the reference field at 1.25 widths, before the observed sign change. Test both a sharp end to driving and a smooth reduction of the driving term over 0.25 widths centered at 1.25. Include sharp ends at 1.125 and 1.375 to test sensitivity. End at four widths. Record the actual positive field when the external drive ends, first zero, return of energy, and any further field sign changes. Without charged current after release the free electric field is constant. Report any failures of resolution or energy conservation. Repeat the two central tests with half the time steps, wider momentum band, and a finer quadrature. The end time can miss a later reversal. The earlier study informs this local design. It has no external time stamp.
