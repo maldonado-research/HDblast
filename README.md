@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-tensor-echo="20261212" -->
+**Can an echo change when a ripple peaks?**
+
+In the model, a perfectly round pulse on its own produces no gravitational wave if we start with none. We added a small stress that stretches space differently in different directions. Its strength follows the energy stored in a wave inside the source.
+
+After one pilot test, we recorded predictions for four more comparisons. All four gave the same answer. At the chosen time the ripple on the shell was fading if the wave reflected from a fixed end inside the source. It was still growing if the end was free.
+
+In the pilot, replaying the same stress in both settings cut the timing difference by about 99%. This tells us how much the source matters when interpreting a signal. We still need to explain what creates the stress. These simulations use no astronomical observations. [Two-page brief](research/HDBLAST_TENSOR_ECHO_20261212/brief.pdf) · [Study and results](research/HDBLAST_TENSOR_ECHO_20261212/) · [Comparison chart](research/HDBLAST_TENSOR_ECHO_20261212/response.png) · [Recorded predictions](https://github.com/maldonado-research/HDblast/commit/d64cbd0d36eba962dd2fbcad3ee58851b98bc710) · [Zenodo edition](https://doi.org/10.5281/zenodo.25114652)
+
 <!-- data-hdb-autonomous-switch="20261212" -->
 **Can a pulse source switch itself off?**
 
