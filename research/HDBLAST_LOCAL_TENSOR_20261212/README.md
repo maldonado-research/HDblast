@@ -1,6 +1,8 @@
 # Can a small patch reveal an echo?
 
-**Yes for a family of smooth patches, at a later time than the original test.** In this simulation a wave reflects inside an emitting shell. A fixed end reverses the wave’s sign and a free end preserves it. We looked for the difference in how a second shell changes shape.
+**Yes for a family of smooth patches with a fixed spatial pattern.** In the [follow-up with spreading](../HDBLAST_SPREADING_TENSOR_20261212/), none of the 47 standard sizes kept the distinction throughout the same window.
+
+In this simulation a wave reflects inside an emitting shell. A fixed end reverses the wave’s sign and a free end preserves it. We looked for the difference in how a second shell changes shape.
 
 The [earlier test](../HDBLAST_TENSOR_BAND_20261212/) selected 49 ripple sizes. When we included the rest of the pattern, a wide patch made **both** signals fade at the original time. A search suggested a later time. We [recorded a prediction](https://github.com/maldonado-research/HDblast/blob/a5982e1dfea88adbfa1e5615c194fc60ba10c800/research/HDBLAST_LOCAL_TENSOR_20261212/plan.md) and tested 23 new patch sizes. At each size the full pattern grew with a fixed end and faded with a free end throughout the later window on the computed curves.
 
