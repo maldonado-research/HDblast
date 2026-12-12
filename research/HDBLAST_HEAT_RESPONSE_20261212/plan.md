@@ -1,0 +1,11 @@
+# Does a shell that turns also expand far enough?
+
+12 December 2026. This plan precedes the finite-response simulations. We know the outcomes of the instantaneous heating model. Keep the [autonomous switch](../HDBLAST_AUTONOMOUS_SWITCH_20261212/) with resistive donor load, negative sign, initial controller energy 0.01, default taper and cut at 1.25 target times. Use both design mixtures, 0 and 1. Start with zero receiver matter. Keep the bulk port, potential and two-way gravity. No added late source.
+
+Replace instantaneous scalar heating from first contact onward. In model units use a stored amplitude $x$ with radiation pressure, initially zero. Its density is $x^2/2$. Its equation is $\dot x=\sqrt{\lambda}\,u-(\lambda+2H)x$ for scalar speed $u$. Change the scalar damping force from $-u$ to $-\sqrt{\lambda}\,x$ and the source of radiation from $u^2$ to $\lambda x^2$. Use rates 0.01, 0.03, 0.1, 0.3, 1, 3 and 10 plus the old instantaneous control. Each has the same static damping in flat space. Varying the rate tests the dynamics.
+
+1. Predict that the switch closes and the receiver turns into expansion in all 16 cases. Follow a failed first climb as far as its reversal. Stop if the source stays on, the exterior fails or expansion ends.
+2. At receiver time 5000 after the cut ask whether $Q=a r^{1/4}$ exceeds $1.519274016\times10^{15}$ for radiation density $r$. Predict failure at 0.01 and success at 1 and in the instantaneous limit, for both mixtures. Other rates are exploratory. Repeat with all remaining material instantaneously converted at the cut at 5000. Report residual nonradiation energy.
+3. Compare at least two pulse resolutions and check selected late results by a second integration. Report any later refinements separately.
+
+The threshold assumes a closed homogeneous universe with curvature radius $La$, low density matching to four-dimensional gravity, a trial $L=50$ micrometers, immediate visible equilibrium at the late cut, conserved subsequent visible entropy, $g_*=g_{*s}=106.75$, today's $g_{*s}=3.91$, $T_0=2.7255$ K, $H_0=67.4$ km/s/Mpc and a trial curvature magnitude at most 0.005. This is a conditional consistency test. It is neither a fit to observations nor a measurement of the physical scale.
