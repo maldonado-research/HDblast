@@ -80,7 +80,8 @@ jobs:
           NUMEXPR_NUM_THREADS: '1'
         run: |
           patch --version
-          python -I -B tensor.py --check --output "$RUNNER_TEMP/results.json"
+          mkdir "$RUNNER_TEMP/tensor-products"
+          python -I -B tensor.py --check --output "$RUNNER_TEMP/tensor-products/results.json"
       - name: Recompute the response on a radial grid
         working-directory: research/HDBLAST_TENSOR_ECHO_20261212
         env:
@@ -88,14 +89,12 @@ jobs:
           OMP_NUM_THREADS: '1'
           MKL_NUM_THREADS: '1'
           NUMEXPR_NUM_THREADS: '1'
-        run: python -I -B radial/check.py --research .. --output "$RUNNER_TEMP/radial-results.json"
+        run: python -I -B radial/check.py --research .. --output "$RUNNER_TEMP/tensor-products/radial-results.json"
       - name: Compare both fresh calculations
         working-directory: research/HDBLAST_TENSOR_ECHO_20261212
-        run: python -I -B compare.py --null "$RUNNER_TEMP/results.json" --radial "$RUNNER_TEMP/radial-results.json"
+        run: python -I -B compare.py --null "$RUNNER_TEMP/tensor-products/results.json" --radial "$RUNNER_TEMP/tensor-products/radial-results.json"
       - uses: actions/upload-artifact@v6
         with:
           name: tensor-echo-results
-          path: |
-            ${{ runner.temp }}/results.json
-            ${{ runner.temp }}/radial-results.json
+          path: ${{ runner.temp }}/tensor-products
           if-no-files-found: error
