@@ -54,7 +54,7 @@ $$
 
 For proper time $\lambda$ on either surface let $v=dr/d\lambda$ and $\beta=\sqrt{v^2+\Phi}$. Timelike normalization gives $2r_U\,dU/d\lambda=v-\beta$ and $2r_V\,dV/d\lambda=v+\beta$. Consequently, with $B_{s\pm}=\beta_s\pm v_s$ on the gap side of the donor and $B_{w\pm}=a(1+e\pm H)$ on the wall (called $B_\pm$ and $W_\pm$ in the surface equations),
 
-$
+$$
 \frac{ds}{d\tau}=A\frac{B_{s+}}{B_{w+}},\qquad
 \frac{d\tau_{\rm departure}}{ds_{\rm hit}}=C\frac{B_{w-}}{B_{s-}} .
 $$
