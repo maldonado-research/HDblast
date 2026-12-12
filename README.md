@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-quantum-pulse="20261212" -->
+**Where does the energy for the first charged particles come from?**
+
+For a smooth electric pulse maintained by an outside source, we calculated the energy carried away by quantum particle pairs. At the chosen strength, the pairs take more than 10.5 times the largest energy loss predicted by our earlier resistance model for the same pulse. This holds at every positive width of this particular pulse.
+
+We then let the current change the field in two simulations with a limited range of particle momenta. Both electric fields reversed direction and some energy returned to them. We still need to calculate how the field on a contracting shell evolves and whether the particles become a hot gas.
+
+[Illustrated summary](research/HDBLAST_QUANTUM_PULSE_20261212/brief.pdf) · [Study and data](research/HDBLAST_QUANTUM_PULSE_20261212/) · [Energy bounds](research/HDBLAST_QUANTUM_PULSE_20261212/enclosure.md) · [Zenodo edition](https://doi.org/10.5281/zenodo.25135595)
+
 <!-- data-hdb-wave-current="20261212" -->
 **Can a pulse make the first hot particles and still push the field over a barrier?**
 
