@@ -1,0 +1,104 @@
+--- switch.py
++++ stretch.py
+@@ -5 +5 @@
+-from scipy.interpolate import CubicHermiteSpline
++from scipy.interpolate import CubicHermiteSpline, CubicSpline
+@@ -39,2 +39,2 @@
+-          prescribed=False, trace=False, line=False, mirror=None):
+-    """Use a fixed comparison cut after the switch. Closure is an event, not a deadline."""
++          prescribed=False, trace=False, line=False, mirror=None, exponent=1.):
++    """Stretching channel variant, accessed through the pressure study driver only."""
+@@ -61 +61,3 @@
+-    z = np.zeros(31 if line else 29)
++    if not mirror or not line or exponent not in (0.,1.):
++        raise ValueError("Use the tested pressure variants")
++    z = np.zeros(33)  # extra internal time and accumulated compression work
+@@ -71 +73 @@
+-        # Perfect reflection at fixed internal distance L. The round trip is 2L.
++        # The fixed material length L gives delay 2L on the internal clock.
+@@ -77,12 +79,5 @@
+-        source_times = labels-shift
+-        onset = (1-taper)*target
+-        times = np.flatnonzero(source_times>onset)
+-        idx = np.searchsorted(labels,source_times[times])[:,None] + np.arange(-2,2)
+-        knots = labels[idx]
+-        weights = np.ones_like(knots)
+-        for j in range(4):
+-            for i in range(4):
+-                if i != j:
+-                    weights[:,j] *= (source_times[times]-knots[:,i])/(knots[:,j]-knots[:,i])
+-        if (idx[:,3] >= times).any():
+-            raise ArithmeticError("Delay requires future data")
++        clock = np.zeros(n+1)
++        lengths = np.zeros(n+1)
++        onset_s = (1-taper)*target
++        start = np.searchsorted(labels,onset_s)
++        onset = float("inf")
+@@ -105,4 +100,3 @@
+-        I_line = 0.
+-        if mirror and source_times[k]>onset:
+-            m = k-times[0]
+-            I_line = sign*(weights[m] @ outgoing[idx[m]])
++        if k == start+2:
++            prior = slice(start-2,start+2)
++            onset = float(CubicSpline(labels[prior],clock[prior])(onset_s)) if exponent else onset_s
+@@ -111,0 +106,18 @@
++            stretch = lengths[k] = (R/R0)**exponent
++            clock[k] = labels[k] if exponent == 0 else guess[31]
++            earlier = clock[k]-shift
++            I_line = 0.
++            if earlier > onset:
++                idx = np.searchsorted(clock[:k],earlier)+np.arange(-2,2)
++                if idx[-1]>=k:
++                    raise ArithmeticError("Unresolved delay")
++                if idx[0] < 0:
++                    raise ArithmeticError("Unresolved first crossing")
++                else:
++                    x = clock[idx]
++                    weights = np.ones(4)
++                    for j in range(4):
++                        for i in range(4):
++                            if i != j:
++                                weights[j] *= (earlier-x[i])/(x[j]-x[i])
++                    I_line = sign*(weights @ outgoing[idx])/stretch
+@@ -153 +165 @@
+-                outgoing[k] = I_line+kappa*w
++                outgoing[k] = stretch*(I_line+kappa*w)
+@@ -193,0 +206,4 @@
++            pressure_work = -exponent*heat*v/R
++            deriv[24] += pressure_work
++            deriv[1] += exponent*heat*bp/(R*E)
++            deriv = np.r_[deriv,1/stretch,pressure_work]
+@@ -224 +240 @@
+-                      proper=abs(E-source.energy-absorbed+z[21]),energy=abs(a**3*e-W+ret-work),
++                      proper=abs(E-source.energy-absorbed+z[21]-z[32]),energy=abs(a**3*e-W+ret-work),
+@@ -243 +259 @@
+-    clock = CubicHermiteSpline(labels, table[:,1], 1/table[:,20])
++    receiver_clock = CubicHermiteSpline(labels, table[:,1], 1/table[:,20])
+@@ -266 +282 @@
+-                  coast=None if closure is None else float(t-clock(closure)),
++                  coast=None if closure is None else float(t-receiver_clock(closure)),
+@@ -283,4 +299,17 @@
+-        integrated = cumulative_simpson(outgoing**2, x=labels, initial=0.)
+-        old = CubicHermiteSpline(labels,integrated,outgoing**2)(np.maximum(0.,source_times))
+-        error = np.max(abs(integrated-old-table[:,10]))
+-        result.update(line_energy_error=error, min_load=np.min(table[:,10]), front=onset+shift)
++        integrated = cumulative_simpson(outgoing**2, x=clock, initial=0.)
++        source_times = clock-shift
++        if not clock[-1] > onset+shift:
++            raise ArithmeticError("No first echo in the comparison interval")
++        front = float(CubicSpline(clock,labels)(onset+shift))
++        old = CubicHermiteSpline(clock,integrated,outgoing**2)(np.maximum(0.,source_times))
++        error = np.max(abs((integrated-old)/lengths-table[:,10]))
++        result.update(line_energy_error=error, min_load=np.min(table[:,10]), front=front,
++                      compression=z[32],end_stretch=stretch,exponent=exponent,reflection=sign,
++                      end_clock=clock[-1])
++        if closure is not None:
++            delayed = clock-shift
++            keep = delayed > CubicSpline(labels,clock)(closure)+5*np.max(np.diff(clock))
++            if not np.any(keep):
++                raise ArithmeticError("No interval for the full round trip after closure")
++            inputs = CubicSpline(clock,lengths*table[:,21])(delayed[keep])
++            result["wave_residual"] = np.max(abs(table[keep,12]*lengths[keep]+sign*eta*inputs))
+@@ -337,0 +367 @@
++    raise SystemExit("Use the separate check.py in the donor pressure study")
