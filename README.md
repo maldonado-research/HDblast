@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-energy-return="20261212" -->
+**How much energy do the particles give back after the electric field reverses?**
+
+In our two simulations, particles gave back as much as **84.66% and 84.91%** of the energy they held at the first electric zero after the surge. By the next zero, the net return was **77.92% and 78.30%**. Nearly all of it went back to the rolling field that powered the wave. The particles still exerted much more pressure along the wave’s electric axis than across it.
+
+A separate test finds that adding a second undamped wavelength can exceed the available energy if the driving field keeps the same speed history. Which wavelengths are excited and how they interact with particles are open questions. The main calculation uses one wave, a local phase-averaged creation law and no collisions. It leaves a hot plasma and a higher-dimensional origin of the Big Bang unproven.
+
+[Illustrated summary](research/HDBLAST_ENERGY_RETURN_20261212/brief.pdf) · [Study and data](research/HDBLAST_ENERGY_RETURN_20261212/) · [Energy return proof](research/HDBLAST_ENERGY_RETURN_20261212/return_bound.md) · [Second wavelength test](research/HDBLAST_ENERGY_RETURN_20261212/spectrum.md) · [Zenodo edition](https://doi.org/10.5281/zenodo.25138060)
+
 <!-- data-hdb-first-screening="20261212" -->
 **What stops the first electric surge on a contracting shell?**
 
