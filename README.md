@@ -1,5 +1,16 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-pulse-storage="20261212" -->
+**How could a pulse store enough energy to reverse contraction?** We tested a field that can keep gaining potential energy after the pulse ends. In the simulation, the incoming energy first creates cold particles on the shell. Their mass decreases as the field changes, transferring energy to the field. Its resulting negative pressure helps the shell begin expanding.
+
+In the central run, the field’s potential energy accounted for 71.82% of the shell’s material energy when the pulse ended. That share rose to 97.74% as the field crossed the energy barrier. It was still 95.04% when the shell stopped contracting at radius 4.598 and began to expand. These percentages exclude the shell’s tension.
+
+The result is sensitive to where the energy goes. With the other settings fixed, the shell still turned around when 1% of the pulse energy went directly into radiation. At 1.5%, the field fell back before crossing the barrier on its first attempt.
+
+As the field slowed, it released energy into radiation. By 5,000 model time units after the pulse ended, radiation accounted for over 99.99% of the material energy. Under the same equations, radiation then governs at least another 67.67 e-folds of expansion, a growth in radius by a factor greater than 2 × 10²⁹.
+
+The model assumes the creation of cold particles and uses a chosen energy barrier, mass dependence and friction law. It describes radiation as a fluid. The physical process that creates the particles, their interactions and the temperature they could reach remain open questions. [Study and calculations](research/HDBLAST_PULSE_STORAGE_20261212/) · [Field evolution](research/HDBLAST_PULSE_STORAGE_20261212/field/) · [Energy bounds](research/HDBLAST_PULSE_STORAGE_20261212/bounds/) · [Sensitivity tests](research/HDBLAST_PULSE_STORAGE_20261212/scan/) · [Radiation era](research/HDBLAST_PULSE_STORAGE_20261212/late/) · [Zenodo edition](https://doi.org/10.5281/zenodo.25109597)
+
 <!-- data-hdb-source-motion="20261210" -->
 **Can motion toward the shell help a source restart expansion?** If the emitting shell starts at rest or moves inward, changing its energy, position or size cannot restart expansion in the neutral spherical model we tested. This result assumes an initially empty receiving shell at rest, equal radiation arriving on both sides, nonnegative interior mass, zero or negative pressure in the source, and a receiving fluid whose energy density plus pressure stays nonnegative. It applies while the two shells remain separate and outside the horizon.
 
