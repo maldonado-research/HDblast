@@ -22,6 +22,7 @@ if __name__ == '__main__':
             raise ValueError(name)
     run(prior/'verify.py')
     for name in ("electric", "modes", "spectral", "numeric", "related", "trace", "weighted",
-                 "match", "history", "sensitivity", "refine", "calibration", "compare"):
+                 "match", "history", "sensitivity", "refine", "calibration", "compare",
+                 "return_test", "short", "short_numeric"):
         run(here/(name+'.py'))
     print('All after-contact checks passed.')
