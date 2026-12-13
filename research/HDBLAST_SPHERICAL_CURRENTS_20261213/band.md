@@ -9,6 +9,8 @@ $$
 
 Using the checker’s tighter bound of 3.830 × 10⁻²³, $r$ is below $5.6\times10^{-21}$ of the scalar kinetic density on that late interval. The proof leaves open how the individual waves share energy.
 
+A [sharper transport estimate](motion.md) uses the Lorentz force identity and reaches cutoff 1200. The simpler proof here only needs a bound on the size of the magnetic force.
+
 ## Which fields and particles are included?
 
 Take any volume-orthonormal set consisting of the following real one-forms on the unit three-sphere, identifying vectors and forms by the metric.

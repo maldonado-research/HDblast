@@ -4,7 +4,7 @@ Ricardo Maldonado · 13 December 2026 · [Zenodo edition](https://doi.org/10.528
 
 [Three-page illustrated summary](brief.pdf) · [Main results](results.md) · [Model and units](model.md) · [Research context](context.md)
 
-A scalar feeds two waves on a contracting three-sphere. The waves create charged pairs whose current can also feed energy back. The short wave drained the scalar in an earlier control where charges could not sense it. **If the full electric field produces pairs at the assumed rate, the scalar keeps climbing through both earlier stopping times.** With transport and a band of fields through 16, their combined energy density with the particles remains below $3.9\times10^{-23}$ in shell units through $t=.002$. This is a conditional bound for the specified receiving shell.
+A scalar feeds two waves on a contracting three-sphere. The waves create charged pairs whose current can also feed energy back. The short wave drained the scalar in an earlier control where charges could not sense it. **If the full electric field produces pairs at the assumed rate, the scalar keeps climbing through both earlier stopping times.** An [analytic bound](motion.md) allows particle motion and both curl signs and gradients through 1200. The combined density of waves and particles stays below $1.85\times10^{-15}$ in shell units through $t=.002$. This is a conditional bound for the specified receiving shell.
 
 In the simulations, about 62% of the squared current at the first peak lies outside the two waves. In matched restarts, letting seven field components respond reverses the direction of long-wave energy transfer at $s=525600$ relative to two components, for both signals and both geometries. A physical sign remains undetermined. This study neither derives the incident signals nor establishes heating or the origin of the Big Bang.
 
@@ -12,7 +12,7 @@ In the simulations, about 62% of the squared current at the first peak lies outs
 
 | Question | Calculation |
 |---|---|
-| Can the scalar stop before the deadline? | [Impulse proof](excursion.md) and [transport with both helicities and gradients](band.md) |
+| Can the scalar stop before the deadline? | [Impulse proof](excursion.md) and [transport with both helicities and gradients](band.md), followed by [the wider spectrum](motion.md) |
 | What fields did the two-wave calculation omit? | [Harmonic decomposition](closure.md) and [prescribed-current test](restart.md) |
 | What if these fields respond? | [Field-space comparison](release.md) with [44 restarts](release.json) on fixed background histories |
 | Why can the long wave gain energy? | [First variation](response.md), [nonlinear sign restriction](imbalance.md) and [54 coupled runs](results.json) |

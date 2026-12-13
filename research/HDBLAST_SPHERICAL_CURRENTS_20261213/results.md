@@ -19,6 +19,10 @@ The proof compares the minimum energy of particles produced along a large electr
 
 This argument covers the two specified incident signals at two stored resolutions. It allows both curl signs through magnitude 16, gradients through degree 16 and collisionless motion in the retained fields. It requires a lower bound on local production, zero mean signed initial momentum, retention of the particles and consistent global work. The [simpler local result](excursion.md) also examines reduced production and weak coupling. The bound does not cover every possible particle theory. In particular, one electrically invisible direction defeats the central premise.
 
+## How far into the spectrum does that conclusion reach?
+
+A [second proof](motion.md) uses the physical Lorentz force and bounds field variation over each particle’s accessible region. No particle can travel .000427 radians before the deadline. The proof averages over birth sites and uses a growing limit on the electric impulse. **The no-turn conclusion extends through harmonic 1200**, with a weaker density limit of $1.85\times10^{-15}$ in shell units. Even at this cutoff the waves and particles carry less than $2.7\times10^{-13}$ of the scalar kinetic density on the late interval. With a cutoff of 512 the no-turn result holds even at one thousandth of the assumed rate floor. This is a bound on a family of models, independent of the numerical runs with at most seven components.
+
 ## What the two waves do
 
 The [coupled simulations](model.md) use two smooth modes, with charged particles accelerated locally. In one geometry the two fields have their largest magnitudes along the same circle. In the other, the two circles are disjoint. $K_3$ measures cumulative work by the long mode on the current. A negative value means that the current has returned energy to that mode. These are wave work units, without the density multiplier $\epsilon/\alpha^4$.

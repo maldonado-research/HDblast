@@ -73,9 +73,9 @@ with PdfPages(ROOT/'brief.pdf',metadata={'Title':'HDblast | Currents on a contra
     note(.315,'Why the bound holds','An electric impulse large enough to drain the scalar would have to create and\n'
          'accelerate particles costing more energy than the scalar could supply. Even a field\n'
          'that reverses many times must pass every intermediate impulse along the way.')
-    note(.189,'What it assumes','Both curl signs and gradients through 16 are allowed. With the specified local birth\n'
+    note(.189,'What it assumes','Both curl signs and gradients through 1200 are allowed. With the stated local birth\n'
          'rate, collisionless motion and consistent work, wave and particle density stays below\n'
-         '3.9 × 10⁻²³ in shell units through t = 0.002. This is a conditional result.')
+         '1.85 × 10⁻¹⁵ in shell units through t = 0.002. This is a conditional result.')
     save()
     page(2,'MISSING CURRENTS','Two waves miss most of the current',
          'The electric field varies across the three-sphere. New particles form fastest where\n'

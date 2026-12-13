@@ -3,11 +3,11 @@
 <!-- data-hdb-spherical-currents="20261213" -->
 **How do spherical currents change energy transfer on a contracting shell?**
 
-When the full electric field creates charged pairs at the assumed rate, **the scalar keeps climbing through both earlier stopping times**. Even allowing particles to move and including both curl signs and gradients through 16, the combined density of waves and particles stays below 3.9 × 10⁻²³ in shell units through model time 0.002.
+When the full electric field creates charged pairs at the assumed rate, **the scalar keeps climbing through both earlier stopping times**. A proof allowing particle motion, both curl signs and gradients through 1200 bounds the combined density of waves and particles below 1.85 × 10⁻¹⁵ in shell units through model time 0.002.
 
 About 62% of the squared current near the first short-wave peak lies outside the two original waves. At one common time, expanding from two to seven field components reverses the long wave's energy transfer in all four comparisons on prescribed backgrounds. This leaves its physical direction open. The energy bound relies on specified signals and particle production. Whether the energy becomes heat remains unresolved.
 
-[Illustrated summary](research/HDBLAST_SPHERICAL_CURRENTS_20261213/brief.pdf) · [Study and data](research/HDBLAST_SPHERICAL_CURRENTS_20261213/) · [Energy bound](research/HDBLAST_SPHERICAL_CURRENTS_20261213/band.md) · [Field comparison](research/HDBLAST_SPHERICAL_CURRENTS_20261213/release.md) · [Zenodo](https://doi.org/10.5281/zenodo.25141685)
+[Illustrated summary](research/HDBLAST_SPHERICAL_CURRENTS_20261213/brief.pdf) · [Study and data](research/HDBLAST_SPHERICAL_CURRENTS_20261213/) · [Energy bound](research/HDBLAST_SPHERICAL_CURRENTS_20261213/motion.md) · [Field comparison](research/HDBLAST_SPHERICAL_CURRENTS_20261213/release.md) · [Zenodo](https://doi.org/10.5281/zenodo.25141685)
 
 <!-- data-hdb-two-waves="20261213" -->
 **Can two wavelengths share the energy of a contracting shell?**

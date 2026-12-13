@@ -7,7 +7,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parent
 TASKS={
-    'bounds':[(f+'.py',) for f in ('closure','curlcheck','excursion','band','restart','compare')],
+    'bounds':[(f+'.py',) for f in ('closure','curlcheck','excursion','band','motion','restart','compare')],
     'kinetics':[('rotation.py',),('turn_rate.py',),('imbalance.py',),('response.py',)],
     'transport':[('envelope.py',),('paths.py',),('local.py',)],
     **{key:[('survey.py',key)] for key in
