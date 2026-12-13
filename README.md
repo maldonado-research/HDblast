@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-echo-geometry="20261213" -->
+**Can an echo reveal an extra dimension?**
+
+The echo alone cannot tell us. Ordinary oscillators can reproduce it. In this model two junctions each reflect 9% of the incident power in an internal channel. They return waves of opposite signs. One permits a turn into expansion. The other rules it out under the stated conditions.
+
+To test the geometry, compare how far a signal can go in one flight and in five flights that require it to return to the shell. In the five-dimensional model those returns reduce the distance. Whether a physical wave can be detected on the predicted path remains open.
+
+[Illustrated summary](research/HDBLAST_ECHO_GEOMETRY_20261213/brief.pdf) · [Study and data](research/HDBLAST_ECHO_GEOMETRY_20261213/) · [Optimal path](research/HDBLAST_ECHO_GEOMETRY_20261213/optimum.md) · [Proposed test](research/HDBLAST_ECHO_GEOMETRY_20261213/test.md) · [Zenodo](https://doi.org/10.5281/zenodo.25165890)
+
 <!-- data-hdb-finite-channel="20261213" -->
 **Can an echo change the onset of expansion?**
 
