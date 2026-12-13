@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-first-pulse="20261213" -->
+**Can the contracting shell amplify its own electric field?**
+
+Yes, in this model. We start with a tiny magnetic seed and zero electric field. For both incoming signals, the electric field grows even with the quantum current included. One fixed projection stays positive for at least 5,000 conformal time units leading up to the chosen threshold of accumulated drive.
+
+Even so, the two waves and the charged field together account for less than **1.33 × 10⁻¹⁷ of the scalar kinetic energy density** throughout the late interval studied. How much becomes heat and where the incoming signal originated remain open.
+
+[Illustrated summary](research/HDBLAST_FIRST_PULSE_20261213/brief.pdf) · [Study and data](research/HDBLAST_FIRST_PULSE_20261213/) · [Current bound](research/HDBLAST_FIRST_PULSE_20261213/relative.md) · [Energy accounting](research/HDBLAST_FIRST_PULSE_20261213/transfer.md) · [Zenodo](https://doi.org/10.5281/zenodo.25149814)
+
 <!-- data-hdb-after-contact="20261213" -->
 **How stable is the electric field after first contact?**
 
