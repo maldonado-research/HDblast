@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-quantum-pair-bounds="20261213" -->
+**Can interference erase the energy cost of an electric impulse?**
+
+An electric field can create charged pairs and later recover some of their energy. Even with quantum interference, **the scalar keeps climbing through both earlier stopping times** in the two-wave shell model. If either wave reached its trial impulse first, the charges would need more than 4.53 million comoving energy units. The entire budget is below 4.13 million.
+
+This comparison uses a fixed momentum cutoff of 100 million in model units. It preserves the phases of the charged field at each position. It leaves out particle motion between positions and magnetic forces on those charges. A separate calculation allows both effects, with a prescribed local production rate. How much of the energy becomes heat remains open.
+
+[Illustrated summary](research/HDBLAST_PAIR_SOURCE_20261213/brief.pdf) · [Study and data](research/HDBLAST_PAIR_SOURCE_20261213/) · [Two-wave proof](research/HDBLAST_PAIR_SOURCE_20261213/rectangular.md) · [Pulse comparisons](research/HDBLAST_PAIR_SOURCE_20261213/opposite.md) · [Zenodo](https://doi.org/10.5281/zenodo.25142899)
+
 <!-- data-hdb-spherical-currents="20261213" -->
 **How do spherical currents change energy transfer on a contracting shell?**
 
