@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-after-crest="20261213" -->
+**When can a contracting shell start expanding?**
+
+In this model both signals can reverse contraction when the potential falls gently and the scalar field transfers energy to a radiation fluid at an intermediate rate. Across the tested middle range the shell retains 97.60–98.01% of its initial radius at the turn. At a higher rate only one signal produces a bounce under the stated conditions.
+
+The calculation includes one wave or two waves of specified geometry and their charged quantum states. The energy transfer law is an assumption. The origin of the signals, particle production and the duration of expansion remain open.
+
+[Illustrated summary](research/HDBLAST_AFTER_CREST_20261213/brief.pdf) · [Study and data](research/HDBLAST_AFTER_CREST_20261213/) · [Turn calculation](research/HDBLAST_AFTER_CREST_20261213/inclusion.md) · [Pressure limits](research/HDBLAST_AFTER_CREST_20261213/pressure.md) · [Zenodo](https://doi.org/10.5281/zenodo.25160852)
+
 <!-- data-hdb-many-waves="20261213" -->
 **Can more waves reverse the contraction?**
 
