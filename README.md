@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-finite-channel="20261213" -->
+**Can an echo change the onset of expansion?**
+
+In this model, yes. The scalar field sends energy into an internal channel that can give it back. With the far end fixed, both signals produce a bounce in the tested ranges. With the far end free, contraction continues and a bounce is excluded under the stated conditions. Both ends conserve energy.
+
+One reading of the scalar speed before the turn would distinguish the three tested channels. An oscillator system can reproduce the echo. The origin of the signal, heating and the duration of expansion remain open.
+
+[Illustrated summary](research/HDBLAST_FINITE_CHANNEL_20261213/brief.pdf) · [Study and data](research/HDBLAST_FINITE_CHANNEL_20261213/) · [Channel model](research/HDBLAST_FINITE_CHANNEL_20261213/channel.md) · [Tests](research/HDBLAST_FINITE_CHANNEL_20261213/signature.md) · [Zenodo](https://doi.org/10.5281/zenodo.25163479)
+
 <!-- data-hdb-after-crest="20261213" -->
 **When can a contracting shell start expanding?**
 

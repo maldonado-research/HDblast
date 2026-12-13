@@ -1,0 +1,25 @@
+# Precedents and the physical question
+
+## What motivated the channel?
+
+The [previous HDblast study](https://doi.org/10.5281/zenodo.25160852) found that the direct scalar work through the modeled electromagnetic coupling was too small to explain the transfer assigned to an added fluid on the successful histories. This study changes that accounting. The scalar drives a new, initially empty system. The energy stays on the shell and affects its expansion. The pressure follows by varying a specified conformal action. There is no independent fluid receiving the same energy.
+
+Several earlier calculations inform the design.
+
+- The [second wave driving a switch](https://github.com/maldonado-research/HDblast/blob/fe42cb27dc696b9aee982cb3bd25ce8af0e96b0d/research/HDBLAST_AUTONOMOUS_SWITCH_20261212/line.md) and [donor pressure](https://github.com/maldonado-research/HDblast/blob/fe42cb27dc696b9aee982cb3bd25ce8af0e96b0d/research/HDBLAST_DONOR_PRESSURE_20261212/README.md) studies motivate deriving the force and pressure together. Here the boundary displacement is the receiving scalar itself.
+- The [coherent return calculation](https://github.com/maldonado-research/HDblast/blob/fe42cb27dc696b9aee982cb3bd25ce8af0e96b0d/research/HDBLAST_COHERENT_RETURN_20261212/rays/README.md) motivates resolving returning copies of the short input separately. The delay here belongs to an internal system. A pulse reflected back toward the external source is a separate flux.
+- The unified-theory project's [first echo](https://github.com/maldonado-research/Unified-Theory-of-Everything/blob/4b3634bcc69d9ce9dd762ee16cc5ea5ebf527c6a/checkpoint_2026_12_12/first_echo/00_READ_FIRST.md) and [wave capture](https://github.com/maldonado-research/Unified-Theory-of-Everything/blob/4b3634bcc69d9ce9dd762ee16cc5ea5ebf527c6a/checkpoint_2026_12_12/wave_capture/00_READ_FIRST.md) calculations helped identify which choices to hold fixed. The [black hole boundary comparison](https://github.com/maldonado-research/black-holes-hrf/blob/503c25f849cb7a837d96a281ba1780f99b6be7e2/research/boundary/MODEL.md) also motivates testing a competing boundary law. These are related projects by the author.
+
+## Selected external literature
+
+**The underlying mechanism has precedents.** [Hamiltonian structure for dispersive and dissipative dynamical systems](https://arxiv.org/abs/math-ph/0608003) develops conservative extensions for passive response. [Interaction with a field](https://arxiv.org/abs/0807.1383) and [the nonuniform Lamb problem](https://arxiv.org/abs/2001.07568) treat an oscillator coupled to a string. [Revivals in Caldeira–Leggett Hamiltonian dynamics](https://arxiv.org/abs/1211.6042) considers recurrence with a discrete reservoir. The recent preprint [High-Frequency Near-Trapping and Relaxation in an Open String](https://arxiv.org/abs/2612.01120) illustrates the role of frequency-dependent reflection in a different open system. It gives a reason to question an ideal reflecting endpoint at arbitrarily high frequency.
+
+Cosmological environments can also carry memory. [Dissipation and nonlocality in a general expanding braneworld universe](https://arxiv.org/abs/0807.4238) treats cosmological perturbations coupled to bulk gravitons. [Braneworld reheating in the bulk inflaton model](https://arxiv.org/abs/gr-qc/0212114) studies a bulk scalar and matter on a brane. [Warm Inflation Beyond the Markovian Limit](https://arxiv.org/abs/2603.11629) addresses finite noise correlations. Our deterministic, initially quiet channel has neither a thermal noise kernel nor a calculation of fluctuations. These papers do not derive its spectrum, its state or its coupling for HDblast.
+
+The specific calculation here compares the same two incident records under different reflection laws, encloses the shell and bounds the effect of a finite oscillator cutoff. The literature review was selective, including abstracts and preprints. A public creator-name search before this edition returned 165 Zenodo versions in nine series. The ORCID search returned 155. Neither metadata screening nor the numerical tests establish mathematical priority.
+
+## A discriminating follow-up
+
+The [pulse test](signature.md) depends on a common propagation speed and equally spaced modes. Test a loaded end with its own inertia or a distributed set of return times. Compute the endpoint work and stress again from that action. A calculation that retains a response function while changing the pressure arbitrarily need not obey the same conservation law.
+
+The [oscillator representation](channel.md) gives a specific competing interpretation of a putative echo. Identical boundary forces and stresses give the same homogeneous shell evolution. A higher-dimensional origin needs an independent prediction, for example a relation between the incident record and the flux returning to a dynamical source, or a perturbation spectrum that competitors cannot also match. Even if the initial expansion survives these changes, a hot cosmology still requires a particle distribution, scattering and entropy production.
