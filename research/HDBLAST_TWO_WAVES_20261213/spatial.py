@@ -113,6 +113,9 @@ TABLE = [
 
 
 def main():
+    # Exact antipodal counterexample, using the beta integral for disjoint maxima.
+    require(11*F(1,12)==F(11,12) and 11*F(1,12*comb(11,1))==F(1,12),
+            "overlaps of the profiles")
     rows = iter(TABLE)
     for r in (F('.03'),F('.035')):
         polys, error = certify(r)

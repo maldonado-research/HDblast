@@ -108,3 +108,32 @@ Both functions extend smoothly by zero at $X=0$. Since $\kappa>7$ and $z^je^{-z}
 On the 16,385 equally spaced grid points the verified residual is below $5\times10^{-9}$. Square roots are bounded by integer square roots at spacing $10^{-24}$. The exponential check uses $3.14159265358979<\pi<3.14159265358980$ and $(1-z/L)^L\le e^{-z}\le(1+z/L)^{-L}$ for $0\le z<L=2^{40}$ with outward rounding after every squaring. The zero endpoint is handled separately. Since $|(F_\beta-P)''|<1$, linear interpolation of the residual adds at most $13^2/(8\cdot16384^2)$ between grid points. This uniform error survives averaging. The code averages the polynomial by exact moments, divides by the enclosed $e^{-\kappa}$ and checks both ends against the reported tolerance. Run it with Python and NumPy.
 
     python -I -B spatial.py
+
+## Which current tests survive on the sphere?
+
+The pair production rates can change substantially with geometry. A different property survives for both explicit spherical profiles. **An instantaneous current with antipodal symmetry has zero projection on harmonic 3 whenever only harmonic 12 is electric.** This does not require a uniform magnitude, a local conductivity or even a linear response.
+
+Let $T$ pull a one-form back by the antipodal map $z\mapsto-z$. It is an isometric involution for the volume-averaged inner product. Because $T\theta=\theta$, a homogeneous polynomial of degree $j$ gives $TV(P)=(-1)^j V(P)$. In particular $TV_3=-V_3$ and $TV_{12}=V_{12}$. Take $E=aV_3+bV_{12}$, and at a fixed time let $J=\mathcal C(E)$ be a response on the space of fields. Assume
+
+$$
+ \mathcal C(TE)=T\mathcal C(E).
+$$
+
+Any other arguments of the response must be invariant under the comparison or transformed with the field. For example, a given anisotropic particle distribution can break this assumption. At $a=0$ we have $TE=E$, so $TJ=J$ and $J_3=\langle V_3,J\rangle=0$. For an actual measured or simulated current at this zero, the minimum root mean square change needed to make it antipodally symmetric is
+
+$$
+ \left\|\frac{J-TJ}{2}\right\|_2 \ge |J_3|.
+$$
+
+Indeed $(I+T)/2$ is the orthogonal projection onto the symmetric subspace. This statement also allows spatially nonlocal instantaneous operators.
+
+For a monotone operator, meaning $\langle E-F,\mathcal C(E)-\mathcal C(F)\rangle\ge0$ for every pair, choose $F=TE$. The left side becomes $4aJ_3$, hence the long wave cannot gain energy through that response. If the response is also odd, choose $F=-TE$ to obtain $4bJ_{12}\ge0$. These are separate restrictions on the two work signs. Positive total dissipation alone does not imply them.
+
+**A counterexample if symmetry is lost.** Put $d=V_3\cdot V_{12}$, choose $0<\rho<1$ and fix a conductivity $\sigma(z)=1-\rho d(z)/\sqrt{22}$. Since $|d|\le\sqrt{22}$ this is everywhere positive. The local law $J=\sigma E$ is odd and monotone. But $Td=-d$, so the operator does not commute with $T$. At $a=0$ it gives $J_3=-\rho b\langle d^2\rangle/\sqrt{22}$. The phase average of $\cos^2\psi$ is $1/2$, hence
+
+$$
+ \langle d^2\rangle=11\int_0^1 t h^{10}dt=
+ \begin{cases}11/12 & h=t,\\ 1/12 & h=1-t.\end{cases}
+$$
+
+For positive $b$ the projected current remains negative at small positive $a$. Thus spatial variation alone can imitate the work sign of a current with memory. Measuring a nonzero projection at the long-wave zero would test a joint hypothesis of symmetry and instantaneous response. The two-cell simulation has memory by construction. This argument makes no prediction of the actual work sign for freely moving particles on the sphere.
