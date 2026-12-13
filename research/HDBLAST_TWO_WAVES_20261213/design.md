@@ -1,0 +1,7 @@
+# Choices before the coupled survey
+
+13 December 2026. Local planning record, no external preregistration. The earlier undamped energy test motivated moving one thousandth of the fixed magnetic seed from harmonic 3 to harmonic 12. Preliminary separate estimates suggest that undamped 12 could brake the rolling scalar and that a charged 12 alone could peak near .037 and then remain positive. Both pulses will be tested.
+
+Use one reservoir of scalar energy. Begin with two equal volume elements seeing the long wave with the same sign and the shorter wave with opposite signs. Project the two currents back with the transpose of the same coupling. Vary the strength with which the particles see harmonic 12 between zero and one. Compare to pure harmonics and to the fully undamped system. Test other splits and the effects of spatial concentration. Use the initial pulse, then follow through positive minima if meaningful. Distinguish a change of field sign before appreciable pair creation from a second passage of populated labels. Do not interpret a one-passage source beyond its validity.
+
+Check signs, scalar work, both directions of energy transfer, shell constraint, mode sensitivity, resolution and at least one independent solution. Treat the projection as an approximation. A spatially varying charge distribution and transport between regions remain open. Extra harmonic, charge, phase, geometry and preparation tests may be added after the pilot.
