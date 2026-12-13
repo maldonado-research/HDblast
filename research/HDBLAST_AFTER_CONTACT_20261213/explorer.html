@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HDblast • After first contact</title>
+<style>
+:root{--ink:#122f41;--muted:#496571;--line:#cedddf;--teal:#007267;--mint:#e4f3ee;--rust:#a34924}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:3px}main{max-width:1060px;margin:auto;padding:20px 28px 40px}
+header,footer,.tools,.rule{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header,.label,.mini{letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}header b{color:var(--teal);font-size:19px;text-transform:none;letter-spacing:-.04em}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(34px,5vw,57px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}p{max-width:82ch}
+.lead{color:var(--muted);font-size:17px;max-width:770px}
+nav{margin:28px 0 0;display:flex;gap:22px}button,select{cursor:pointer;font:inherit;color:var(--ink);font-size:15px;padding:9px 13px;border:1px solid var(--line);border-radius:6px;background:#fff}
+nav button{padding:11px 1px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font-weight:650}
+nav [aria-pressed=true]{border-color:var(--teal);color:var(--teal)}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+section{border:1px solid var(--line);padding:28px;background:#fff;border-radius:0 10px 10px 10px}
+h2{font-size:23px;letter-spacing:-.025em;margin-bottom:6px}h3{font-size:17px;margin-bottom:5px}
+.tools{justify-content:start;margin:19px 0;gap:16px 26px}.tools label{font-size:14px;font-weight:600}.tools select{margin-left:8px;font-weight:450}
+.grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(230px,1fr);gap:24px;margin-top:18px}
+aside{background:var(--mint);border-radius:8px;padding:21px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+aside strong{font:normal 36px/1.14 Georgia;color:var(--teal);font-variant-numeric:tabular-nums}
+aside p{font-size:15px}small,figcaption,footer,details{color:var(--muted);font-size:14px}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:24px}summary{color:var(--teal);font-weight:600;cursor:pointer}details p{padding:10px 0 2px}
+footer{padding-top:18px;gap:8px 20px}footer a{font-weight:600}
+figure{margin:0;min-width:0}canvas{display:block;width:100%;height:250px}figcaption{margin-top:7px}
+.bars{padding:18px 0} .row{margin:15px 0;background:#f1f5f5;border-radius:5px;overflow:hidden}
+.row span{display:block;padding:10px 14px;white-space:nowrap;background:var(--teal);color:white;font-weight:600;font-size:15px}
+.row:first-of-type span{background:var(--ink)}.rust{color:var(--rust)}.teal{color:var(--teal)}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer;margin:8px 0 16px}output{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:13px}main{padding:15px}section{padding:17px}nav{gap:13px}nav button{font-size:14px;white-space:normal}.tools label{display:flex;flex-direction:column;gap:6px}.tools select{margin:0}h2{font-size:20px}.tools{gap:10px 12px}header{font-size:10px}.lead{font-size:16px}aside strong{font-size:30px}.row span{font-size:13px;padding:10px 8px}}
+aside strong{font-size:clamp(25px,3vw,35px);overflow-wrap:anywhere}
+nav{gap:clamp(9px,2vw,25px)}.chip{display:flex;gap:8px;margin:8px 0 20px;flex-wrap:wrap}.chip button{font-size:13px;padding:6px 10px}
+small{display:block;margin-top:3px}.pick{display:flex;align-items:center;gap:8px;margin-bottom:13px;cursor:pointer;font-weight:600}
+input{accent-color:var(--teal)}input[type=checkbox]{width:19px;height:19px;flex-shrink:0}
+h3{margin-top:18px}.inline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.inline output{font-weight:700;color:var(--teal)}
+aside div.rule{border-top:1px solid #bdd8d3;padding-top:11px}
+canvas{height:230px}
+</style>
+<main>
+<header><b>HDblast</b><span>Research explorer &nbsp; / &nbsp; 13 Dec 2026</span></header>
+<h1>After first contact</h1>
+<p class="lead">Can we tell a reversible electric response from energy left in particles? Explore three calculations. Each uses a different physical setup.</p>
+<nav aria-label="Calculations"><button aria-pressed="true" data-id="work">Electric work</button><button aria-pressed="false" data-id="pulse">Short pulse</button><button aria-pressed="false" data-id="linear">Linear response</button></nav>
+<section id="work">
+<h2>Does the choice of reference change the sign?</h2>
+<p>Let the two waves, charged field and contracting shell evolve together for 20,000 units of conformal time. Adjust the reference momentum or hold both static responses fixed.</p>
+<div class="grid">
+<figure>
+<div class="inline"><label for="ref">Reference momentum</label><output for="ref" id="refVal"></output></div>
+<input type="range" id="ref" min="0" max="1000" step="1" value="1000">
+<div class="chip"><button data-ref="0">Contact mass</button><button data-ref="60">Near zero work</button><button data-ref="1000">Reference 1</button></div>
+<label class="pick"><input type="checkbox" id="match"> Match both static responses</label>
+<canvas id="band" role="img" aria-label="Bounds on signed work as a percentage of terminal electric energy versus reference momentum"></canvas>
+<figcaption>The shaded band shows analytical limits. The vertical line marks your choice. The horizontal line marks zero work.</figcaption>
+</figure>
+<aside aria-live="polite"><div class="label">Work / final electric energy</div><strong id="range"></strong><p id="meaning"></p><div class="rule"><b>What counts as heat?</b></div><p>These bounds include reversible polarization. Neither sign tells us how much energy becomes heat.</p></aside>
+</div>
+<details><summary>How the bounds are computed</summary><p>At reference one the static response lies between 0.001722 and 0.001724. At momentum p subtract 0.303² ln(1/p) / (6π²). The work ratio differs from that coefficient by less than 0.000024. With both static coefficients matched to zero, only the remainder is left. Values are rounded outward. The contact mass used here is 0.28611890789888017. The published bounds for the full mass interval are slightly wider.</p>
+<p>The normalization is the final electric energy of the two waves. The bounds hold for the original quantum preparation and the two spatial placements at fixed momentum cutoffs from 100 million to 25 billion. The compensated case is a choice of model parameters. Its physical calibration remains open.</p></details></section>
+<section id="pulse" hidden>
+<h2>What survives after the field switches off?</h2>
+<p>Impose a short pulse that reverses direction and ends at zero impulse. Compare the final particle count from the Dirac equation with the count obtained from a local constant-field formula.</p>
+<div class="tools"><label>Strength<select id="strength"><option value="0">Full</option><option value="1">Half</option></select></label><label>Momentum cutoff<select id="cutoff"><option value="1">4</option><option value="0">0.36</option></select></label></div>
+<div class="grid"><figure>
+<canvas id="counts" role="img" aria-label="Logarithmic chart comparing the calculated count and local prediction in model units"></canvas>
+<figcaption>Particle count density in model units. Each tick changes the scale by a factor of 100. The local prediction covers all momenta.</figcaption>
+<h3 id="pulsePeak"></h3><p id="absolute"></p>
+</figure><aside aria-live="polite"><div class="label">Numerical count / local estimate</div><strong id="times"></strong><p id="floor"></p><div class="rule"><b>Why the ratio rises</b></div><p>The weaker pulse creates fewer particles. The local approximation falls even faster. A large ratio can accompany a very small energy density.</p></aside></div>
+<details><summary>Pulse shape, assumptions and numerical method</summary><p>The imposed impulse is 0.08 h sin⁴(πs/8) from time 0 to 8 and zero outside. The electric field is its derivative. The strength h is one or one half. The mass is constant and the initial state is the vacuum. All numbers use model units. Both charges and both spins are counted.</p><p>The values come from direct time integration at 48 × 48 quadrature points, checked against 32 × 32 points. The analytical lower bound uses a separate estimate of the contribution from a small band of momenta. These are examples for a rapid pulse in flat space. Its presence in the contracting shell has yet to be established.</p></details></section>
+<section id="linear" hidden>
+<h2>How much difference do more momenta make?</h2>
+<p>Keep the mass fixed, start the shorter wave with a magnetic seed and apply no further force. Select a stored time to compare the acceleration at two cutoffs.</p>
+<div class="grid"><figure>
+<div class="inline"><label for="eta">Conformal time</label><output id="etaVal" for="eta"></output></div>
+<input id="eta" type="range" min="0" max="13" step="1" value="1">
+<canvas id="points" role="img" aria-label="Normalized linear acceleration at 14 sample times for the two largest cutoffs"></canvas>
+<figcaption>Each pair of dots overlaps at this scale. Samples are equally spaced by index, with uneven intervals in time.</figcaption>
+</figure><aside aria-live="polite"><div class="label">Acceleration / initial value</div><div><small>Cutoff 100 million</small><b id="low"></b></div><div><small>Cutoff 25 billion</small><b id="high"></b></div><div class="rule">Absolute difference</div><strong id="delta"></strong><p>The analytical difference stays below 1.8 × 10⁻¹⁰ between samples as well.</p></aside></div>
+<details><summary>Where this longer comparison applies</summary><p>The table uses the short positive curl harmonic 12 with the original quantum preparation. The comparison covers the linear, undriven problem through 906,000. Very small displayed differences fall below numerical resolution. A separate formal extrapolation to extremely high cutoffs can produce a growing mode. This test does not extend the coupled calculation beyond 20,000.</p></details>
+</section>
+<footer><span>Ricardo Maldonado &nbsp; · &nbsp; Model calculations, 2026</span><span><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_AFTER_CONTACT_20261213">Proofs and code</a> &nbsp; / &nbsp; <a href="https://doi.org/10.5281/zenodo.25144818">Zenodo</a></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), table={"eta": [0, 1e-08, 1e-07, 1e-06, 2e-06, 1e-05, 0.0001, 0.1, 1, 3, 10, 100, 300000, 906000], "rows": [{"K": 1000000, "C": 0.9785809008941273, "normalized": [0.9999999999999971, 0.9999998415726039, 0.9999841834195393, 0.9986578583759332, 0.9966697739914736, 0.9944379584214277, 0.9907662326596219, 0.9801474352138841, 0.9768322944324411, 0.9762871991170842, 0.976943203165522, 0.9768915706711131, 0.9768965946572783, 0.9768852513119136], "shortTimes": [0.0, 4.999999999999795e-07, 1.999999999999918e-06, 3.999999999999836e-06, 7.999999999999673e-06, 1.5999999999999345e-05], "direct": [1.0, 0.9996200914542569, 0.9966697739914693, 0.9959991540168537, 0.9946939813952408, 0.9936576681252655]}, {"K": 4000000, "C": 0.9785809008941273, "normalized": [0.9999999999999971, 0.9999998412239459, 0.9999841492278569, 0.9986572333742343, 0.9966704498166236, 0.9944376363334848, 0.990766289559791, 0.9801474352242512, 0.9768322944444086, 0.976287199122625, 0.9769432031671451, 0.9768915706712786, 0.9768965946572783, 0.9768852513119136], "shortTimes": [0.0, 1.2499999999999968e-07, 4.999999999999987e-07, 9.999999999999974e-07, 1.999999999999995e-06, 3.99999999999999e-06], "direct": [1.0, 0.9999752569481571, 0.9996195505944118, 0.9986572333742328, 0.9966704498166219, 0.9959985667415935]}, {"K": 100000000, "C": 0.9785809008941273, "normalized": [0.9999999999999971, 0.999999840447969, 0.9999841197771551, 0.998657216556568, 0.9966704738075115, 0.9944376337526419, 0.9907662898208561, 0.9801474352243071, 0.9768322944444379, 0.9762871991226388, 0.9769432031671478, 0.976891570671279, 0.9768965946572783, 0.9768852513119136], "shortTimes": [0.0, 5e-09, 2e-08, 4e-08, 8e-08, 1.6e-07], "direct": [1.0, 0.9999999601041679, 0.9999993621929869, 0.9999974519542127, 0.9999898269598885, 0.9999594824503842]}, {"K": 25000000000, "C": 0.9785809008941273, "normalized": [0.9999999999999971, 0.9999998403498769, 0.999984119709518, 0.9986572165447729, 0.9966704738445334, 0.9944376337470221, 0.9907662898214004, 0.9801474352243073, 0.9768322944444379, 0.9762871991226388, 0.9769432031671478, 0.976891570671279, 0.9768965946572783, 0.9768852513119136], "shortTimes": [0.0, 2e-11, 8e-11, 1.6e-10, 3.2e-10, 6.4e-10], "direct": [1.0, 0.999999999999356, 0.9999999999897038, 0.9999999999588589, 0.9999999998356132, 0.9999999993431807]}]}, mu=.28611890789888017
+const teal='#007267', navy='#122f41', rust='#a34924', line='#cadada', grey='#496571'
+let choice='work'
+function chart(id){
+ const el=$(id), w=el.clientWidth,h=el.clientHeight, r=devicePixelRatio||1
+ el.width=w*r;el.height=h*r
+ const c=el.getContext('2d');c.scale(r,r);c.font='12px system-ui'
+ function path(a,b,x,y,color=line,width=1){
+ c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+ }
+ function label(t,x,y,align='center',color=grey){
+ c.textAlign=align;c.fillStyle=color;c.fillText(t,x,y)
+ }
+ function dot(x,y,color,r=4){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ return {w,h,c,path,label,dot}
+}
+function work(){
+ const {w,h,c,path,label,dot}=chart('band'), m=$('match').checked, p=mu+(1-mu)*(+$('ref').value/1000)
+ function bounds(t){
+ const correction=.303**2*Math.log(t)/(6*Math.PI**2)
+ return m?[-.0024,.0024]:[.1698+100*correction,.1748+100*correction]
+ }
+ const x=t=>54+(t-mu)/(1-mu)*(w-72),y=a=>h-26-(a+.04)/.23*(h-40)
+ for(let a of [-.03,0,.05,.10,.15]){
+ path(54,y(a),w-17,y(a),a===0?navy:line)
+ label(a.toFixed(2)+'%',49,y(a)+4,'right')
+ }
+ for(let t of [mu,.5,.75,1])label(t.toFixed(2),x(t),h-6)
+ c.fillStyle='#9bd3c7';c.beginPath()
+ for(let j of [0,1])for(let i=0;i<=280;i++){
+ const t=mu+(1-mu)*(j?1-i/280:i/280)
+ c.lineTo(x(t),y(bounds(t)[j]))
+ }
+ c.closePath();c.fill();c.strokeStyle=teal;c.lineWidth=1;c.stroke()
+ const [a,b]=bounds(p)
+ path(x(p),9,x(p),h-24,rust,1.5);dot(x(p),y((a+b)/2),rust,4)
+ $('refVal').textContent=p===1?'1':p.toFixed(5)
+ const format=t=>(t>0?'+':'−')+Math.abs(t).toFixed(4)+'%'
+ const lo=m?a:Math.floor(a*1e4+1e-10)/1e4,hi=m?b:Math.ceil(b*1e4-1e-10)/1e4
+ $('range').replaceChildren(document.createTextNode(format(lo)),document.createElement('br'),document.createTextNode('to '+format(hi)))
+ $('meaning').textContent=m?'With both static coefficients fixed, changing the reference has no effect. The remainder can have either sign.':a>0?'The work is positive throughout this interval. The static response alone can explain nearly all of it.':b<0?'The work is negative in this convention. Moving the reference has changed the coefficients of the equations.':'The bound includes zero. It leaves the sign unresolved.'
+}
+function pulse(){
+ const {w,h,c,path,label,dot}=chart('counts'), low=+$('strength').value, big=+$('cutoff').value
+ const [n,d,local]=[[6.141469892e-06, 2.373149981e-06, 6.747054335e-09], [1.742898783e-05, 9.374445455e-06, 6.747054335e-09], [1.555825091e-06, 6.011224616e-07, 2.372079555e-12], [4.380529421e-06, 2.347537547e-06, 2.372079555e-12]][2*low+big]
+ const x=t=>16+(Math.log10(t)+12)*(w-34)/8
+ for(let t=-12;t<=-4;t+=2){
+ const a=x(10**t);path(a,10,a,h-23);label('1e'+t,a,h-6)
+ }
+ for(const [i,t,name,col] of [[0,n,'Dirac calculation',teal],[1,local,'Local prediction',rust]]){
+ const y=56+90*i
+ label(name+'   '+t.toExponential(3),8,y-21,'left',navy);path(16,y,x(t),y,col,10);dot(x(t),y,col,5)
+ }
+ $('times').textContent=Math.round(n/local).toLocaleString('en-US')+' ×'
+ $('floor').textContent='The analytical lower bound exceeds '+(low?'48,000':'90')+' times the local estimate for this strength at either cutoff.'
+ $('pulsePeak').textContent='Peak field ≈ '+(low?'0.02041':'0.04081')
+ $('absolute').textContent='The calculated final excitation energy density is '+d.toExponential(4)+' in model units.'
+}
+function linear(){
+ const {w,h,c,path,label,dot}=chart('points'), i=+$('eta').value
+ const x=t=>43+(w-65)*t/13,y=a=>h-28-(a-.975)/.025*(h-48)
+ const l=table.rows[2].normalized,r=table.rows[3].normalized
+ for(let a of [.975,.98,.985,.99,.995,1]){path(43,y(a),w-16,y(a));label(a.toFixed(3),38,y(a)+4,'right')}
+ for(let t of [0,3,7,10,13])label(['0','1e−6','0.1','10','906k'][[0,3,7,10,13].indexOf(t)],x(t),h-7)
+ path(x(i),8,x(i),h-23,rust,1.5)
+ for(let j=0;j<14;j++){dot(x(j),y(l[j]),navy,j===i?7:4);dot(x(j),y(r[j]),j===i?rust:'#7ed7c5',j===i?5:2)}
+ $('etaVal').textContent=table.eta[i].toLocaleString('en-US',{maximumFractionDigits:8})
+ $('low').textContent=l[i].toFixed(12);$('high').textContent=r[i].toFixed(12)
+ const diff=Math.abs(l[i]-r[i])
+ $('delta').textContent=i===0?'0 by definition':diff<1e-12?'< 1 × 10⁻¹²':diff.toExponential(3)
+}
+const display=()=>({work,pulse,linear}[choice]())
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ choice=b.dataset.id
+ for(const t of document.querySelectorAll('nav button'))t.setAttribute('aria-pressed',String(t===b))
+ for(const s of document.querySelectorAll('section'))s.hidden=s.id!==choice
+ display()
+}
+for(const b of document.querySelectorAll('[data-ref]'))b.onclick=()=>{$('ref').value=b.dataset.ref;display()}
+for(const el of document.querySelectorAll('input,select'))el.oninput=display
+window.addEventListener('resize',display);display()
+</script>
+</html>
