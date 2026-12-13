@@ -1,0 +1,8 @@
+# Working plan before the coupled spatial runs
+
+13 December 2026. Local planning record, no external registration. The preceding two-region test produced a temporary gain of the long wave. Separate one-mode calculations suggest the smooth short mode peaks at about .0135 in RMS units. A mathematical decomposition of the birth current already indicates that omitted fields may be important.
+
+1. Use the original two launch histories with 16384 source steps, both placements of the spherical modes, the same .001 share at harmonic 12 and the remaining .999 at harmonic 3. Keep the same projection in the force and in the field equation. Use the magnitude of the local electric vector for a fresh, locally constant source. Keep the momenta of old particles. Begin with cold production and test transverse spread separately.
+2. Measure signed cumulative K3 in each geometry, including at the previous reversal times s ≈ 650936 and 687314 and at 745008. Distinguish a sign excursion from a large contribution. Test time, volume and angle refinement and compare one-mode and two-region limits. Check local production and acceleration work, shell and scalar constraints.
+3. Measure current outside the retained subspace, where possible. Check for longitudinal sources and radiative harmonics. Explore a minimal change of basis or a new harmonic if the residual is large. Use independent response calculations and bounds. Treat post-pilot extensions as exploratory.
+4. The goal is to test sensitivity to geometry. Local vectors alone do not evolve spatial charge transport. Estimate the importance of propagation and polarization separately. Do not infer a full Maxwell solution or irreversible heating from a closed energy ledger.
