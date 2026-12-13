@@ -1,0 +1,48 @@
+name: Charge balance and transport bounds
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: &inputs
+      - 'research/HDBLAST_CHARGE_BALANCE_20261213/**'
+      - '.github/workflows/charge-balance.yml'
+  push:
+    branches: [main]
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Check projected charge, energy and moving impulse bounds
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: python:3.12.14-trixie@sha256:6dc02694c53fde08b0e39de9273a708d2f2a612f77dc173a64835c3f7a40ee35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/HDBLAST_CHARGE_BALANCE_20261213/
+      - name: Install authenticated numerical wheels
+        run: |
+          cat > "$RUNNER_TEMP/numerical-requirements.txt" <<'WHEELS'
+          numpy==2.3.5 --hash=sha256:0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28
+          WHEELS
+          python -m pip download --disable-pip-version-check --require-hashes --no-deps --only-binary=:all: --dest "$RUNNER_TEMP/wheels" -r "$RUNNER_TEMP/numerical-requirements.txt"
+          python -m pip install --disable-pip-version-check --no-index --require-hashes --no-deps --find-links "$RUNNER_TEMP/wheels" -r "$RUNNER_TEMP/numerical-requirements.txt"
+      - name: Recompute and compare with the stored numerical results
+        working-directory: research/HDBLAST_CHARGE_BALANCE_20261213
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          NUMEXPR_NUM_THREADS: '1'
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B intervals.py
+          python -I -B slopes.py
+          python -I -B gauss.py
