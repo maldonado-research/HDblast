@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-two-waves="20261213" -->
+**Can two wavelengths share the energy of a contracting shell?**
+
+Putting **0.1% of the initial magnetic energy** into a shorter wave changed the outcome in two simulations. If charges responded only to the longer wave, the shorter wave grew until the scalar field turned back about 16% of the way to its potential crest. The shell was still contracting.
+
+When charges responded to both waves in two equal regions, they drew energy from the shorter wave and passed some of it to the longer one. At the first local field reversal that contribution accounted for **54.0% and 33.4% of the longer wave’s energy**. It was a tiny fraction of the total energy. The result depends on the spatial pattern, initial state and current model.
+
+[Illustrated summary](research/HDBLAST_TWO_WAVES_20261213/brief.pdf) · [Study and data](research/HDBLAST_TWO_WAVES_20261213/) · [Field bound](research/HDBLAST_TWO_WAVES_20261213/screen.md) · [Geometry test](research/HDBLAST_TWO_WAVES_20261213/spatial.md) · [Zenodo](https://doi.org/10.5281/zenodo.25140746)
+
 <!-- data-hdb-energy-return="20261212" -->
 **How much energy do the particles give back after the electric field reverses?**
 
