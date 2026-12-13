@@ -24,6 +24,10 @@ For the second row the turn occurs between **3.47 and 4.34 proper model units af
 
 At m = 0.05 and Γ = 1, both turn between 3.757 and 3.775. The added radiation accounts for 4.40–4.44% of the instantaneous modified shell density for signal 0 and 4.03–4.06% for signal 1. At all enclosed turns the combined wave and charged density has magnitude below 5.7 × 10⁻¹⁵ in shell units. The fluid density exceeds this ceiling by a factor of over 60 billion. These numbers describe stored energy. The model leaves particle production, thermalization and a physical temperature unresolved.
 
+### Could the waves supply that much radiation?
+
+[The integrated work test](work.md) also counts energy transferred back and forth throughout the approach. Even summing the magnitudes of all exchanges, **the direct scalar–wave coupling transfers less than 9 parts in 100 million of the amount needed for the added fluid** on these turning histories. With signs retained, the magnitude falls below 1.6 parts in 100 billion. A separate conditional bound allows the path to change. A microscopic explanation of the assumed transfer would need to address this shortfall. [Check the numbers](work.py).
+
 ## What the checks cover
 
 - [Equations and interval calculation](inclusion.md) · [60 rows](enclosures.csv) · [driver](enclose.py) · [interval integrator](enclose.cpp) · [fraction checks](fractions_check.py). The enclosures include bounded feedback from [one wave](waves.md) or [two specified polar waves](pair.md) and their local Dirac states. The assumptions include a finite momentum cutoff, restricted preparation and small seeds. Spatial transport, magnetic deflection and collisions are omitted. The previous many-mode growth calculation used different dynamics.

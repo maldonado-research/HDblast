@@ -21,6 +21,6 @@ if __name__ == '__main__':
         if sha256((here/name).read_bytes()).hexdigest() != digest:
             raise ValueError(name)
     run(prior/'verify.py')
-    for name in ("waves","pair","pressure","shoulder","decay","enclose","fractions_check","control"):
+    for name in ("waves","pair","pressure","shoulder","decay","enclose","fractions_check","work","control"):
         run(here/(name+'.py'))
     print('All after-crest checks passed.')

@@ -112,15 +112,15 @@ with PdfPages(ROOT/'brief.pdf', metadata={'Title':'HDblast | When can a contract
     ax.set(xlim=(3.96,4.52),ylim=(-.35,1.62),yticks=[0,1],yticklabels=['Signal 1','Signal 0'])
     ax.set_xlabel('Percent at m = 0.05 and damping rate 1',size=9)
     ax.grid(axis='x',color=gray,lw=.6)
-    note(.396,'How small is the wave contribution?',
-         'In the tested cases that turn, the wave and charged density has absolute\n'
-         'value below 5.7 × 10⁻¹⁵ in shell units. The added radiation density exceeds\n'
-         'that ceiling by a factor over 60 billion. These are bounds on stored energy.')
+    note(.396,'Could rapid exchanges supply the fluid?',
+         'Even counting energy transfers in both directions as positive, work through\n'
+         'the direct scalar–wave coupling falls below 9 parts in 100 million of the\n'
+         'amount needed for the fluid. Both totals use the same radiation scaling.')
     note(.236,'Where the physics is missing',
          'The transfer rate into radiation is an assumption. The calculation does not\n'
          'produce it from the quantum current. Spatial transport, magnetic deflection\n'
          'and collisions are omitted. No equilibrium temperature follows.')
-    text(.08,.102,'Energy accounting    /    waves.md, pair.md and fractions_check.py',9,muted,True)
+    text(.08,.102,'Energy accounting    /    work.md, waves.md, pair.md and fractions_check.py',9,muted,True)
     save()
 
     page(4,'DURATION','A first turn can be temporary',
