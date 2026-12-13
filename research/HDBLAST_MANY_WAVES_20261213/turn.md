@@ -78,3 +78,55 @@ $$
  .788<v<1.19,\qquad (1+e)u^2+F+P_r<.006 .
 $$
 A first bounce on that branch would have to occur before the radius fell by 6%, with the scalar close to the top of its potential. The sum of incident and reflected flux enters with a negative sign in the acceleration. At a fixed state this sum is minimized at $j_{\rm in}=b_s u/2$, since $F+P_r=2(j_{\rm in}-b_su/2)^2+(b_su)^2/2$. Earlier forcing can still change the state. The inequality gives a rejection test only. Other potentials, negative scalar excursions, smaller radii or different matter laws require separate analysis.
+
+## 4. How long would it take to stop shrinking?
+
+The local test permits radii arbitrarily close to the initial value. We can exclude those radii by using the rate of contraction already reached at the end of each input.
+
+Suppose there is a regular first turn at $t_b$ as in Section 3. Put $b=.013058$. Since $H(t_f)<-b$, there is a **last** time $t_s$ between the end of the input and the turn with $H(t_s)=-b$. The following test assumes the same equations, with no impulses in $H$, and $0\le V\le p$ throughout $[t_s,t_b]$. For example, the scalar may stay in $0\le v\le1.5$ on that interval. There is no integral cap on later forcing. We need no potential bound in the gap between $t_f$ and $t_s$.
+
+Write $A=.0452588$, $C=4p+2p^2$, $d=\xi H^2$, $z=u^2/2+r_+$, so $e=V+z-d$. On this interval $\alpha_b\le\alpha\le1$ and $-b\le H\le0$. Thus $0\le d<2.2\times10^{-48}$ by the fixed coefficients. In the [acceleration equation](model.md), completing the same square away from the turn now gives the terms
+$$
+ -2(e-V)^2-4d(1+e)=-2z^2-4d(1+V)+2d^2\le-2z^2 .
+$$
+Since $0<1+e\le1+p+z$, the trace argument in Section 3 still applies. Dropping the nonpositive velocity and flux terms yields
+$$
+ \mathcal D\dot H<R,\qquad
+ \mathcal D=1+2\xi(1+e)\ge1,\qquad
+ R=C-A/\alpha^2-2H^2 .
+$$
+At the turn $R>0$ by Section 3. At every preceding time in this interval with $H<0$,
+$$
+ \dot R+(4H/\mathcal D)R\le 2AH/\alpha^2<0 .
+$$
+Multiplication by the positive integrating factor shows $R>0$ throughout, even with piecewise continuous forcing. This sign is needed to conclude $\dot H<R$.
+
+Use elapsed proper time $s_*=t-t_s$ and set $y=(\alpha/\alpha_s)^2$, $\alpha_s=\alpha(t_s)$. Then
+$$
+ y(0)=1,\qquad \dot y(0)=-2b,\qquad
+ \ddot y=2y(\dot H+2H^2)<2Cy-2A_s,\qquad A_s=A/\alpha_s^2 .
+$$
+With $k=\sqrt{2C}$ the solution for equality is
+$$
+ w(s_*)=A_s/C+(1-A_s/C)\cosh(ks_*)-(2b/k)\sinh(ks_*) .
+$$
+Both $w-y$ and its derivative are strictly positive for positive elapsed time, by integrating the positive residual $2Cy-2A_s-\ddot y$ against $\sinh(k s_*)/k$ and $\cosh(k s_*)$ as convolution kernels. At the turn $\dot y=0$ requires $\dot w>0$. Hence
+$$
+ C-A_s>bk,\qquad
+ \alpha_s>\sqrt{A/(C-bk)}>.98104 .
+$$
+In particular the shell cannot recover under these hypotheses if it has already lost 2% of its radius when it last reaches $-b$.
+
+For bounds independent of $\alpha_s$, replace $A_s$ by $A$ in the comparison. This increases or preserves both upper bounds. The revised comparison reaches its minimum at $s_0=k^{-1}\operatorname{atanh}(bk/(C-A))$. The shell must still be shrinking then. Evaluating the comparison there gives
+$$
+ \boxed{\begin{aligned}
+ t_b-t_f&>t_b-t_s>s_0>2.72817,\\
+ .9401<\sqrt{A/C}&<\alpha_b
+ <\sqrt{\frac{A+\sqrt{(C-A)^2-2Cb^2}}{C}}<.98310 .
+ \end{aligned}}
+$$
+For the lower radius bound use $R(t_b)>0$. For the upper one use $\alpha_b^2<\alpha_s^2 y(s_0)\le y(s_0)$. The [checker](turn.py) uses rational comparisons and the first 16 terms of the positive series for the inverse hyperbolic tangent.
+
+This time is in **proper model units after the end of the input**. It exceeds 440 times the length of even the longest supplied record. It is a lower bound on the time a hypothetical turn would need. We have no simulated history extending that far. Changing the acceleration law, leaving the potential range during the final interval or admitting an impulsive jump can invalidate this conclusion.
+
+**A second way to rule out a turn.** The same derivation applies starting at a last crossing of $H=-.01858$ if one occurs, with the same restrictions from that crossing to the proposed bounce. The coefficient bound still holds since $.01858<.03$. But $.01858 k>C-A\ge C-A_s$, violating the necessary inequality. Reaching that rate would preclude recovery while the assumptions persist. The archived bounds do not establish that it is reached.

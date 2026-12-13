@@ -4,6 +4,8 @@
 
 **The shell keeps shrinking throughout both incoming signals at both archived resolutions.** This holds for any finite selection of the allowed wave modes, even if substantial energy passes into the waves and charges. An energy balance limits how far the scalar can travel. It stays below 65% of the way from its starting position to the crest of its potential. A first bounce on the specified branch would require it to get past 78.8% while the shell retains more than 94% of its initial radius.
 
+**A later bounce would take more than 440 times the duration of the longest supplied record.** This additional bound assumes the same regular dynamics, a turn in the stated radius and potential range and a scalar potential between zero and its crest during the final approach defined in [Section 4](turn.md#4-how-long-would-it-take-to-stop-shrinking). The shell would have to retain **between 94.01% and 98.31%** of its initial radius at that turn. The time bound is a necessary condition. No trajectory has been followed that far.
+
 The earlier calculation controlled two waves. With a more specific initial charged state, **the amplification bound survives all 635 positive curl modes from index 3 through 12 together**. Electric amplitude increases by a factor over 11 million from a very small value at conformal time 20,000 to a specified drive threshold. The work transferred to the charged field has a positive average in one subtraction convention. Reversible polarization could account for it. Neither growth nor this work estimate establishes heating.
 
 ## Which conclusions travel together?

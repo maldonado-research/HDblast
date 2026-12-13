@@ -3,7 +3,7 @@
 <!-- data-hdb-many-waves="20261213" -->
 **Can more waves reverse the contraction?**
 
-The shell keeps shrinking through the last sample of both signals at both resolutions. This holds for any finite selection of the modeled waves. A first bounce on the branch studied would require the shell to retain <strong>more than 94% of its initial radius</strong> and the scalar field to be close to the top of its potential.
+The shell keeps shrinking through the last sample of both signals at both resolutions. This holds for any finite selection of the modeled waves. If the potential stays between zero and its peak during the final approach defined in the study, a first bounce on the branch studied would require <strong>between 94.01% and 98.31% of the initial radius</strong>. The wait after the signal ends would exceed 440 times the length of the longest record.
 
 In a calculation with 635 modes the electric amplitude grows by a factor over 11 million from a tiny value at the start of the comparison interval. Reversible polarization could explain the positive average electrical work found under one subtraction convention. Heating and the origin of the signal remain open.
 

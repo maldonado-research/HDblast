@@ -75,6 +75,25 @@ def turning():
     print('Verified necessary radius, potential, speed and flux restrictions at a turn.')
 
 
+def recovery():
+    # Squared radius comparison from the last H = -b to a candidate first turn.
+    b, A, C = F('.013058'), F('.0452588'), 4*p+2*p*p
+    k2 = 2*C
+    assert b < H and base['xi']*H**2 < F('2.2e-48')
+    assert C > A and C*F('.9401')**2 < A
+    a = F('.98104')
+    assert 0 < C-A/a**2 and (C-A/a**2)**2 < b*b*k2
+    ratio2 = b*b*k2/(C-A)**2
+    assert 0 < ratio2 < 1
+    assert (C-A)**2 < F('.01858')**2*k2 and F('.01858') < H
+    delay = b/(C-A)*sum(ratio2**j/(2*j+1) for j in range(16))
+    assert delay > F('2.72817') > 440*F('.00614')
+    upper = C*F('.98310')**2-A
+    assert upper > 0 and upper**2 > (C-A)**2-k2*b*b
+    print('Verified final approach time > 2.72817 and required radius ratio in (.9401, .98310).')
+
+
 if __name__=='__main__':
     extension()
     turning()
+    recovery()

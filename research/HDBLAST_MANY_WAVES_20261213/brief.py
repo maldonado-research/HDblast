@@ -86,15 +86,15 @@ with PdfPages(ROOT/'brief.pdf',metadata={'Title':'HDblast | Can more waves rever
     ax.set(xlim=(0,1.5),ylim=(0,.0145),xticks=[0,.5,.788,1,1.19,1.5],yticks=[0,.005,.010])
     ax.set_ylabel('Potential energy density',size=9)
     ax.set_xlabel('Scalar position relative to the crest',size=9)
-    note(.375,'Two simultaneous requirements',
-         'The radius must exceed 94% of its initial value and the scalar position must\n'
-         'fall between 0.788 and 1.19 times its crest position. The shaded band only\n'
-         'shows the position test. Motion and incoming and reflected flux narrow it.')
-    note(.228,'Scope of the test',
-         'The criterion assumes the plotted branch, a radius at least 0.0001 times its\n'
-         'initial value, and the same finite matter model. A state inside the band can\n'
-         'still fail to bounce. The archived signals end below 0.65 on this scale.')
-    text(.08,.102,'Necessary conditions    /    turn.md, Section 3',9,muted,True)
+    note(.375,'What the position test rules out',
+         'The scalar must lie between 0.788 and 1.19 times its crest position. Motion\n'
+         'and flux narrow the shaded band. The test assumes the plotted branch, the\n'
+         'same equations and a radius at least 0.0001 times its initial value.')
+    note(.228,'A stronger limit from the contraction already reached',
+         'If the potential stays between zero and its peak during the final approach,\n'
+         'a turn requires 94.01% to 98.31% of the initial radius and more than 2.72817\n'
+         'proper units after the input ends. No such trajectory has been established.')
+    text(.08,.102,'Necessary conditions    /    turn.md, Sections 3 and 4',9,muted,True)
     save()
 
     page(3,'SPECTRUM','Growth and the available energy',
