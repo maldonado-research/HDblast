@@ -21,6 +21,6 @@ if __name__ == '__main__':
         if sha256((here/name).read_bytes()).hexdigest() != digest:
             raise ValueError(name)
     run(prior/'verify.py')
-    for name in ("onset", "relative", "window", "low", "masswork", "transfer", "memory", "moving"):
+    for name in ("onset", "relative", "window", "low", "masswork", "transfer", "delay", "memory", "moving"):
         run(here/(name+'.py'))
     print('All first-pulse checks passed.')

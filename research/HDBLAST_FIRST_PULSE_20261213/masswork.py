@@ -141,7 +141,7 @@ def budget(separated,R,J,K0,ceiling,limit,minimum):
         assert (root(F(minimum))-F('4e-9'))**2>ceiling
 
 
-def knots():
+def knots(extended=False):
     folder = Path(__file__).resolve().parent.parent/'HDBLAST_PAIR_SOURCE_20261213'/'previous'
     helper = folder/'excursion.py'
     assert sha256(helper.read_bytes()).hexdigest() == 'b96698bf6e2b1bd4d838941c3817cfb2f9745a1fe3a6394fd5b833714e799314'
@@ -154,6 +154,7 @@ def knots():
     data = json.loads(raw)
     assert lo<F(data['rate'])<hi and len(data['inputs'])==4
     ends=(410000,437000,440000,441000,445000,449000,450000)
+    cutoff=577000 if extended else ends[-1]
     for name,case in data['inputs'].items():
         assert 5201350000<case['B']<5201360000
         assert case['incident'][0]==[0,0] and case['first_state'][2:4]==[0,0]
@@ -165,7 +166,7 @@ def knots():
             tt,jj=bracket(tn),bracket(jn)
             h=tt[0]-t[1],tt[1]-t[0]
             assert h[0]>0
-            if t[0]*lo>ends[-1]*D:
+            if t[0]*lo>cutoff*D:
                 break
             current=min(j[0],jj[0]),max(j[1],jj[1])
             span=0,h[1]
@@ -191,7 +192,14 @@ def knots():
             t,j=tt,jj
         else:
             raise ArithmeticError('incident coverage')
-        assert negative*F(5201360000,lo*D**2) < F('3e-8')
+        variation=negative*F(5201360000,lo*D**2)
+        if extended:
+            assert variation < F('.01265')
+            if name.endswith('-16384'):
+                assert variation < F('.0016')
+            print(name,'downward variation through 577000 (upper, rounded)',float(variation))
+            continue
+        assert variation < F('3e-8')
         rate=[F(r*5201350000,hi**2*D)*alpha**2 for r in low]
         print(name,'lower conformal slopes (rounded)',*(float(x) for x in rate))
         assert all(x>F(y) for x,y in zip(rate,('3e-7','9e-8','7e-8','6.3e-8','3.8e-8','1.6e-8','1e-8')))

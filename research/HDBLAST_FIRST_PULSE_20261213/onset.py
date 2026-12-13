@@ -163,5 +163,7 @@ if __name__=='__main__':
         gen=grow(l,False)
         pure=grow(l,True)
         assert all(t<=d for t,d in zip(gen,(412000,479000,547000)))
+        if name.endswith('-16384'):
+            assert gen[-1]<=533000
         assert all(t<=d for t,d in zip(pure,(253000,285000,316000)))
         print(name,'any seed',gen,'short seed',pure)

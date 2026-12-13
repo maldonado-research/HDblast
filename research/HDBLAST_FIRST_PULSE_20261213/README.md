@@ -17,6 +17,7 @@ $W$ adds up the magnitude of the driving term, including contributions that can 
 
 * For every split of the seed, $249000<\tau\le547000$ and $\lvert y(\tau)\rvert>3.889\times10^{-8}$. With the original [initial state and logarithmic subtraction](../HDBLAST_AFTER_CONTACT_20261213/history.md), $|y(20000)|<3.3\times10^{-15}$. The amplitude grows by a factor of more than **11 million** between those two times.
 * Putting the whole seed in harmonic 12 gives $\tau\le316000$ and $|y_{12}(\tau)|>6.51\times10^{-8}$. The earlier deadline alone cannot rank the actual crossing times of two trajectories.
+* After the crossing, the combined [electric impulse](delay.md) stays above 5% of its crossing magnitude for 20,000 units. The two impulses cannot both vanish for 30,000 units after crossing for any seed split, or for 37,000 on the finer grids.
 * One fixed projection of $y$ stays positive for at least the last 5000 units before $\tau$. The [timing proof](window.md) gives stronger bounds on shorter intervals. The two integrated electric impulses cannot both return to zero after reaching $|y|\ge3.25\times10^{-8}$ and before or at $\eta=450000$. For the pure short seed this excludes a simultaneous reset for at least 134000 units after the crossing. The field itself could reverse earlier.
 
 ## What does it cost?
