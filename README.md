@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-after-contact="20261213" -->
+**How stable is the electric field after first contact?**
+
+In the first 20,000 units of conformal time, changing the momentum cutoff, the placement of two waves and the initial quantum state together changes the electric wave amplitudes by **less than 0.00056% of their final combined strength** across the cases studied.
+
+Changing how we subtract the local vacuum response has a larger effect. It can even reverse the sign of the calculated electric work. When we fix both low-frequency responses, the remaining work is smaller in magnitude than 0.0024% of the final electric energy. Its sign is unresolved. This early calculation cannot tell us how much energy becomes heat.
+
+[Illustrated summary](research/HDBLAST_AFTER_CONTACT_20261213/brief.pdf) · [Study and data](research/HDBLAST_AFTER_CONTACT_20261213/) · [Field comparison](research/HDBLAST_AFTER_CONTACT_20261213/compare.md) · [Calibration](research/HDBLAST_AFTER_CONTACT_20261213/calibration.md) · [Zenodo](https://doi.org/10.5281/zenodo.25144818)
+
 <!-- data-hdb-quantum-pair-bounds="20261213" -->
 **Can interference erase the energy cost of an electric impulse?**
 
