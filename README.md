@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-many-waves="20261213" -->
+**Can more waves reverse the contraction?**
+
+The shell keeps shrinking through the last sample of both signals at both resolutions. This holds for any finite selection of the modeled waves. A first bounce on the branch studied would require the shell to retain <strong>more than 94% of its initial radius</strong> and the scalar field to be close to the top of its potential.
+
+In a calculation with 635 modes the electric amplitude grows by a factor over 11 million from a tiny value at the start of the comparison interval. Reversible polarization could explain the positive average electrical work found under one subtraction convention. Heating and the origin of the signal remain open.
+
+[Illustrated summary](research/HDBLAST_MANY_WAVES_20261213/brief.pdf) · [Study and data](research/HDBLAST_MANY_WAVES_20261213/) · [Bounce condition](research/HDBLAST_MANY_WAVES_20261213/turn.md) · [Energy limits](research/HDBLAST_MANY_WAVES_20261213/spectrum.md) · [Zenodo](https://doi.org/10.5281/zenodo.25150904)
+
 <!-- data-hdb-first-pulse="20261213" -->
 **Can the contracting shell amplify its own electric field?**
 
