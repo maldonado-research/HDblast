@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How early can a localized pulse arrive? · HDblast</title>
+<meta name="description" content="Compare two numerical solutions for a compact tensor pulse. Explore the interval where the model requires silence but a numerical grid may still give a small response.">
+<style>
+:root{--bg:#f6f5f0;--fg:#142e3b;--muted:#435e69;--blue:#17577b;--sea:#0b7167;--line:#cbd6d4;--card:#fff;--accent:#a54b17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,sans-serif}
+main,nav,footer{max-width:980px;margin:auto;padding:0 24px}
+nav,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;padding-bottom:22px;font-size:.92rem}
+nav{border-bottom:1px solid var(--line)}
+nav a{font-weight:650}
+a{color:var(--blue);text-underline-offset:.18em}
+header{max-width:780px;padding:34px 0 16px}
+h1,h2{font:500 1.65rem/1.14 Georgia,serif;margin:.35em 0}
+h1{font-size:clamp(2.2rem,5.4vw,3.85rem);letter-spacing:-.035em}
+p{margin:.8em 0}
+header p{font-size:1.1rem}
+.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;font-weight:720;color:var(--sea)}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(14px,3.4vw,32px)}
+.controls,.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+fieldset{min-width:0;padding:0;margin:0;border:0}
+legend,summary,.sample,.key{font-weight:650}
+legend{font-size:.92rem;padding:0 0 8px}
+.group{display:flex;gap:5px}
+label{cursor:pointer}
+.group label{flex:1;position:relative}
+.group input{position:absolute;opacity:0}
+.group span{display:block;text-align:center;border:1px solid var(--line);border-radius:6px;padding:.63em .25em;color:var(--blue);font-size:.94rem;font-weight:650}
+.group input:checked+span{background:var(--fg);color:#fff;border-color:var(--fg)}
+.group input:focus-visible+span,:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+figcaption,.units,.small,details,footer{font-size:.9rem;color:var(--muted)}
+figure{margin:1.45rem 0 0}
+h1{text-wrap:balance}
+figure{font-variant-numeric:tabular-nums}
+.key,.sample,.areas,.methods{display:flex;gap:5px 19px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+.key{justify-content:space-between}
+.method,.zone{display:flex;align-items:center;gap:7px}
+.method:before{content:"";border-top:3px solid currentColor;width:26px}
+.periodic{color:var(--accent)}
+.local{color:var(--sea)}
+.periodic:before{border-top-style:dashed}
+#plot{display:block;width:100%;height:clamp(250px,36vw,335px);font:12px system-ui,sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums;cursor:crosshair;touch-action:pan-y}
+.units{text-align:center;margin:-.25em 0 .45em}
+.areas{color:var(--muted);justify-content:center;font-size:.85rem;margin:0 0 .95rem}
+.zone:before{content:"";background:#eaf0f3;border:1px solid #bdcdd6;border-radius:3px;width:15px;height:12px}
+.zone.gap:before{background:#f9e7be;border-color:#c99745}
+.sample{background:#f7f9f8;border-radius:8px;padding:.8rem 1rem;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.sample output{display:block;font-size:clamp(1.3rem,3.5vw,1.78rem);letter-spacing:-.03em;line-height:1.35}
+#sample{width:100%;margin:2px 0 0;cursor:pointer;height:32px;accent-color:var(--blue)}
+.finding{padding:12px 15px;border-left:4px solid var(--sea);background:#ecf5f4;margin:1.2em 0 .6em}
+.notes{margin:22px 0}
+.notes section{border-top:1px solid var(--line);padding:10px 0}
+details{padding:1em 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--blue)}
+footer{border-top:1px solid var(--line)}
+code{font-size:.94em;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:650px){
+ main,nav,footer{padding-left:14px;padding-right:14px}
+ .controls,.notes{grid-template-columns:1fr;gap:12px}
+ .sample{font-size:.84rem;grid-template-columns:1fr 1fr;padding:.55rem .75rem;gap:6px}
+ .sample label{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+ .sample label output{font-size:1rem}
+ .notes h2{font-size:1.5rem}
+ .key,.methods{font-size:.85rem;gap:8px}
+ #plot{font-size:11px}
+ .areas{justify-content:flex-start;font-size:.81rem}
+ .method:before{width:17px}
+}
+#order{margin:2rem 0 1.5rem;scroll-margin-top:20px}
+#order input{width:100%;margin:.9rem 0;accent-color:var(--sea)}
+#order button{color:var(--blue);background:var(--card);padding:.45em .8em;border-radius:6px;border:1px solid var(--line);cursor:pointer}
+#order .scale{display:flex;justify-content:space-between;gap:12px}
+#order .limit{position:relative;background:var(--line);height:7px;margin:1.3rem 0 2rem}
+#order .limit:before{content:"";position:absolute;left:39.825%;width:27.25%;height:100%;background:var(--sea)}
+#offsetTick{position:absolute;top:-6px;width:3px;height:19px;background:var(--fg)}
+#order strong{color:var(--fg)}
+#order output{font-variant-numeric:tabular-nums}
+#verdict{font-weight:700;color:var(--sea)}
+</style>
+</head>
+<body>
+<nav aria-label="Study navigation"><a href="../">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_COMPACT_PULSE_20261214">Study and data</a></nav>
+<main>
+<header>
+<div class="kicker">Numerical experiment · 14 December 2026</div>
+<h1>How early can a localized pulse arrive?</h1>
+<p>In this model a wave can leave a curved shell and return just ahead of light traveling on the shell. A computer simulation can also produce an early signal. Compare two ways of calculating the same pulse, then zoom in on the interval when the physics requires silence.</p>
+<a href="#order">Try the two-pulse overtaking test ↓</a>
+</header>
+<noscript><p>Enable JavaScript to explore the curves or <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/traces.csv">open the numerical table</a>.</p></noscript>
+<section class="panel" id="experiment" aria-label="Compare two simulated pulse traces" hidden>
+<div class="controls">
+ <fieldset>
+  <legend>Receiver</legend>
+  <div class="group">
+   <label><input type="radio" name="receiver" value="near"><span>Near</span></label>
+   <label><input type="radio" name="receiver" value="far" checked><span>Far</span></label>
+  </div>
+ </fieldset>
+ <fieldset>
+  <legend>Time window</legend>
+  <div class="group">
+   <label><input type="radio" name="view" value="pulse" checked><span>Main pulse</span></label>
+   <label><input type="radio" name="view" value="front"><span>First arrival</span></label>
+  </div>
+ </fieldset>
+</div>
+<figure aria-label="Magnitude of the tensor response, scaled to the direct grid peak">
+ <div class="key">
+  <span id="quantity">Magnitude relative to the direct peak</span>
+  <div class="methods"><span class="method local">Direct grid</span><span class="method periodic">Harmonics</span></div>
+ </div>
+ <svg xmlns="http://www.w3.org/2000/svg" id="plot" role="img" aria-labelledby="plotTitle plotDesc">
+  <title id="plotTitle">Simulated tensor pulse at the receiver</title>
+  <desc id="plotDesc"></desc>
+  <g id="axes"></g>
+  <path id="directLine" fill="none" stroke="#0b7167" stroke-width="2.7" stroke-linejoin="round"/>
+  <path id="harmonicLine" fill="none" stroke="#a54b17" stroke-width="2.1" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <g id="marker"></g>
+ </svg>
+ <div class="units">Elapsed conformal time</div>
+ <div class="areas">
+  <span class="zone">Direct grid must be silent</span>
+  <span class="zone gap">Grid can respond too early</span>
+ </div>
+ <div class="sample">
+  <label for="sample">Selected time <output id="elapsed" for="sample"></output></label>
+  <div class="local">Direct grid <output id="directValue" for="sample"></output></div>
+  <div class="periodic">Harmonics <output id="harmonicValue" for="sample"></output></div>
+ </div>
+ <input id="sample" min="0" max="2000" step="1" type="range" aria-describedby="help">
+ <figcaption id="help">Drag the slider, use its arrow keys or select a point on the chart. The vertical dashed line marks the earliest time allowed by the geometric bound. <span id="scale"></span></figcaption>
+</figure>
+<p class="finding" id="finding" aria-live="polite" aria-atomic="true"></p>
+<p class="small" id="limit"></p>
+</section>
+<div class="notes">
+ <section><h2>Why do the curves separate?</h2>
+  <p>The direct calculation moves information between neighboring angles. Its grid reaches slightly farther than a physical wave can travel. The second calculation combines periodic sine waves. Keeping finitely many waves spreads a localized pulse beyond its original patch. Both effects can create a spurious early response.</p>
+  <a href="../angular-resolution/">See how filtering changes the early signal →</a>
+ </section>
+ <section><h2>How precise is the prediction?</h2>
+  <p>The geometry gives a separate way to estimate how far a wave can travel. For the shell histories considered here, the analytic error bound scales as the seventh power of elapsed time. With exact inputs and integration it stays below 5.705 × 10<sup>−13</sup> radians throughout the experiment. The simulated pulse has its own numerical errors.</p>
+  <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/cones.md">Read the proof and its assumptions →</a>
+ </section>
+</div>
+<section class="panel" id="order">
+<div class="kicker">Geometric prediction · 56 archived cases</div>
+<h2>Can one wavefront overtake another?</h2>
+<p>Send a second pulse 0.030 time units later. Place its center 0.030 radian farther along the same arc, then give it a little extra distance. Each pulse starts with the same radius. Mark the leading edges at clocks 0.036 and 0.096.</p>
+<div id="placement" hidden>
+<label for="offset"><strong>Extra distance in nanoradians</strong> · <output id="shift" for="offset"></output></label>
+<input id="offset" type="range" min="0" max="400" step="1" value="214">
+<div class="scale small"><span>0</span><span>Green band guarantees a reversal</span><span>4</span></div>
+<div class="limit" aria-hidden="true"><i id="offsetTick"></i></div>
+<div aria-live="polite" aria-atomic="true">
+<p id="verdict"></p>
+<div class="notes">
+<div><strong>At 0.036</strong><br><output id="earlygap"></output></div>
+<div><strong>At 0.096</strong><br><output id="lategap"></output></div>
+</div>
+</div>
+<p class="small">Each range encloses the earlier front’s position minus the later front’s position, in nanoradians. A negative sign puts the later pulse ahead. Moving the second center shifts both ranges equally. The green band spans 1.593 to 2.683 on this scale.</p>
+<button type="button" id="restart">Reset to 2.14</button>
+</div>
+<p>At 2.14 extra nanoradians the later pulse leads at first, then the earlier one passes it. Two fronts following a common local speed with unique forward motion on one path cannot exchange order. Other paths, multiple modes or a detector threshold can complicate this test.</p>
+<p class="small">The offset was selected on these histories. A combined error below 0.543229 nanoradian per gap preserves the predicted signs at this placement. The simulation above cannot resolve this difference.</p>
+<a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/order.md">Read the proof and controls →</a>
+</section>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const slider = byId("offset");
+  function update() {
+    const n = Number(slider.value);
+    const change = (214-n)*10000;
+    const fmt = x => (x>=0?"+":"−")+(Math.abs(x)/1e6).toFixed(6);
+    const gap = (lo,hi) => fmt(lo+change)+" to "+fmt(hi+change);
+    byId("shift").textContent = (n/100).toFixed(2);
+    slider.setAttribute("aria-valuetext", (n/100).toFixed(2)+" nanoradians");
+    byId("offsetTick").style.left = "calc("+n/4+"% - 1.5px)";
+    byId("earlygap").textContent = gap(-1916239,-547109);
+    byId("lategap").textContent = gap(543229,20642923);
+    byId("verdict").textContent = change-547109<0 && 543229+change>0 ?
+      "All 56 cases predict a reversal." : "These bounds do not guarantee a reversal in every case.";
+  }
+  slider.addEventListener("input",update);
+  byId("restart").addEventListener("click",()=>{ slider.value="214"; update(); });
+  update();
+  byId("placement").hidden=false;
+})();
+</script>
+<details>
+ <summary>Why measure two fronts from the same center as well?</summary>
+ <p>Launch one pulse before the other. At two later times, mark the position of each front. A shared speed along the shell gives both pulses the same angular advance between observations, even when that speed changes with time.</p>
+ <p>In the model the earlier pulse gains 1.89 to 17.72 nanoradians in the chosen interval. The difference cancels the initial patch size of each pulse. The single-pulse simulation above cannot resolve it. Measuring an edge this weak remains an open problem.</p>
+ <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/fronts.md">Read the four-position test →</a>
+</details>
+<details>
+ <summary>Where does the clock start?</summary>
+ <p>A weak, externally specified tensor stress begins on a patch of angular radius 0.4/47 radians. The near receiver sits 1/47 radian from its center and the far receiver sits 5/47 radians away. The closest point on the patch sets the earliest possible arrival. Light on the shell needs 3/235 or 23/235 units of conformal time to cover those distances.</p>
+ <p>Call that distance <i>q</i>. The vertical line uses the lower bound 2 asinh(<i>bq</i>/2)/<i>b</i>, with <i>b</i> = 0.034. The direct grid can carry a disturbance from the first nonzero driving sample at up to 200/199 radians per unit of conformal time. Its earliest possible influence starts at 1/18800 + 199<i>q</i>/200. The gap between these bounds contains no time samples for the near receiver and eight for the far receiver.</p>
+ <p>This simulation tests propagation in a proposed geometry. A perfectly spherical disturbance alone generates no linear tensor wave here. For this particular smooth patch and an isolated first ray, the leading signal grows as the lag after onset raised to the power 16.5. Even knowing when the first ray can arrive leaves the question of detectability open.</p>
+ <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/source.md">Read the pulse construction →</a>
+</details>
+<details>
+ <summary>How to reproduce the chart</summary>
+ <p>Run <code>python3 -I -B replay.py</code> in the <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_COMPACT_PULSE_20261214">study directory</a> with the listed dependencies. The example uses input <code>0-16384</code>, reflection amplitude <i>R</i> = −0.3 and emission clock <i>s</i> = 3.4. Both methods use 2,000 time steps. The harmonic calculation retains frequencies 24, 48, …, 6,144 on a periodic extension.</p>
+ <p>For each sample, take the square root of the sum of the squared plus and cross components. Scale both traces by the highest direct magnitude at that receiver over all 2,001 samples. The early maximum includes every sample strictly before the geometric bound. The main panels show samples 100–700 for the near receiver and 1,700–2,000 for the far receiver. Each first-arrival panel shows 24 steps before and 36 steps after the shell light time. The plotted ratios use nine significant digits. Straight segments join samples on the displayed scale.</p>
+ <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/traces.csv">Inspect both polarizations and all time samples →</a>
+</details>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://doi.org/10.5281/zenodo.25177468">Zenodo archive</a></footer>
+<script type="application/json" id="data">{"near":{"start":100,"edge":240,"peak":482,"pre":[0.0,9.698667295157489e-08],"values":[[0.0,3.59850548e-09],[0.0,2.39442019e-09],[0.0,9.67894518e-10],[0.0,7.22133281e-10],[0.0,2.068831e-09],[0.0,3.18006491e-09],[0.0,3.89000819e-09],[0.0,4.12603607e-09],[0.0,3.8782736e-09],[0.0,3.19687861e-09],[0.0,2.19044845e-09],[0.0,1.06818597e-09],[0.0,8.32386876e-10],[0.0,1.84389634e-09],[0.0,2.79777003e-09],[0.0,3.44543115e-09],[0.0,3.70337924e-09],[0.0,3.55094037e-09],[0.0,3.02258138e-09],[0.0,2.2102107e-09],[0.0,1.30683886e-09],[0.0,9.48091673e-10],[0.0,1.63107622e-09],[0.0,2.46323317e-09],[0.0,3.08601005e-09],[0.0,3.38886035e-09],[0.0,3.33578755e-09],[0.0,2.94560127e-09],[0.0,2.29338326e-09],[0.0,1.54288965e-09],[0.0,1.11804776e-09],[0.0,1.50703421e-09],[0.0,2.21255714e-09],[0.0,2.8102977e-09],[0.0,3.15196901e-09],[0.0,3.18343135e-09],[0.0,2.90812566e-09],[0.0,2.38476224e-09],[0.0,1.74920403e-09],[0.0,1.30737372e-09],[0.0,1.47520563e-09],[0.0,2.04697412e-09],[0.0,2.6099577e-09],[0.0,2.97736855e-09],[0.0,3.07504878e-09],[0.0,2.89138625e-09],[0.0,2.469836e-09],[0.0,1.92299071e-09],[0.0,1.48772995e-09],[0.0,1.50904405e-09],[0.0,1.95544026e-09],[0.0,2.47693218e-09],[0.0,2.85869923e-09],[0.0,3.00644294e-09],[0.0,2.89396327e-09],[0.0,2.55077909e-09],[0.0,2.07062346e-09],[0.0,1.64756461e-09],[0.0,1.57547713e-09],[0.0,1.91827464e-09],[0.0,2.39999787e-09],[0.0,2.79102298e-09],[0.0,2.97825417e-09],[0.0,2.92143667e-09],[0.0,2.63727263e-09],[0.0,2.20396762e-09],[0.0,1.78748109e-09],[0.0,1.64979646e-09],[0.0,1.91209186e-09],[0.0,2.36335327e-09],[0.0,2.7663744e-09],[0.0,2.99014269e-09],[0.0,2.98043626e-09],[0.0,2.74166616e-09],[0.0,2.33848618e-09],[0.0,1.91676932e-09],[0.0,1.72033413e-09],[0.0,1.91593696e-09],[0.0,2.34834678e-09],[0.0,2.77247968e-09],[0.0,3.03770137e-09],[0.0,3.07472975e-09],[0.0,2.87526826e-09],[0.0,2.49094642e-09],[0.0,2.05100192e-09],[0.0,1.78807929e-09],[0.0,1.9158271e-09],[0.0,2.3367575e-09],[0.0,2.79396764e-09],[0.0,3.11182526e-09],[0.0,3.203151e-09],[0.0,3.04541764e-09],[0.0,2.67648122e-09],[0.0,2.20921115e-09],[0.0,1.8650174e-09],[0.0,1.90723434e-09],[0.0,2.3137846e-09],[0.0,2.81463842e-09],[0.0,3.19983929e-09],[0.0,3.35936103e-09],[0.0,3.25383469e-09],[0.0,2.90569941e-09],[0.0,2.41005409e-09],[0.0,1.97153936e-09],[0.0,1.89674548e-09],[0.0,2.27036059e-09],[0.0,2.81977234e-09],[0.0,3.28752326e-09],[0.0,3.53313051e-09],[0.0,3.49668756e-09],[0.0,3.18301476e-09],[0.0,2.6677184e-09],[0.0,2.13160412e-09],[0.0,1.90308705e-09],[0.0,2.20505399e-09],[0.0,2.79784995e-09],[0.0,3.36104664e-09],[0.0,3.71224376e-09],[0.0,3.76598244e-09],[0.0,3.50679505e-09],[0.0,2.98935319e-09],[0.0,2.36597356e-09],[0.0,1.9560016e-09],[0.0,2.12637442e-09],[0.0,2.74190554e-09],[0.0,3.40850172e-09],[0.0,3.88437889e-09],[0.0,4.05154854e-09],[0.0,3.87097239e-09],[0.0,3.37507141e-09],[0.0,2.68658482e-09],[0.0,2.08972076e-09],[0.0,2.05561318e-09],[0.0,2.65086e-09],[0.0,3.42101975e-09],[0.0,4.03864318e-09],[0.0,4.34298907e-09],[0.0,4.26724897e-09],[0.0,3.81997904e-09],[0.0,3.09538896e-09],[4.31258321e-36,2.33115455e-09],[1.00159542e-29,2.02855039e-09],[4.44901581e-27,2.53124609e-09],[5.14251404e-25,3.39361552e-09],[2.43021053e-23,4.16670814e-09],[5.95460906e-22,4.63125475e-09],[9.01641576e-21,4.68711018e-09],[9.48014216e-20,4.3167266e-09],[7.50078523e-19,3.58709706e-09],[4.73027165e-18,2.69068333e-09],[2.48047707e-17,2.09059212e-09],[1.11661602e-16,2.39956561e-09],[4.42223137e-16,3.32599306e-09],[1.57067359e-15,4.26377463e-09],[5.08009057e-15,4.91001673e-09],[1.51479284e-14,5.12366062e-09],[4.20639924e-14,4.85810495e-09],[1.09689767e-13,4.15379733e-09],[2.70488608e-13,3.16472361e-09],[6.34476323e-13,2.28338015e-09],[1.4227926e-12,2.28647641e-09],[3.06333564e-12,3.2205748e-09],[6.35605628e-12,4.31896313e-09],[1.27504147e-11,5.15285313e-09],[2.47988864e-11,5.52462527e-09],[4.68804413e-11,5.34616003e-09],[8.63293078e-11,4.61568092e-09],[1.5516037e-10,3.42968824e-09],[2.72657191e-10,2.11098616e-09],[4.69186602e-10,1.93139742e-09],[7.91730574e-10,3.53062952e-09],[1.311788e-09,5.63735427e-09],[2.13650345e-09,7.88405112e-09],[3.4241349e-09,1.02976146e-08],[5.40528753e-09,1.31095325e-08],[8.41172549e-09,1.67413228e-08],[1.29150396e-08,2.18045224e-08],[1.95780087e-08,2.91257762e-08],[2.93221575e-08,3.98252341e-08],[4.34158002e-08,5.5439943e-08],[6.35877782e-08,7.80606402e-08],[9.21731727e-08,1.10470865e-07],[1.32298505e-07,1.56306906e-07],[1.88115359e-07,2.20266258e-07],[2.65092966e-07,3.08386261e-07],[3.70382131e-07,4.28408035e-07],[5.13264932e-07,5.90239043e-07],[7.05706908e-07,8.06529155e-07],[9.63031046e-07,1.09337777e-06],[1.30473567e-06,1.47119237e-06],[1.75548149e-06,1.96572188e-06],[2.34627642e-06,2.60929122e-06],[3.11589053e-06,3.44226691e-06],[4.11253756e-06,4.51478773e-06],[5.39586363e-06,5.88879866e-06],[7.0392885e-06,7.64043181e-06],[9.13274971e-06,9.86278357e-06],[1.17859052e-05,1.26691436e-05],[1.51318556e-05,1.61967376e-05],[1.93314525e-05,2.06110531e-05],[2.45782671e-05,2.61108232e-05],[3.11042972e-05,3.29337516e-05],[3.91864988e-05,4.13630657e-05],[4.91542354e-05,5.1734994e-05],[6.13977424e-05,6.44472666e-05],[7.63777134e-05,7.99687434e-05],[9.46361173e-05,9.88502789e-05],[0.000116808364,0.000121736935],[0.000143636937,0.000149381657],[0.000175986613,0.000182660518],[0.000214861392,0.000222589661],[0.000261423247,0.000270344019],[0.000317012814,0.000327277937],[0.000383172091,0.000394947749],[0.000461669247,0.000475136402],[0.000554525555,0.000569880131],[0.000664044464,0.000681497205],[0.000792842765,0.000812618675],[0.00094388373,0.000966221018],[0.00112051205,0.0011456605],[0.0013264903,0.00135470899],[0.00156603655,0.00159759085],[0.00184386267,0.00187902045],[0.00216521266,0.00220423972],[0.00253590041,0.00257905497],[0.00296234583,0.00300987228],[0.00345160857,0.00350373026],[0.00401141796,0.00406832931],[0.00465019824,0.00471205599],[0.00537708737,0.00544400129],[0.00620194823,0.00627397134],[0.00713537073,0.00721248909],[0.00818866306,0.00827078553],[0.00937383094,0.00946077894],[0.0107035431,0.0107950408],[0.0121910818,0.0122867467],[0.0138502774,0.0139496122],[0.0156954253,0.0157978104],[0.0177411852,0.0178458731],[0.0200024619,0.0201085732],[0.0224942674,0.0226007886],[0.0252315646,0.0253373481],[0.0282290924,0.0283328589],[0.0315011743,0.0316015177],[0.0350615112,0.0351569054],[0.0389229592,0.0390117681],[0.0430972958,0.0431777855],[0.0475949761,0.0476653289],[0.0524248814,0.0524832126],[0.0575940644,0.0576384406],[0.0631074922,0.0631359517],[0.0689677925,0.068978367],[0.0751750061,0.0751657433],[0.0817263484,0.0816953358],[0.0886159845,0.0885613741],[0.0958348227,0.0957548548],[0.103370328,0.103263356],[0.111206361,0.111070876],[0.119323045,0.119157698],[0.127696667,0.127500292],[0.13629961,0.136071246],[0.145100331,0.144839235],[0.154063367,0.15376904],[0.163149402,0.162821599],[0.172315366,0.171954108],[0.181514591,0.181120175],[0.190697008,0.190270017],[0.19980941,0.199350711],[0.208795753,0.208306502],[0.217597521,0.217079158],[0.226154146,0.225608387],[0.234403486,0.233832315],[0.24228236,0.241688012],[0.249727153,0.249112099],[0.25667448,0.2560414],[0.263061927,0.262413689],[0.268828866,0.268168493],[0.273917362,0.273247994],[0.27827317,0.277598031],[0.281846857,0.281169204],[0.284595051,0.283918127],[0.286481861,0.285808835],[0.287480488,0.286814395],[0.28757509,0.286918757],[0.286762949,0.286118913],[0.28505701,0.284427428],[0.282488883,0.281875426],[0.279112393,0.278516126],[0.275007767,0.274429014],[0.270286491,0.269724687],[0.265096826,0.264550351],[0.259629712,0.259095725],[0.254124509,0.253598799],[0.248873438,0.248350309],[0.2442228,0.243695052],[0.240568231,0.240027294],[0.238340791,0.237777064],[0.237981478,0.237384909],[0.239904616,0.239265469],[0.244455468,0.243765141],[0.251872087,0.251123786],[0.262262473,0.261451569],[0.275603298,0.274727324],[0.29175834,0.290816723],[0.310508368,0.309502025],[0.331582815,0.330513768],[0.354686479,0.353557543],[0.379518534,0.378333108],[0.40578418,0.404546114],[0.433200667,0.431914181],[0.461499596,0.460169242],[0.490427102,0.489057734],[0.519742978,0.518339734],[0.549219428,0.547787706],[0.578639813,0.577185252],[0.607797584,0.606326035],[0.63649546,0.63501296],[0.664544885,0.663057617],[0.691765721,0.690279983],[0.717986175,0.716508336],[0.743042896,0.741579353],[0.766781235,0.76533837],[0.789055625,0.787639757],[0.809730059,0.808347399],[0.828678647,0.827335245],[0.845786232,0.84448793],[0.86094905,0.859701432],[0.874075433,0.872883772],[0.885086533,0.883955743],[0.893917075,0.89285166],[0.900516134,0.899520134],[0.90484793,0.903924872],[0.906892654,0.906045499],[0.906647332,0.905878423],[0.904126721,0.903437731],[0.899364278,0.898756153],[0.892413184,0.891886088],[0.883347468,0.882900726],[0.87226324,0.871895276],[0.859280046,0.858988316],[0.844542368,0.8443233],[0.82822128,0.828070196],[0.810516235,0.810427283],[0.791656952,0.791623033],[0.771905305,0.771918006],[0.751557043,0.751606582],[0.730943054,0.731018251],[0.71042972,0.710518012],[0.690417742,0.690505263],[0.671338543,0.671410308],[0.653647254,0.653687471],[0.637811196,0.637803753],[0.624293092,0.624222221],[0.613528945,0.613380051],[0.605901784,0.60566238],[0.601714049,0.601374669],[0.601162784,0.600717733],[0.604322298,0.603770089],[0.611137947,0.610481344],[0.621432402,0.620678063],[0.634922859,0.634080673],[0.651245437,0.650327696],[0.669982166,0.669002713],[0.690686527,0.689659989],[0.712904922,0.7118461],[0.736192997,0.7351164],[0.760126885,0.759046426],[0.784310162,0.783238963],[0.808377536,0.807327819],[0.83199622,0.830979263],[0.854865846,0.853891968],[0.876717488,0.875796059],[0.897312242,0.896451706],[0.916439627,0.915647526],[0.933915974,0.933198975],[0.949582894,0.948946813],[0.963305871,0.962755697],[0.974972981,0.974512896],[0.984493753,0.984127154],[0.991798139,0.991527654],[0.99683559,0.996663097],[0.999574213,0.999500858],[1.0,1.00002622],[0.998116107,0.99824163],[0.993942178,0.994166067],[0.987513699,0.987834361],[0.978881387,0.979296594],[0.968110594,0.968617509],[0.955280734,0.955875937],[0.940484737,0.941164251],[0.923828521,0.924587835],[0.905430486,0.906264591],[0.885421051,0.886324462],[0.863942214,0.864909002],[0.841147154,0.842170978],[0.817199879,0.818274012],[0.792274909,0.793392273],[0.766557002,0.767710196],[0.740240898,0.741422226],[0.713531056,0.714732567],[0.686641347,0.687854864],[0.659794613,0.661011782],[0.633222002,0.634434336],[0.6071619,0.60836085],[0.581858271,0.583035308],[0.55755812,0.558704852],[0.534507775,0.535616102],[0.51294769,0.514009997],[0.493105495,0.494114906],[0.47518728,0.476137953],[0.459367376,0.460254824],[0.445777389,0.44659881],[0.434495762,0.435250317],[0.425539486,0.426228476],[0.418859636,0.419486542],[0.414341954,0.4149123],[0.411812811,0.412333862],[0.411049811,0.41153015],[0.411795463,0.412244499],[0.413771911,0.41419939],[0.4166949,0.417110457],[0.420285627,0.420698432],[0.424279842,0.424698336],[0.428434105,0.42886583],[0.432529512,0.432981018],[0.436373389,0.436850203],[0.439799497,0.440306136],[0.442667232,0.44320724],[0.444860193,0.445436205],[0.446284426,0.446898232],[0.446866525,0.447519145],[0.446551723,0.447243479],[0.445302057,0.446032641],[0.443094628,0.443863173],[0.439920001,0.44072514],[0.435780721,0.436620651],[0.430689961,0.431562496],[0.424670285,0.42557291],[0.417752511,0.418682432],[0.409974676,0.410928862],[0.401381071,0.402356303],[0.392021368,0.393014275],[0.381949798,0.382956899],[0.371224398,0.372242136],[0.359906308,0.360931086],[0.348059121,0.349087336],[0.335748277,0.336776347],[0.323040502,0.324064901],[0.310003293,0.311020574],[0.296704435,0.297711259],[0.283211569,0.284204731],[0.269591794,0.270568244],[0.255911311,0.256868181],[0.242235116,0.243169737],[0.228626726,0.229536653],[0.215147958,0.216030985],[0.201858755,0.202712939],[0.188817064,0.189640736],[0.176078761,0.176870548],[0.163697638,0.164456478],[0.151725442,0.152450595],[0.14021196,0.140903027],[0.12920515,0.129862085],[0.118751284,0.119374398],[0.108895054,0.109485033],[0.0996795833,0.100237479],[0.0911461832,0.0916734179],[0.0833336972,0.0838320426],[0.0762771587,0.0767487082],[0.0700054902,0.0704526113],[0.0645380424,0.064963309],[0.0598800524,0.0602861595],[0.0560176414,0.0564073071],[0.0529136374,0.0532895029],[0.0505059235,0.0508704593],[0.0487096599,0.0490650852],[0.0474234974,0.0477717136],[0.0465383712,0.0468809121],[0.0459466012,0.0462846008],[0.0455492818,0.0458834632],[0.0452609578,0.0455916435],[0.0450116201,0.0453387625],[0.0447466674,0.045069893],[0.0444256177,0.0447442805],[0.0440202297,0.0443334677],[0.0435124718,0.043819264],[0.0428925912,0.0431918107],[0.0421573951,0.0424478591],[0.0413087808,0.0415892943],[0.0403525046,0.0406218997],[0.0392971654,0.0395543356],[0.0381533711,0.0383972996],[0.0369330573,0.0371628417],[0.0356489327,0.0358638043],[0.0343140288,0.0345133677],[0.0329413355,0.033124682],[0.0315435098,0.0317105711],[0.0301326439,0.0302832982],[0.0287200864,0.0288543819],[0.027316306,0.0274344578],[0.0259307943,0.0260331777],[0.0245720014,0.024659142],[0.0232472998,0.0233198613],[0.0219629735,0.0220217428],[0.0207242286,0.0207700993],[0.0195352227,0.0195691763],[0.0183991096,0.0184221958],[0.0173180981,0.0173314143],[0.0162935206,0.0162981907],[0.015325911,0.0153230649],[0.0144150885,0.014405842],[0.0135602455,0.0135456815],[0.012760038,0.0127411893],[0.0120126752,0.0119905098],[0.0113160077,0.0112914165],[0.0106676122,0.0106413999],[0.0100648707,0.0100377492],[0.00950504323,0.00947762835],[0.00898533259,0.008958144],[0.00850294139,0.00847640473],[0.00805511959,0.00802957114],[0.00763920349,0.00761489666],[0.00725264593,0.00722975922],[0.00689303844,0.00687168426],[0.00655812595,0.00653835999],[0.00624581509,0.00622764568],[0.00595417694,0.00593757422],[0.00568144537,0.00566634986],[0.00542601181,0.00541234229],[0.00518641752,0.00517407796],[0.004961344,0.00495022964],[0.00474960245,0.00473960478],[0.00455012256,0.00454113343],[0.00436194144,0.0043538562],[0.00418419267,0.00417691251],[0.00401609612,0.00400952959],[0.00385694827,0.00385101222],[0.00370611355,0.00370073347],[0.00356301642,0.00355812641],[0.00342713437,0.00342267673],[0.00329799175,0.00329391633],[0.00317515436,0.00317141785],[0.00305822474,0.00305478981],[0.0029468381,0.00294367259],[0.0028406588,0.00283773496],[0.00273937729,0.00273667105],[0.00264270749,0.00264019788],[0.00255038448,0.0025480531],[0.00246216248,0.00245999314],[0.00237781312,0.00237579147],[0.00229712389,0.00229523718],[0.00221989674,0.00221813361],[0.00214594687,0.0021442972],[0.00207510163,0.00207355641],[0.00200719956,0.00200575075],[0.00194208948,0.00194072988],[0.00187962972,0.00187835285],[0.00181968734,0.00181848737],[0.00176213755,0.00176100917],[0.00170686306,0.00170580137],[0.00165375353,0.00165275402],[0.00160270513,0.00160176354],[0.00155362001,0.00155273237],[0.00150640595,0.0015055685],[0.00146097593,0.00146018514],[0.0014172478,0.00141650035],[0.00137514394,0.00137443676],[0.00133459101,0.00133392126],[0.0012955196,0.0012948847],[0.00125786403,0.00125726166],[0.00122156211,0.00122099021],[0.00118655488,0.00118601163],[0.00115278648,0.00115227026],[0.0011202039,0.00111971327],[0.00108875683,0.00108829051],[0.0010583975,0.00105795429],[0.00102908052,0.00102865931],[0.00100076277,0.00100036247],[0.000973403215,0.00097302275],[0.000946962844,0.000946601129],[0.000921404511,0.000921060459],[0.00089669285,0.000896365372],[0.000872794172,0.000872482192],[0.000849676371,0.000849378845],[0.000827308837,0.000827024778],[0.000805662377,0.000805390873],[0.000784709137,0.000784449368],[0.000764422531,0.000764173782],[0.000744777174,0.000744538837],[0.000725748817,0.000725520392],[0.000707314291,0.000707095368],[0.00068945145,0.000689241693],[0.000672139119,0.000671938244],[0.000655357041,0.000655164793],[0.000639085836,0.000638901965],[0.000623306957,0.000623131194],[0.000608002642,0.000607834688],[0.000593155884,0.0005929954],[0.000578750389,0.000578596994],[0.00056477054,0.000564623819],[0.00055120137,0.000551060884]]},"far":{"start":1700,"edge":1840,"peak":1982,"pre":[2.9839769826739403e-28,1.8503056002267754e-07],"values":[[0.0,2.95834876e-09],[0.0,2.83015357e-09],[0.0,3.97839906e-09],[0.0,5.4018879e-09],[0.0,6.53279177e-09],[0.0,7.12553102e-09],[0.0,7.07690195e-09],[0.0,6.39012688e-09],[0.0,5.18055012e-09],[0.0,3.73648415e-09],[0.0,2.77634827e-09],[0.0,3.30366602e-09],[0.0,4.74468586e-09],[0.0,6.15678363e-09],[0.0,7.12949896e-09],[0.0,7.47908651e-09],[0.0,7.14516834e-09],[0.0,6.17636574e-09],[0.0,4.75199067e-09],[0.0,3.30636122e-09],[0.0,2.87420499e-09],[0.0,3.99604572e-09],[0.0,5.58006625e-09],[0.0,6.90457131e-09],[0.0,7.66783215e-09],[0.0,7.73715205e-09],[0.0,7.09641806e-09],[0.0,5.84675062e-09],[0.0,4.2558225e-09],[0.0,3.00060428e-09],[0.0,3.30726251e-09],[0.0,4.8422848e-09],[0.0,6.45185258e-09],[0.0,7.62216394e-09],[0.0,8.1275174e-09],[0.0,7.88259683e-09],[0.0,6.91960791e-09],[0.0,5.40423765e-09],[0.0,3.74108352e-09],[0.0,2.97377114e-09],[0.0,4.03201516e-09],[0.0,5.7902508e-09],[0.0,7.33176619e-09],[0.0,8.28631314e-09],[0.0,8.48759615e-09],[0.0,7.89847475e-09],[0.0,6.60646661e-09],[0.0,4.86402447e-09],[0.0,3.30983192e-09],[0.0,3.34441316e-09],[0.0,4.96878439e-09],[0.0,6.80001792e-09],[0.0,8.1929831e-09],[0.0,8.87279536e-09],[0.0,8.72629154e-09],[0.0,7.76853899e-09],[0.0,6.15404124e-09],[0.0,4.26676797e-09],[0.0,3.14111429e-09],[0.0,4.0984866e-09],[0.0,6.05036295e-09],[0.0,7.83816216e-09],[0.0,9.00819204e-09],[0.0,9.35585405e-09],[0.0,8.82109103e-09],[0.0,7.47842807e-09],[0.0,5.57043926e-09],[0.0,3.70803093e-09],[0.0,3.42799569e-09],[0.0,5.1421089e-09],[0.0,7.22720656e-09],[0.0,8.87335263e-09],[0.0,9.74827132e-09],[0.0,9.70773789e-09],[0.0,8.74897978e-09],[0.0,7.01793208e-09],[0.0,4.88785159e-09],[0.0,3.38442952e-09],[0.0,4.21239113e-09],[0.0,6.38790576e-09],[0.0,8.4594992e-09],[0.0,9.87327653e-09],[0.0,1.03812265e-08],[0.0,9.89844788e-09],[0.0,8.48740891e-09],[0.0,6.38663581e-09],[0.0,4.19503341e-09],[0.0,3.57123918e-09],[0.0,5.38997549e-09],[0.0,7.77344336e-09],[0.0,9.71032473e-09],[0.0,1.08024365e-08],[0.0,1.08711887e-08],[0.0,9.89560358e-09],[0.0,8.01643822e-09],[0.0,5.6075725e-09],[0.0,3.70478077e-09],[0.0,4.39816588e-09],[0.0,6.84651615e-09],[0.0,9.25084344e-09],[0.0,1.09408923e-08],[0.0,1.16202272e-08],[0.0,1.11774859e-08],[0.0,9.66492641e-09],[0.0,7.32437971e-09],[0.0,4.76393166e-09],[0.0,3.7864742e-09],[0.0,5.75726498e-09],[0.0,8.50239076e-09],[0.0,1.07759934e-08],[0.0,1.21067789e-08],[0.0,1.2278901e-08],[0.0,1.12537712e-08],[0.0,9.17217781e-09],[0.0,6.42313488e-09],[0.0,4.09198088e-09],[0.0,4.69417778e-09],[0.0,7.49816695e-09],[0.0,1.02992759e-08],[0.0,1.23009256e-08],[0.0,1.31544064e-08],[0.0,1.27213324e-08],[0.0,1.10476318e-08],[0.0,8.38918411e-09],[0.0,5.393264e-09],[0.0,4.08615637e-09],[0.0,6.32107531e-09],[0.0,9.51848904e-09],[0.0,1.21829732e-08],[0.0,1.37672896e-08],[0.0,1.40169235e-08],[0.0,1.28785367e-08],[2.02526624e-49,1.05019687e-08],[7.79194046e-43,7.31276722e-09],[2.11509752e-39,4.51779515e-09],[1.37455175e-36,5.1695424e-09],[3.80104981e-34,8.4664399e-09],[5.64471146e-32,1.1745602e-08],[5.07999757e-30,1.40905403e-08],[2.98397698e-28,1.5099522e-08],[1.20556914e-26,1.46092685e-08],[3.48958499e-25,1.26676121e-08],[7.48500353e-24,9.5623192e-09],[1.22473257e-22,6.02842409e-09],[1.56846364e-21,4.49568322e-09],[1.60920596e-20,7.22245109e-09],[1.35146054e-19,1.0996949e-08],[9.47924483e-19,1.41072948e-08],[5.65804914e-18,1.59362165e-08],[2.92434803e-17,1.61925389e-08],[1.32974474e-16,1.48156862e-08],[5.39657794e-16,1.19806196e-08],[1.97985084e-15,8.18425463e-09],[6.64055219e-15,4.90007107e-09],[2.05643093e-14,5.96505104e-09],[5.93046761e-14,9.99805471e-09],[1.60459727e-13,1.38820686e-08],[4.09974751e-13,1.66286553e-08],[9.94733687e-13,1.78011911e-08],[2.30327282e-12,1.72387827e-08],[5.11133267e-12,1.50407538e-08],[1.09120123e-11,1.16167607e-08],[2.24849998e-11,7.93098138e-09],[4.48503165e-11,6.33979205e-09],[8.68251558e-11,8.527361e-09],[1.63505193e-10,1.17382695e-08],[3.00133501e-10,1.39235918e-08],[5.38012285e-10,1.42529023e-08],[9.43368761e-10,1.27305396e-08],[1.62042289e-09,1.15866898e-08],[2.73034053e-09,1.68546774e-08],[4.51831277e-09,3.0288894e-08],[7.35170659e-09,5.04793956e-08],[1.17731115e-08,7.76267154e-08],[1.85731941e-08,1.13064796e-07],[2.88896043e-08,1.59072369e-07],[4.43397874e-08,2.19023409e-07],[6.71974992e-08,2.97658416e-07],[1.00625124e-07,4.0143849e-07],[1.48976631e-07,5.38990378e-07],[2.18189195e-07,7.21660299e-07],[3.16285244e-07,9.64195142e-07],[4.54010985e-07,1.28557199e-06],[6.45642415e-07,1.7100042e-06],[9.09995452e-07,2.26816349e-06],[1.27168321e-06,2.99866929e-06],[1.76267062e-06,3.94990751e-06],[2.42418472e-06,5.18224887e-06],[3.30904779e-06,6.77074484e-06],[4.48451057e-06,8.80838579e-06],[6.03567364e-06,1.14100136e-05],[8.06959707e-06,1.47169897e-05],[1.07202115e-05,1.89027286e-05],[1.41541579e-05,2.41792196e-05],[1.85776987e-05,3.08046707e-05],[2.42448589e-05,3.90924241e-05],[3.14669739e-05,4.94213086e-05],[4.06238391e-05,6.22476125e-05],[5.21766754e-05,7.81188791e-05],[6.6683146e-05,9.76897484e-05],[8.48146813e-05,0.00012174009],[0.000107376391,0.000151195692],[0.000135329866,0.000187151799],[0.000169819191,0.000230899798],[0.000212200523,0.000283957385],[0.000264075602,0.00034810255],[0.000327329577,0.000425411725],[0.000404173575,0.000518302453],[0.000497192413,0.000629580929],[0.000609397898,0.000762494747],[0.000744288125,0.000920791179],[0.000905913205,0.00110878127],[0.00109894779,0.00133140998],[0.00132877071,0.0015943326],[0.00160155206,0.00190399748],[0.00192434779,0.00226773509],[0.00230520185,0.00269385337],[0.00275325585,0.00319173896],[0.0032788657,0.00377196406],[0.00389372478,0.004446398],[0.00461099255,0.00522832293],[0.00544542757,0.00613255223],[0.00641352301,0.00717555029],[0.00753364279,0.00837555178],[0.00882615579,0.00975267839],[0.010313565,0.0113290502],[0.0120206282,0.0131288893],[0.0139744665,0.0151786116],[0.0162046561,0.0175069036],[0.0187432979,0.0201447804],[0.0216250616,0.02312562],[0.0248871975,0.0264851691],[0.0285695104,0.030261517],[0.0327142917,0.0344950314],[0.0373662033,0.0392282515],[0.0425721087,0.0445057352],[0.0483808466,0.050373854],[0.0548429435,0.0568805337],[0.0620102628,0.0640749365],[0.0699355865,0.0720070818],[0.0786721308,0.0807274059],[0.088272994,0.0902862572],[0.098790539,0.10073333],[0.110275713,0.112117036],[0.122777308,0.12448382],[0.136341168,0.137877422],[0.151009351,0.152338086],[0.16681925,0.167901738],[0.18380269,0.184599119],[0.201984997,0.202454904],[0.22138407,0.221486808],[0.242009455,0.24170468],[0.263861432,0.263109624],[0.286930139,0.28569313],[0.311194742,0.30943625],[0.336622658,0.334308827],[0.363168862,0.360268783],[0.390775272,0.387261495],[0.419370242,0.415219257],[0.448868165,0.444060856],[0.479169211,0.473691266],[0.510159194,0.504001476],[0.541709602,0.534868459],[0.573677781,0.566155306],[0.605907295,0.597711522],[0.638228465,0.629373495],[0.670459101,0.660965164],[0.702405432,0.692298868],[0.733863237,0.723176406],[0.764619206,0.753390313],[0.794452506,0.782725354],[0.823136599,0.810960249],[0.850441299,0.837869648],[0.876135092,0.863226369],[0.899987745,0.886803912],[0.92177322,0.908379285],[0.941272946,0.927736173],[0.958279467,0.944668494],[0.972600567,0.958984407],[0.984063927,0.970510848],[0.992522427,0.979098706],[0.997860259,0.98462877],[1.0,0.987018638],[0.998910909,0.986230799],[0.994618721,0.982282184],[0.987217282,0.97525552],[0.976882408,0.965312863],[0.963888333,0.952711694],[0.948626996,0.937823846],[0.931630048,0.921157235],[0.913592766,0.90337968],[0.895397623,0.885342808],[0.878133061,0.86810189],[0.863099742,0.852924305],[0.851793121,0.841275795],[0.845849263,0.834771392],[0.846944284,0.835080513],[0.856649945,0.843786882],[0.876268199,0.86222368],[0.90668606,0.891324058],[0.948294172,0.931531464]]}}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const selected=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+const data=JSON.parse(el('data').textContent);
+const plot=el('plot'), slider=el('sample'), rate=18800;
+let view, left, right, topY, lowY;
+const x=j=>left+(j-view.lo)/(view.hi-view.lo)*(right-left);
+function y(v){
+ const s=view.zoom ? (Math.log10(Math.max(1e-50,v))+50)/45 : v/1.03;
+ return lowY-s*(lowY-topY);
+}
+const superscripts='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const power=e=>'10⁻'+String(-e).split('').map(d=>superscripts[d]).join('');
+function value(v){
+ if(v===0) return '0';
+ if(v>=.0001) return String(Number(v.toPrecision(6)));
+ const [factor,e]=v.toExponential(2).split('e');
+ return factor+' × '+power(Number(e));
+}
+function inspect(){
+ const j=Number(slider.value);
+ const [a,b]=view.series.values[j-view.series.start];
+ const t=(j/rate).toFixed(7);
+ el('elapsed').textContent=t;
+ el('directValue').textContent=value(a);
+ el('harmonicValue').textContent=value(b);
+ const speak=v=>v===0?'zero':String(Number(v.toPrecision(5))).replace('e-',' times ten to the minus ');
+ slider.setAttribute('aria-valuetext',t+', direct grid '+speak(a)+', harmonics '+speak(b));
+ const px=x(j);
+ el('marker').innerHTML='<line x1="'+px+'" x2="'+px+'" y1="'+topY+'" y2="'+lowY+'" stroke="#546c78" stroke-width="1.2"/>'+
+   '<circle cx="'+px+'" cy="'+y(a)+'" r="5.4" stroke="white" stroke-width="1.5" fill="#0b7167"/>'+
+   '<circle cx="'+px+'" cy="'+y(b)+'" r="3.4" stroke="white" stroke-width="1.2" fill="#a54b17"/>';
+}
+function draw(){
+ const {series:s,lo,hi,zoom}=view;
+ const width=plot.clientWidth, height=plot.clientHeight;
+ left=zoom?45:34;
+ right=width-10;
+ topY=14;
+ lowY=height-33;
+ const grid=x(1+s.edge*.995);
+ const bound=x(2*Math.asinh(.034*s.edge/(2*rate))*rate/.034);
+ const band=(a,b,fill)=>'<rect x="'+a+'" y="4" width="'+(b-a)+'" height="'+(lowY-4)+'" fill="'+fill+'"/>';
+ let axes=band(left,grid,'#eaf0f3')+band(grid,bound,'#f9e7be');
+ for(const v of (zoom ? [-5,-14,-23,-32,-41,-50] : [0,.25,.5,.75,1])){
+  const py=y(zoom?Math.pow(10,v):v);
+  axes+='<line x1="'+left+'" x2="'+right+'" y1="'+py+'" y2="'+py+'" stroke="#cbd6d4"/>';
+  axes+='<text x="'+(left-6)+'" y="'+(py+4)+'" text-anchor="end">'+(zoom?power(v):v)+'</text>';
+ }
+ const steps=width<400?2:4;
+ for(let i=0;i<=steps;i++){
+  const j=lo+(hi-lo)*i/steps;
+  const anchor=i===steps?'end':i===0?'start':'middle';
+  axes+='<text x="'+x(j)+'" y="'+(lowY+22)+'" text-anchor="'+anchor+'">'+(j/rate).toFixed(zoom?5:4)+'</text>';
+ }
+ axes+='<line x1="'+bound+'" x2="'+bound+'" y1="4" y2="'+lowY+'" stroke="#142e3b" stroke-width="1.6" stroke-dasharray="4 4"/>';
+ el('axes').innerHTML=axes;
+ const paths=['',''];
+ for(let j=lo;j<=hi;j++){
+  s.values[j-s.start].forEach((v,k)=>{paths[k]+=(j===lo?'M':'L')+x(j).toFixed(2)+' '+y(v).toFixed(3)});
+ }
+ el('directLine').setAttribute('d',paths[0]);
+ el('harmonicLine').setAttribute('d',paths[1]);
+ inspect();
+}
+function change(){
+ const receiver=selected('receiver'), s=data[receiver], zoom=selected('view')==='front';
+ const lo=zoom?s.edge-24:s.start, hi=zoom?s.edge+36:s.start+s.values.length-1;
+ view={series:s,zoom,lo,hi};
+ slider.min=lo;
+ slider.max=hi;
+ slider.value=zoom?s.edge-1:s.peak;
+ el('quantity').textContent='Magnitude relative to the direct peak'+(zoom?' · log scale':'');
+ el('scale').textContent=zoom?'The log scale puts zero on the bottom line. The selected time starts one sample before light from the patch edge arrives along the shell.':'Select First arrival to see the small values on a log scale.';
+ const lead=receiver==='far'?'1,170':'530,000';
+ const report='Across all samples before the bound, the '+receiver+' receiver’s largest response is '+value(s.pre[0])+' on the direct grid and '+value(s.pre[1])+' with harmonics. Both values use the direct peak as one.';
+ el('finding').textContent=report;
+ el('limit').textContent='One time step spans more than '+lead+' times the maximum possible lead over light on the shell. These curves cannot resolve that lead. Any response before the bound is numerical.';
+ el('plotDesc').textContent='The '+(zoom?'logarithmic arrival window':'main pulse window')+' compares the solid green direct solution with the dashed orange periodic solution. '+report;
+ draw();
+}
+function pick(event){
+ const px=event.clientX-plot.getBoundingClientRect().left;
+ slider.value=Math.round(view.lo+(px-left)/(right-left)*(view.hi-view.lo));
+ inspect();
+}
+plot.addEventListener('pointerdown',pick);
+plot.addEventListener('pointermove',event=>{if(event.buttons===1)pick(event)});
+slider.addEventListener('input',inspect);
+document.querySelectorAll('.controls input').forEach(input=>input.addEventListener('change',change));
+el('experiment').hidden=false;
+change();
+if('ResizeObserver' in window){new ResizeObserver(draw).observe(plot)}
+else{window.addEventListener('resize',draw)}
+</script>
+</body>
+</html>
