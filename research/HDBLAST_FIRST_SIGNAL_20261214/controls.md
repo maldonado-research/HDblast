@@ -27,7 +27,7 @@ $$
  \psi=\frac{q_0}{\pi^2 T^2}
  [x\sqrt{x^2-1}-\operatorname{acosh} x].
 $$
-The bracket vanishes at one and has derivative $2\sqrt{x^2-1}$. With $u=x-1$ its ratio to $(4\sqrt2/3)u^{3/2}$ lies between one and $1+3u/20$ by integrating $1\le\sqrt{1+v/2}\le 1+v/4$ with weight $\sqrt v$. Four test points compare the closed form with quadrature. This finite-width error bound belongs to the slab.
+The bracket vanishes at one and has derivative $2\sqrt{x^2-1}$. With $u=x-1$ its ratio to $(4\sqrt2/3)u^{3/2}$ lies between one and $1+3u/20$ by integrating $1\le\sqrt{1+v/2}\le 1+v/4$ with weight $\sqrt v$. Four test points compare the closed form with quadrature. This finite-time error bound belongs to the slab. [The tensor extension](finite.md) computes the drift of the polarization ratio before the next image.
 
 ## An independent spectral check with a curved boundary
 
@@ -51,6 +51,8 @@ The trend supports a factor of four at fixed angle. Even the last finite-frequen
 
 ## What existing work contributes
 
+* [Caldwell and Langlois](https://arxiv.org/abs/gr-qc/0103070) already identified bulk gravitational shortcuts in five-dimensional brane cosmology. [Lin et al.](https://arxiv.org/abs/2312.17549) discuss gravitational and electromagnetic timing in higher-dimensional models. This note asks what an imposed tensor stress would transmit on one particular geometry. The existence of a shortcut is a known possibility.
+* A [2026 preprint on interferometer forecasts](https://arxiv.org/abs/2611.31279) considers compact and warped models, including the suppression of several direct Kaluza–Klein signatures. Its detector projections do not carry over to the calibrated source used here.
 * [Kodama, Ishibashi and Seto](https://arxiv.org/abs/hep-th/0004160) give the gauge-invariant brane perturbation framework. [Beig](https://arxiv.org/abs/gr-qc/9606055) explains the local linearized Cotton–York construction of TT tensors on conformally flat three-manifolds.
 * [Visser](https://arxiv.org/abs/hep-th/9303020) relates the van Vleck determinant to geodesic focusing. [Gal'tsov and Khlopunov](https://arxiv.org/abs/2109.10586) discuss retarded potentials and tails in odd spacetime dimensions.
 * [Stefanov and Yang](https://arxiv.org/abs/1607.08690) analyze how boundary wave data encode the null lens relation. [Hintz, Uhlmann and Zhai, §3](https://arxiv.org/abs/2005.10447) treat reflected Neumann waves. We use the transverse principal-symbol argument here, with the five-dimensional free kernel and the stated shell junction.

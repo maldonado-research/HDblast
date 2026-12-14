@@ -276,6 +276,33 @@ function slabCheck() {
         check(exact/lead>1 && exact/lead<1+3*u/20,'slab error bound');
     }
 }
+// First image of a flat Neumann slab. Bounds on the local ratio at a finite time.
+function tensorSlab() {
+    const mu='0.0002', b2=sub(1,sq(mu));
+    function trial(u) {
+        check(inside(u,0,'0.000001') && inside(sub(sq(add(1,u)),1),0,mul(8,sq(mu))),'image separation');
+        function H(m,k) {
+            const a=3+2*k,c=2*m+1-2*k;
+            let term=I(1),sum=term;
+            for(let j=0;j<5;j++) {
+                term=div(mul(term,u,a+2*j,1+2*k-2*j),4*(c+2*j)*(j+1));
+                sum=add(sum,term);
+            }
+            // Geometric tail from j=6 is below 10^-30.
+            // Use one representable 10^-24 unit for the tail on each side.
+            return add(sum,[-1n,1n]);
+        }
+        const z=div(u,b2);
+        const cross=sub(H(6,3),div(mul(8,z,H(6,2)),7));
+        const plus=add(sub(H(7,4),div(mul(16,z,H(7,3)),7)),div(mul(8,sq(z),H(7,2)),21));
+        const bias=mul(1000000,sub(div(plus,cross),1));
+        return [decimal(bias),decimal(bias,true)];
+    }
+    const x=trial('0.00000010'), y=trial('0.00000015');
+    check(inside(span(...x),'0.01428','0.01429') && inside(span(...y),'0.02142','0.02143'),'tensor slab drift');
+    return [x,y];
+}
+
 function verify(csv) {
     const overlap=cut(span(1,4),span(2,5));
     check(overlap[0]===2n*unit && overlap[1]===4n*unit,'interval intersection');
@@ -307,7 +334,7 @@ function verify(csv) {
         modes.push(r);
     }
     close(modes[5],4.0317033311,1e-8,'ball reference');
-    return {out,staticResult,modes};
+    return {out,staticResult,modes,drift:tensorSlab()};
 }
 
 if (require.main===module) {
@@ -315,12 +342,13 @@ if (require.main===module) {
     const raw=fs.readFileSync(path.join(__dirname,'../HDBLAST_ECHO_GEOMETRY_20261213/windows.csv'));
     const fingerprint=crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
     check(fingerprint==='465a7b6cc85697494279bb689e91db0980e30631','prior Git blob');
-    const {out,staticResult,modes}=verify(raw.toString('utf8'));
+    const {out,staticResult,modes,drift}=verify(raw.toString('utf8'));
     for(const tag of ['flight','paired']) {
         const expected=fs.readFileSync(path.join(__dirname,tag+'.csv'),'utf8');
         check(expected===out[tag],tag+' mismatch');
     }
     console.log('Replayed 3416 windows and 140 paired ranges. Four slab checks passed.');
     console.log('Static control, near and far angular gains, paired deficit in ppm',staticResult);
+    console.log('Finite tensor slab ratio drifts in ppm',drift);
     console.log('Neumann ball vs free trace at 32,64,128,256,512,1024',modes);
 }

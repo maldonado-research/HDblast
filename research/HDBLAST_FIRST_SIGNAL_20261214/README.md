@@ -32,6 +32,8 @@ Time leads over light confined to the shell are in **billionths of the AdS time 
 
 The start was selected after inspecting the scan and stays inside the clock interval $(3,4)$. Of 28 common starts, 10 give mutually disjoint ordered geometric ranges for all five families, from 2.8 through 3.7 in steps of 0.1. At 1.0 all five ranges coincide. The scan includes windows that cross delayed pulse joins. For those windows in particular, use the numbers only as geometric factors unless the required wave regularity is separately established.
 
+**Why the time of the measurement matters.** In a [soluble flat-slab test](finite.md) the polarization ratio at a single receiver shifts by 0.01429 ppm and then 0.02143 ppm at two times just behind the front, even before the second image can arrive. The second shift alone is comparable to the full five-family error budget. Only a differential shift between receivers affects the proposed comparison. The slab gives no numerical bound for the evolving shell.
+
 ## What is established and what remains open
 
 * **Geometry.** The first ray has a positive transverse beam area. A bound on its angular gain also bounds how early it reaches a fixed receiver. The fixed-position result does not require selecting a different distance for each model.
