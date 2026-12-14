@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-shell-spectrum="20261214" -->
+**Does the bounce last long enough?**
+
+Only two of eight simulated histories reverse their contraction. Both expand by less than 0.213% in radius and then contract again. Under the same equations neither can bounce a second time.
+
+If the whole shell became our universe, reaching a 10 MeV radiation bath with conserved entropy afterward would require at least five billion times the starting radius at the benchmark curvature. A separate calculation tests what sustained negative pressure could change.
+
+[Two-page brief](research/HDBLAST_SHELL_SPECTRUM_20261214/brief.pdf) · [Explore the spectrum](https://maldonado-research.github.io/HDblast/shell-spectrum/) · [Recollapse test](research/HDBLAST_SHELL_SPECTRUM_20261214/afterturn.md) · [Thermal history](research/HDBLAST_SHELL_SPECTRUM_20261214/cosmology.md) · [Research and code](research/HDBLAST_SHELL_SPECTRUM_20261214/) · [Zenodo](https://doi.org/10.5281/zenodo.25199545)
+
 <!-- data-hdb-front-detection="20261214" -->
 **Can a detector miss an overtake?**
 
