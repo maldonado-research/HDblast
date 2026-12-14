@@ -1,5 +1,12 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-first-signal="20261214" -->
+**Can a gravitational wave take the shorter path?**
+
+A specially prepared source would let two receivers compare the direction of a gravitational wave with its arrival time. At one selected start, five model families predict separate ranges. The closest gap is just over 0.0415 parts per million. The signal requires an added tensor stress, smooth propagation and a precise calibration. Detectability and a cosmological origin remain open.
+
+[Explore the two-receiver test](https://maldonado-research.github.io/HDblast/first-signal/) · [Calculation and results](research/HDBLAST_FIRST_SIGNAL_20261214/) · [Wave derivation](research/HDBLAST_FIRST_SIGNAL_20261214/signal.md) · [Download the offline calculation](https://maldonado-research.github.io/HDblast/first-signal/HDblast_First_Signal.zip)
+
 <!-- data-hdb-echo-geometry="20261213" -->
 **Can an echo reveal an extra dimension?**
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two receivers and one gravitational signal · HDblast</title>
+<style>
+:root{--bg:#f6f5f0;--fg:#142e3b;--muted:#435e69;--blue:#17577b;--sea:#0b7167;--line:#cbd6d4;--card:#fff;--accent:#a54b17}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,sans-serif}main,nav,footer{max-width:980px;margin:auto;padding:0 24px}nav,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;padding-bottom:24px;font-size:.91rem}nav{border-bottom:1px solid var(--line)}a{color:var(--blue);text-underline-offset:.18em}nav a{font-weight:650}header{max-width:760px;padding:35px 0 16px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;margin:.34em 0}h1{font-size:clamp(2.2rem,5.4vw,3.9rem);letter-spacing:-.035em}h2{font-size:1.7rem}header p{font-size:1.12rem}.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--sea)}p{margin:.85em 0}.panel{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:clamp(14px,3.5vw,32px)}.controls,.notes{display:grid;gap:24px;grid-template-columns:1fr 1fr}.controls{padding:16px 0 4px}label{font-size:.89rem;display:flex;justify-content:space-between;gap:12px;font-weight:600}output{color:var(--blue);font-variant-numeric:tabular-nums}input{width:100%;margin:14px 0;accent-color:var(--blue);cursor:pointer}button{background:none;border:1px solid var(--line);color:var(--blue);border-radius:5px;font:inherit;font-size:.85rem;padding:5px 10px;cursor:pointer}button:hover{background:#e5f1f1}small,.key,.axis,.range,footer{color:var(--muted)}.key{font-size:.86rem;margin:1.2em 0}.row{display:grid;grid-template-columns:156px 1fr 155px;align-items:center;gap:16px;min-height:52px;font-variant-numeric:tabular-nums;border-top:1px solid #e5eaea}.row b{font-size:.92rem;font-weight:620}.row:nth-child(2),.row:nth-child(4){--ink:var(--accent)}.track{position:relative;height:32px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line);overflow:hidden}.band,.spread{position:absolute;top:9px;height:14px;border-radius:2px;background:var(--ink,var(--sea))}.spread{opacity:.22;top:4px;height:24px}.range{text-align:right;font-size:.88rem}.axis{display:flex;justify-content:space-between;font-size:.8rem}.ruler{min-height:30px;border:0}.finding{background:#ecf5f4;padding:12px 15px;border-left:4px solid var(--sea);margin:14px 0 4px;font-variant-numeric:tabular-nums}.notes{margin:25px 0 18px}.notes section{border-top:1px solid var(--line);padding:12px 0}footer{border-top:1px solid var(--line)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:690px){main,nav,footer{padding-left:15px;padding-right:15px}.controls,.notes{grid-template-columns:1fr;gap:8px}.row{grid-template-columns:1fr auto;gap:4px;padding:8px 0}.track,.axis{grid-column:1/-1;grid-row:2}.range{font-size:.8rem}.ruler{display:block}.ruler b{display:none}.ruler .range{display:none}.notes h2{font-size:1.45rem}}
+</style></head>
+<body>
+<nav><a href="../">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_FIRST_SIGNAL_20261214/">Study and data ↗</a></nav>
+<main>
+<header>
+<div class="eyebrow">Theoretical physics · 14 December 2026</div>
+<h1>Can a gravitational wave take the shorter path?</h1>
+<p>Two receivers listen for one prepared pulse. In this model the wave can travel through an extra dimension and reach each receiver before light confined to the shell. The direction it takes leaves a small difference between the two polarization ratios.</p>
+</header>
+<section class="panel" aria-labelledby="figtitle">
+<div class="eyebrow">Model predictions · parts per million</div>
+<h2 id="figtitle">Can we tell the five cases apart?</h2>
+<p>Change the emission time or add uncertainty to each prediction. Try an early start to see when all five cases agree.</p>
+<noscript><p>Enable JavaScript to explore the chart or open the <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_FIRST_SIGNAL_20261214/">data table and results</a>.</p></noscript>
+<div class="controls">
+<div><label for="start">Emission clock <output id="time" for="start">3.4</output></label>
+<input id="start" type="range" min="10" max="37" step="1" value="34"></div>
+<div><label for="error">Added error <output id="amount" for="error">±0.000 ppm</output></label>
+<input id="error" type="range" min="0" max="100" step="1" value="0"></div>
+</div>
+<button id="early">Early start</button> <button id="reset">Reset to 3.4 and zero error</button>
+<p class="key">Solid bars and numbers give the calculated intervals. Shading adds your error allowance. The two orange rows reflect similar amounts of power with opposite signs of the wave.</p>
+<div id="chart" role="group" aria-label="Deficit in the far to near polarization ratio, in parts per million">
+<div class="row"><b>Fixed</b><div class="track" aria-hidden="true"><span class="spread" id="e0"></span><span class="band" id="b0"></span></div><span class="range" id="v0"></span></div>
+<div class="row"><b>Negative partial</b><div class="track" aria-hidden="true"><span class="spread" id="e1"></span><span class="band" id="b1"></span></div><span class="range" id="v1"></span></div>
+<div class="row"><b>Matched</b><div class="track" aria-hidden="true"><span class="spread" id="e2"></span><span class="band" id="b2"></span></div><span class="range" id="v2"></span></div>
+<div class="row"><b>Positive partial</b><div class="track" aria-hidden="true"><span class="spread" id="e3"></span><span class="band" id="b3"></span></div><span class="range" id="v3"></span></div>
+<div class="row"><b>Free</b><div class="track" aria-hidden="true"><span class="spread" id="e4"></span><span class="band" id="b4"></span></div><span class="range" id="v4"></span></div>
+</div>
+<div class="row ruler" aria-hidden="true"><b></b><div class="axis"><span>0</span><span>0.4</span><span>0.8</span><span>1.2</span><span>1.6</span></div><span class="range">ppm</span></div>
+<p id="result" class="finding" aria-live="polite"></p>
+<small>Bounds over model inputs, with outward rounding. No observational data enter this chart. An overlap leaves the comparison undecided.</small>
+</section>
+<div class="notes">
+<section><h2>What the receivers measure</h2>
+<p>The near receiver sits 1/47 radian from the source. The far one sits 5/47 radians away. At each receiver we divide the leading plus polarization by the cross polarization to get a ratio <i>r</i>.</p>
+<p>The chart shows one million times <strong>1 − <i>r</i><sub>far</sub> / <i>r</i><sub>near</sub></strong>. The timing equivalent is zero for a single local speed confined to the shell. Other models can mimic a nonzero result.</p>
+<a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_SIGNAL_20261214/signal.md">How timing and polarization connect →</a></section>
+<section><h2>How short is the lead?</h2>
+<p>At 3.4 the near receiver gains only 0.21 to 1.49 billionths of a model time unit. A narrower pulse also makes the early signal weaker. We do not know if a realistic receiver could resolve it.</p>
+<p>The chart evaluates geometric factors. The wave interpretation requires a smooth path and a calibrated tensor source. A perfectly spherical pulse alone gives no such linear signal.</p>
+<a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_SIGNAL_20261214/fixed.md">Read the time bounds →</a></section>
+</div></main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="HDblast_First_Signal.zip" download>Download the offline calculation (ZIP)</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_SIGNAL_20261214/controls.md">Checks and references</a></footer>
+<script>
+'use strict';
+const ranges=[[111846573331,148827621807],[111846573331,148827621807],[111846573331,148827621807],[111846573331,148827621807],[111846573331,148827621807],[119937169679,158300233792],[119937169679,158300233792],[119937169679,158300233792],[119937169679,158300233792],[119937169679,158300233792],[128239611937,167982780179],[128239611937,167982780179],[128239611937,167982780179],[128239611937,167982780179],[128239611937,167982780179],[136759234892,177858733430],[136759234892,177858733430],[136759234892,177858733430],[136759234892,177858733430],[136759234892,177858733430],[145480978940,187935831812],[145480978940,187935831812],[145480978940,187935831812],[145480978940,187935831812],[145480978940,187935831812],[154410271958,198197152509],[154410271958,198197152508],[154410271958,198197152506],[154410271958,198197152506],[154410271958,198197152506],[163269056615,208208295206],[163483327162,208370877277],[163535314205,208639617519],[163522050282,208973631666],[163490446912,209775952709],[171333784253,216705763729],[172422700393,217991056010],[172850229076,219272253187],[173079104663,220893484262],[173705924870,224883715228],[177778521120,222344163218],[180860398460,226622642341],[182362198491,230078902177],[183542967668,234546723882],[186840037585,245874658552],[181757068062,224194198045],[188399360146,233829482718],[192056628927,241069902388],[195341655473,250648089634],[204777710018,275767129028],[182887948432,221760846240],[194879879090,239201845374],[201939471609,252235432009],[208719694501,270006249953],[228888554814,318447196968],[183593012359,218835957018],[200293602108,245548914780],[211992289893,263562237052],[224613407280,288907910818],[263520377534,361264895033],[184174987914,219370176300],[205941728646,251774758968],[222222551711,275065331317],[240375741896,308769977798],[298822633039,408740182820],[184691197880,219781101108],[211503186269,257881193066],[232634608247,286729384895],[256862496113,329407885851],[337811149206,459999880943],[184822539573,219845276949],[216952148019,263860643441],[243213249877,298566919994],[274015573497,350795003338],[380151158678,514683759653],[184325900530,219455382513],[222282995615,269697438186],[253968059200,310561930255],[291820060971,372862841573],[425613244188,572353482911],[183015521220,218579869563],[227483768573,275389894360],[264887061344,322713911609],[310230426944,395575747273],[473901450223,632681232138],[181014508279,216979062511],[232550770641,280946671788],[275965862636,335035421588],[329216189995,418928348972],[524767515430,695455099367],[178358794673,214569056773],[237491234221,286365625105],[287216316785,347510463371],[348777901755,442867301818],[578065255324,760360272350],[175070372997,211352852168],[242301883675,291660955058],[298623122514,360153532859],[368872202553,467400278809],[633549682225,827284772520],[171191485669,207361685286],[246993398761,296834509949],[310197689090,372948628155],[389497215910,492480741018],[691125774058,895996940754],[166773213061,202653336316],[251567462522,301896437460],[321928196531,385896301669],[410602171139,518096135272],[750608346396,966385783903],[161869769710,197299513970],[256030249027,306862660313],[333810987846,399010929257],[432187087968,544264158488],[811873173766,1038450435910],[156547906970,191373856020],[260395178714,311736937202],[345859761814,412276495739],[454268172123,570945143597],[874909388947,1112049970594],[150865647477,184965365621],[264664546729,316535422114],[358059118827,425709369377],[476809487620,598165167924],[939572628156,1187246546187],[144892401752,178151161022],[268851370161,321261379362],[370422235016,439292721741],[499829399586,625886033753],[1005887795997,1263936785529],[138979731431,171406425686],[272959987296,325887240607],[382938034332,453028073357],[523301036430,653918372985],[1071841667379,1338911405279],[133800868593,165503404389],[276956809268,330362314493],[395603701988,466932366735],[547002070641,682011084936],[1132543595710,1404402543339]];
+const get=id=>document.getElementById(id);
+const scale=1e12;
+function place(id,x,y){
+ const element=get(id);
+ element.style.left=(100*x/(1.6*scale))+'%';
+ element.style.width=(100*(y-x)/(1.6*scale))+'%';
+}
+function draw(){
+ const t=Number(get('start').value), error=Number(get('error').value)*1e9;
+ get('time').textContent=(t/10).toFixed(1);
+ get('amount').textContent='±'+(error/scale).toFixed(3)+' ppm';
+ const offset=(t-10)*5;
+ const r=ranges.slice(offset,offset+5);
+ let smallest=Infinity;
+ r.forEach(([x,y],i)=>{
+   place('e'+i,x-error,y+error);
+   place('b'+i,x,y);
+   get('v'+i).textContent=(Math.floor(x/1e8)/1e4).toFixed(4)+' – '+(Math.ceil(y/1e8)/1e4).toFixed(4);
+   if(i>0)smallest=Math.min(smallest,x-r[i-1][1]-2*error);
+ });
+ const partial=r[3][0]-r[1][1]-2*error;
+ get('result').textContent=smallest>0?'All five ranges remain separate. The smallest gap is about '+(smallest/scale).toFixed(5)+' ppm.':partial>0?'The opposite-sign cases remain separate, but some other ranges overlap.':'The two opposite-sign ranges overlap or touch. This comparison cannot distinguish them at this setting.';
+}
+for(const id of ['start','error']) get(id).addEventListener('input',draw);
+get('early').addEventListener('click',()=>{get('start').value='10';draw()});
+get('reset').addEventListener('click',()=>{get('start').value='34';get('error').value='0';draw()});
+draw();
+</script></body></html>
