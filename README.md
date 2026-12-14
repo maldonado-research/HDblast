@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-front-detection="20261214" -->
+**Can a detector miss an overtake?**
+
+In the five-dimensional model the earlier wavefront passes the later one. A detector that waits for either wave to reach a given strength misses this reversal in all 144 numerical comparisons.
+
+The first signal is extremely faint. A filter using more of the pulse succeeds on additional grids with the original solver, then passes just 15 of 48 comparisons with a different solver. The predicted overtake remains unobserved.
+
+[Two-page brief](research/HDBLAST_FRONT_DETECTION_20261214/brief.pdf) · [Adjust the detector](https://maldonado-research.github.io/HDblast/front-detection/) · [Signal bound](research/HDBLAST_FRONT_DETECTION_20261214/energy.md) · [Numerical tests](research/HDBLAST_FRONT_DETECTION_20261214/methods.md) · [Research and code](research/HDBLAST_FRONT_DETECTION_20261214/) · [Zenodo](https://doi.org/10.5281/zenodo.25180533)
+
 <!-- data-hdb-compact-pulse="20261214" -->
 **Does the earlier wave gain ground?**
 
