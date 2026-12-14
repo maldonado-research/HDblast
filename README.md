@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-angular-resolution="20261214" -->
+**Can a simulation create a false early signal?**
+
+Yes. Keeping only a finite number of angular waves spreads a localized pulse over the sphere. In four moving-shell calculations, the far receiver could appear to peak before a local wave could arrive. We show how the choice of angular weights changes the result and derive a timing correction for the ideal two-receiver test.
+
+This is a numerical effect. A gravitational shortcut and a higher-dimensional origin of the Big Bang remain unconfirmed.
+
+[Compare the signals](https://maldonado-research.github.io/HDblast/angular-resolution/) · [Two-page summary](research/HDBLAST_ANGULAR_RESOLUTION_20261214/brief.pdf) · [Research and code](research/HDBLAST_ANGULAR_RESOLUTION_20261214/) · [Zenodo](https://doi.org/10.5281/zenodo.25175926)
+
 <!-- data-hdb-first-signal="20261214" -->
 **Can a gravitational wave take the shorter path?**
 
