@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a detector miss an overtake? · HDblast</title>
+<meta name="description" content="Explore how the threshold, source shape and detector width change which of two simulated pulses appears to lead. Compare the result with a separate prediction from causal geometry.">
+<style>
+:root{--bg:#f6f5f0;--fg:#142e3b;--muted:#435e69;--blue:#17577b;--sea:#0b7167;--line:#cbd6d4;--card:#fff;--rust:#a54b17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,sans-serif}
+main,nav,footer{max-width:980px;margin:auto;padding:0 24px}
+nav,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;padding-bottom:22px;font-size:.92rem}
+nav{border-bottom:1px solid var(--line);font-weight:650}
+a,summary{color:var(--blue);text-underline-offset:.18em}
+header{max-width:805px;padding:34px 0 10px}
+h1,h2{font:500 1.65rem/1.14 Georgia,serif;margin:.35em 0}
+h1{font-size:clamp(2.2rem,5.4vw,3.85rem);letter-spacing:-.035em;text-wrap:balance}
+p{margin:.8em 0}
+header p{font-size:1.1rem}
+.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;font-weight:720;color:var(--sea)}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(14px,3.4vw,32px)}
+.controls,.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+fieldset{min-width:0;padding:0;margin:0;border:0}
+legend,summary,h3{font-weight:650}
+legend{font-size:.92rem;padding:0 0 8px}
+.group{display:flex;gap:5px}
+label,summary,input{cursor:pointer}
+.group label{flex:1;position:relative}
+.group input{position:absolute;opacity:0}
+.group span{display:flex;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);border-radius:6px;padding:.6em .2em;color:var(--blue);font-size:.94rem;font-weight:650;min-height:46px}
+.group span:hover{border-color:var(--blue)}
+.group input:checked+span{background:var(--fg);border-color:var(--fg);color:#fff}
+.group input:focus-visible+span,:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.small,details,footer{font-size:.9rem;color:var(--muted)}
+figure{margin:0;font-variant-numeric:tabular-nums}
+figcaption,.key{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px}
+figcaption{border-top:1px solid var(--line);padding:1rem 0 .55rem;margin-top:1rem}
+.key{padding:.65rem 0 0;font-size:.9rem}
+.key label{display:inline-flex;align-items:center;gap:.45rem;color:var(--blue);font-weight:650;padding:.25rem 0}
+.key input{width:1.12rem;height:1.12rem;accent-color:var(--blue);margin:0}
+.earlier{color:var(--sea)}
+.later{color:var(--rust)}
+h3{font-size:1.06rem;line-height:1.35;margin:0}
+.row{display:grid;grid-template-columns:4.3rem minmax(0,1fr) 7rem;align-items:center;gap:0 1.1rem}
+.axis,.labels{font-size:.8rem;line-height:1.3;color:var(--muted)}
+.axis{margin-bottom:.42rem}
+.axis span:last-child{text-align:right}
+.scale{display:flex;justify-content:space-between;position:relative}
+.scale .middle{position:absolute;left:50%;transform:translateX(-50%)}
+.entry{height:2.35rem}
+.entry output{text-align:right;font-weight:700}
+.track{position:relative;height:100%;background:linear-gradient(to right,#fff8f3 50%,#f2f8f7 50%);border-inline:1px solid var(--line)}
+.track::before{content:"";position:absolute;left:50%;top:0;height:100%;border-left:1px solid var(--muted)}
+.entry+.entry .track{border-top:1px solid var(--card)}
+.mark{position:absolute;top:calc(50% - 3px);height:6px;background:currentColor}
+.mark.later{right:50%}
+.mark.earlier{left:50%}
+.mark::after{content:"";position:absolute;width:12px;height:12px;top:-3px;background:currentColor}
+.mark.later::after{left:-6px;border-radius:50%}
+.mark.earlier::after{right:-6px;transform:rotate(45deg)}
+.labels{margin:.45rem 0 1.1rem}
+.labels div{display:flex;justify-content:space-between;grid-column:2;font-weight:650;gap:.45rem}
+.labels .earlier{text-align:right}
+.note{margin:1.45em 0 0;padding:.85rem 1rem;border-left:4px solid var(--sea);background:#ecf5f4}
+.note p{margin:.28em 0 0}
+.notes{grid-template-columns:1fr 1fr;margin:22px 0}
+.notes section{border-top:1px solid var(--line);padding:10px 0}
+details{padding:1em 0;border-top:1px solid var(--line)}
+summary{line-height:1.5}
+table{font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse;width:100%;max-width:650px;color:var(--fg)}
+td,th{padding:.55em .35em;border-bottom:1px solid var(--line)}
+tr>*:first-child{text-align:left;padding-left:0}
+caption{margin:.55rem 0;text-align:left;font-weight:650}
+footer{border-top:1px solid var(--line)}
+code{font-size:.94em;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ main,nav,footer{padding-inline:14px}
+ .controls{grid-template-columns:1fr 1fr;gap:12px}
+ .controls fieldset:nth-child(2){grid-area:2 / 1 / auto / -1}
+ .row{grid-template-columns:3.1rem minmax(0,1fr) 5.2rem;gap:0 .55rem}
+ .notes h2{font-size:1.5rem}
+ .key{gap:0 12px}
+}
+@media(max-width:580px){
+ .notes{grid-template-columns:1fr;gap:0}
+ .axis,.labels{font-size:.75rem}
+ .entry{font-size:.9rem}
+ .labels div{grid-column:1/-1}
+ .note{font-size:.93rem;padding:.75rem}
+ .controls{grid-template-columns:1fr;gap:10px}
+ .controls fieldset:nth-child(2){grid-area:auto}
+ .group span{padding:.45em .2em;min-height:40px}
+ legend{padding-bottom:4px}
+ h3{font-size:1rem}
+ figcaption{gap:2px 12px}
+ .row{grid-template-columns:2.85rem minmax(0,1fr) 4.1rem;gap:0 .4rem}
+}
+@media(forced-colors:active){
+ .mark,.mark::after,.group input:checked+span{forced-color-adjust:none}
+ .mark,.mark::after{background:CanvasText}
+ .group input:checked+span{background:Highlight;color:HighlightText}
+}
+@media print{body{background:white}figure,.note,details{break-inside:avoid}.panel{padding:1.2rem}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav aria-label="Study navigation"><a href="../">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_FRONT_DETECTION_20261214">Study and data</a></nav>
+<main>
+<header>
+<div class="kicker">Numerical experiment · 14 December 2026</div>
+<h1>Can a detector miss an overtake?</h1>
+<p>Yes. In this model the earlier pulse catches up and passes the later one. Its leading edge is extremely faint. A detector that only registers a signal above a fixed level can still put the later pulse ahead at both observations.</p>
+</header>
+<noscript>Enable JavaScript to adjust the detector or <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FRONT_DETECTION_20261214/detector.csv">read the numerical results</a>.</noscript>
+<section class="panel" id="experiment" aria-label="Compare the two pulse positions" hidden>
+<div class="controls">
+ <fieldset>
+  <legend>Pulse onset</legend>
+  <div class="group">
+   <label><input type="radio" name="source" value="12" checked><span>Gradual</span></label>
+   <label><input type="radio" name="source" value="6"><span>Sharper</span></label>
+  </div>
+ </fieldset>
+ <fieldset>
+  <legend>Signal threshold</legend>
+  <div class="group">
+   <label><input type="radio" name="level" value="3" aria-label="10 to the power of minus 3"><span>10⁻³</span></label>
+   <label><input type="radio" name="level" value="5" aria-label="10 to the power of minus 5" checked><span>10⁻⁵</span></label>
+   <label><input type="radio" name="level" value="7" aria-label="10 to the power of minus 7"><span>10⁻⁷</span></label>
+  </div>
+ </fieldset>
+ <fieldset>
+  <legend>Detector</legend>
+  <div class="group">
+   <label><input type="radio" name="width" value="0" checked><span>Point</span></label>
+   <label><input type="radio" name="width" value="1"><span>Average</span></label>
+  </div>
+ </fieldset>
+</div>
+<p class="small" id="setting"></p>
+<div class="key">
+ <span>Gap = earlier pulse position − later pulse position</span>
+ <label><input type="checkbox" id="common">Use one scale</label>
+</div>
+<div id="plots"></div>
+<p class="small" id="scaleNote"></p>
+<div class="note" role="status" aria-atomic="true">
+ <strong id="headline"></strong>
+ <p id="finding"></p>
+</div>
+<details style="margin-top:1.4em">
+ <summary>How far behind is each threshold crossing?</summary>
+ <p>At each clock, measure inward from the edge a light ray confined to the shell would reach from that pulse’s starting patch. A larger lag puts the threshold crossing farther behind this reference.</p>
+ <table>
+  <caption>Angular lag in microradians</caption>
+  <thead><tr><th scope="col">Clock</th><th scope="col">Earlier pulse</th><th scope="col">Later pulse</th></tr></thead>
+  <tbody id="lags"></tbody>
+ </table>
+ <p>The second center is 2.14 nanoradians ahead of where a shell light ray from the first center would be at the second launch. Subtract the earlier lag and this extra distance from the later lag to get the detector gap. The chart uses the values before rounding.</p>
+</details>
+</section>
+<div class="notes">
+ <section>
+  <h2>Where can a signal reach?</h2>
+  <p>The pulses start at conformal clocks 0 and 0.030. We place the second center 0.03000000214 radian farther along the same arc. The first chart shows the farthest point each pulse can reach by a given time in this five-dimensional model. Changing the detector leaves these paths unchanged.</p>
+  <a href="../compact-pulse/#order">Explore the original overtaking test →</a>
+ </section>
+ <section>
+  <h2>Where does the signal register?</h2>
+  <p>At each observation we scan inward from beyond the wave and record where its magnitude first reaches the selected level. The two signals grow at different rates along the arc. Even a small difference between their lags can overwhelm the tiny geometric lead.</p>
+  <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FRONT_DETECTION_20261214/detector.csv">Inspect the detector results →</a>
+ </section>
+</div>
+<details>
+ <summary>What do the controls change?</summary>
+ <p>Each pulse starts in a round patch of angular radius 0.4/47 radians. Both launch profiles have the same integrated squared tensor stress. The gradual profile uses powers <i>p</i> = 12 and <i>m</i> = 6. The sharper profile uses <i>p</i> = 6 and <i>m</i> = 2. Here <i>p</i> controls how the stress source tapers near the cap edge and <i>m</i> controls its temporal onset.</p>
+ <p>Under the study’s assumptions about the first ray, the leading term grows as the lag since onset raised to the power 16.5 for the gradual source and 6.5 for the sharper one. This describes the limit just inside the front. The chart uses the numerically evolved pulse at a finite signal level.</p>
+ <p>The threshold is an absolute magnitude in the model’s normalization. Lowering it admits fainter signals. The point detector uses the local magnitude of the two polarizations. The averaging detector takes the mean of that magnitude over a 200 microradian span centered on each sample.</p>
+ <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FRONT_DETECTION_20261214/design.md">Read the source construction</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FRONT_DETECTION_20261214/energy.md">Signal bounds →</a>
+</details>
+<details>
+ <summary>What can we conclude?</summary>
+ <p>The plots compare separate calculations. The prediction of overtaking comes from ray geometry. The numerical wave grid is too coarse to resolve that lead directly. Its threshold crossings show how a detector can miss the predicted change of order. An apparent reversal can also arise from calibration differences.</p>
+ <p>This example uses one modeled history. A separate test uses known shifts of the pulse profiles. A filter calibrated on the original solver passed just 15 of 48 comparisons with a second solver. Real detector noise, the physical origin of the pulses and a conversion to seconds remain open. These calculations provide no observational evidence of extra dimensions or a higher-dimensional origin of the Big Bang.</p>
+ <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FRONT_DETECTION_20261214/threshold.md">Examine the threshold controls</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FRONT_DETECTION_20261214/methods.md">Cross-checks with a second solver →</a>
+</details>
+<details>
+ <summary>How to reproduce the charts</summary>
+ <p>Run <code>python3 -I -B replay.py</code> with the dependencies in the <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_FRONT_DETECTION_20261214">study guide</a>. Select case <code>0-16384</code>, reflection amplitude −0.3 and the mesh with 1,920 time steps in <code>detector.csv</code>. Both plots use angles in radians converted to the indicated units. Values are rounded for display.</p>
+</details>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://doi.org/10.5281/zenodo.25180533">Zenodo archive</a></footer>
+<script type="application/json" id="data">{"12-3-0":[[0.004538732973630767,0.003801792836035803,-0.0007369422775949642,-1.7009709578352794e-09],[0.005068646835876445,0.0048547642284013405,-0.00021388474747510437,3.5888701004072043e-09]],"12-5-0":[[0.0032579236849388077,0.0027851382880237485,-0.0004727875369150593,-1.7009709578352794e-09],[0.0035923820609277666,0.0034594149377278538,-0.00013296926319991283,3.5888701004072043e-09]],"12-7-0":[[0.002381169025075984,0.0020590080305088686,-0.00032216313456711547,-1.7009709578352794e-09],[0.0026104240630526565,0.00251941951059705,-9.100669245560643e-05,3.5888701004072043e-09]],"12-3-1":[[0.004534382244777339,0.0037959392447281903,-0.0007384451400491487,-1.7009709578352794e-09],[0.0050652152145632375,0.004850953721288982,-0.00021426363327425508,3.5888701004072043e-09]],"12-5-1":[[0.0032512043945228247,0.0027768504060754658,-0.000474356128447359,-1.7009709578352794e-09],[0.0035864463628364706,0.0034531900164328105,-0.00013325848640366008,3.5888701004072043e-09]],"12-7-1":[[0.00237155903826031,0.0020475627321560916,-0.0003239984461042184,-1.7009709578352794e-09],[0.0026017871158144656,0.0025104204907927747,-9.136876502169093e-05,3.5888701004072043e-09]],"6-3-0":[[0.0017448610252973542,0.0012135489410394587,-0.0005313142242578955,-1.7009709578352794e-09],[0.0022281916401260347,0.0020240050362371354,-0.00020418874388889924,3.5888701004072043e-09]],"6-5-0":[[0.0008064397504729022,0.0005786520833481458,-0.00022778980712475638,-1.7009709578352794e-09],[0.001004465376624716,0.0009220641544345475,-8.240336219016846e-05,3.5888701004072043e-09]],"6-7-0":[[0.0003843307381621509,0.0002790850041973138,-0.00010524787396483711,-1.7009709578352794e-09],[0.0004742621505511259,0.0004370546715208479,-3.7209619030277995e-05,3.5888701004072043e-09]],"6-3-1":[[0.0017405091719524966,0.0012066486389106497,-0.0005338626730418469,-1.7009709578352794e-09],[0.0022250698027181845,0.0020204352215338114,-0.00020463672118437316,3.5888701004072043e-09]],"6-5-1":[[0.000796010174623008,0.0005637749708294006,-0.00023223734379360743,-1.7009709578352794e-09],[0.0009962686727666265,0.0009130582765960955,-8.321253617053096e-05,3.5888701004072043e-09]],"6-7-1":[[0.0003626461289271716,0.0002500796224404932,-0.00011256864648667842,-1.7009709578352794e-09],[0.0004565786364154714,0.00041789674399212774,-3.868403242334366e-05,3.5888701004072043e-09]]}</script>
+<script>
+(() => {
+ const byId = id => document.getElementById(id);
+ const table = JSON.parse(byId("data").textContent);
+ const read = name => document.querySelector('input[name="'+name+'"]:checked').value;
+ const number = (x, digits) => x.toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+ const signed = (x,digits) => (x<0?"−":"+")+number(Math.abs(x),digits);
+ function plot(id,title,gaps,same){
+   const small=id==="front" && !same;
+   const limit=small ? 5 : 800;
+   const unit=small ? "nanoradians" : "microradians";
+   const rows=gaps.map((gap,i)=>{
+     const x=gap*(small?1e9:1e6);
+     const cls=x<0?"later":"earlier";
+     const precision=small ? 2 : id==="front" ? 4 : 1;
+     const value=signed(x,precision);
+     const time=i ? "0.096":"0.036";
+     const label="Clock "+time+", gap "+value+" "+unit+", "+cls+" pulse ahead";
+     return '<div class="row entry" role="img" aria-label="'+label+'"><span>'+time+'</span>'+
+       '<div class="track"><div class="mark '+cls+'" style="width:'+50*Math.abs(x)/limit+'%"></div></div>'+
+       '<output class="'+cls+'">'+value+'</output></div>';
+   }).join("");
+   return '<figure aria-labelledby="'+id+'"><figcaption><h3 id="'+id+'">'+title+'</h3><span class="small">Gap in '+unit+'</span></figcaption>'+
+     '<div class="row axis" aria-hidden="true"><span>Clock</span><div class="scale"><span>−'+limit+'</span><span class="middle">0</span><span>+'+limit+'</span></div><span>Gap</span></div>'+rows+
+     '<div class="row labels" aria-hidden="true"><div><span class="later">← Later ahead</span><span class="earlier">Earlier ahead →</span></div></div></figure>';
+ }
+ function update(){
+   const p=read("source"), level=read("level"), width=read("width");
+   const rows=table[[p,level,width].join("-")];
+   const front=rows.map(v=>v[3]), measured=rows.map(v=>v[2]);
+   const same=byId("common").checked;
+   byId("plots").innerHTML=plot("front","Geometric leading edge",front,same)+plot("detector","Simulated threshold crossing",measured,same);
+   byId("scaleNote").textContent=same ?
+     "Both charts use microradians. The geometric leads are too small to distinguish from zero at this scale." :
+     "These charts use different scales. One microradian equals 1,000 nanoradians. Choose one scale to compare the sizes directly.";
+   byId("setting").textContent=(p==="12"?"Gradual":"Sharper")+" onset · "+(width==="0"?"Local signal magnitude":"Average magnitude across 200 microradians")+" · Equal integrated squared stress";
+   byId("lags").innerHTML=rows.map((v,i)=>'<tr><th scope="row">'+(i?"0.096":"0.036")+'</th><td>'+number(v[0]*1e6,1)+'</td><td>'+number(v[1]*1e6,1)+'</td></tr>').join("");
+   byId("headline").textContent="At 0.096 the two calculations put different pulses ahead.";
+   byId("finding").textContent="The earlier pulse leads by "+number(front[1]*1e9,2)+" nanoradians in the geometry. At this threshold the later pulse appears to lead by "+number(-measured[1]*1e6,1)+" microradians. Both calculations put the later pulse ahead at 0.036.";
+ }
+ for(const input of document.querySelectorAll("input"))input.addEventListener("change",update);
+ update();
+ byId("experiment").hidden=false;
+})();
+</script>
+</body>
+</html>
