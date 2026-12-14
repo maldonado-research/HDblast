@@ -1,0 +1,48 @@
+name: HDblast first signal
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/HDBLAST_FIRST_SIGNAL_20261214/**'
+      - 'research/HDBLAST_ECHO_GEOMETRY_20261213/windows.csv'
+      - 'site/first-signal/**'
+      - '.github/workflows/first-signal.yml'
+  pull_request:
+    paths:
+      - 'research/HDBLAST_FIRST_SIGNAL_20261214/**'
+      - 'research/HDBLAST_ECHO_GEOMETRY_20261213/windows.csv'
+      - 'site/first-signal/**'
+      - '.github/workflows/first-signal.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  first-signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/HDBLAST_FIRST_SIGNAL_20261214
+            research/HDBLAST_ECHO_GEOMETRY_20261213
+            site/first-signal
+      - name: Reproduce the window and wave checks
+        run: node research/HDBLAST_FIRST_SIGNAL_20261214/replay.cjs
+      - name: Check the offline archive against the source files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          study = Path('research/HDBLAST_FIRST_SIGNAL_20261214')
+          inputs = {'research/HDBLAST_ECHO_GEOMETRY_20261213/windows.csv'}
+          expect = inputs | {p.as_posix() for p in study.iterdir() if p.is_file()}
+          with ZipFile('site/first-signal/HDblast_First_Signal.zip') as archive:
+              assert sorted(archive.namelist()) == sorted(expect)
+              for name in sorted(expect):
+                  assert archive.read(name) == Path(name).read_bytes(), name
+          print('All archive members match the repository.')
+          PY
