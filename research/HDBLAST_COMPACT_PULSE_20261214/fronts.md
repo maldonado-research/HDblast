@@ -2,6 +2,8 @@
 
 A speed that varies with time can produce an early arrival. There is a stricter test. Launch two separate, distinguishable probes at the same center on the same background, then measure where each outward front is at the **same two later clocks**. In the model an earlier pulse covers more angle between those observations. A single freely available shell speed gives the same angular increment to both.
 
+See [the overtaking test](order.md) for a position-dependent counterexample and a stronger comparison with shifted centers.
+
 ## A finite test of the propagation law
 
 Use a comoving angular ruler along a fixed great circle. Take $e_1<e_2<f_1<f_2$ in shell conformal time. The ideal outer edge of influence for launch $i$ at clock $f_j$ is $\rho_i+\Theta(e_i,f_j)$, before wraparound. Each cap radius $\rho_i$ is fixed for that probe but need not be the same in the two experiments. Simultaneous onset across the interior of each cap and arbitrarily close to its edge is assumed. Later emission inside the same cap cannot get ahead of the envelope. The [onset result](source.md) supplies a conditional connection to the support of a tensor response. This test uses a spatial array or repeated angular scans. A pair of stationary detectors alone supplies the [different timing test](enclosure.md).

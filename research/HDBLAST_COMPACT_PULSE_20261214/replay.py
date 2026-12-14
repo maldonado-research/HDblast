@@ -50,6 +50,7 @@ def main(write):
     box=fronts.bounds(interval)
     assert min(r['minimum'] for r in box)==1890299 and max(r['maximum'] for r in box)==17717651
     table('front_bounds',box,write)
+    table('order',w.load('order').run(interval,fronts),write)
     table('static',w.load('static').run(),write)
     rays=geo.run(w,line)
     for r in rays:

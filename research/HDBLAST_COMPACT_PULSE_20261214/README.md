@@ -2,13 +2,15 @@
 
 Ricardo Maldonado · HDblast · 14 December 2026
 
-[Two-page summary](brief.pdf) · [Interactive pulse comparison](https://maldonado-research.github.io/HDblast/compact-pulse/) · [Zenodo](https://doi.org/10.5281/zenodo.25177468) · [Previous study](../HDBLAST_ANGULAR_RESOLUTION_20261214/)
+[Three-page summary](brief.pdf) · [Interactive pulse comparison](https://maldonado-research.github.io/HDblast/compact-pulse/) · [Zenodo](https://doi.org/10.5281/zenodo.25177468) · [Previous study](../HDBLAST_ANGULAR_RESOLUTION_20261214/)
 
 **In the five-dimensional model, yes.** Launch two pulses from the same center at different times. Measure the position of each outward front twice, using the same two observation times. Subtract the angle covered by the later pulse from the angle covered by the earlier pulse. On a homogeneous shell where both fronts have the same freely available speed at each time, the answer is zero, even if the speed varies. In the proposed bulk geometry the answer is strictly positive. The earlier pulse has access to a different path through the surrounding space.
 
 For the selected clocks the [four-position test](fronts.md) predicts **1.890299 to 17.717651 nanoradians** across all 56 archived combinations. The comparison cancels each initial source radius and any angular offset common to both pulses at either observation. The test requires spatially resolved first arrivals. A peak or detector threshold can move differently. Other mechanisms can also produce a positive difference.
 
-A [second test](enclosure.md) uses just one launch and two stationary receivers. With a 5% uncertainty in the source radius, their predicted difference in arrival times still separates the ten specified combinations of incident history and boundary family. The smallest gap is $2.35412\times10^{-10}$ in dimensionless conformal time. The four-position test addresses a broader class of shell speeds. Its intervals can overlap across the ten cases.
+**A stronger test predicts an overtake.** A speed that varies with position can imitate the original difference. [Shift the second launch forward](order.md) by 0.03000000214 radian and make the first observation earlier. The later front then leads by at least 0.547109 nanoradian at clock 0.036. At 0.096 the earlier front leads by at least 0.543229 nanoradian. A shared local speed law on a single path with unique forward motion preserves order, even when speed depends on time and position. We selected the offset on the archived cases. [All 56 bounds](order.csv) are conditional on that geometry and equal source radii.
+
+A [separate test](enclosure.md) uses just one launch and two stationary receivers. With a 5% uncertainty in the source radius, their predicted difference in arrival times still separates the ten specified combinations of incident history and boundary family. The smallest gap is $2.35412\times10^{-10}$ in dimensionless conformal time. The four-position test addresses a broader class of shell speeds. Its intervals can overlap across the ten cases.
 
 ## What does a wave do?
 
@@ -51,7 +53,7 @@ sha256sum -c SHA256SUMS
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -I -B replay.py
 ~~~
 
-The replay builds temporary shared libraries, runs the controls and recomputes all eight tables. Assertions must remain enabled. Use the optional `--write` flag only to replace the tables. See the [workflow](../../.github/workflows/compact-pulse.yml) for pinned packages. [brief.py](brief.py) additionally uses ReportLab and DejaVu fonts.
+The replay builds temporary shared libraries, runs the controls and recomputes all nine tables. Assertions must remain enabled. Use the optional `--write` flag only to replace the tables. See the [workflow](../../.github/workflows/compact-pulse.yml) for pinned packages. [brief.py](brief.py) additionally uses ReportLab and DejaVu fonts.
 
 ## Relation to earlier work
 

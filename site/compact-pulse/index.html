@@ -71,6 +71,16 @@ code{font-size:.94em;overflow-wrap:anywhere}
  .areas{justify-content:flex-start;font-size:.81rem}
  .method:before{width:17px}
 }
+#order{margin:2rem 0 1.5rem;scroll-margin-top:20px}
+#order input{width:100%;margin:.9rem 0;accent-color:var(--sea)}
+#order button{color:var(--blue);background:var(--card);padding:.45em .8em;border-radius:6px;border:1px solid var(--line);cursor:pointer}
+#order .scale{display:flex;justify-content:space-between;gap:12px}
+#order .limit{position:relative;background:var(--line);height:7px;margin:1.3rem 0 2rem}
+#order .limit:before{content:"";position:absolute;left:39.825%;width:27.25%;height:100%;background:var(--sea)}
+#offsetTick{position:absolute;top:-6px;width:3px;height:19px;background:var(--fg)}
+#order strong{color:var(--fg)}
+#order output{font-variant-numeric:tabular-nums}
+#verdict{font-weight:700;color:var(--sea)}
 </style>
 </head>
 <body>
@@ -80,6 +90,7 @@ code{font-size:.94em;overflow-wrap:anywhere}
 <div class="kicker">Numerical experiment · 14 December 2026</div>
 <h1>How early can a localized pulse arrive?</h1>
 <p>In this model a wave can leave a curved shell and return just ahead of light traveling on the shell. A computer simulation can also produce an early signal. Compare two ways of calculating the same pulse, then zoom in on the interval when the physics requires silence.</p>
+<a href="#order">Try the two-pulse overtaking test ↓</a>
 </header>
 <noscript><p>Enable JavaScript to explore the curves or <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/traces.csv">open the numerical table</a>.</p></noscript>
 <section class="panel" id="experiment" aria-label="Compare two simulated pulse traces" hidden>
@@ -138,8 +149,54 @@ code{font-size:.94em;overflow-wrap:anywhere}
   <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/cones.md">Read the proof and its assumptions →</a>
  </section>
 </div>
-<details open>
- <summary>How could two pulses test the geometry?</summary>
+<section class="panel" id="order">
+<div class="kicker">Geometric prediction · 56 archived cases</div>
+<h2>Can one wavefront overtake another?</h2>
+<p>Send a second pulse 0.030 time units later. Place its center 0.030 radian farther along the same arc, then give it a little extra distance. Each pulse starts with the same radius. Mark the leading edges at clocks 0.036 and 0.096.</p>
+<div id="placement" hidden>
+<label for="offset"><strong>Extra distance in nanoradians</strong> · <output id="shift" for="offset"></output></label>
+<input id="offset" type="range" min="0" max="400" step="1" value="214">
+<div class="scale small"><span>0</span><span>Green band guarantees a reversal</span><span>4</span></div>
+<div class="limit" aria-hidden="true"><i id="offsetTick"></i></div>
+<div aria-live="polite" aria-atomic="true">
+<p id="verdict"></p>
+<div class="notes">
+<div><strong>At 0.036</strong><br><output id="earlygap"></output></div>
+<div><strong>At 0.096</strong><br><output id="lategap"></output></div>
+</div>
+</div>
+<p class="small">Each range encloses the earlier front’s position minus the later front’s position, in nanoradians. A negative sign puts the later pulse ahead. Moving the second center shifts both ranges equally. The green band spans 1.593 to 2.683 on this scale.</p>
+<button type="button" id="restart">Reset to 2.14</button>
+</div>
+<p>At 2.14 extra nanoradians the later pulse leads at first, then the earlier one passes it. Two fronts following a common local speed with unique forward motion on one path cannot exchange order. Other paths, multiple modes or a detector threshold can complicate this test.</p>
+<p class="small">The offset was selected on these histories. A combined error below 0.543229 nanoradian per gap preserves the predicted signs at this placement. The simulation above cannot resolve this difference.</p>
+<a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/order.md">Read the proof and controls →</a>
+</section>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const slider = byId("offset");
+  function update() {
+    const n = Number(slider.value);
+    const change = (214-n)*10000;
+    const fmt = x => (x>=0?"+":"−")+(Math.abs(x)/1e6).toFixed(6);
+    const gap = (lo,hi) => fmt(lo+change)+" to "+fmt(hi+change);
+    byId("shift").textContent = (n/100).toFixed(2);
+    slider.setAttribute("aria-valuetext", (n/100).toFixed(2)+" nanoradians");
+    byId("offsetTick").style.left = "calc("+n/4+"% - 1.5px)";
+    byId("earlygap").textContent = gap(-1916239,-547109);
+    byId("lategap").textContent = gap(543229,20642923);
+    byId("verdict").textContent = change-547109<0 && 543229+change>0 ?
+      "All 56 cases predict a reversal." : "These bounds do not guarantee a reversal in every case.";
+  }
+  slider.addEventListener("input",update);
+  byId("restart").addEventListener("click",()=>{ slider.value="214"; update(); });
+  update();
+  byId("placement").hidden=false;
+})();
+</script>
+<details>
+ <summary>Why measure two fronts from the same center as well?</summary>
  <p>Launch one pulse before the other. At two later times, mark the position of each front. A shared speed along the shell gives both pulses the same angular advance between observations, even when that speed changes with time.</p>
  <p>In the model the earlier pulse gains 1.89 to 17.72 nanoradians in the chosen interval. The difference cancels the initial patch size of each pulse. The single-pulse simulation above cannot resolve it. Measuring an edge this weak remains an open problem.</p>
  <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/fronts.md">Read the four-position test →</a>

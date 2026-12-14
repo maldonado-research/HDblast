@@ -5,9 +5,11 @@
 
 Launch two pulses and mark each front twice. If both travel along the shell at a shared speed that changes with time, they cover the same angle between observations. In the five-dimensional model the earlier pulse gains 1.89 to 17.72 nanoradians across the cases tested.
 
+Shift the second source slightly forward and the model predicts a reversal. The later front leads at first. The earlier one overtakes it by the second observation. A single local speed with unique forward motion along the same path would preserve their order.
+
 A new calculation follows a localized wave directly in space. It cannot resolve this tiny difference. The prediction remains untested by observations.
 
-[Two-page summary](research/HDBLAST_COMPACT_PULSE_20261214/brief.pdf) · [Four-position test](research/HDBLAST_COMPACT_PULSE_20261214/fronts.md) · [Explore the pulse](https://maldonado-research.github.io/HDblast/compact-pulse/) · [Research and code](research/HDBLAST_COMPACT_PULSE_20261214/) · [Zenodo](https://doi.org/10.5281/zenodo.25177468)
+[Three-page summary](research/HDBLAST_COMPACT_PULSE_20261214/brief.pdf) · [Overtaking test](research/HDBLAST_COMPACT_PULSE_20261214/order.md) · [Four-position test](research/HDBLAST_COMPACT_PULSE_20261214/fronts.md) · [Explore the pulse](https://maldonado-research.github.io/HDblast/compact-pulse/) · [Research and code](research/HDBLAST_COMPACT_PULSE_20261214/) · [Zenodo](https://doi.org/10.5281/zenodo.25177468)
 
 <!-- data-hdb-angular-resolution="20261214" -->
 **Can a simulation create a false early signal?**

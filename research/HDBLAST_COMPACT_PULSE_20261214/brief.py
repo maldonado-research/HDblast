@@ -41,7 +41,7 @@ def base(pg):
     line(47,739,565,739)
     txt(47,759,'Research note    /    doi.org/10.5281/zenodo.25177468','Body',9,teal)
     c.linkURL('https://doi.org/10.5281/zenodo.25177468',(47,24,355,44))
-    txt(565,759,'MODEL STUDY      %d / 2'%pg,'Bold',9,ink,'right')
+    txt(565,759,'MODEL STUDY      %d / 3'%pg,'Bold',9,ink,'right')
 def rows(name):
     with (HERE/name).open() as f:
         return list(csv.DictReader(f))
@@ -121,4 +121,36 @@ txt(47,660,'Explore the simulation and read the derivation →','Bold',10.2,teal
 c.linkURL('https://maldonado-research.github.io/HDblast/compact-pulse/',(47,125,420,148))
 end=para(688,'The probe is imposed. A spherical background alone produces no linear tensor wave in this model. These are theoretical predictions with no observational detection or established connection to the Big Bang. AI-assisted work with internal checks and no external peer review.',sz=9.5,step=13)
 assert end<740
+
+c.showPage()
+base(3)
+txt(47,92,'Which front is ahead?','Head',26)
+end=para(123,'A speed that varies with position can imitate the result on page one. A more demanding test moves the second source forward and compares the order of the two fronts. On a single shared path with a unique local speed at each place and time, fronts cannot pass each other.')
+assert end<=191
+txt(47,211,'The model predicts an overtake in all 56 cases.','Bold',12.1,teal)
+end=para(234,'Use the same launch clocks and equal patch radii. Put the second source 0.03000000214 radian ahead of the first. Observe at 0.036 and 0.096. The first observation is earlier than on page one. The table gives the position of the earlier front minus that of the later one.',sz=10.3,step=14.5)
+assert end<302
+txt(47,321,'Clock','Bold',9.6)
+txt(155,321,'Gap in nanoradians','Bold',9.6)
+txt(405,321,'Front ahead','Bold',9.6)
+data=rows('order.csv')
+for i,(key,time,who,col) in enumerate([('first','0.036','Later pulse',rust),('last','0.096','Earlier pulse',teal)]):
+    y=354+40*i
+    lo=min(int(r[key+'_min']) for r in data)/1e6
+    hi=max(int(r[key+'_max']) for r in data)/1e6
+    line(47,y-21,565,y-21)
+    txt(47,y,time,sz=10.5)
+    txt(155,y,('%+.6f  to  %+.6f'%(lo,hi)).replace('-','−'),'Bold',10.5,col)
+    txt(405,y,who,'Bold',10.5,col)
+line(47,413,565,413)
+txt(47,452,'Why the order can change','Bold',11.5,teal)
+end=para(475,'The two edges seen on the shell can arrive from different directions in the surrounding space. In this geometry the older front advances faster during the comparison. The calculation predicts exactly one crossing between observations.',sz=10.4,step=15)
+assert end<534
+txt(47,556,'What would count as evidence?','Bold',11.5,teal)
+end=para(579,'The combined error in each gap must stay below 0.543229 nanoradian to guarantee both signs at this placement. The offset was chosen using the modeled histories. An independent test would need precise positions, synchronized clocks and a reliable way to locate each leading edge.',sz=10.3,step=14.5)
+assert end<646
+txt(47,666,'Read the proof, controls and measurement limits →','Bold',10.2,teal)
+c.linkURL('https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COMPACT_PULSE_20261214/order.md',(47,120,440,141))
+end=para(693,'The order test excludes a specific common propagation law if a reversal can be verified. Several modes, transverse paths or a threshold delay could also produce apparent overtaking. This is a prediction of the geometry. The simulated pulse has insufficient resolution to test it.',sz=9.5,step=13)
+assert end<739
 c.save()
