@@ -59,7 +59,7 @@ for x,s in [(47,'histories bounce'),(225,'upper limit on growth'),(397,'minimum 
     txt(x,218,s,'Body',9.6,note)
 line(47,237,565,237)
 txt(47,270,'When the radius starts shrinking again','Head',17)
-para(294,'We followed two incident pulses at four reflection amplitudes each. Only the most negative amplitude (−0.30) gives a bounce. Both shells then contract again.')
+para(294,'We tested two pulses at four reflection amplitudes each with scalar parameter m = 0.08. Only −0.30 gives a bounce. Both shells then contract again.')
 txt(47,350,'Time since contact, in model units','Bold',10,teal)
 def X(t):
     return 134+(float(t)-5)*70
@@ -100,8 +100,8 @@ for i,(label,n,color) in enumerate([('Pulse 0',float(cases[0]['growth_max']),rus
 para(331,'Both upper limits are too small to resolve on this scale. The benchmark uses a present Hubble rate of 70 km/s/Mpc and curvature magnitude 0.01. Smaller curvature increases the growth requirement.',sz=10)
 line(47,380,565,380)
 txt(47,409,'What could change the outcome?','Head',17)
-para(435,'A sustained component with pressure equal to minus its energy density can hold the shell open. In a control calculation we replace all shell matter at the minimum, switch off energy loss and choose when this component becomes radiation. With a bulk length of 1 micrometre, 36.095 e-folds can give a 4.76 TeV bath.')
-para(511,'The pulse has yet to explain how to create that component, maintain it or turn it into radiation. The example sets a target for a new model.')
+para(435,'With a shallower scalar potential, the same pulses produce about 42.5 e-folds. Adding a transfer of energy from the field to radiation gives 44.2 e-folds and a radiation-dominated phase. If the fluid thermalizes and the bulk length is 10 nm, the shell passes the size test at a temperature near 1.53 TeV.')
+para(511,'The transfer law is assumed. The simplest cold vacuum estimate of primordial fluctuations is far too small. A coupled calculation with the radiation is still needed.')
 txt(47,572,'Where would the waves appear?','Head',17)
 para(598,'Two solvers agree that 99% of the calculated power in the gradual example lies at spatial indices up to 1,716 within the simulated band. If a new expansion phase preserves those labels, that index maps to about 6.2 × 10⁻¹⁷ Hz. One nanohertz would require an index above 27 billion. No wave has been detected in this study.')
 txt(47,698,'Explore the spectrum and the assumptions behind the conversion →','Bold',10,teal)

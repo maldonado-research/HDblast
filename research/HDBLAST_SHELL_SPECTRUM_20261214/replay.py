@@ -52,7 +52,12 @@ def run(write):
     assert max(r['growth_max'] for r in turns)<.0024
     for k,rows in m.run().items():
         compare(k,rows,write)
-    print('All thirteen tables checked.')
+    dynamic=m.load('dynamic')
+    dynamic.run(write)
+    verify=m.load('crosscheck').verify
+    for case in ('0-16384','1-16384'):
+        verify(dynamic,case)
+    print('All sixteen tables checked.')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

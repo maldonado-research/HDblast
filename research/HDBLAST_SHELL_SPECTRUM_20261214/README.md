@@ -6,6 +6,8 @@ Ricardo Maldonado · HDblast · 14 December 2026
 
 **The two bounces in this test end in recollapse.** In the more favorable case the radius grows by less than 0.213%. Identifying the whole shell with our Universe and requiring an ordinary 10 MeV radiation epoch with conserved comoving entropy afterward would require growth by at least a factor of five billion at our illustrative curvature. The first expansion fails this test. Following the unchanged equations longer cannot rescue these eight histories.
 
+**A change to the model can pass the size test.** Keeping the same pulse and reflecting channel but making the scalar potential shallower gives about 42.5 e-folds of growth. An additional transfer of scalar energy to a radiation fluid gives about 44.2 e-folds followed by radiation domination. The simplest cold vacuum estimate of primordial fluctuations falls many orders of magnitude short. [Read the modified dynamics and the comparison with the observed amplitude](dynamic.md).
+
 This is a conditional result about a reduced model of a higher-dimensional pulse acting on a closed three-dimensional shell. It leaves open other sources, different geometries and changes to the dynamics. No observation of the origin of the Big Bang or of extra dimensions follows.
 
 ## 1. Follow the shell past the first turn
@@ -38,6 +40,8 @@ For a specified bath on that branch, its thermal density and the radius inferred
 
 **A test for a proposed remedy.** Constant vacuum energy without losses saturates the mass-dependent inequality. In a deliberately modified example, replacing the shell stress at the minimum, choosing a 1 μm bulk length and tuning the conversion time yields a 4.76 TeV bath after 36.095 e-folds. The calculation assumes this conversion. A candidate mechanism must generate and sustain the stress from the incident energy, then release it into radiation while respecting the junction conditions. It must also reproduce a viable later expansion and perturbations.
 
+The [scalar calculation](dynamic.md) tests a dynamical alternative to this idealized switch. It keeps the return signal and adds a radiation component that takes energy from the moving scalar. The calculation still requires a microscopic explanation of the added coupling, a test of thermalization and a perturbation model.
+
 ## 3. Test the wave prediction separately
 
 The [previous detector study](https://doi.org/10.5281/zenodo.25180533) asked what a localized detector records. Here we sum tensor power on the entire sphere. This distinction also matters in [angular wave propagation near black holes](https://github.com/maldonado-research/black-holes-hrf/blob/main/research/causal/ANGULAR.md). The systems have different dynamics.
@@ -46,7 +50,7 @@ The [previous detector study](https://doi.org/10.5281/zenodo.25180533) asked wha
 * **Conditional frequency.** If a replacement expansion preserves the spatial labels, index 1,716 corresponds to about $6.20\times10^{-17}$ Hz at the same curvature benchmark. One nanohertz requires an index above 27 billion. The historical 3.74 nHz comparison scale would require an index above 103 billion. Neither scale is a fitted signal. The [energy estimate](cosmology.md) further assumes free four-dimensional propagation after matching, a bound on contraction and a specified source normalization. A new expansion phase can change the transfer or generate additional waves.
 * **Population test.** For one launch time and two independent readout times the sum and difference of opposite-curl covariances obey $-\det D/\det S=\xi^2$, where $\xi$ measures a weighted source imbalance. The transfer cancels under the assumptions in [the derivation](ensemble.md). A four-time version resolves two idealized populations in clean synthetic data. A small additional background can spoil the inference. These spatial covariances have yet to be connected to measurable sky correlations.
 
-## Reproduce all 13 tables
+## Reproduce all 16 tables
 
 Use the full repository or extract the accompanying Zenodo study ZIP, retaining the sibling research directories. From this directory run the following with assertions enabled. The Linux workflow uses Python 3.12, NumPy 2.3.5, SciPy 1.17.0, mpmath 1.3.0 and g++ with C++17 support.
 
@@ -59,6 +63,7 @@ Use the full repository or extract the accompanying Zenodo study ZIP, retaining 
 |---|---|
 | Shell trajectories | [turns](turns.csv) |
 | Thermal inventory and example with sustained vacuum energy | [thermal](thermal.csv), [plateau](plateau.csv) |
+| Shallower potential, radiation fluid and scalar power estimate | [growth](growth.csv), [heating](heating.csv), [pivot](pivot.csv) |
 | Angular scale and transfer | [scales](scales.csv), [thresholds](thresholds.csv), [tails](tails.csv), [transfer](transfer.csv) |
 | Tensor modes and solver comparison | [powers](powers.csv), [window](window.csv), [comparison](comparison.csv) |
 | Source populations | [identities](identities.csv), [support](support.csv), [mixture](mixture.csv) |
