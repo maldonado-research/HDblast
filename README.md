@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-scalar-power="20261214" -->
+**Can the pulse explain primordial fluctuations?**
+
+In the earlier expansion model, even the strongest of 16 calculations falls more than 26 orders of magnitude short of the reference power inferred from the cosmic microwave background. A shallower potential lets us fit that amplitude by choosing a length scale.
+
+Stretching either pulse by any factor from 2 to 30 while keeping the response fixed prevents the field from crossing its barrier before the first echo. Six examples cross when the response changes with the pulse. What could produce those changes remains open.
+
+[Two-page brief](research/HDBLAST_SCALAR_POWER_20261214/brief.pdf) · [Explore the frequencies](https://maldonado-research.github.io/HDblast/scalar-power/) · [Energy bound](research/HDBLAST_SCALAR_POWER_20261214/stretch.md) · [Modified pulses](research/HDBLAST_SCALAR_POWER_20261214/joint.md) · [Research and code](research/HDBLAST_SCALAR_POWER_20261214/) · [Zenodo](https://doi.org/10.5281/zenodo.25215372)
+
 <!-- data-hdb-shell-spectrum="20261214" -->
 **Does the bounce last long enough?**
 
