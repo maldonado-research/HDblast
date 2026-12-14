@@ -95,8 +95,8 @@ for i,s in enumerate(['4','6','8']):
 line(47,481,565,481)
 txt(47,499,'Percentages show the share of each incident pulse below the trial frequency.',sz=9,color=note)
 txt(47,540,'What remains unexplained','Head',17)
-para(566,'At the same drag, two very different durations give nearly the same tilt. The tilt describes how power changes across spatial scales. It is higher here than the microwave-only reference of 0.9682 ± 0.0032. A full comparison with observations remains open.')
-para(629,'The model switches to a four-dimensional approximation after the bounce. It assumes how fluctuations begin and how the field heats radiation. Until those assumptions follow from a physical source, these examples cannot establish what started our universe.')
+para(566,'The tilt measures how power changes across spatial scales. Here it exceeds the microwave-only reference of 0.9682 ± 0.0032. In a separate test at lower drag, changing when each mode starts shifts the tilt from 0.9771 to 0.9730 at identical pivot power.')
+para(629,'In 12 further trials at lower drag, nine contract to the stopping radius and three expand to the match. The model uses a four-dimensional approximation after the bounce and assumes how the field heats radiation. The cause of the Big Bang remains open.')
 for x,t,url in [(47,'Equations and reproducible data','https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SCALAR_POWER_20261214'),(282,'Interactive chart','https://maldonado-research.github.io/HDblast/scalar-power/'),(423,'CMB comparison','https://arxiv.org/abs/2512.10613')]:
     txt(x,717,t,'Bold',9.3,teal)
     c.linkURL(url,(x,71,x+pdfmetrics.stringWidth(t,'Bold',9.3),87))

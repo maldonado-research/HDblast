@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 if not __debug__:
     raise SystemExit("Enable assertions")
 sys.path.insert(0,str(HERE))
-import drag, flat, history, inventory, match, newton, plot, power, retime, seedcost, stretch
+import drag, flat, history, inventory, match, newton, plot, power, retime, seedcost, stretch, surfaces
 from history import History, MPL, HC, TARGET, RG
 
 def table(name,rows,write):
@@ -156,12 +156,15 @@ def run(write):
     table('stretch',trial,write)
     matches=match.run()
     table('match',matches,write)
-    standard(matches,write)
+    calibration=standard(matches,write)
     table('seedcost',seedcost.run(matches),write)
     more=retime.run()
     table('retimed',more,write)
     changed(more,write)
-    print("All fourteen tables and the chart checked.",flush=True)
+    controls, expanded=surfaces.launch()
+    table('launch',controls,write)
+    table('surfaces',surfaces.compare(matches,calibration,expanded),write)
+    print("All sixteen tables and the chart checked.",flush=True)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

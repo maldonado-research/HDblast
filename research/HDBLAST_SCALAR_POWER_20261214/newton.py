@@ -29,11 +29,11 @@ def _initial(z, u, w, H, m, g, k):
                      transform @ bath @ transform.T, np.zeros((5, 5))])
 
 
-def check(B, length, start=5., stop=.001):
-    """Power per log k at the pivot from three forward covariance matrices."""
+def check(B, length, start=5., stop=.001, k_mpc=PIVOT):
+    """Power per log k at k_mpc from three forward covariance matrices."""
     m, g = B.m, B.g
     ell = length*MPL/HC
-    mode = B.logk(length, PIVOT)
+    mode = B.logk(length, k_mpc)
     t0 = B.clock(mode, start)
     tf = B.clock(mode, stop) if stop else B.cut
     assert tf > t0 and g > 0 and ell > 0
