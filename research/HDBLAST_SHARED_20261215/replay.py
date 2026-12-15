@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def main():
-    for name in ('clock', 'thermal', 'exchange', 'dense', 'verify', 'renewal'):
+    for name in ('clock', 'thermal', 'exchange', 'dense', 'verify', 'renewal', 'returntest', 'dilution'):
         subprocess.run([sys.executable, '-I', '-B', str(HERE/(name+'.py'))], check=True)
     ref = runpy.run_path(str(HERE/'shared.py'))
     alt = runpy.run_path(str(HERE/'renewal.py'))
