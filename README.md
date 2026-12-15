@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-band="20261215" -->
+**Who supplies the energy when the first particles form?**
+
+In a quantum model, each donor particle can turn into two new particles and back again. Switching these reactions on and off can cost energy or return it to the controller. The direction depends on how many donor states start filled and on the phase between two ways of producing the new particles.
+
+At 26–29% filling in one range of pulse durations, the controller receives energy for one phase and supplies it for the other when scattering is on. The proof allows weak motion between cells. The model starts with prepared donors and leaves the origin of a hot plasma open.
+
+[Two-page brief](research/HDBLAST_BAND_20261215/brief.pdf) · [Explore the energy budget](https://maldonado-research.github.io/HDblast/band/) · [Density thresholds](research/HDBLAST_BAND_20261215/lattice.md) · [Environment response](research/HDBLAST_BAND_20261215/bath.md) · [Study and code](research/HDBLAST_BAND_20261215/README.md) · [Zenodo](https://zenodo.org/records/25253009)
+
 <!-- data-hdb-memory="20261215" -->
 **Can a reservoir’s memory reverse energy transfer?**
 
