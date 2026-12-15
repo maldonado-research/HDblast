@@ -13,12 +13,13 @@ def main():
         digest, path = row.split('  ', 1)
         assert sha256((root/path).read_bytes()).hexdigest() == digest, path
     for script in ('certify', 'words', 'ladder', 'fock', 'diagrams', 'sixth', 'radius',
-                   'redistribution', 'scatter'):
+                   'redistribution', 'scatter', 'variance', 'strength'):
         print('Checking', script, flush=True)
         subprocess.run([sys.executable, '-I', '-B', script+'.py'], cwd=root, check=True)
     html = (root.parent.parent/'site/window/index.html').read_text()
     for target in ('brief.pdf', 'window.md', 'diagrams.md', 'radius.md',
-                   'ladder.md', 'scattering.md', 'expansion.md', 'dispersion.md', 'README.md'):
+                   'ladder.md', 'scattering.md', 'variance.md', 'strength.md',
+                   'expansion.md', 'dispersion.md', 'README.md'):
         assert (root/target).is_file()
         assert '/'+root.name+'/'+target+'"' in html
     assert 'zenodo.org/records/25247511' in html
