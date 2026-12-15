@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-sequence="20261215" -->
+**Can repeated bursts heat the universe?**
+
+In 120 simulations, expansion first allows the model to meet a trial limit on extra radiation at field crossings 18–21, assuming all available energy outside the hidden sector becomes visible at once. Even after 64 bursts, less than 13 parts per million of that energy has actually become visible light.
+
+An energy inequality keeps the hypothetical excess below 0.10 equivalent neutrino species from crossing 37 onward under the stated assumptions, even when particles return energy to the field. How the resulting gas would transfer enough energy to visible matter remains open.
+
+[Two-page brief](research/HDBLAST_SEQUENCE_20261215/brief.pdf) · [Explore 64 bursts](https://maldonado-research.github.io/HDblast/sequence/) · [Dilution proof](research/HDBLAST_SEQUENCE_20261215/retention.md) · [Late decay](research/HDBLAST_SEQUENCE_20261215/bridge.md) · [Study and code](research/HDBLAST_SEQUENCE_20261215/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25221041)
+
 <!-- data-hdb-crossing="20261215" -->
 **Can a single burst heat enough visible matter?**
 
