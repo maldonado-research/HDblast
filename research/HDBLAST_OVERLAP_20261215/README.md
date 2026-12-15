@@ -6,7 +6,17 @@ In one HDblast model an oscillating field feeds 160 heavy fermion species, which
 
 **Some delay survives even when every combination has a nonzero decay rate.** The total rate at which the other 157 combinations can empty matters. We bound it for a class of local rate equations. We also analyze an instantaneous chiral interaction separately. Scattering among the visible products does not change which combinations commute with that interaction.
 
-## How far must the universe expand?
+## GitHub supplement · From the empty start to a finite energy bound
+
+**The bath temperature can now be computed from the energy it receives and returns.** In one specified thermal rate model, a fractional mass spread and isolated width parameter both equal to 0.0001 exclude 99% visibility through an expansion factor of **113**. This [nine-grid proof](cooling.md) no longer requires a prescribed history of the bath or an assumed constant resolution cap. It assumes the radiation equation of state and immediate internal equilibration. It says nothing about how fast scattering actually establishes that equilibrium.
+
+1. [Existence and energy conservation](solution.md) for the prescribed thermal evolution, including convergence as the upper momentum cutoff increases. [When the energy first appears](first.md). In the local model visible energy starts quadratically in the logarithm of expansion. The first difference between shared and independent channels is cubic. The [first 0.01 e-fold](initial_bound.md) supplies enough energy to bound all later inverse losses during a putative drop below a specified comoving temperature.
+2. [Why the empty boundary is delicate](stress.md). Positive particle decay rates can still send energy the wrong way for some states when the kinetic energies differ. A [thermal generator](cold.md), its [full fermionic construction](fock.md) and [positive power bound](warm.md) supply a consistent example. An [interactive two-state comparison](https://maldonado-research.github.io/HDblast/overlap/#supplement) isolates sensitivity to heating in a static box.
+3. [A different expansion test](split.md) permits arbitrary incoming pair phases, uses the individual masses in both production and free stress, and requires a bound on projected transfer. It gives 113 for a rate parameter of one at spread 0.0001. The thermal calculation above separately verifies the required transfer estimate for its own jump without incoming pairing.
+
+These additions are subsequent to [the Zenodo edition](https://zenodo.org/records/25231629). Its [original sources](https://github.com/maldonado-research/HDblast/tree/fb1ebe6f9883d84a81450861e3b39f102a226d4f/research/HDBLAST_OVERLAP_20261215) and PDF use a common mass for the energy accounting described below.
+
+## Original study · How far must the universe expand?
 
 The scale factor starts at one. Each number below rules out 99% of nonhidden energy in visible radiation **through** the listed scale factor. The spread is the full width of the mass grid divided by the reference mass. The new local examples use a centered rectangular time window of length $T$ with $GT\le1$ throughout, where $G$ sums all lab widths in a block, including a common enhancement if present.
 
@@ -45,10 +55,10 @@ sha256sum -c SHA256SUMS
 python3 -I -B replay.py
 ~~~
 
-The [runner](replay.py) checks the tabulated inequalities in rational arithmetic, including the first integer beyond each sufficient test, using separate audits for [the original jump](audit.py) and [coherent production](pairs_check.py). It also repeats the matrix calculations, mesh refinements and chart comparisons. Floating-point tests are numerical checks. The optional [brief generator](brief.py) requires ReportLab 4.4.9 and DejaVu fonts.
+The [runner](replay.py) checks the tabulated inequalities in rational arithmetic, including the first integer beyond each sufficient test, using separate audits for [the original jump](audit.py) and [coherent production](pairs_check.py). It also repeats the matrix calculations, mesh refinements and chart comparisons. The current runner also tests the supplement, including independent split and thermal exclusions, eleven static-box examples and the onset bounds. Floating-point tests are numerical checks. The optional [brief generator](brief.py) requires ReportLab 4.4.9 and DejaVu fonts.
 
 ## Limits and next question
 
-This AI-assisted theoretical work has no external peer review. The expansion model assumes a single production crossing per shell, a common kinetic mass in the stress tensor, and specified interactions. It does not derive a self-consistent bath from an empty sector. A priority is to derive production and stress together, including the interaction energy and the masses used in the phases, then test the rate model against that evolution. None of the calculations establishes thermalization, a plasma temperature or observational evidence for a higher-dimensional origin of the Big Bang.
+This AI-assisted theoretical work has no external peer review. The expansion model assumes a single production crossing per shell, a common kinetic mass in the stress tensor, and specified interactions. It does not derive a self-consistent bath from an empty sector. The supplement includes split free energies. A priority is to derive the production surfaces and interaction stress together and replace instantaneous equilibration with a dynamical model of scattering. None of the calculations establishes thermalization, a plasma temperature or observational evidence for a higher-dimensional origin of the Big Bang.
 
 [License](LICENSE) · [Research program](https://maldonado-research.github.io/HDblast/)
