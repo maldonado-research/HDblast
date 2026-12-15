@@ -79,6 +79,9 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions")
     for script in ("optical.py", "scales.py", "response.py", "count.py"):
         subprocess.run([sys.executable, "-I", "-B", HERE / script], check=True)
+    pulse = runpy.run_path(str(HERE / "window.py"))["main"]()
+    direct = runpy.run_path(str(HERE / "window_verify.py"))["main"]()
+    np.testing.assert_allclose(pulse, direct, rtol=1e-6, atol=0.)
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "pairs"
         subprocess.run(["g++", "-std=c++17", "-O3", HERE / "pairs.cpp", "-o", path],
