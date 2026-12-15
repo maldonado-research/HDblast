@@ -35,7 +35,11 @@ In a [separate experiment with three reusable slots](returntest.md), the fermion
 
 The [weakening source calculation](exposure.md) asks how much interaction is enough to forget the empty initial state. Suppose the encounter angle at step $n$ scales as $(1+(n-1)/100)^{-p}$, with $p>0$. Given a fixed finite set of accessible modes, constant donor filling and the specified coherent return rule, the system approaches its constrained equilibrium exactly when $p\le1/2$. At $p=3/4$, even with every donor filled the mean stays below 0.624 for all steps. Applying an angle law to cosmology would require deriving it from a physical interaction.
 
-**Next priority.** Derive the angular schedule and mode mixing for a specified expanding system. Let the set of accessible momentum states grow, include detuning and energy-conserving scattering, and test whether counts from distinguishable momentum bands preserve information about their origin. A finite set of degenerate outputs cannot settle those questions.
+## Can more channels compensate for weaker coupling to each one?
+
+A [growing shell of matched pairs](shell.md) gives every fermion mode a distinct boson partner. With 20 doublings and the same 2,097,151 occupied donors, aligned couplings produce about 7 pairs on average. Changing only signs to visit orthogonal combinations produces about 5,037. The latter transfers about 0.24% of the initial donor energy. Independent random signs give a similar mean. Each individual channel weakens as the shell grows, but the total coupling strength per encounter stays fixed. This changes a central assumption in the preceding calculation.
+
+**Next priority.** Derive the overlaps between the combinations selected by successive donors from a specified interaction in an expanding volume. Include detuning and energy-conserving scattering that can separate partners. Test whether the phase dependence and the order signal survive in measurable momentum bands.
 
 ## Reproduce the results
 
@@ -52,6 +56,7 @@ The [replay](replay.py) checks all 410 data rows and their embedded copies in th
 * A [fermionic Fock-space calculation](verify.md) checks the reduced rule using all 32 five-donor input strings, including phase-sensitive observables.
 * Independent [waiting-time convolutions](renewal.py) and [population propagation](shared.py) agree within $1.5\times10^{-14}$ in individual probabilities in the reference run.
 * [Integer bounds](thermal.py) enclose the distances. A [second integer calculation](exchange.py) and [dense matrix powers](dense.py) check the exchange threshold. The [clock inequalities](clock.py) use rational bounds.
+* [Shell recurrences](shell.py) are checked against covariance matrices, a sum over sign choices and [296 full quantum readouts](paircheck.py) for three labels.
 * [Coherent return](returntest.py) compares unitary, dephased and randomly permuted slots. [Variable strengths](dilution.py) checks the three-slot schedule, including a second implementation of the fixed-angle evolution.
 
 [PDF build and font credits](fonts.md) are separate from the numerical replay. This study used AI assistance for analysis, computation and writing. Independent reproduction and critical review are welcome.
