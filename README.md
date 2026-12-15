@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-crossing="20261215" -->
+**Can a single burst heat enough visible matter?**
+
+The first turn of the field comes too soon in 40 histories with strong earlier drag. Even if all energy outside the hidden fluid became visible at that turn, the extra radiation would exceed 0.471 neutrino units. Our trial target is 0.10.
+
+The particles can also change the force on the field. If the fitted static force error stays within 1% over the upper half of the descent, a single Gaussian burst can leave less than 12.63 parts per million of the nonhidden energy in particles and visible light combined. This result assumes up to 160 Dirac species with constant couplings and no extra cancellation.
+
+[Two-page brief](research/HDBLAST_CROSSING_20261215/brief.pdf) · [Explore the burst](https://maldonado-research.github.io/HDblast/crossing/) · [Expansion bound](research/HDBLAST_CROSSING_20261215/bound.md) · [Heating bound](research/HDBLAST_CROSSING_20261215/cap.md) · [Study and code](research/HDBLAST_CROSSING_20261215/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25219223)
+
 <!-- data-hdb-branching="20261215" -->
 **How much energy can go to hidden radiation?**
 
