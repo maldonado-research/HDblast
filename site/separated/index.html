@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can two separated donors excite one chain? · HDblast</title>
+<meta name="description" content="Compare ten gaps between two quantum interaction regions. A particle can carry extra kinetic energy from the first donor to the second and open a route along a shared chain.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/separated/">
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:#f6f6f1;--surface:#fff;--ink:#142f37;--muted:#425d65;--line:#cbd9d6;
+ --teal:#006760;--soft:#e2f2ed;--rust:#a53d16;--focus:#6550af;--edge:#738a91;
+}
+@media(prefers-color-scheme:dark){:root{
+ --paper:#0b1b21;--surface:#122a32;--ink:#f0f7f2;--muted:#bdd0d2;--line:#39575e;
+ --teal:#76e1cf;--soft:#1b4545;--rust:#ffab80;--focus:#cebbff;--edge:#8da8af;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{width:min(94%,62rem);margin:auto;background:var(--paper);color:var(--ink);font:1rem/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+h1,h2,p,dl,dd,figure,fieldset{margin:0}
+h1,h2{font:normal clamp(1.65rem,4vw,2.1rem)/1.14 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.32rem,5.4vw,3.65rem);max-width:31ch}
+p{max-width:79ch;margin-top:.75rem}
+nav,footer,.key{display:flex;justify-content:space-between;align-items:baseline;gap:.65rem 1rem;flex-wrap:wrap}
+nav,footer{padding:1.1rem 0;color:var(--muted);border-bottom:1px solid var(--line);font-size:.92rem}
+nav a:first-child{font-weight:780;letter-spacing:.055em;text-decoration:none;color:var(--ink)}
+footer{border:none;border-top:1px solid var(--line);padding-bottom:2rem}
+a,summary{color:var(--teal);text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--rust)}
+:focus-visible,.row input:focus-visible+.sample{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;top:-8em;padding:.9rem;background:var(--surface)}
+.skip:focus{top:.2rem}
+header{padding:clamp(1.25rem,3vw,2rem) 0 .35rem}
+header p:first-of-type{font-size:clamp(1.05rem,2.1vw,1.18rem);max-width:76ch}
+section{margin:1.15rem 0;padding:clamp(.9rem,3.3vw,1.9rem);background:var(--surface);border:1px solid var(--line);border-radius:.85rem}
+article{padding:1rem .2rem 1.8rem}
+.caption,figcaption,caption{color:var(--muted);font-size:.91rem}
+details{border-top:1px solid var(--line);margin-top:1rem;padding-top:.65rem}
+summary{cursor:pointer;font-weight:650;padding:.35rem 0}
+.layout,.limits{display:grid;grid-template-columns:1.04fr 1fr;align-items:start;gap:1rem clamp(1rem,4vw,2.8rem);margin:1rem 0}
+.key{justify-content:flex-start;align-items:center;font-size:.92rem;font-weight:640;margin:1.15rem 0 .4rem}
+.key span{display:flex;align-items:center;gap:.55rem}
+.key span:first-child,.full{color:var(--teal)}
+.key span:last-child,.compare{color:var(--rust)}
+.key .dot,.key .ring{position:static;transform:none}
+.key .dot{margin:0 .2rem}
+.dot,.ring{display:inline-block;border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}
+.dot{width:.67rem;height:.67rem;background:var(--teal)}
+.ring{width:1.16rem;height:1.16rem;border:2px solid var(--rust)}
+fieldset{border:0;min-width:0;padding:0}
+.row,.axis{display:block;position:relative}
+.sample,.axis{display:grid;grid-template-columns:4.4rem minmax(0,1fr);align-items:center;gap:.75rem;padding-right:.8rem}
+.axis{color:var(--muted);font-size:.85rem;margin-bottom:.28rem}
+.axis b{text-align:center}
+.scale{position:relative;height:1.4rem;background:linear-gradient(var(--line),var(--line)) center / 100% 1px no-repeat}
+.scale:before,.scale:after,.scale .grid{position:absolute;content:"";top:0;height:100%;border-left:1px solid var(--line)}
+.scale:before,.ticks span:first-child{left:3.764912%}
+.scale .grid,.ticks span:nth-child(2){left:42.614479%}
+.scale:after,.ticks span:last-child{left:81.464046%}
+.scale .dot,.scale .ring{z-index:1}
+.ticks{position:relative;height:1.45em}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.row input{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;margin:0}
+.sample{min-height:44px;border-top:1px solid var(--line)}
+.gap{text-align:center;font-size:.96rem;font-weight:620;border-radius:.36rem;padding:.25rem .2rem}
+.row input:hover+.sample,.row input:checked+.sample{background:var(--soft)}
+.row input:checked+.sample .gap{background:var(--teal);color:var(--surface)}
+.readout{border-top:1px solid var(--line);padding-top:.9rem}
+.readout svg{display:block;width:100%;height:auto;max-width:27rem;margin:auto}
+.readout svg text{font:16px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.readout svg .unit{font-size:14px;fill:var(--muted)}
+.readout svg #distance{font-size:19px;font-weight:650}
+figcaption{text-align:center}
+.values{margin-top:1.35rem}
+.values div{display:flex;flex-wrap:wrap;gap:.15rem .6rem;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding:.52rem 0}
+.values div:first-child{border-top:1px solid var(--line)}
+dt{font-size:.95rem;font-weight:660}
+dd{font:normal clamp(1.62rem,3vw,2rem)/1.2 Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+#difference{margin-top:1rem}
+.free{font-size:.9rem;color:var(--muted)}
+.limits{max-width:45rem;grid-template-columns:1fr 1fr;margin:1.3rem 0}
+.limits div{border-top:3px solid var(--teal);padding-top:.55rem}
+.limits div:first-child{border-top-color:var(--edge)}
+.limits dd{font-size:clamp(1.5rem,3.5vw,2rem);margin-top:.28rem}
+.limits small{display:block;color:var(--muted);font:normal .92rem system-ui,sans-serif}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.94rem}
+caption{text-align:left;margin:.6rem 0}
+th,td{padding:.42rem .25rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:735px){
+ .layout{grid-template-columns:1fr}
+ .sample{min-height:38px}
+ .readout{display:grid;grid-template-columns:1fr;gap:.7rem;padding-top:.3rem}
+ .readout figure{order:2}
+ .values{margin-top:.35rem}
+}
+@media(max-width:450px){
+ nav,footer{gap:.6rem;font-size:.82rem}
+ .sample,.axis{grid-template-columns:3.75rem minmax(0,1fr)}
+ .key{font-size:.84rem;gap:.45rem .8rem}
+ .limits{gap:.7rem}
+ .limits dt{font-size:.87rem}
+ .values dd{font-size:1.5rem}
+ table{font-size:.82rem}
+}
+@media(max-width:350px){nav time{order:3;width:100%}.limits{grid-template-columns:1fr}}
+@media(forced-colors:active){
+ .row input:checked+.sample{outline:2px solid Highlight;outline-offset:-3px}
+ .row input:focus-visible+.sample{outline:3px dashed Highlight;outline-offset:2px}
+ .ring{border-color:CanvasText}
+ .dot{background:CanvasText}
+}
+@media print{
+ nav,.skip{display:none}
+ body{width:100%;font-size:10pt}
+ .layout{grid-template-columns:1fr 1fr}
+ .sample{min-height:30px}
+ figure,dl,table,.layout{break-inside:avoid}
+ .sample,.key,svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+<nav aria-label="Study navigation"><a href="https://maldonado-research.github.io/HDblast/">HDblast</a><time datetime="2026-12-15">15 December 2026</time><a href="https://maldonado-research.github.io/HDblast/partition/">One region</a></nav>
+<main id="main">
+<header>
+<h1>Can two separated donors excite one chain?</h1>
+<p>In this quantum model one moving particle approaches two regions, each with one donor. At the incoming energies neither donor alone can send a wave down their shared internal chain. Together they can, even across a very long gap.</p>
+<p>Consider the first passage across a long gap. If the first donor turns into a pair of new particles, the transmitted wave gains ⅛ unit of kinetic energy. A component arriving with 5 units then carries <strong>5.125</strong> to the second region. That extra energy opens a new route. The moving particle can stay nearby while a disturbance travels away along the chain. We call this the <strong>guided outcome</strong>.</p>
+</header>
+<section aria-labelledby="explore">
+<h2 id="explore">Change the gap</h2>
+<p>The incoming wave packet has a uniform distribution of kinetic energies from 4.999 to 5.001. Each region is 9.7 units long. All lengths and energies use model units.</p>
+<p>The full calculation includes waves that decay across the gap, called evanescent waves. The comparison omits this exchange between the regions, keeping only waves that cross freely with the chain in its ground state. Both calculations allow repeated reflections and excitation of the chain within each region.</p>
+<div id="interactive" hidden>
+<div class="key" aria-hidden="true">
+<span><i class="dot"></i>Full model</span><span><i class="ring"></i>Free waves only</span>
+</div>
+<p class="caption" id="scaleHelp">Select any row. Guided probabilities are in parts per billion. Each step from 10 to 100 to 1,000 is a tenfold increase. Symbols can overlap.</p>
+<div class="layout">
+<fieldset aria-describedby="scaleHelp">
+<legend class="sr-only">Gap between regions in model length units</legend>
+<div class="axis" aria-hidden="true"><b>Gap</b><span class="ticks"><span>10</span><span>100</span><span>1,000</span></span></div>
+<div id="rows">
+<label class="row"><input type="radio" id="gap0" name="gap" value="0" aria-label="Gap 0" checked><span class="sample"><span class="gap">0</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring0"></i><i class="dot" id="dot0"></i></span></span></label>
+<label class="row"><input type="radio" id="gap1" name="gap" value="0.05" aria-label="Gap 0.05"><span class="sample"><span class="gap">0.05</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring1"></i><i class="dot" id="dot1"></i></span></span></label>
+<label class="row"><input type="radio" id="gap2" name="gap" value="0.15" aria-label="Gap 0.15"><span class="sample"><span class="gap">0.15</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring2"></i><i class="dot" id="dot2"></i></span></span></label>
+<label class="row"><input type="radio" id="gap3" name="gap" value="0.25" aria-label="Gap 0.25"><span class="sample"><span class="gap">0.25</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring3"></i><i class="dot" id="dot3"></i></span></span></label>
+<label class="row"><input type="radio" id="gap4" name="gap" value="0.5" aria-label="Gap 0.5"><span class="sample"><span class="gap">0.5</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring4"></i><i class="dot" id="dot4"></i></span></span></label>
+<label class="row"><input type="radio" id="gap5" name="gap" value="1" aria-label="Gap 1"><span class="sample"><span class="gap">1</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring5"></i><i class="dot" id="dot5"></i></span></span></label>
+<label class="row"><input type="radio" id="gap6" name="gap" value="2" aria-label="Gap 2"><span class="sample"><span class="gap">2</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring6"></i><i class="dot" id="dot6"></i></span></span></label>
+<label class="row"><input type="radio" id="gap7" name="gap" value="5" aria-label="Gap 5"><span class="sample"><span class="gap">5</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring7"></i><i class="dot" id="dot7"></i></span></span></label>
+<label class="row"><input type="radio" id="gap8" name="gap" value="10" aria-label="Gap 10"><span class="sample"><span class="gap">10</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring8"></i><i class="dot" id="dot8"></i></span></span></label>
+<label class="row"><input type="radio" id="gap9" name="gap" value="20" aria-label="Gap 20"><span class="sample"><span class="gap">20</span><span class="scale" aria-hidden="true"><i class="grid"></i><i class="ring" id="ring9"></i><i class="dot" id="dot9"></i></span></span></label>
+</div>
+</fieldset>
+<div class="readout">
+<figure>
+<svg viewBox="0 0 414 114" role="img" aria-labelledby="regions-title regions-desc">
+<title id="regions-title">One moving particle crosses two regions</title>
+<desc id="regions-desc"></desc>
+<text id="distance" x="207" y="23"></text>
+<path id="bracket" stroke="var(--edge)" stroke-width="1.4" fill="none"/>
+<path d="M4 73H410M400 67L410 73L400 79" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<g id="A">
+<rect width="86.33" height="60" y="43" fill="var(--soft)" stroke="var(--teal)" stroke-width="1.6"/>
+<text x="43.165" y="69">Donor A</text><text class="unit" x="43.165" y="90">9.7</text>
+</g>
+<g id="B">
+<rect width="86.33" height="60" y="43" fill="var(--soft)" stroke="var(--teal)" stroke-width="1.6"/>
+<text x="43.165" y="69">Donor B</text><text class="unit" x="43.165" y="90">9.7</text>
+</g>
+</svg>
+<figcaption>Region lengths and gap drawn to scale in model units. At zero gap the two regions touch.</figcaption>
+</figure>
+<div role="status" aria-atomic="true">
+<p class="caption">Guided probability per billion at <b id="selected"></b></p>
+<dl class="values">
+<div class="full"><dt>Full model</dt><dd id="full"></dd></div>
+<div class="compare"><dt>Free waves only</dt><dd id="comparison"></dd></div>
+</dl>
+<p id="difference"></p>
+<p class="free">In the full model the particle escapes freely by reflection with probability <b id="reflect"></b> and by transmission with probability <b id="transmit"></b>.</p>
+</div>
+</div>
+</div>
+</div>
+<details id="numbers" open>
+<summary>All ten numerical estimates</summary>
+<table>
+<caption>Guided probability in parts per billion. Each row is a separate calculation.</caption>
+<thead><tr><th scope="col">Gap</th><th scope="col">Full model</th><th scope="col">Free waves only</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>2107.0438</td><td>12.9488</td></tr>
+<tr><th scope="row">0.05</th><td>1109.4783</td><td>13.0329</td></tr>
+<tr><th scope="row">0.15</th><td>1290.3519</td><td>12.2243</td></tr>
+<tr><th scope="row">0.25</th><td>717.8463</td><td>12.4169</td></tr>
+<tr><th scope="row">0.5</th><td>50.5367</td><td>12.0945</td></tr>
+<tr><th scope="row">1</th><td>12.6055</td><td>12.9437</td></tr>
+<tr><th scope="row">2</th><td>12.3404</td><td>12.3259</td></tr>
+<tr><th scope="row">5</th><td>12.8264</td><td>12.8264</td></tr>
+<tr><th scope="row">10</th><td>12.1487</td><td>12.1487</td></tr>
+<tr><th scope="row">20</th><td>11.8454</td><td>11.8454</td></tr>
+</tbody>
+</table>
+</details>
+<p>At contact the full probability is about 163 times the comparison. At a gap of 1, the comparison slightly overestimates it. The probability can rise as well as fall with distance. It <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SEPARATED_20261215/finite.md">stays positive at every finite gap</a> in this model.</p>
+</section>
+<article>
+<h2>What survives a very long gap?</h2>
+<p>For each fixed gap, first wait for the outgoing waves to separate. Then let the gap grow without bound. The evanescent contribution across the gap fades. The freely moving particle can still reach the second region with the extra kinetic energy.</p>
+<dl class="limits">
+<div><dt>First passage alone</dt><dd>11.2652<small>parts per billion</small></dd></div>
+<div><dt>Large-gap packet limit</dt><dd>12.1364<small>parts per billion</small></dd></div>
+</dl>
+<p>Reflections raise the estimate by <strong>7.73%</strong>, almost all from the first return to region A. Averaging over the packet’s energies at large distances keeps the reflected paths from canceling the first passage. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SEPARATED_20261215/distance.md">proof of a positive limit</a> applies to packets. It gives no distance at which a finite gap must approximate that limit.</p>
+<details>
+<summary>Model and numerical precision</summary>
+<p>The source particle is nonrelativistic and arrives from the left with mass parameter K = 5. Conversion is reversible. The new particles do not scatter off each other. Both donors start unconverted and couple to the same internal chain, which starts in its ground state and extends indefinitely in one direction.</p>
+<p>In probability units, the contact estimate is 2.10704384 × 10⁻⁶. The first passage contributes 1.12652371 × 10⁻⁸ to a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SEPARATED_20261215/cascade.md">limiting estimate</a> of 1.21364238 × 10⁻⁸. These numerical values have no certified error bars. The first passage gives a lower bound on the packet limit. It need not bound the result at any particular gap. The argument does not establish a distance limit for a wave at a single energy.</p>
+</details>
+<p class="caption">These probabilities describe an idealized quantum model. No experimental measurements enter the calculation. It leaves the amount of heating unresolved and gives no evidence for thermalization or a cosmological event.</p>
+</article>
+</main>
+<footer><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SEPARATED_20261215">Equations, data and code</a><a href="https://maldonado-research.github.io/HDblast/partition/">Energy in one region</a><a href="https://doi.org/10.5281/zenodo.25254481">Zenodo archive</a></footer>
+<script type="application/json" id="gaps">[[0,0.0005525323464955021,0.9994453606096636,2.107043841250148e-06,1.2948754836640184e-08],[0.05,0.0005239150149887275,0.9994749755067184,1.109478293350203e-06,1.3032921658559586e-08],[0.15,0.0003804171990814921,0.999618292448976,1.2903519423650764e-06,1.2224282189132137e-08],[0.25,0.00044507376353873895,0.999554208390163,7.178462991885337e-07,1.2416944275848556e-08],[0.5,0.00038045072977147324,0.9996194987334854,5.0536743845668336e-08,1.209452496058296e-08],[1,0.0004901414927108534,0.999509845901831,1.2605457698263096e-08,1.2943722357315284e-08],[2,0.000405405347074936,0.9995945823125261,1.2340398880062414e-08,1.2325934491688456e-08],[5,0.0004999330446258133,0.9995000541289271,1.2826448813374104e-08,1.2826448808778909e-08],[10,0.00045451703532038414,0.9995454708159753,1.2148704978812427e-08,1.214870497767256e-08],[20,0.0003771212714338452,0.9996228668831564,1.1845409969511906e-08,1.1845409969511906e-08]]</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const put = (id, value) => { get(id).textContent = value; };
+const gaps = JSON.parse(get('gaps').textContent);
+const probability = p => (p*1e9).toFixed(4);
+const locationOnAxis = p => 100 * Math.log((p*1e9)/8) / Math.log(3000/8) + '%';
+
+function choose(index) {
+  const [d,r,t,p,comparison] = gaps[index];
+  const spacing = 8.9*d, start = 207-spacing/2, end = 207+spacing/2;
+  get('A').setAttribute('transform','translate(' + (start-86.33) + ' 0)');
+  get('B').setAttribute('transform','translate(' + end + ' 0)');
+  get('bracket').setAttribute('d','M' + start + ' 40V34H' + end + 'V40');
+  put('regions-desc','From left to right, two regions of length 9.7 separated by a gap of ' + d + '.');
+  put('distance','Gap = ' + d);
+  put('selected','gap ' + d);
+  put('full',probability(p));
+  put('comparison',probability(comparison));
+  let note;
+  const relative = p/comparison;
+  if (probability(p) === probability(comparison)) {
+    note = 'Both estimates agree to the precision shown.';
+  } else if (relative >= 2) {
+    note = 'The full probability is ' + relative.toFixed(2) + ' times the comparison.';
+  } else {
+    note = 'The full probability is ' + (100*Math.abs(relative - 1)).toFixed(2) +
+      '% ' + (relative > 1 ? 'higher' : 'lower') + ' than the comparison.';
+  }
+  put('difference',note);
+  put('reflect',(100*r).toFixed(7) + '%');
+  put('transmit',(100*t).toFixed(7) + '%');
+}
+
+let initial = 0;
+gaps.forEach(([d,r,t,p,comparison],index) => {
+  const input = get('gap' + index);
+  get('dot' + index).style.left = locationOnAxis(p);
+  get('ring' + index).style.left = locationOnAxis(comparison);
+  input.addEventListener('change', () => { if (input.checked) choose(index); });
+  if (input.checked) initial = index;
+});
+choose(initial);
+get('numbers').open = false;
+get('interactive').hidden = false;
+</script>
+</body>
+</html>
