@@ -19,11 +19,21 @@ Two initially present particles, called donors, can each turn into a boson and a
 
 The first three results concern **energy** and two donors. The last three primarily concern **counts**. Their parameters and approximations differ. In particular, the fourth-order coefficient in weak production at fixed scattering and the sixth-order coefficient when both couplings are reduced are different limits. The [preceding study](../HDBLAST_WINDOW_20261215/README.md) explains the early resonant decrease and the role of recombination. Here, completing the pulse lets us measure free energies unambiguously.
 
+## What if the particles lose phase coherence?
+
+The [interactive curves](../../site/transfer/index.html) and brief show the coherent model. We also let the system lose phase information while the particles can still react.
+
+* **Noise that follows the pulse.** At exact energy matching, the long-exposure daughter fraction depends on [which states the noise distinguishes](dephasing.md). It tends to 60% if the noise distinguishes individual occupations and 62.5% if it distinguishes only pair counts. Without scattering both tend to 50%. For weak scattering, the [time needed](slow.md) grows as the inverse square of its relative strength at fixed positive dephasing per exposure.
+* **Allowing other momenta.** In [model F with occupation dephasing](noisy_shell.md), scattering still adds more than **8.5 percentage points** to the mean daughter energy fraction for a uniform range of finished exposures from zero to 100. Mean exchanges with the drive and noise are bounded separately. The pulse is very weak and long.
+* **Noise at a fixed physical rate.** On the previous exposure scale, conversion vanishes as the coupling goes to zero in a fixed box. At [longer durations in model B](kinetic.md), a rate equation with an explicit error bound shows how the energy source changes. At scaled duration 20, scattering raises the count but lowers the daughter energy. At 150, the donors supply the gain despite less energy from the noise. At 300, the noise supplies about 79% of the gain. In this model the noise has no finite energy budget.
+
+These are separate assumptions about the loss of coherence. The numbers cannot be combined into a prediction for a single physical environment.
+
 ## Why this matters for HDblast
 
-A model of the onset of a visible plasma needs energy transfer that survives decoupling. The examples show how to test that requirement and why it is insufficient for a thermal plasma. All start with prepared donors, specified couplings and initially empty daughter modes. The zero-work example assumes coherence over long times. The expansion example prescribes the scale factor. Neither the source population nor the pulse is derived from a higher-dimensional event. These calculations supply no observational evidence for such an event or a temperature prediction.
+A model of the onset of a visible plasma needs energy transfer that survives decoupling. The examples show how to test that requirement and why it is insufficient for a thermal plasma. All start with prepared donors, specified couplings and initially empty daughter modes. The main zero-work example assumes coherence over long times. Its noisy extensions prescribe a measurement process. The expansion example prescribes the scale factor. Neither the source population nor the pulse is derived from a higher-dimensional event. These calculations supply no observational evidence for such an event or a temperature prediction.
 
-The next test is a **population at fixed density with open channels, redshifting energies and a finite coherence time**. Increase the number of occupied modes with volume. Keep a record of the free daughter energy, the donor loss, interaction energy and work due to changing couplings and background. Test whether a gain survives the spread of energy mismatches and the additional inverse channels before fitting a kinetic description.
+The next test is a **population at fixed density with open channels, redshifting energies and a finite coherence time**. Replace prescribed noise with a reservoir whose energy is tracked and whose forward and reverse rates follow from its available states. Increase the number of occupied modes with volume. Keep a record of the free daughter energy, the donor loss, interaction energy and work due to changing couplings and background. Test whether a gain survives the spread of energy mismatches and the additional inverse channels before fitting a kinetic description.
 
 ## Reproduce the calculations
 
@@ -38,11 +48,12 @@ python3 -I -B replay.py
 * [grid.py](grid.py) enumerates the connected occupation basis, integrates the full evolution and measures work. [grid_exact.py](grid_exact.py) uses a different enumeration, integer arithmetic and a Taylor remainder bound on the two model B examples. Use the flag `--cross-check` to compare to the numerical integrator.
 * [detuning_check.py](detuning_check.py) verifies the change of sign with redshift and [record_check.py](record_check.py) compares two independent single-channel treatments.
 * [pulse.py](pulse.py) gives rational bounds for pulsed conversion. [spectrum.py](spectrum.py) checks the ordered integrals for averaging over mismatches.
+* [dephasing.py](dephasing.py) checks the exact mean bound and compares two solvers. [slow.py](slow.py) checks the time scale and [noisy_shell.py](noisy_shell.py) verifies the error and work bounds in the box. [kinetic.py](kinetic.py) compares an integer calculation with a separate sparse rate evolution.
 * The [brief](brief.pdf) can be rebuilt using the [font and build notes](fonts.md). The [interactive comparison](https://maldonado-research.github.io/HDblast/transfer/) runs offline from the archive.
 
 ## Connections to other work
 
-* [Guarnieri et al.](https://arxiv.org/abs/2001.01723) account for switching work in a collision model. Here the system stays coherent and we can measure the work directly in the full state.
+* [Guarnieri et al.](https://arxiv.org/abs/2001.01723) account for switching work in a collision model. Here we separate the work done by the pulse from energy exchanged with a dephasing channel.
 * [Burgarth et al.](https://arxiv.org/abs/2301.02269) and [Balmaseda et al.](https://arxiv.org/abs/2608.31090) study errors in resonant approximations. A finite-dimensional integration by parts controls the effect of discarded transitions here.
 * [Herring et al.](https://arxiv.org/abs/1808.02539) study how cosmic expansion changes decay kinematics. [Bhusal et al.](https://arxiv.org/abs/2512.16203) compare perturbative and nonperturbative fermion production in a specific reheating model. These works motivate tests of time dependence and of the regime in which a kinetic approximation is useful.
 * [Bonitz et al.](https://arxiv.org/abs/2612.16379) review distinct relaxation processes in nonequilibrium plasmas. A retained energy fraction alone cannot establish that a distribution has relaxed.

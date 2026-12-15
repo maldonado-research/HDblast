@@ -16,13 +16,14 @@ def main():
         assert sha256((root/name).read_bytes()).hexdigest() == digest, name
     site = root.parents[1]/'site/transfer/index.html'
     html = site.read_text()
-    for name in ('brief.pdf', 'resonant.md', 'shell.md', 'README.md'):
+    for name in ('brief.pdf', 'resonant.md', 'shell.md', 'README.md', 'dephasing.md', 'kinetic.md'):
         assert (root/name).is_file()
         assert '/'+root.name+'/'+name+'"' in html
     assert 'zenodo.org/records/25249393' in html
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1')
     for script in ('resonant', 'shell', 'grid', 'grid_exact', 'detuning_check',
-                   'record_check', 'pulse', 'spectrum'):
+                   'record_check', 'pulse', 'spectrum', 'dephasing', 'slow',
+                   'noisy_shell', 'kinetic'):
         print('Checking', script, flush=True)
         options = ['--cross-check'] if script == 'grid_exact' else []
         subprocess.run([sys.executable, '-I', '-B', script+'.py', *options],
