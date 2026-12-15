@@ -19,6 +19,12 @@ HDblast asks whether energy from a proposed higher-dimensional event could produ
 
 The [model and methods](model.md) give absolute numbers, both controls, grid checks, the role of the inverse process and the limits of extrapolation. The [interactive page](https://maldonado-research.github.io/HDblast/feedback/) compares the immediate and occupation tests. No result here determines the reheating temperature or supplies observational evidence for a higher-dimensional origin.
 
+## What changes when the partner momentum can vary?
+
+The two sensitivity tests above keep the original momentum band. In a [separate finite-time benchmark](window.md), both daughter momenta vary. A spatially uniform pulse supplies work and preserves momentum. In one spin channel with real switching, the mean inverse sum per pair is less than 48.8% of the energy-conserving value for the chosen duration. The free daughters carry more than 3.18% extra energy per pair. A closed model must explain that cost.
+
+Even as the first inverse moment falls, the pulse opens arbitrarily low momenta. Inserting the resulting unscattered population into the next statistical factor produces a logarithmic divergence under the conditions in the benchmark. Prior scattering can remove it. With the same spectrum in each emission batch the test is whether the mean of $\log_+(1/z)$ is finite, where $z$ is the accumulated scattering depth. This concerns a single insertion in a frozen background. It leaves the time-dependent kinetic problem open.
+
 ## How this relates to prior work
 
 Stimulated emission into low-momentum states has precedents in [Kaiser, Malaney and Starkman](https://arxiv.org/abs/hep-ph/9302261) and [Yin](https://arxiv.org/abs/2301.08735). [Sakurai and Yin](https://arxiv.org/abs/2410.18968v1) consider rapid production from scattering. Their sources and bath assumptions differ from this initially empty example. [Moroi and Yin](https://arxiv.org/abs/2011.12285) compare Boltzmann and field-theory descriptions for a scalar condensate. [Rai and Boyanovsky](https://arxiv.org/abs/2012.10727) study finite horizons in a radiation-dominated cosmology. [Kamada and Sakurai](https://arxiv.org/abs/2609.08420v1) investigate how decay rates emerge over finite times. These studies motivate checks of the approximations here. None supplies the response law used in this comparison.
@@ -35,6 +41,6 @@ sha256sum -c SHA256SUMS
 python3 -I -B replay.py
 ```
 
-The replay checks the arithmetic in four arguments, compiles the comoving solver in a temporary directory, compares two independent methods, and checks all 800 ratios in the [CSV](feedback.csv) against the calculation and the embedded page data. Each of [optical.py](optical.py), [scales.py](scales.py), [response.py](response.py) and [count.py](count.py) uses only the standard library. Rebuild the optional PDF with **python3 -I -B brief.py** using ReportLab 4.4.9 and DejaVu fonts. The study combines idealized equations, analytic bounds and numerical estimates. The plots contain no observational data.
+The replay checks the arithmetic in four arguments, compiles the comoving solver in a temporary directory, compares two independent methods, and checks all 800 ratios in the [CSV](feedback.csv) against the calculation and the embedded page data. Each of [optical.py](optical.py), [scales.py](scales.py), [response.py](response.py) and [count.py](count.py) uses only the standard library. The [pulse calculation](window.py) and [independent time and daughter integration](window_verify.py) use NumPy and SciPy. The optional PDF covers the expanding models. Rebuild it with **python3 -I -B brief.py** using ReportLab 4.4.9 and DejaVu fonts. The study combines idealized equations, analytic bounds and numerical estimates. The plots contain no observational data.
 
 This is AI-assisted theoretical research. Independent reproduction and critical review are welcome.
