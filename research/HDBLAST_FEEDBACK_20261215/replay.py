@@ -77,7 +77,7 @@ def compare(exe):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
-    for script in ("optical.py", "scales.py", "response.py", "count.py"):
+    for script in ("optical.py", "scales.py", "response.py", "count.py", "spin.py"):
         subprocess.run([sys.executable, "-I", "-B", HERE / script], check=True)
     pulse = runpy.run_path(str(HERE / "window.py"))["main"]()
     direct = runpy.run_path(str(HERE / "window_verify.py"))["main"]()
