@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-portal="20261215" -->
+**Can the particle gas heat visible matter?**
+
+If all 160 heavy species have equal masses, only three independent combinations can decay directly through the proposed interaction with leptons and the Higgs. A small spread of masses can let the others decay too.
+
+In a separate timing test with independent decays, allowing the bath to recreate heavy particles and including trial thermal masses delays the halfway point for visible energy from 5.14 to 7.62 e-folds of expansion in one example. How the thermal bath first forms remains open.
+
+[Two-page brief](research/HDBLAST_PORTAL_20261215/brief.pdf) · [Explore the heating histories](https://maldonado-research.github.io/HDblast/portal/) · [Decay channels](research/HDBLAST_PORTAL_20261215/flavor.md) · [Timing and scales](research/HDBLAST_PORTAL_20261215/match.md) · [Study and code](research/HDBLAST_PORTAL_20261215/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25222231)
+
 <!-- data-hdb-sequence="20261215" -->
 **Can repeated bursts heat the universe?**
 
