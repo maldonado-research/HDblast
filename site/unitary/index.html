@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does the extra pair energy come from? · HDblast</title>
+<meta name="description" content="Track the energy of a single parent and its possible daughter pair. See how a constant interaction or a smooth pulse changes the balance.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/unitary/">
+<script>
+document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+ color-scheme:light;
+ --paper:#f7f7f2;--card:white;--ink:#132f3c;--muted:#425863;--rule:#c4d2d0;--edge:#819792;
+ --sea:#00665e;--cool:#e8f4f0;--clay:#a34016;--warm:#fff2e8;--rust:#b74715;--band:#ee9661;
+ --rail:#e6edec;--focus:#6845bc;--axis:#cedbd9;--tip:#152f3b;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --paper:#0d1b21;--card:#142931;--ink:#f2f7f7;--muted:#bbced0;--rule:#39555b;--edge:#729093;
+ --sea:#6cdac7;--cool:#183e3c;--clay:#ffb382;--warm:#3d2c25;--rust:#e88c59;--band:#ffc093;
+ --rail:#2c434b;--focus:#c7b4ff;--axis:#425c64;--tip:#f0f6fa;
+}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.54 system-ui,sans-serif}
+main,nav,footer{width:min(992px,92%);margin:auto}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem}
+nav,footer{padding:1rem 0}
+nav{border-bottom:1px solid var(--rule)}
+nav>a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+nav .row{gap:1.4rem}
+a{color:var(--sea);text-underline-offset:.2em}
+a:hover{color:var(--clay)}
+header{padding:1.65rem 0 1.6rem}
+h1,h2{font:500 clamp(1.5rem,3.5vw,2rem)/1.15 Georgia,serif;margin:.5rem 0 .75rem;text-wrap:balance}
+h1{max-width:57rem;font-size:clamp(2.04rem,4.65vw,3rem);letter-spacing:-.015em}
+.tag{letter-spacing:.105em;text-transform:uppercase;font-size:.78rem;font-weight:760;color:var(--sea)}
+p{max-width:54rem;margin:.8rem 0}
+header p{font-size:1.08rem;margin-bottom:0}
+section,article{background:var(--card);border:1px solid var(--rule);border-radius:1rem;padding:clamp(1rem,3vw,1.8rem);margin-bottom:1.15rem}
+section,output,table{font-variant-numeric:tabular-nums}
+h2:first-child{margin-top:0}
+fieldset,legend,figure,dl,dd{padding:0;margin:0;border:0;min-width:0}
+legend,.title{font:680 1.05rem/1.35 system-ui,sans-serif}
+legend{margin-bottom:.62rem}
+label,input,button,summary{cursor:pointer}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.muted,caption{color:var(--muted);font-size:.93rem}
+.small{font-size:.85rem;color:var(--muted)}
+button{min-height:2.73rem;padding:.55rem .85rem;background:var(--card);color:var(--sea);border:1px solid var(--edge);border-radius:.55rem;font:640 .94rem/1.15 system-ui,sans-serif}
+button:hover{background:var(--cool)}
+button:disabled{opacity:.48;cursor:default}
+#theme{display:inline-flex;gap:.46rem;align-items:center;padding:.33rem .65rem;min-height:2.4rem;font-size:.85rem}
+#theme svg{width:1.08rem;height:1.08rem}
+.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.choiceGrid label{display:block;position:relative}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.choiceGrid label>span{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:635;min-height:2.95rem;border:1px solid var(--edge);border-radius:.55rem;padding:.55rem .35rem;text-align:center}
+.choiceGrid label>span::before{content:"";border-radius:50%;height:.73rem;width:.73rem;border:1.5px solid var(--edge);flex:none}
+.choiceGrid label:hover>span{background:var(--cool)}
+.choiceGrid input:checked+span{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea);color:var(--sea);background:var(--cool)}
+.choiceGrid input:checked+span::before{background:var(--sea);border-color:var(--sea);box-shadow:0 0 0 2px var(--cool) inset}
+details{border-top:1px solid var(--rule);padding-top:.95rem;margin-top:1rem}
+summary{font-weight:660}
+details p:last-child{margin-bottom:.05rem}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.87rem}
+th,td{white-space:nowrap;padding:.4rem .56rem;border-bottom:1px solid var(--rule)}
+th{font-weight:625}
+tr>:first-child{text-align:left}
+caption{text-align:left;padding:.65rem 0}
+tr.selected{background:var(--cool)}
+.sources{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem 1.28rem;margin-top:.9rem}
+.last{margin-bottom:0}
+footer{margin-bottom:1rem}
+
+.choices{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:1.35rem}
+.choiceGrid{gap:.55rem;font-size:.95rem}
+.choiceGrid label>span{height:100%}
+
+.choiceGrid.cutoff{grid-template-columns:repeat(3,1fr)}
+legend{font-size:.98rem}
+#basis{margin:.8rem 0 1.05rem}
+.balance{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.balance figure{border:1px solid var(--rule);border-radius:.85rem;padding:1.15rem 1.22rem;position:relative;align-content:start}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:.55rem}
+.cardhead svg{width:4.9rem;flex:none;fill:none;stroke:var(--sea);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.cardhead svg circle{fill:var(--sea);stroke:none}
+.cardhead svg line{stroke:var(--edge);stroke-width:1.2}
+.cardhead h2{font-size:1.61rem;margin:0}
+.sub{margin:.22rem 0 .8rem}
+.cards{margin:.68rem 0 1.05rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.cards div{padding:.68rem .75rem;background:var(--cool);border-radius:.6rem}
+.cards dt{color:var(--sea);font-size:.86rem;font-weight:650}
+.cards dd{font-weight:660;font-size:clamp(1.22rem,2.72vw,1.67rem);letter-spacing:-.015em;line-height:1.3;margin-top:.19rem}
+.graph{display:grid;gap:.81rem}
+.graph div{min-width:0}
+.graph dt{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem .45rem;font-weight:570;font-size:.94rem;flex-wrap:wrap}
+.graph b{font-weight:700;font-size:1rem}
+.graph dd{height:1.04rem;border-radius:.22rem;background:var(--rail);position:relative;margin-top:.34rem}
+.graph dd:after{content:"";width:1.5px;position:absolute;top:-.16rem;bottom:-.16rem;left:50%;background:var(--ink);transform:translateX(-50%)}
+.graph span{position:absolute;display:block;left:50%;top:0;bottom:0;border-radius:0 .2rem .2rem 0;background:var(--sea)}
+.graph span.negative{left:auto;right:50%;border-radius:.2rem 0 0 .2rem}
+.graph .interaction span{background:repeating-linear-gradient(125deg,var(--rust) 0 5px,var(--band) 5px 8px)}
+.graph .work span{background:var(--ink)}
+.scale{position:relative;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.82rem;margin:.46rem 0 .95rem}
+.scale span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+figcaption{padding-top:.83rem;border-top:1px solid var(--rule);font-size:.95rem}
+figcaption b{font-weight:700}
+#hint{margin:1rem 0 .25rem}
+.equation{font:500 clamp(1.1rem,2.7vw,1.43rem)/1.37 Georgia,serif;text-align:center;text-wrap:balance;margin:.95rem 0 1.05rem;background:var(--cool);border-radius:.68rem;padding:1rem}
+.note{border-left:4px solid var(--sea);padding:.06rem .2rem .06rem 1rem;margin:1.15rem 0 1rem}
+.scroll{margin:.38rem 0 .92rem}
+caption{padding:.53rem .14rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:925px){
+ .choices{gap:.94rem}
+ .choiceGrid{gap:.38rem}
+ .choiceGrid label>span{font-size:.9rem;gap:.34rem}
+ .balance{gap:.95rem}
+ .balance figure{padding:1rem}
+ .cardhead h2{font-size:1.48rem}
+ .cardhead svg{width:4.15rem}
+ .cards dt{font-size:.81rem}
+ .graph dt,.graph b,figcaption{font-size:.91rem}
+}
+@media(max-width:800px){
+ .choices{grid-template-columns:1fr 1fr}
+ .choices fieldset:last-child{grid-column:1/-1}
+ .cards div{padding:.59rem .52rem}
+ .cardhead h2{font-size:1.32rem}
+ .cardhead svg{width:3.25rem}
+ .graph dt,.graph b,figcaption{font-size:.87rem}
+ .cards dt{font-size:.75rem}
+ .muted{font-size:.89rem}
+}
+@media(max-width:680px){
+ .balance{grid-template-columns:1fr}
+ .cardhead h2{font-size:1.55rem}
+ .cardhead svg{width:4.5rem}
+ .graph dt,.graph b,figcaption{font-size:.96rem}
+ .cards dt{font-size:.85rem}
+ .cards dd{font-size:1.5rem}
+ .cards div{padding:.75rem .83rem}
+ .graph{gap:.66rem}
+}
+@media(max-width:545px){
+ main,nav,footer{width:93%}
+ header{padding:1.23rem 0}
+ header p{font-size:1rem}
+ nav .row{gap:.82rem}
+ .tag{font-size:.73rem}
+ section,article{padding:1rem}
+ .choices{gap:.78rem}
+ .choiceGrid label>span{min-height:2.73rem;font-size:.89rem;gap:.22rem;padding:.4rem .2rem}
+ .choiceGrid label>span::before{width:.62rem;height:.62rem}
+ .choiceGrid.cutoff{gap:.28rem}
+ legend{font-size:.95rem;margin-bottom:.42rem}
+ #lab{padding:.95rem .78rem}
+ .balance figure{padding:.9rem}
+ .cardhead h2{font-size:1.43rem}
+ .cards div{padding:.64rem}
+ .cards dd{font-size:1.32rem}
+ .cards dt{font-size:.8rem}
+ .graph dt,.graph b{font-size:.92rem}
+ .graph dd{height:.95rem}
+ figcaption{font-size:.91rem}
+ footer{font-size:.9rem}
+}
+@media(max-width:390px){
+ section,article{padding:.8rem}
+ nav{font-size:.9rem}
+ #theme{font-size:.79rem;min-height:2.4rem}
+ #theme svg{display:none}
+ .choices{gap:.54rem}
+ .choiceGrid label>span{font-size:.82rem}
+ legend{font-size:.87rem}
+ #basis{font-size:.85rem}
+ .balance figure{padding:.72rem}
+ .cardhead h2{font-size:1.26rem}
+ .cardhead svg{width:3.4rem}
+ .cards dt{font-size:.73rem}
+ .cards dd{font-size:1.12rem}
+ .cards div{padding:.43rem .38rem}
+ .graph dt,.graph b{font-size:.83rem}
+ .scale{font-size:.74rem}
+ .graph dd{height:.86rem}
+}
+@media(max-width:340px){.choiceGrid label>span::before{display:none}.choiceGrid input:checked+span{font-weight:800;text-decoration:underline;text-underline-offset:.24rem}}
+@media(forced-colors:active){
+ input:checked+span{outline:2px solid CanvasText}
+ .graph dd,.cardhead svg{forced-color-adjust:none}
+}
+@media print{button{display:none}*{print-color-adjust:exact}section,article{break-inside:avoid}body{font-size:10pt}}
+</style>
+</head>
+<body>
+<nav aria-label="Research">
+  <a href="../">← HDblast</a>
+  <div class="row">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNITARY_20261215/brief.pdf">Brief (PDF)</a>
+    <button id="theme" type="button" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7" fill="none"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg>
+      <span>Dark mode</span>
+    </button>
+  </div>
+</nav>
+<main>
+
+<header>
+  <div class="tag">Quantum decay · 15 Dec 2026</div>
+  <h1>Where does the extra pair energy come from?</h1>
+  <p>A parent particle starts with energy 0.5. In this model its two daughters can carry more than 0.5 on average. To account for the difference, track the interaction and the work done by changing it.</p>
+</header>
+<noscript>
+  <section>
+    <h2>Energy balance at cutoff 2 and strength 0.015</h2>
+    <p>With the coupling held constant, the free energy shift is +0.043079 per pair. The interaction contributes −0.043079 on the same scale. With a smooth pulse, the shift is +0.030178 per pair, equal to the work supplied by the external switch.</p>
+    <p>The pair probabilities are 1.1264% and 0.4247% respectively. Enable JavaScript to compare six parameter choices or open the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNITARY_20261215/release.csv">numerical table</a>.</p>
+  </section>
+</noscript>
+<section id="lab" hidden aria-label="Compare two coupling histories">
+  <div class="choices">
+    <fieldset>
+      <legend>Energy cutoff</legend>
+      <div class="choiceGrid cutoff">
+        <label><input type="radio" name="cutoff" value="1"><span>1</span></label>
+        <label><input type="radio" name="cutoff" value="2" checked><span>2</span></label>
+        <label><input type="radio" name="cutoff" value="4"><span>4</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Coupling strength</legend>
+      <div class="choiceGrid">
+        <label><input type="radio" name="strength" value="0.005"><span>0.005</span></label>
+        <label><input type="radio" name="strength" value="0.015" checked><span>0.015</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Energy bars</legend>
+      <div class="choiceGrid">
+        <label><input type="radio" name="unit" value="pair" checked><span>Per pair</span></label>
+        <label><input type="radio" name="unit" value="parent"><span>Per parent</span></label>
+      </div>
+    </fieldset>
+  </div>
+  <p id="basis" class="muted"></p>
+  <div class="balance">
+      <figure id="constant" aria-labelledby="constantTitle">
+        <div class="cardhead">
+          <h2 id="constantTitle">Constant coupling</h2>
+          <svg viewBox="0 0 86 34" aria-hidden="true">
+            <line x1="3" y1="29" x2="83" y2="29"/>
+            <polyline points="3,5 83,5"/>
+            <circle cx="83" cy="5" r="3"/>
+          </svg>
+        </div>
+        <p class="muted sub">The interaction stays on.</p>
+        <dl class="cards">
+          <div><dt>Pair probability</dt><dd id="constantProb"></dd></div>
+          <div><dt>Mean pair energy</dt><dd id="constantMean"></dd></div>
+        </dl>
+        <dl class="graph">
+          <div class="free"><dt>Free energy shift <b id="constantFree"></b></dt><dd aria-hidden="true"><span></span></dd></div>
+          <div class="interaction"><dt>Interaction energy <b id="constantInteraction"></b></dt><dd aria-hidden="true"><span></span></dd></div>
+          <div class="work"><dt>External work <b id="constantWork"></b></dt><dd aria-hidden="true"><span></span></dd></div>
+        </dl>
+        <div class="scale" aria-hidden="true"><span></span><span>0</span><span></span></div>
+        <figcaption><b>Balanced by the interaction.</b> The negative interaction energy cancels the free energy shift. The pair component still interacts with the parent.</figcaption>
+      </figure>
+      <figure id="pulse" aria-labelledby="pulseTitle">
+        <div class="cardhead">
+          <h2 id="pulseTitle">Pulse</h2>
+          <svg viewBox="0 0 86 34" aria-hidden="true">
+            <line x1="3" y1="29" x2="83" y2="29"/>
+            <polyline points="3,29.00 4,28.96 5,28.85 6,28.67 7,28.41 8,28.09 9,27.69 10,27.23 11,26.71 12,26.12 13,25.49 14,24.79 15,24.05 16,23.27 17,22.45 18,21.59 19,20.71 20,19.80 21,18.88 22,17.94 23,17.00 24,16.06 25,15.12 26,14.20 27,13.29 28,12.41 29,11.55 30,10.73 31,9.95 32,9.21 33,8.51 34,7.88 35,7.29 36,6.77 37,6.31 38,5.91 39,5.59 40,5.33 41,5.15 42,5.04 43,5.00 44,5.04 45,5.15 46,5.33 47,5.59 48,5.91 49,6.31 50,6.77 51,7.29 52,7.88 53,8.51 54,9.21 55,9.95 56,10.73 57,11.55 58,12.41 59,13.29 60,14.20 61,15.12 62,16.06 63,17.00 64,17.94 65,18.88 66,19.80 67,20.71 68,21.59 69,22.45 70,23.27 71,24.05 72,24.79 73,25.49 74,26.12 75,26.71 76,27.23 77,27.69 78,28.09 79,28.41 80,28.67 81,28.85 82,28.96 83,29.00"/>
+            <circle cx="83" cy="29" r="3"/>
+          </svg>
+        </div>
+        <p class="muted sub">The interaction ends at zero.</p>
+        <dl class="cards">
+          <div><dt>Pair probability</dt><dd id="pulseProb"></dd></div>
+          <div><dt>Mean pair energy</dt><dd id="pulseMean"></dd></div>
+        </dl>
+        <dl class="graph">
+          <div class="free"><dt>Free energy shift <b id="pulseFree"></b></dt><dd aria-hidden="true"><span></span></dd></div>
+          <div class="interaction"><dt>Interaction energy <b id="pulseInteraction"></b></dt><dd aria-hidden="true"><span></span></dd></div>
+          <div class="work"><dt>External work <b id="pulseWork"></b></dt><dd aria-hidden="true"><span></span></dd></div>
+        </dl>
+        <div class="scale" aria-hidden="true"><span></span><span>0</span><span></span></div>
+        <figcaption><b>Supplied by the switch.</b> At the end of the pulse the interaction energy vanishes. The free energy shift equals the net work done by changing the coupling.</figcaption>
+      </figure>
+  </div>
+  <p id="announce" role="status" class="sr" aria-atomic="true"></p>
+  <p id="hint"></p>
+  <details>
+    <summary>Compare all 12 calculations</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparison table. Scroll horizontally for more columns.">
+      <table>
+        <caption>Both selected rows are highlighted. All three energy terms use the per-pair scale in this table.</caption>
+        <thead>
+          <tr><th scope="col">Coupling</th><th scope="col">Cutoff</th><th scope="col">Strength</th><th scope="col">Pair probability</th><th scope="col">Free shift</th><th scope="col">Interaction</th><th scope="col">Work</th><th scope="col">P / P₁</th><th scope="col">First-order shift</th></tr>
+        </thead>
+        <tbody id="all"></tbody>
+      </table>
+    </div>
+    <p class="muted">P / P₁ compares the numerical pair probability with the first-order estimate. The last column gives the first-order energy shift per pair. The main chart includes amplitudes for both conversion and return to the parent.</p>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNITARY_20261215/release.csv">Full numerical table (CSV)</a>
+  </details>
+</section>
+<article>
+  <div class="tag">Energy accounting</div>
+  <h2>One equation covers both histories</h2>
+  <div class="equation">Free energy shift + interaction energy = external work</div>
+  <p>Here “free” means adding up particle energies with the interaction term left out. All energies use the same dimensionless units. The model starts with a single bare parent, no pairs and zero interaction energy. An amplitude can move from the parent into a pair and back again.</p>
+  <p>With continuous coupling, the pair component is still linked to the parent. Its probability alone cannot establish how many free pairs would be released. At the end of the pulse, the daughter particles are free. The work shown is the net contribution over the entire pulse.</p>
+  <details>
+    <summary>How does the per-pair calculation work?</summary>
+    <p>Let <i>P</i> be the probability of finding the state in the pair sector, and let <i>S</i> be the mean energy of that component, with both daughters counted together. The expected energy without the interaction is (1 − <i>P</i>) × 0.5 + <i>P S</i>. The change per initial parent is therefore <i>P</i> × (<i>S</i> − 0.5).</p>
+    <p>Dividing the whole balance by <i>P</i> gives the free shift <i>S</i> − 0.5 per pair. The interaction and work entries divide the corresponding expectations by that same probability. This normalization does not assign an individual work measurement to each pair.</p>
+  </details>
+  <details>
+    <summary>What do cutoff and strength change?</summary>
+    <p>The cutoff sets the maximum pair energy above the threshold <i>Q</i> = 0.5√0.9996. Above half the cutoff, the coupling tapers smoothly to zero. The strength sets the overall size of the coupling. Both are inputs to this finite model.</p>
+    <p>The two calculations use the same duration <i>U</i> ≈ 98.064 in the model’s time units. One keeps the interaction constant. The other multiplies it by a squared sine over a half-cycle. The prescribed pulse starts and ends at zero and reaches the selected strength halfway through.</p>
+  </details>
+</article>
+<article>
+  <div class="tag">A separate question</div>
+  <h2>If a short source supplies no net work and releases the pairs, how large can the yield be?</h2>
+  <p>The conditional <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNITARY_20261215/threshold.md">yield bound</a> assumes the same one-parent channel and short duration <i>U</i> ≈ 98.064. The pair sector starts empty and the interaction is off at the end. With no other energy store and zero or negative net external work, for positive exposure we get</p>
+  <div class="note"><strong>Pair probability &lt; 4 × 10⁻⁴³ × exposure.</strong></div>
+  <p>Exposure is the integral of the squared coupling strength over time. The bound uses the model’s continuous spectrum near the minimum pair energy. In the charts above, the pulse supplies positive work and the constant interaction remains on. Those examples fall outside the assumptions of this bound.</p>
+  <h2>What if the source carries stored energy?</h2>
+  <p>In a separate <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNITARY_20261215/reservoir.md">two-level example</a>, the cutoff is 0.04. The store releases about 2.78% of the parent energy per conversion. At strength 0.015 the pair probability is about 0.235%. The pulse then does zero work on average, although individual outcomes still exchange energy with it. This example assumes an initially excited store and external timing.</p>
+  <div class="sources">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNITARY_20261215/README.md">Study guide</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNITARY_20261215/energy.md">Energy balance</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNITARY_20261215/threshold.md">Yield bound</a>
+    <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_UNITARY_20261215">Code and data</a>
+    <a href="../feedback/">Earlier study on emission</a>
+  </div>
+  <p class="muted last">AI-assisted theoretical research. This one-parent calculation gives no estimate of a plasma heating rate and no observational evidence for a higher-dimensional origin of the Big Bang.</p>
+</article>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://zenodo.org/records/25241420">Zenodo archive →</a></footer>
+<!-- CSV order: mode,cutoff,strength,probability,free,interaction,work,ratio,first_shift. -->
+<script type="application/json" id="release">[
+["constant","1","0.005","0.001254372304","0.03464269661","-0.03464269661","0","0.9987926859","0.03464057263"],
+["constant","1","0.015","0.01118086309","0.03466055759","-0.03466055759","0","0.9891945547","0.03464057263"],
+["pulse","1","0.005","0.0004741149978","0.03023059804","0","0.03023059804","0.9995159081","0.03023533019"],
+["pulse","1","0.015","0.004250540531","0.03019277312","0","0.03019277312","0.9956522265","0.03023533019"],
+["constant","2","0.005","0.001265538687","0.04300847594","-0.04300847595","0","0.9986151877","0.0429999302"],
+["constant","2","0.015","0.01126435028","0.04307856557","-0.04307856557","0","0.9876120464","0.0429999302"],
+["pulse","2","0.005","0.0004740737089","0.03022912083","0","0.03022912083","0.9994286591","0.03023548398"],
+["pulse","2","0.015","0.004247200895","0.03017827165","0","0.03017827165","0.994869742","0.03023548398"],
+["constant","4","0.005","0.001273657401","0.05563998085","-0.05563998086","0","0.9983571515","0.05561643675"],
+["constant","4","0.015","0.01131312868","0.05583219967","-0.05583219967","0","0.9853114448","0.05561643675"],
+["pulse","4","0.005","0.000474013319","0.03022671006","0","0.03022671006","0.9993013378","0.03023549799"],
+["pulse","4","0.015","0.004242326231","0.03015651108","0","0.03015651108","0.9937278854","0.03023549799"]
+]</script>
+
+<script>
+"use strict";
+const id = name=>document.getElementById(name);
+const rows=JSON.parse(id("release").textContent);
+const values=rows.map(([mode,cutoff,strength,p,free,interaction,work,ratio,first])=>({
+ mode,cutoff,strength,p:+p,free:+free,interaction:+interaction,work:+work,ratio:+ratio,first:+first
+}));
+const theme = id("theme");
+function switchTheme(name){
+ document.documentElement.dataset.theme=name;
+ theme.querySelector("span").textContent=name==="dark"?"Light mode":"Dark mode";
+}
+switchTheme(document.documentElement.dataset.theme);
+theme.hidden=false;
+theme.addEventListener("click",()=>switchTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
+
+const selected=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+const terms=["free","interaction","work"];
+const percent=p=>(100*p).toFixed(4)+"%";
+const number=(value,precision=6)=>value===0?"0":(value>0?"+":"−")+Math.abs(value).toFixed(precision);
+const locate=(history,c,g)=>values.find(r=>r.mode===history&&r.cutoff===c&&r.strength===g);
+const title=history=>history==="pulse"?"Pulse":"Constant";
+id("all").innerHTML=values.map(r=>
+ '<tr><th scope="row">'+title(r.mode)+'</th><td>'+r.cutoff+'</td><td>'+r.strength+'</td><td>'+percent(r.p)+'</td>'+
+ terms.map(key=>"<td>"+number(r[key])+"</td>").join("")+
+ '<td>'+r.ratio.toFixed(6)+'</td><td>'+number(r.first)+'</td></tr>'
+).join("");
+function display(){
+ const c=selected("cutoff"),g=selected("strength"),pair=selected("unit")==="pair";
+ const max=pair ? .06 : (g==="0.005" ? .00008 : .0007);
+ const digits=pair?6:8;
+ id("basis").textContent=pair?
+ "Both charts divide each energy term by the pair probability for that history. The mean pair energy includes the starting 0.5.":
+ "For one starting parent, multiply each per-pair term by its pair probability. Both charts use the same scale, which adjusts with coupling strength.";
+ let announcement=(pair?"Per pair":"Per initial parent")+". ";
+ for(const mode of ["constant","pulse"]){
+  const r=locate(mode,c,g);
+  const p=percent(r.p),mean=(.5+r.free).toFixed(6);
+  id(mode+"Prob").textContent=p;
+  id(mode+"Mean").textContent=mean;
+  const labels=id(mode).querySelectorAll(".scale span");
+  const places=pair?2:(g==="0.005"?5:4);
+  labels[0].textContent=number(-max,places);
+  labels[2].textContent=number(max,places);
+  announcement+=title(mode)+", pair probability "+p+", mean energy "+mean+". ";
+  for(const key of terms){
+   const x=r[key]*(pair?1:r.p);
+   const term=id(mode).querySelector("."+key);
+   term.querySelector("b").textContent=number(x,digits);
+   const bar=term.querySelector("span");
+   bar.style.width=(50*Math.abs(x)/max)+"%";
+   bar.classList.toggle("negative",x<0);
+   announcement+=term.querySelector("dt").textContent+". ";
+  }
+ }
+ [...id("all").rows].forEach((tr,i)=>{
+  const sel=values[i].cutoff===c&&values[i].strength===g;
+  tr.classList.toggle("selected",sel);
+  if(sel)tr.setAttribute("aria-current","true");else tr.removeAttribute("aria-current");
+ });
+ const change=mode=>100*(locate(mode,"4",g).free/locate(mode,"1",g).free-1);
+ id("hint").textContent="At strength "+g+", raising the cutoff from 1 to 4 increases the shift per pair by "+change("constant").toFixed(1)+"% with constant coupling. The shift per pair after the pulse falls by "+Math.abs(change("pulse")).toFixed(3)+"% in these numerical calculations.";
+ id("announce").textContent=announcement;
+}
+document.querySelectorAll("input").forEach(r=>r.addEventListener("change",display));
+display();
+id("lab").hidden=false;
+</script>
+</body>
+</html>
