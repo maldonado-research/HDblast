@@ -14,7 +14,7 @@ The new coordinate describes a source in a model apparatus. It has no assigned r
 |---|---|
 | $K\ge16384$, packet supported on $K-1\le E\le K+1$, $9.6\le L\le9.8$ | The direction of energy flow with scattering on differs between A and B throughout 26–29% filling. A gains source kinetic energy and B loses it. Each setting has exactly one positive filling at which mean kinetic transfer vanishes. |
 | Any $K>0$, packet supported on $0<E<23/8$ | The environment ends in its ground sector. Mean source kinetic energy cannot decrease. The two opposite signs above are impossible. |
-| $K=E=5$, $L=9.7$, two donors | An internal propagation channel exists with the source localized near the interaction. How much incident flux excites it remains open. Estimates based on reflection from the end of a finite chain are unstable here. |
+| $K=E=5$, $L=9.7$, two donors | An internal propagation channel exists with the source localized near the interaction. A [numerical supplement](../HDBLAST_OUTGOING_20261215/README.md) estimates its share of the incident flux. A rigorous error bound remains open. Estimates based on reflection from the end of a finite chain are unstable here. |
 
 The high-energy requirement is sufficient. It is **not an estimate of the minimum energy**. It exceeds the initial energy of two donors by more than three orders of magnitude. At fixed $E=K=16$ the numerical signs already agree with the high-energy case, without a comparable bound. The two energy ranges in the table can be tested at the same fixed mass. Varying $K$ itself also changes the mass.
 

@@ -7,6 +7,7 @@ on:
     paths: &inputs
       - 'research/HDBLAST_BAND_20261215/**'
       - 'research/HDBLAST_SLAB_20261215/**'
+      - 'research/HDBLAST_OUTGOING_20261215/**'
       - 'site/band/**'
       - '.github/workflows/finite-band.yml'
   push:
@@ -30,6 +31,7 @@ jobs:
           sparse-checkout: |
             /research/HDBLAST_BAND_20261215/
             /research/HDBLAST_SLAB_20261215/
+            /research/HDBLAST_OUTGOING_20261215/
             /site/band/
       - name: Install authenticated numerical wheels
         run: |
@@ -53,3 +55,6 @@ jobs:
           sha256sum -c SHA256SUMS
           python -I -B verify.py
           python -I -B scatter.py
+          cd ../HDBLAST_OUTGOING_20261215
+          sha256sum -c SHA256SUMS
+          python -I -B verify.py
