@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long does particle sharing affect production? · HDblast</title>
+<meta name="description" content="Explore how box size and donor occupancy change the first correction to pair production in two momentum-conserving quantum models.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/window/">
+<script>
+document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+ color-scheme:light;
+ --paper:#f7f7f2;--card:white;--ink:#132f3c;--muted:#425863;--rule:#c4d2d0;--edge:#819792;
+ --sea:#00665e;--cool:#e8f4f0;--clay:#a34016;--warm:#fff2e8;--rust:#b74715;--band:#ee9661;
+ --rail:#e6edec;--focus:#6845bc;--axis:#cedbd9;--tip:#152f3b;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --paper:#0d1b21;--card:#142931;--ink:#f2f7f7;--muted:#bbced0;--rule:#39555b;--edge:#729093;
+ --sea:#6cdac7;--cool:#183e3c;--clay:#ffb382;--warm:#3d2c25;--rust:#e88c59;--band:#ffc093;
+ --rail:#2c434b;--focus:#c7b4ff;--axis:#425c64;--tip:#f0f6fa;
+}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.54 system-ui,sans-serif}
+main,nav,footer{width:min(992px,92%);margin:auto}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem}
+nav,footer{padding:1rem 0}
+nav{border-bottom:1px solid var(--rule)}
+nav>a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+nav .row{gap:1.4rem}
+a{color:var(--sea);text-underline-offset:.2em}
+a:hover{color:var(--clay)}
+header{padding:1.65rem 0 1.6rem}
+h1,h2{font:500 clamp(1.5rem,3.5vw,2rem)/1.15 Georgia,serif;margin:.5rem 0 .75rem;text-wrap:balance}
+h1{max-width:57rem;font-size:clamp(2.04rem,4.65vw,3rem);letter-spacing:-.015em}
+.tag{letter-spacing:.105em;text-transform:uppercase;font-size:.78rem;font-weight:760;color:var(--sea)}
+p{max-width:54rem;margin:.8rem 0}
+header p{font-size:1.08rem;margin-bottom:0}
+section,article{background:var(--card);border:1px solid var(--rule);border-radius:1rem;padding:clamp(1rem,3vw,1.8rem);margin-bottom:1.15rem}
+section,output,table,select{font-variant-numeric:tabular-nums}
+h2:first-child{margin-top:0}
+fieldset,legend,figure,dl,dd{padding:0;margin:0;border:0;min-width:0}
+legend,.title{font:680 1.05rem/1.35 system-ui,sans-serif}
+legend{margin-bottom:.62rem}
+label,input,button,summary,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.muted,caption{color:var(--muted);font-size:.93rem}
+.small{font-size:.85rem;color:var(--muted)}
+button{min-height:2.73rem;padding:.55rem .85rem;background:var(--card);color:var(--sea);border:1px solid var(--edge);border-radius:.55rem;font:640 .94rem/1.15 system-ui,sans-serif}
+button:hover{background:var(--cool)}
+button:disabled{opacity:.48;cursor:default}
+#theme{display:inline-flex;gap:.46rem;align-items:center;padding:.33rem .65rem;min-height:2.4rem;font-size:.85rem}
+#theme svg{width:1.08rem;height:1.08rem}
+
+details{border-top:1px solid var(--rule);padding-top:.95rem;margin-top:1rem}
+summary{font-weight:660}
+details p:last-child{margin-bottom:.05rem}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.87rem}
+th,td{white-space:nowrap;padding:.4rem .56rem;border-bottom:1px solid var(--rule)}
+th{font-weight:625}
+tr>:first-child{text-align:left}
+caption{text-align:left;padding:.65rem 0}
+tr.selected{background:var(--cool)}
+.sources{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem 1.28rem;margin-top:.9rem}
+.last{margin-bottom:0}
+footer{margin-bottom:1rem}
+
+
+
+
+.proof{display:grid;grid-template-columns:1fr 1.7fr;align-items:center;gap:1.35rem;margin-top:1.36rem;padding:1rem 1.38rem;border-radius:.75rem;background:var(--cool)}
+.proof p{font-size:.96rem;margin:0}
+.proof strong{color:var(--sea);display:block;font-size:clamp(1.28rem,2.75vw,1.69rem);font-weight:660;letter-spacing:-.018em;line-height:1.2;margin-top:.3rem}
+.proof small{font-size:.86rem;font-weight:610}
+.proof b{font-weight:650}
+#lab h2{font-size:1.7rem}
+.lead{font-size:.98rem;margin-bottom:1.22rem}
+.frame{display:grid;grid-template-columns:1.78fr 1fr;gap:1.7rem;border-top:1px solid var(--rule);padding-top:1.15rem}
+.controls{min-width:0}
+.controls label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.46rem;font-weight:680;font-size:.97rem}
+#fillValue{color:var(--sea)}
+#fill{display:block;height:2.4rem;width:100%;margin:.16rem 0;accent-color:var(--sea)}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:.32rem}
+.presets button{min-width:0;font-size:.86rem;min-height:2.64rem;padding:.5rem .24rem}
+.presets button[aria-pressed=true]{background:var(--cool);border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+#size{font:560 .95rem/1.3 system-ui,sans-serif;display:block;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:.52rem;padding:.56rem .57rem;min-height:2.7rem;width:100%;margin-top:.52rem}
+#sizeSet{margin-top:1.16rem}
+.controls p{font-size:.91rem;margin:.88rem 0 0}
+#threshold{border-left:3px solid var(--edge);padding-left:.79rem;margin-top:1.08rem}
+.sheet{grid-column:1;grid-row:1;padding-right:1.66rem;border-right:1px solid var(--rule);min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.72rem}
+.pair>div{padding:.77rem .95rem;border-radius:.67rem;background:var(--cool);color:var(--sea)}
+.pair>div:last-child{background:var(--warm);color:var(--clay)}
+.pair dt{display:flex;align-items:center;gap:.54rem;font-size:.93rem;font-weight:665}
+.pair dt:before{content:"";display:block;background:currentColor;flex:none;width:.68rem;height:.68rem;border-radius:50%}
+.pair>div:last-child dt:before{border-radius:1px;transform:rotate(45deg);width:.6rem;height:.6rem}
+.pair dd{font-size:clamp(1.48rem,3.2vw,2.04rem);letter-spacing:-.02em;font-weight:680;line-height:1.15;margin-top:.22rem}
+.axis{display:flex;flex-wrap:wrap;gap:.39rem;justify-content:space-between;align-items:baseline;font-size:.9rem;margin-top:1rem}
+.axis strong{font-weight:660}
+.axis span{font-size:.84rem;color:var(--muted)}
+#plot{height:13.25rem;position:relative;margin:1.12rem 1rem .88rem 2.7rem;touch-action:pan-y;cursor:crosshair;user-select:none}
+.grid{z-index:0;position:absolute;inset-inline:0;border-top:1px solid var(--axis);pointer-events:none}
+.grid:nth-child(3){border-top:1.5px solid var(--ink)}
+.grid span{position:absolute;right:calc(100% + .8rem);transform:translateY(-55%);font-size:.8rem;color:var(--muted)}
+#limitZone{position:absolute;inset:0 -2.4% 0 94.12%;border-left:1px dashed var(--edge);background:var(--paper);opacity:.63}
+#ticks{height:1.48rem;position:relative;margin:0 1rem 0 2.7rem;font-size:.81rem;color:var(--muted)}
+#ticks span{position:absolute;transform:translateX(-50%)}
+#ticks span:last-child{font-size:1.1rem;line-height:1}
+#cursor{position:absolute;inset-block:0;border-left:1px solid var(--edge);width:0}
+.mark{position:absolute;background:var(--sea);color:var(--sea);transform:translate(-50%,-50%);width:.54rem;height:.54rem;border-radius:50%}
+.mark.fermion{background:var(--clay);color:var(--clay);transform:translate(-50%,-50%) rotate(45deg);border-radius:1px;width:.5rem;height:.5rem}
+.mark.now{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px currentColor;z-index:2}
+#graphic figcaption{text-align:center;font-size:.89rem;font-weight:635}
+#how{font-size:.86rem;color:var(--muted);text-align:center;margin:.52rem auto 0}
+#finding{background:var(--cool);border-radius:.58rem;padding:.75rem 1.07rem;font-size:.955rem;margin:1.15rem 0 .36rem;max-width:none}
+#finding[data-sign=negative]{background:var(--warm)}
+.math{padding:.85rem 1rem;background:var(--paper);font-size:1.03rem;border-radius:.53rem}
+.math div+div{margin-top:.4rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:930px){
+ .frame{gap:1.1rem;grid-template-columns:1.5fr 1fr}
+ .sheet{padding-right:1.1rem}
+ .pair dt{font-size:.87rem}
+ .pair>div{padding:.7rem .8rem}
+ .controls label{font-size:.91rem}
+ .presets button{font-size:.8rem}
+}
+@media(max-width:765px){
+ .proof{grid-template-columns:1fr;gap:.58rem;padding:.92rem 1.14rem}
+ .frame{grid-template-columns:1fr;gap:1.18rem}
+ .controls{display:grid;grid-template-columns:1.12fr 1fr;gap:.68rem 1.2rem}
+ .controls p{margin:.56rem 0 0}
+ #sizeSet{margin:0}
+ #threshold{margin-top:.25rem;grid-column:1/-1;display:none}
+ .sheet{grid-row:auto;border:0;padding:0}
+ #plot{height:11.3rem}
+}
+@media(max-width:565px){
+ main,nav,footer{width:93%}
+ header{padding:1.25rem 0}
+ header p{font-size:1rem}
+ nav .row{gap:.8rem}
+ .tag{font-size:.74rem}
+ section,article{padding:.94rem}
+ .proof{padding:.85rem .98rem;margin-top:1rem}
+ .proof p{font-size:.91rem}
+ .lead{font-size:.92rem;margin-bottom:.86rem}
+ #lab h2{font-size:1.47rem}
+ .frame{padding-top:.89rem;gap:.95rem}
+ .controls{grid-template-columns:1fr;gap:.84rem}
+ #sizeSet{display:grid;grid-template-columns:auto 1fr;gap:.4rem .9rem;align-items:center}
+ #size{margin:0}
+ #threshold{display:none}
+ #boxInfo{grid-column:1/-1;margin-top:.08rem}
+ .pair{gap:.46rem}
+ .pair>div{padding:.58rem .54rem}
+ .pair dt{font-size:.82rem;gap:.45rem}
+ .pair dd{font-size:1.32rem}
+ .axis{font-size:.85rem}
+ .axis span{font-size:.79rem}
+ #plot,#ticks{margin-left:2.47rem;margin-right:.85rem}
+ .mark{width:.46rem;height:.46rem}
+ .mark.fermion{width:.42rem;height:.42rem}
+ .mark.now{box-shadow:0 0 0 1.65px var(--card),0 0 0 2.9px currentColor}
+ #finding{font-size:.9rem;padding:.73rem .88rem}
+ .muted{font-size:.9rem}
+ #how{font-size:.82rem}
+ #ticks,.grid span{font-size:.77rem}
+ .grid span{right:calc(100% + .61rem)}
+ footer{font-size:.9rem}
+ .math{font-size:.95rem;padding:.68rem}
+}
+@media(max-width:390px){
+ section,article{padding:.78rem}
+ nav{font-size:.9rem}
+ #theme{font-size:.79rem;min-height:2.4rem}
+ #theme svg{display:none}
+ .pair dd{font-size:1.22rem}
+ .pair dt{font-size:.75rem}
+ .axis,.axis span{font-size:.77rem}
+ #sizeSet{gap:.35rem .72rem}
+ #size{padding-left:.42rem;font-size:.89rem}
+}
+@media(forced-colors:active){
+ .presets button[aria-pressed=true]{outline:2px solid CanvasText}
+ #plot,.pair dt{forced-color-adjust:none}
+}
+@media print{button{display:none}*{print-color-adjust:exact}section,article{break-inside:avoid}body{font-size:10pt}}
+
+#bounds{margin:1.3rem 0;border-block:1px solid var(--rule);padding:1.15rem 0;font-variant-numeric:tabular-nums}
+#bounds .frame{align-items:center;border-top:0;padding-top:0;margin-top:.84rem}
+#bounds .axis{margin:0}
+#bandChart{margin:1.02rem 1.3rem .75rem 3.66rem;height:10.5rem;position:relative;user-select:none;touch-action:pan-y;cursor:crosshair}
+#bandChart svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+#bandChart path{fill-opacity:.21;stroke-width:1.85;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#bpath{fill:var(--sea);stroke:var(--sea)}
+#fpath{fill:var(--clay);stroke:var(--clay)}
+#bandTimes{height:1.51rem;position:relative;margin-inline:3.66rem 1.3rem;color:var(--muted);font-size:.78rem}
+#bandTimes span{position:absolute;transform:translateX(-50%)}
+#timeMark{top:0;bottom:0;position:absolute;border-left:1px solid var(--ink)}
+#bands figcaption{font-weight:650;font-size:.88rem;text-align:center}
+#readout label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.46rem;font-weight:650}
+#readout input{height:2.36rem;width:100%;margin:.21rem 0;accent-color:var(--sea)}
+#readout .pair{grid-template-columns:1fr;gap:.55rem}
+#readout .pair>div{padding:.55rem .8rem}
+#readout .pair dt:before{display:none}
+#readout .pair dt{font-size:.85rem;min-height:0}
+#readout .pair dd{font-size:clamp(1.03rem,1.75vw,1.32rem)}
+#bounds p{margin:.86rem 0 0}
+@media(max-width:765px){
+ #bounds .frame{gap:.94rem}
+ #bounds .sheet{grid-row:1}
+ #bandChart{height:9.5rem}
+ #readout .pair{grid-template-columns:1fr 1fr}
+ #readout .pair dd{font-size:1.1rem}
+}
+@media(max-width:565px){
+ #bandTimes,.grid span{font-size:.76rem}
+ #bandChart,#bandTimes{margin-inline:3.22rem 1.1rem}
+ #readout .pair{grid-template-columns:1fr}
+ #readout .pair>div{padding:.62rem .83rem;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.18rem .5rem}
+ #readout .pair dd{margin:0;font-size:1.04rem}
+}
+@media(max-width:390px){
+ .pair dt{min-height:2.34rem}
+ #bandChart,#bandTimes{margin-inline:2.96rem 1rem}
+ #bandTimes,.grid span{font-size:.71rem}
+ #readout .pair>div{display:block}
+}
+@media(forced-colors:active){#bandChart{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Research">
+  <a href="../">← HDblast</a>
+  <div class="row">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/brief.pdf">Brief (PDF)</a>
+    <button id="theme" type="button" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7" fill="none"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg>
+      <span>Dark mode</span>
+    </button>
+  </div>
+</nav>
+<main>
+
+<header>
+  <div class="tag">Pair production · 15 Dec 2026</div>
+  <h1>How long does particle sharing affect production?</h1>
+  <p>A donor can convert into a boson and a fermion. When many donors share the same possible final states, an occupied boson state can encourage further production. An occupied fermion state blocks it. We can test the difference by narrowing the momentum range for one particle at a time.</p>
+  <div class="proof">
+    <div><small>Yield bounds at 25% occupancy</small><strong>0 &lt; <i>t</i> ≤ 0.02</strong></div>
+    <p>The resonant model gives a yield <b>above <i>t</i>²</b> for narrow bosons and <b>below <i>t</i>²</b> for narrow fermions in every allowed box. A <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/radius.md">separate proof</a> extends the signs through 0.04 in model units.</p>
+  </div>
+</header>
+<noscript>
+  <section>
+    <h2>First correction to the yield</h2>
+    <p>At 25% occupancy the coefficient of <i>t</i>⁴ for narrow bosons falls from +4.91667 at <i>m</i> = 4 to about +1.18948 in the large-box limit. For narrow fermions it rises from −5.58333 to about −1.85614. Enable JavaScript to explore other occupancies.</p>
+  </section>
+</noscript>
+<section id="lab" hidden aria-labelledby="labTitle">
+  <h2 id="labTitle">What changes the yield?</h2>
+  <p class="lead">Yield is the mean pair count divided by the mean initial donor count. Its first two terms are <b><i>t</i>² + <i>Ct</i>⁴</b>. A positive <i>C</i> lifts the yield above <i>t</i>² at early times. A negative <i>C</i> pulls it below. The chart shows how <i>C</i> changes with box size and donor occupancy.</p>
+  <div class="frame">
+    <div class="controls">
+      <div>
+        <label for="fill">Donor occupancy <span id="fillValue">25%</span></label>
+        <input id="fill" type="range" min="1" max="100" value="25" step="1" aria-describedby="fillHelp">
+        <div class="presets" role="group" aria-label="Select a donor occupancy">
+          <button type="button" data-f="1">1%</button>
+          <button type="button" data-f="5">5%</button>
+          <button type="button" data-f="25">25%</button>
+          <button type="button" data-f="100">100%</button>
+        </div>
+        <p id="fillHelp" class="muted">Each of the <i>m</i>³ donor states in the initial band is independently filled with probability <i>f</i>.</p>
+      </div>
+      <div id="sizeSet">
+        <label for="size"><span>Box edge <i>m</i></span></label>
+        <select id="size" aria-describedby="boxInfo"></select>
+        <p id="boxInfo" class="muted"></p>
+      </div>
+      <p id="threshold"></p>
+    </div>
+    <div class="sheet">
+      <dl class="pair">
+        <div><dt>Narrow bosons</dt><dd id="boson"></dd></div>
+        <div><dt>Narrow fermions</dt><dd id="fermion"></dd></div>
+      </dl>
+      <figure id="graphic">
+        <div class="axis"><strong>Coefficient of <i>t</i>⁴</strong><span id="context"></span></div>
+        <div id="plot" aria-hidden="true">
+          <div class="grid" style="top:0%"><span></span></div>
+          <div class="grid" style="top:25%"><span></span></div>
+          <div class="grid" style="top:50%"><span>0</span></div>
+          <div class="grid" style="top:75%"><span></span></div>
+          <div class="grid" style="top:100%"><span></span></div>
+          <div id="limitZone"></div><div id="cursor"></div>
+        </div>
+        <div id="ticks" aria-hidden="true">
+          <span style="left:0">4</span><span style="left:17.647%">16</span><span style="left:41.176%">32</span>
+          <span style="left:64.706%">48</span><span style="left:88.235%">64</span><span style="left:100%">∞</span>
+        </div>
+        <figcaption>Box edge <i>m</i> and the large-box limit (∞)</figcaption>
+      </figure>
+      <p id="how">Tap a column or use the box selector. The vertical scale adjusts with occupancy. The last column shows the limiting coefficients.</p>
+    </div>
+  </div>
+  <p id="finding"></p>
+  <span id="live" class="sr" aria-atomic="true" role="status"></span>
+  <details>
+    <summary>All coefficients for this occupancy</summary>
+    <div class="scroll" role="region" tabindex="0" aria-label="Coefficient table">
+      <table>
+        <caption id="caption"></caption>
+        <thead><tr><th scope="col">Edge <i>m</i></th><th scope="col">Narrow bosons</th><th scope="col">Narrow fermions</th><th scope="col">Threshold <i>f</i></th></tr></thead>
+        <tbody id="values"></tbody>
+      </table>
+    </div>
+    <p class="muted">Coefficients are rounded to six decimals. The threshold is the occupancy where the narrow-boson coefficient changes sign.</p>
+  </details>
+</section>
+<article>
+  <h2>How large is the effect?</h2>
+  <p>A single donor has conversion probability sin² <i>t</i> in both cases. Distinguishing the two requires more than one donor. At 25% initial occupancy the proof bounds the total contribution from order six onward by 0.34<i>t</i>⁴ in absolute value through <i>t</i> = 0.02. This error is smaller than either fourth-order correction for every allowed box.</p>
+
+  <div id="bounds" hidden>
+    <div class="tag">Bounds at 25% occupancy</div>
+    <div class="frame">
+      <div class="sheet">
+        <figure id="bands">
+          <div class="axis"><strong>Change relative to <i>t</i>²</strong><span>Parts per million</span></div>
+          <div id="bandChart" aria-hidden="true">
+            <div class="grid" style="top:0%"><span>+2500</span></div>
+            <div class="grid" style="top:25%"><span>+1250</span></div>
+            <div class="grid" style="top:50%"><span>0</span></div>
+            <div class="grid" style="top:75%"><span>−1250</span></div>
+            <div class="grid" style="top:100%"><span>−2500</span></div>
+            <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+              <path id="bpath"></path>
+              <path id="fpath"></path>
+            </svg>
+            <div id="timeMark"></div>
+          </div>
+          <div id="bandTimes" aria-hidden="true">
+            <span style="left:0">0</span><span style="left:25%">0.005</span><span style="left:50%">0.010</span>
+            <span style="left:75%">0.015</span><span style="left:100%">0.020</span>
+          </div>
+          <figcaption>Time in model units</figcaption>
+        </figure>
+      </div>
+      <div id="readout">
+        <label for="time">Time <span id="timeLabel">t = 0.020</span></label>
+        <input id="time" type="range" value="0.02" min="0.001" max="0.02" step="0.001" aria-describedby="timeHelp">
+        <dl class="pair">
+          <div><dt>Narrow bosons</dt><dd id="bRange"></dd></div>
+          <div><dt>Narrow fermions</dt><dd id="fRange"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <p id="timeHelp" class="muted">These bands cover every allowed box at 25% occupancy, independently of the choices above. Values round outward in parts per million. The curves meet at the limiting value as time approaches zero.</p>
+  </div>
+  <p>At <i>t</i> = 0.02 the resonant model guarantees a yield more than 339 parts per million above <i>t</i>² for narrow bosons and more than 606 parts per million below <i>t</i>² for narrow fermions. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/window.md">proof</a> also establishes the limiting mean yield as the box grows.</p>
+  <details>
+    <summary>How the coefficients are calculated</summary>
+    <p>The two cases share a term of −1/3 from the single-donor probability. The remaining term measures how strongly different donors share the same daughter states. Call its geometric factor <i>D</i>. For <i>u</i> = 1/<i>m</i>² the exact expression is</p>
+    <div class="math">
+      <div><i>D</i> = (8/3 + 64<i>u</i>/3)³ − (53/60 + 4<i>u</i>/3 + 128<i>u</i>²/15)³</div>
+      <div>Narrow bosons &nbsp; <i>C</i> = (<i>fD</i> − 1)/3</div>
+      <div>Narrow fermions &nbsp; <i>C</i> = (−<i>fD</i> − 1)/3</div>
+    </div>
+    <p>The factor <i>D</i> increases with <i>u</i> on [0, 1/16]. It is smallest in the large-box limit and largest at <i>m</i> = 4, where it equals 63. For the bands, take the two extreme coefficients, subtract 0.34 from the lower and add 0.34 to the upper, then multiply by <i>t</i>² × 10⁶.</p>
+    <p>The first coefficient becomes positive above <i>f</i> = 1/<i>D</i>. The second stays negative. In the large-box limit <i>u</i> = 0, <i>D</i> = 3,947,123/216,000 and the threshold approaches 5.47234%. This threshold concerns the fourth-order coefficient. The guarantee over a fixed interval uses 25% occupancy.</p>
+  </details>
+  <details>
+    <summary>What the box model assumes</summary>
+    <p>The box volume is <i>V</i> = <i>m</i>³ with <i>m</i> a positive multiple of four. In each direction momenta are integer multiples of 1/<i>m</i> in cycles per unit length. Donors start inside [−½, ½)³. The daughter states start empty. Each conversion and its reverse conserve momentum, <i>q</i> = <i>k</i> + <i>p</i>.</p>
+    <p>In the resonant model the free energy of a pair equals the donor energy. The coupling is √[<i>a</i>(<i>q</i>) <i>b</i>(<i>k</i>) <i>c</i>(<i>p</i>) / <i>V</i>]. Each weight is a product over the three coordinates. The donor weight is 1 up to absolute coordinate ½ and tapers linearly to zero at 1. The wide weight is 1 up to ¾ and tapers to zero at 3/2. The narrow weight is 4 max(0, 1 − 4|<i>x</i>|).</p>
+    <p>For narrow bosons, <i>b</i> is narrow and <i>c</i> is wide. Narrow fermions swap the two. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/dispersion.md">relativistic example</a> keeps these filters and lets energies vary with momentum. It also gives opposite signs through <i>t</i> = 0.02 at 25% occupancy, with separate bounds.</p>
+  </details>
+</article>
+<article>
+  <h2>Where the result changes</h2>
+  <p>In the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/ladder.md">smallest box</a> (<i>m</i> = 4), the narrow-boson yield crosses back below <i>t</i>² near <i>t</i> = 0.8291704006 at 25% occupancy. This crossing applies to that box alone.</p>
+  <p>The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/expansion.md">expanding model</a> compares both yields with the same leading production term for a prescribed expansion history. It assumes how the coupling changes during expansion. These calculations leave the origin of the donor population open.</p>
+</article>
+<article>
+  <h2>Check the calculation</h2>
+  <p>Follow the derivation, reproduce the time bound and compare the expansion with a separate quantum calculation in one dimension.</p>
+  <div class="sources">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/README.md">Study guide</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/window.md">Proof</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/certify.py">All-order check</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/words.py">Local error check</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/diagrams.md">Sixth-order reversal</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WINDOW_20261215/fock.py">One-dimensional check</a>
+    <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_WINDOW_20261215">All files</a>
+    <a href="../delay/">Earlier pulse study</a>
+  </div>
+  <p class="muted last">AI-assisted theoretical research. These model predictions give no observational evidence for a higher-dimensional origin of the Big Bang.</p>
+</article>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://zenodo.org/records/25247511">Zenodo archive →</a></footer>
+<script>
+"use strict";
+const id = name=>document.getElementById(name);
+
+
+const theme = id("theme");
+function switchTheme(name){
+ document.documentElement.dataset.theme=name;
+ theme.querySelector("span").textContent=name==="dark"?"Light mode":"Dark mode";
+}
+switchTheme(document.documentElement.dataset.theme);
+theme.hidden=false;
+theme.addEventListener("click",()=>switchTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
+
+
+const sizes=[...Array.from({length:16},(_,j)=>4*(j+1)),Infinity];
+const sizesLabel=m=>Number.isFinite(m)?String(m):"∞";
+const small=(x,n)=>Math.abs(x).toFixed(n);
+const signed=(x,n)=>(x<0?"−":x>0?"+":"")+small(x,n);
+const factor=m=>{
+ const u=1/(m*m);
+ return ((8+64*u)/3)**3-(53/60+4*u/3+128*u*u/15)**3;
+};
+const factors=sizes.map(factor);
+const size=id("size"),fill=id("fill"),plot=id("plot");
+const presets=[...document.querySelectorAll("[data-f]")];
+const ticks=[...plot.querySelectorAll(".grid span")];
+function xAt(j){return 100*(j===16?17:j)/17+"%"}
+const points=sizes.map((m,j)=>{
+ size.add(new Option(Number.isFinite(m)?"m = "+m:"∞  ·  Limit",String(m)));
+ const tr=id("values").insertRow();
+ const label=document.createElement("th");
+ label.scope="row";
+ label.textContent=sizesLabel(m);
+ tr.append(label);
+ const bCell=tr.insertCell(),fCell=tr.insertCell();
+ tr.insertCell().textContent=(100/factors[j]).toFixed(5)+"%";
+ function dot(name){
+  const node=document.createElement("span");
+  node.className="mark "+name;
+  node.style.left=xAt(j);
+  plot.append(node);
+  return node;
+ }
+ return {tr,bCell,fCell,B:dot("boson"),F:dot("fermion")};
+});
+size.value="16";
+function refresh(){
+ const occ=fill.valueAsNumber, f=occ/100;
+ const k=size.selectedIndex, m=sizes[k], D=factors[k];
+ const max=(1+f*factors[0])/3;
+ const top=[.6,.8,1,1.2,1.5,2,2.4,3,4,5,6,8,10,12,14,16,18,20,22,24].find(x=>x>=max*1.016);
+ const at=y=>50-50*y/top+"%";
+ const ratio=100/D;
+ const toggle=occ>ratio;
+ fill.setAttribute("aria-valuetext",occ+" percent");
+ id("fillValue").textContent=occ+"%";
+ presets.forEach(btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.f===occ)));
+ const box=Number.isFinite(m)?"m = "+m:"Large-box limit";
+ id("context").textContent=box+" · "+occ+"% filled";
+ id("cursor").style.left=xAt(k);
+ ticks.forEach((el,j)=>{
+  const y=top*(1-j/2);
+  el.textContent=(y>0?"+":y<0?"−":"")+String(+small(y,2));
+ });
+ points.forEach(({tr,bCell,fCell,B,F},j)=>{
+  const b=(f*factors[j]-1)/3, c=(-f*factors[j]-1)/3;
+  bCell.textContent=signed(b,6);
+  fCell.textContent=signed(c,6);
+  B.style.top=at(b);
+  F.style.top=at(c);
+  B.classList.toggle("now",k===j);
+  F.classList.toggle("now",k===j);
+  tr.classList.toggle("selected",k===j);
+ });
+ const B=signed((f*D-1)/3,5), F=signed((-f*D-1)/3,5);
+ id("boson").textContent=B;
+ id("fermion").textContent=F;
+ id("caption").textContent="Fourth-order coefficients at "+occ+"% initial occupancy.";
+ id("boxInfo").textContent=Number.isFinite(m)?
+  (m**3).toLocaleString("en-US")+" donor states in the initial band.":
+  "Only the coefficients are taken to the limit.";
+ const threshold="The narrow-boson coefficient changes sign near "+ratio.toFixed(3)+"% occupancy.";
+ id("threshold").textContent="Geometric factor D = "+D.toFixed(5)+".";
+ const finding=(toggle?"The two corrections have opposite signs.":"Both corrections are negative.")+" "+threshold;
+ id("finding").textContent=finding;
+ id("finding").dataset.sign=toggle?"positive":"negative";
+ id("live").textContent=box+", "+occ+"% filled. Narrow bosons "+B+", narrow fermions "+F+". "+finding;
+}
+presets.forEach(btn=>btn.addEventListener("click",()=>{
+ fill.value=btn.dataset.f;
+ refresh();
+}));
+fill.addEventListener("input",refresh);
+size.addEventListener("change",refresh);
+function selectBox(e){
+ const rect=plot.getBoundingClientRect();
+ const j=Math.round(17*(e.clientX-rect.left)/rect.width);
+ size.selectedIndex=Math.min(16,Math.max(0,j));
+ refresh();
+}
+plot.addEventListener("pointerdown",e=>{
+ if(e.button!==0)return;
+ plot.setPointerCapture(e.pointerId);
+ selectBox(e);
+});
+plot.addEventListener("pointermove",e=>{
+ if(plot.hasPointerCapture(e.pointerId))selectBox(e);
+});
+refresh();
+id("lab").hidden=false;
+</script>
+
+<script>
+(()=>{
+ // At f = 1/4 the limiting coefficients have common denominator 2,592,000.
+ // The other extrema occur at m = 4. Include +/- 0.34 in the same units.
+ const denom=2592000, err=881280;
+ const B=[3083123-err,59*216000+err], F=[-67*216000-err,-4811123+err];
+ const chart=id("bandChart"),time=id("time");
+ function path(bounds){
+  const [low,high]=bounds.map(n=>100-16*n/denom);
+  return "M0 100 Q500 100 1000 "+low+" V"+high+" Q500 100 0 100 Z";
+ }
+ id("bpath").setAttribute("d",path(B));
+ id("fpath").setAttribute("d",path(F));
+ function display(){
+  const n=Math.round(time.valueAsNumber*1000);
+  function range([lo,hi]){
+   const scale=100*n*n;
+   return signed(Math.floor(lo*scale/denom)/100,2)+" to "+signed(Math.ceil(hi*scale/denom)/100,2);
+  }
+  const t=(n/1000).toFixed(3), b=range(B), f=range(F);
+  id("timeLabel").textContent="t = "+t;
+  id("timeMark").style.left=n*5+"%";
+  id("bRange").textContent=b;
+  id("fRange").textContent=f;
+  time.setAttribute("aria-valuetext",t+" model units. Parts per million for narrow bosons "+b+", narrow fermions "+f+".");
+ }
+ function fromPlot(e){
+  const rect=chart.getBoundingClientRect();
+  const n=Math.round(20*(e.clientX-rect.left)/rect.width);
+  time.value=String(n/1000);
+  display();
+ }
+ time.addEventListener("input",display);
+ chart.addEventListener("pointerdown",e=>{
+  if(e.button!==0)return;
+  chart.setPointerCapture(e.pointerId);
+  fromPlot(e);
+ });
+ chart.addEventListener("pointermove",e=>{
+  if(chart.hasPointerCapture(e.pointerId))fromPlot(e);
+ });
+ display();
+ id("bounds").hidden=false;
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-window="20261215" -->
+**How long does particle sharing affect production?**
+
+Two models predict exactly the same conversion probability for one donor. With many donors, concentrating the bosons in a narrow range of momenta raises the yield above the initial quadratic prediction. Concentrating the fermions lowers it.
+
+At 25% occupancy the difference persists as the volume grows. The resonant model guarantees opposite signs through 0.04 in model time. The sixth-order correction for concentrated bosons changes sign between the smallest box and all the larger ones. The study also tests redshift and reverse conversion. Whether a thermal plasma forms remains open.
+
+[Two-page brief](research/HDBLAST_WINDOW_20261215/brief.pdf) · [Explore the yields](https://maldonado-research.github.io/HDblast/window/) · [Sixth-order reversal](research/HDBLAST_WINDOW_20261215/diagrams.md) · [Expansion](research/HDBLAST_WINDOW_20261215/expansion.md) · [Study and code](research/HDBLAST_WINDOW_20261215/README.md) · [Zenodo](https://zenodo.org/records/25247511)
+
 <!-- data-hdb-delay="20261215" -->
 **How fast can a local source populate distinct pair states?**
 
