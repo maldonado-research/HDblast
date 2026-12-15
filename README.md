@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-independent="20261215" -->
+**Can energy cross the gap without a shared chain?**
+
+A moving particle can carry energy between two regions even when each has its own quantum environment. At contact the estimated chance of sending a wave down a chain is 5.97 times the value with one shared chain. At a gap of 0.25 model units it falls to 35% of that value.
+
+A separate calculation shows that distance can close both escape routes. The proofs apply to prepared donors in a nonrelativistic model. Whether the particles form a hot plasma remains open.
+
+[Two-page brief](research/HDBLAST_INDEPENDENT_20261215/brief.pdf) · [Explore the gaps](https://maldonado-research.github.io/HDblast/independent/) · [Distance and coupling thresholds](research/HDBLAST_INDEPENDENT_20261215/switch.md) · [Study and code](research/HDBLAST_INDEPENDENT_20261215/README.md) · [Zenodo](https://zenodo.org/records/25256720)
+
 <!-- data-hdb-partition="20261215" -->
 **When does energy escape along the internal chain?**
 
