@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-transfer="20261215" -->
+**Can scattering leave more energy in the new particles?**
+
+Two donors can turn into pairs of particles. The pairs can also turn back. In one calculation, scattering leaves more pairs but less energy in them. With a longer pulse, both the count and the energy increase, even as the control takes energy back.
+
+In an exactly energy-matched model, the pulse does zero net work. For equal scattering and conversion strengths, the new particles retain 63.24% of the initial energy on average, compared with 50% without scattering. This average covers a growing range of pulse durations. The calculation assumes two donors and long-lived coherence. Whether a thermal plasma forms remains open.
+
+[Two-page brief](research/HDBLAST_TRANSFER_20261215/brief.pdf) · [Explore the energy transfer](https://maldonado-research.github.io/HDblast/transfer/) · [Energy and work](research/HDBLAST_TRANSFER_20261215/grid.md) · [Momentum states](research/HDBLAST_TRANSFER_20261215/shell.md) · [Study and code](research/HDBLAST_TRANSFER_20261215/README.md) · [Zenodo](https://zenodo.org/records/25249393)
+
 <!-- data-hdb-window="20261215" -->
 **How long does particle sharing affect production?**
 

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can scattering leave more energy in the new particles? · HDblast</title>
+<meta name="description" content="Follow a reversible four-state quantum model. Compare how much energy remains in new particles after a pulse, with and without scattering.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/transfer/">
+<script>
+document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+ color-scheme:light;
+ --paper:#f7f7f2;--card:white;--ink:#132f3c;--muted:#425863;--rule:#c4d2d0;--edge:#819792;
+ --sea:#00665e;--cool:#e8f4f0;--clay:#a34016;--warm:#fff2e8;--rust:#b74715;--band:#ee9661;
+ --rail:#e6edec;--focus:#6845bc;--axis:#cedbd9;--tip:#152f3b;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --paper:#0d1b21;--card:#142931;--ink:#f2f7f7;--muted:#bbced0;--rule:#39555b;--edge:#729093;
+ --sea:#6cdac7;--cool:#183e3c;--clay:#ffb382;--warm:#3d2c25;--rust:#e88c59;--band:#ffc093;
+ --rail:#2c434b;--focus:#c7b4ff;--axis:#425c64;--tip:#f0f6fa;
+}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.54 system-ui,sans-serif}
+main,nav,footer{width:min(992px,92%);margin:auto}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem}
+nav,footer{padding:1rem 0}
+nav{border-bottom:1px solid var(--rule)}
+nav>a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+nav .row{gap:1.4rem}
+a{color:var(--sea);text-underline-offset:.2em}
+a:hover{color:var(--clay)}
+header{padding:1.65rem 0 1.6rem}
+h1,h2{font:500 clamp(1.5rem,3.5vw,2rem)/1.15 Georgia,serif;margin:.5rem 0 .75rem;text-wrap:balance}
+h1{max-width:57rem;font-size:clamp(2.04rem,4.65vw,3rem);letter-spacing:-.015em}
+.tag{letter-spacing:.105em;text-transform:uppercase;font-size:.78rem;font-weight:760;color:var(--sea)}
+p{max-width:54rem;margin:.8rem 0}
+header p{font-size:1.08rem;margin-bottom:0}
+section,article{background:var(--card);border:1px solid var(--rule);border-radius:1rem;padding:clamp(1rem,3vw,1.8rem);margin-bottom:1.15rem}
+section,output,table,select{font-variant-numeric:tabular-nums}
+h2:first-child{margin-top:0}
+fieldset,legend,figure,dl,dd{padding:0;margin:0;border:0;min-width:0}
+legend,.title{font:680 1.05rem/1.35 system-ui,sans-serif}
+legend{margin-bottom:.62rem}
+label,input,button,summary,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.muted,caption{color:var(--muted);font-size:.93rem}
+.small{font-size:.85rem;color:var(--muted)}
+button{min-height:2.73rem;padding:.55rem .85rem;background:var(--card);color:var(--sea);border:1px solid var(--edge);border-radius:.55rem;font:640 .94rem/1.15 system-ui,sans-serif}
+button:hover{background:var(--cool)}
+button:disabled{opacity:.48;cursor:default}
+#theme{display:inline-flex;gap:.46rem;align-items:center;padding:.33rem .65rem;min-height:2.4rem;font-size:.85rem}
+#theme svg{width:1.08rem;height:1.08rem}
+
+details{border-top:1px solid var(--rule);padding-top:.95rem;margin-top:1rem}
+summary{font-weight:660}
+details p:last-child{margin-bottom:.05rem}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.87rem}
+th,td{white-space:nowrap;padding:.4rem .56rem;border-bottom:1px solid var(--rule)}
+th{font-weight:625}
+tr>:first-child{text-align:left}
+caption{text-align:left;padding:.65rem 0}
+tr.selected{background:var(--cool)}
+.sources{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem 1.28rem;margin-top:.9rem}
+.last{margin-bottom:0}
+footer{margin-bottom:1rem}
+
+
+
+
+
+:root{--main-h:13.3rem;--inset:3.23rem;--right:1rem;--tone:#e7eeee}
+:root[data-theme=dark]{--tone:#273d44}
+#reset{min-height:2.52rem;font-size:.88rem;padding:.45rem .81rem}
+#reset svg{display:inline;vertical-align:-2px;height:1rem;width:1rem;margin-right:.45rem;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.heading h2{font-size:1.78rem;margin:0}
+.each{display:grid;grid-template-columns:1.8fr 1fr;gap:1.72rem;margin-top:1.24rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+.sheet{grid-row:1;grid-column:1;border-right:1px solid var(--rule);padding-right:1.65rem;min-width:0}
+.control{min-width:0}
+.control label{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.28rem .54rem;font-weight:645;font-size:1.02rem}
+.control label span{color:var(--sea);font-weight:695}
+.control input{display:block;height:2.45rem;width:100%;accent-color:var(--sea);margin:.24rem 0 .37rem}
+.control p{margin:.62rem 0 0;color:var(--muted);font-size:.92rem}
+.control + .control{margin-top:1.12rem;padding-top:1.12rem;border-top:1px solid var(--rule)}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.stops button{min-width:0;font-size:.91rem;min-height:2.65rem;padding:.45rem .12rem}
+.stops button[aria-pressed=true]{background:var(--cool);border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.72rem}
+.pair>div{padding:.72rem .97rem;border-radius:.65rem;color:var(--sea);background:var(--cool)}
+.pair>div:last-child{color:var(--clay);background:var(--warm)}
+.pair dt{display:flex;align-items:center;gap:.57rem;font-size:.91rem;font-weight:650}
+.pair dt:before{content:"";display:block;width:1.67rem;border-top:3px solid currentColor;flex:none}
+.pair>div:nth-child(2) dt:before{border-top-style:dashed}
+.pair dd{font-size:clamp(1.62rem,3.37vw,2.13rem);font-weight:695;letter-spacing:-.03em;line-height:1.2;margin-top:.16rem}
+.axis{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.37rem .55rem;font-size:.91rem;line-height:1.3;margin-top:1rem}
+.axis span{color:var(--muted);font-size:.84rem}
+.plot{position:relative;height:var(--main-h);margin:1.12rem var(--right) .77rem var(--inset);touch-action:pan-y;cursor:crosshair;user-select:none}
+.plot svg{display:block;width:100%;height:100%;position:relative;overflow:visible}
+.grid{position:absolute;border-top:1px solid var(--axis);left:0;right:0;pointer-events:none}
+.grid span{position:absolute;right:calc(100% + .85rem);transform:translateY(-56%);font-size:.8rem;color:var(--muted)}
+.curve,.compare{vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.curve{stroke:var(--sea);stroke-width:3}
+.compare{stroke:var(--rust);stroke-dasharray:6 6;stroke-width:2.6}
+.cursor{position:absolute;width:0;border-left:1px solid var(--ink);inset-block:0;pointer-events:none}
+.pin,.basePin,.limit{position:absolute;height:.96rem;width:.96rem;background:var(--sea);transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--card);pointer-events:none;box-shadow:0 0 0 1px var(--sea)}
+.basePin{border-radius:0;background:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+.plot.near .basePin{width:1.18rem;height:1.18rem;border:0}
+.plot.near .pin{box-shadow:none}
+.chart figcaption{font-size:.91rem;font-weight:635;text-align:center}
+.ticks{height:1.45rem;position:relative;margin-left:var(--inset);margin-right:var(--right);font-size:.81rem;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+#how{font-size:.85rem;text-align:center;max-width:29rem;margin:.51rem auto 0}
+#delta,.note{background:var(--cool);padding:.84rem 1.08rem;border-radius:.62rem;font-size:.955rem;margin:1.14rem 0 .4rem;max-width:none}
+#delta.less{background:var(--warm)}
+#delta.same{background:var(--tone)}
+#states{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin:.9rem 0}
+#states div{min-width:0;position:relative;padding:.65rem .85rem;border:1px solid var(--rule);border-radius:.65rem}
+#states div+div:before{content:"⇄";position:absolute;top:50%;left:-.63rem;transform:translate(-50%,-50%);font-size:.92rem;color:var(--muted)}
+#states dt{font-size:.88rem;color:var(--muted)}
+#states dd{font-size:1.26rem;font-weight:650;margin:.13rem 0 .51rem}
+#states span{display:block;position:relative;background:var(--tone);height:5px;border-radius:3px}
+#states span:before{content:"";position:absolute;inset-block:0;left:0;width:var(--rate);background:var(--sea);border-radius:3px}
+#ensemble .axis{margin-top:0}
+#meanPlot{height:12.8rem}
+#rangeLabel{font-size:.91rem;font-weight:650;display:block;margin-bottom:.52rem}
+#rangeSet{margin-bottom:.73rem}
+.limit{width:.74rem;height:.74rem;background:var(--card);border:1.65px solid var(--sea);box-shadow:none;left:0;top:29.16666667%}
+#origin{background:var(--sea);top:50%}
+#meanRead{color:var(--sea);font-size:1.9rem;font-weight:690;display:block;letter-spacing:-.025em;line-height:1.28}
+#meanText{margin:.3rem 0 .97rem;font-size:.95rem;color:var(--ink)}
+#ensemble .each{align-items:center}
+#ensemble h2{font-size:1.78rem}
+#ensemble .each{margin-top:1rem;padding-top:1.05rem}
+#meanHelp{font-size:.87rem;max-width:32rem;margin:.5rem auto 0;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.math{border-radius:.55rem;background:var(--paper);padding:.83rem 1rem;font-size:.98rem;overflow-wrap:anywhere}
+.math div+div{margin-top:.38rem}
+@media(max-width:950px){
+ .each{grid-template-columns:1.55fr 1fr;gap:1.23rem}
+ .sheet{padding-right:1.15rem}
+ .control label{font-size:.94rem}
+ .control p{font-size:.9rem}
+ .pair dt{font-size:.87rem;gap:.44rem}
+ .pair dt:before{width:1.28rem}
+ .pair>div{padding:.72rem .73rem}
+ #states div{padding:.6rem .7rem}
+}
+@media(max-width:760px){
+ .each{grid-template-columns:1fr;gap:1.2rem}
+ .sheet{grid-row:auto;grid-column:auto;border:0;padding:0}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}
+ .control + .control{margin:0;border:0;padding:0}
+ .stops button{font-size:.86rem}
+ #ensemble .sheet{grid-row:1}
+ #ensemble .control{display:grid;grid-template-columns:1fr 1fr;gap:.36rem 1.16rem}
+ #ensemble .control label{grid-row:2;grid-column:2}
+ #ensemble .control input{grid-row:3;grid-column:2}
+ #rangeSet{grid-row:1;grid-column:1/-1}
+ #meanText{margin:0}
+ #meanRead{grid-row:2;grid-column:1}
+ #states{grid-template-columns:1fr 1fr;gap:.65rem}
+ #states dt{min-height:2.72rem}
+ #states div+div:before{display:none}
+}
+@media(max-width:565px){
+ :root{--main-h:11.55rem;--inset:2.93rem;--right:.87rem}
+ main,nav,footer{width:93%}
+ nav .row{gap:.82rem}
+ header{padding:1.25rem 0}
+ header p{font-size:1rem}
+ section,article{padding:.95rem}
+ .tag{font-size:.74rem}
+ .heading h2,#ensemble h2{font-size:1.42rem}
+ .heading{gap:.7rem}
+ #reset{font-size:.82rem;min-height:2.45rem;padding:.43rem .6rem}
+ .each{padding-top:.92rem;margin-top:.91rem;gap:.99rem}
+ .controls{grid-template-columns:1fr;gap:.82rem}
+ .control p{margin-top:.43rem}
+ .control input{height:2.23rem;margin:.08rem 0 .18rem}
+ .pair{gap:.5rem}
+ .pair>div{padding:.61rem .62rem}
+ .pair dt{font-size:.8rem}
+ .pair dd{font-size:1.46rem}
+ .pair dt:before{width:1rem}
+ .axis,.chart figcaption{font-size:.85rem}
+ .axis span{font-size:.78rem}
+ .grid span{right:calc(100% + .67rem);font-size:.76rem}
+ .ticks{font-size:.76rem}
+ #delta,.note{font-size:.9rem;padding:.74rem .85rem}
+ #meanPlot{height:9.8rem}
+ #ensemble .control{display:block}
+ #meanRead{font-size:1.65rem}
+ #meanText{margin:.16rem 0 .6rem}
+ #how,#meanHelp{font-size:.82rem}
+ .math{font-size:.91rem;padding:.76rem}
+ footer{font-size:.9rem}
+}
+@media(max-width:390px){
+ section,article{padding:.78rem}
+ nav{font-size:.9rem}
+ #theme,#reset{font-size:.79rem;min-height:2.4rem}
+ #theme svg,#reset svg{display:none}
+ .pair dt{font-size:.76rem;gap:.31rem}
+ .pair dt:before{width:.85rem}
+ .pair>div{padding:.56rem .44rem}
+ .heading h2{font-size:1.27rem}
+ #states dt{font-size:.78rem;min-height:2.43rem}
+ .axis{font-size:.8rem}
+}
+@media(forced-colors:active){
+ .plot,.pair dt{forced-color-adjust:none}
+ .stops button[aria-pressed=true]{outline:2px solid CanvasText}
+}
+@media print{button{display:none}*{print-color-adjust:exact}section,article{break-inside:avoid}body{font-size:10pt}}
+</style>
+</head>
+<body>
+<nav aria-label="Research">
+  <a href="../">← HDblast</a>
+  <div class="row">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TRANSFER_20261215/brief.pdf">Brief (PDF)</a>
+    <button id="theme" type="button" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7" fill="none"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg>
+      <span>Dark mode</span>
+    </button>
+  </div>
+</nav>
+<main>
+
+<header>
+  <div class="tag">Reversible pair production · 15 Dec 2026</div>
+  <h1>Can scattering leave more energy in the new particles?</h1>
+  <p>Yes, in this two-donor model. Each donor can turn into a boson and a fermion, and the pair can turn back. When both donors convert, scattering lets the two new fermions move into other states, changing how easily the donors can re-form. Whether that leaves more energy in the new particles depends on when the pulse ends.</p>
+</header>
+<noscript>
+  <section>
+    <h2>Energy after the pulse</h2>
+    <p>For scattering as strong as conversion, the new particles retain 87.79% of the initial energy at exposure π. Without scattering they retain 0%. At exposure 3π/2 the two fractions are 8.83% and 100% respectively.</p>
+    <p>Averaging uniformly over increasingly long exposure intervals starting at zero gives 63.24% for equal strengths and 50% without scattering. Enable JavaScript for interactive comparisons.</p>
+  </section>
+</noscript>
+<section id="lab" hidden aria-labelledby="oneTitle">
+  <div class="heading row">
+    <h2 id="oneTitle">After one pulse</h2>
+    <button type="button" id="reset"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3.5 7.5a7 7 0 1 1 .3 5.6"/></svg>Reset</button>
+  </div>
+  <div class="each">
+    <div class="controls">
+      <div class="control">
+        <label for="exposure">Pulse exposure <span id="xRead">x = π</span></label>
+        <input type="range" min="0" max="4" step="0.005" id="exposure" value="1" aria-describedby="xHelp">
+        <div class="stops" role="group" aria-label="Choose a pulse exposure">
+          <button type="button" data-x="0.5">π/2</button>
+          <button type="button" data-x="1">π</button>
+          <button type="button" data-x="1.5">3π/2</button>
+          <button type="button" data-x="2">2π</button>
+        </div>
+        <p id="xHelp">Exposure <i>x</i> is the conversion strength integrated over the pulse.</p>
+      </div>
+      <div class="control">
+        <label for="strength">Scattering strength <span id="sRead">ℓ = 1.00</span></label>
+        <input type="range" min="0" max="6" step="0.01" id="strength" value="1" aria-describedby="sHelp">
+        <div class="stops" role="group" aria-label="Choose the relative scattering strength">
+          <button type="button" data-l="0">0</button>
+          <button type="button" data-l="1">1</button>
+          <button type="button" data-l="2">2</button>
+          <button type="button" data-l="4">4</button>
+        </div>
+        <p id="sHelp">The ratio ℓ compares scattering to conversion. At 0 scattering is off. At 1 the strengths are equal.</p>
+      </div>
+    </div>
+    <div class="sheet">
+      <dl class="pair">
+        <div><dt>Selected ℓ</dt><dd id="chosen"></dd></div>
+        <div><dt>No scattering</dt><dd id="baseline"></dd></div>
+      </dl>
+      <figure class="chart">
+        <div class="axis"><strong>Energy in new particles</strong> <span>Share of initial energy</span></div>
+        <div class="plot" id="plot" aria-hidden="true">
+          <svg viewBox="0 0 1600 500" preserveAspectRatio="none">
+            <polyline id="curve" class="curve"></polyline>
+            <polyline id="controlCurve" class="compare"></polyline>
+          </svg>
+          <span id="cursor" class="cursor"></span>
+          <span id="controlPoint" class="basePin"></span>
+          <span id="chosenPoint" class="pin"></span>
+        </div>
+        <div class="ticks" aria-hidden="true">
+          <span style="left:0">0</span><span style="left:25%">π</span><span style="left:50%">2π</span>
+          <span style="left:75%">3π</span><span style="left:100%">4π</span>
+        </div>
+        <figcaption>Pulse exposure <i>x</i></figcaption>
+      </figure>
+      <p class="muted" id="how">Tap or drag the plot, or use the sliders. Each point shows the mean energy fraction at the end of a separate pulse.</p>
+    </div>
+  </div>
+  <p id="delta"></p>
+  <p id="live" class="sr" role="status" aria-atomic="true"></p>
+  <details>
+    <summary>Where did the energy go?</summary>
+    <p>For the selected strength, these are the probabilities of the four possible outcomes. The last two outcomes each carry the full initial energy in the new particles.</p>
+    <dl id="states">
+      <div><dt>No pairs</dt><dd id="p0"></dd><span aria-hidden="true"></span></div>
+      <div><dt>One pair</dt><dd id="p1"></dd><span aria-hidden="true"></span></div>
+      <div><dt>Original pairs</dt><dd id="p2"></dd><span aria-hidden="true"></span></div>
+      <div><dt>Redirected fermions</dt><dd id="pd"></dd><span aria-hidden="true"></span></div>
+    </dl>
+    <p id="countText"></p>
+    <p class="muted">Scattering redirects the fermions only when both donors have converted. The two bosons stay in their original modes. The reverse scattering step can restore the original fermion states, allowing the donors to re-form.</p>
+  </details>
+</section>
+<section id="ensemble" hidden aria-labelledby="meanTitle">
+  <h2 id="meanTitle">What if the pulse ends at an unknown exposure?</h2>
+  <p>Choose a pulse exposure uniformly between 0 and <i>X</i>. Each pulse starts with two donors and no new particles. Compare the average after these pulses with its limit as <i>X</i> grows without bound.</p>
+  <div class="each">
+    <div class="sheet">
+      <figure class="chart">
+        <div class="axis"><strong>Average energy fraction</strong><span>Dashed line at 50%</span></div>
+        <div class="plot" id="meanPlot" aria-hidden="true">
+          <svg viewBox="0 0 1200 600" preserveAspectRatio="none">
+            <polyline id="meanCurve" class="curve"></polyline>
+            <path class="compare" d="M0 300H1200"/>
+          </svg>
+          <span id="open" class="limit"></span><span id="origin" class="limit"></span>
+          <span id="meanCursor" class="cursor"></span><span id="meanPoint" class="pin"></span>
+        </div>
+        <div class="ticks" aria-hidden="true">
+          <span style="left:0">0</span><span style="left:16.6667%">1</span><span style="left:33.3333%">2</span>
+          <span style="left:50%">3</span><span style="left:66.6667%">4</span><span style="left:83.3333%">5</span><span style="left:100%">6</span>
+        </div>
+        <figcaption>Relative scattering strength ℓ</figcaption>
+      </figure>
+      <p id="meanHelp" class="muted">The solid dot at zero gives 50%. The open circle marks the 62.5% limit as a positive strength approaches zero.</p>
+    </div>
+    <div class="control">
+      <div id="rangeSet">
+        <span id="rangeLabel">Upper exposure <i>X</i></span>
+        <div class="stops" role="group" aria-labelledby="rangeLabel">
+          <button type="button" data-r="1">π</button>
+          <button type="button" data-r="4">4π</button>
+          <button type="button" data-r="20">20π</button>
+          <button type="button" data-r="Infinity">Limit</button>
+        </div>
+      </div>
+      <span id="meanRead"></span>
+      <p id="meanText"></p>
+      <label for="meanStrength">Change strength <span id="meanSetting"></span></label>
+      <input type="range" min="0" max="6" step="0.01" value="1" id="meanStrength" aria-describedby="meanLink">
+    </div>
+  </div>
+  <p class="note" id="meanLink">Both charts use the same strength. In the long-exposure limit the average exceeds 50% for 0 &lt; ℓ &lt; 2, matches it at ℓ = 2 and falls below it for ℓ &gt; 2.</p>
+  <details>
+    <summary>Why is there a jump at zero?</summary>
+    <p>Weak scattering introduces a slow oscillation. The long average includes many cycles of that oscillation, however weak the coupling. At exactly zero strength the slow oscillation disappears. Over any fixed finite exposure, the result instead approaches the no-scattering curve smoothly.</p>
+    <p>This average assumes a specific distribution of pulse exposures. A different distribution can give a different result. Changing the range of completed pulses is a different experiment from waiting after switch-off. Once the pulse ends, the energy fractions remain fixed.</p>
+  </details>
+</section>
+<article>
+  <h2>What makes the comparison fair?</h2>
+  <p>The two donors each start with energy <i>E</i>. Each conversion makes one boson and one fermion whose energies sum to <i>E</i>. The scattered fermions occupy two distinct states with the same combined energy as the original fermions.</p>
+  <p>All interactions have the same smooth pulse shape, starting and ending at zero. At exact resonance the free energy stays at 2<i>E</i>, so the external drive does zero net work over a complete pulse. The mean number of converted donors, <i>N</i>, ranges from zero to two. The new particles’ share of the initial energy is <i>N</i>/2.</p>
+  <details>
+    <summary>How to reproduce the curves</summary>
+    <p>The quantum calculation uses four states. In order, these have no pairs, a symmetric combination with one pair, two pairs, and the two-pair state after scattering. The couplings between neighbors are √2, √2 and ℓ in units of the single-donor coupling. All steps are reversible.</p>
+    <div class="math">
+      <div><i>L</i> = ℓ², &nbsp; <i>D</i> = √(<i>L</i>² + 16)</div>
+      <div><i>z</i><sub>±</sub> = (4 + <i>L</i> ± <i>D</i>) / 2</div>
+      <div><i>p</i><sub>±</sub> = (1 ∓ <i>L</i>/<i>D</i>) / 2</div>
+      <div><i>a</i>₀ = ∑<sub>±</sub> <i>p</i><sub>±</sub> cos(√<i>z</i><sub>±</sub> <i>x</i>)</div>
+      <div><i>a</i>₁ = ∑<sub>±</sub> <i>p</i><sub>±</sub> √<i>z</i><sub>±</sub> sin(√<i>z</i><sub>±</sub> <i>x</i>) / √2</div>
+      <div><i>N</i> = 2 − 2<i>a</i>₀² − <i>a</i>₁²</div>
+    </div>
+    <p>Without scattering, <i>N</i>/2 = sin² <i>x</i> and its long average is 1/2. At every positive ℓ the corresponding average energy fraction is</p>
+    <p class="math">1/2 + (4 − <i>L</i>)(<i>L</i> + 2) / [4(<i>L</i>² + 16)].</p>
+    <p>Differentiating gives a maximum of (7 + √10)/16, about 63.51%, at ℓ = √(4√10 − 12) ≈ 0.806. This optimizes the uniform long average in this model. The best strength for a single pulse depends on its exposure.</p>
+    <p>For a finite upper exposure <i>X</i>, the second chart integrates the same oscillations over [0, <i>X</i>] and divides by <i>X</i>. Each cosine of frequency ω averages to sin(ω<i>X</i>)/(ω<i>X</i>), with value 1 at zero frequency. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TRANSFER_20261215/resonant.md">derivation</a> also shows how unequal conversion strengths change the weak-scattering limit.</p>
+  </details>
+</article>
+<article>
+  <h2>Limits of the result</h2>
+  <p>The calculation assumes two prepared donors with equal conversion strength, selected final states and coherent evolution. It shows how a reversible scattering process changes energy transfer. A separate <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TRANSFER_20261215/shell.md">finite-box calculation</a> includes more momenta and bounds the work done by the pulse. These results alone cannot establish a hot plasma or a cosmological origin.</p>
+  <div class="sources">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TRANSFER_20261215/README.md">Study guide</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TRANSFER_20261215/resonant.md">Resonant model</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TRANSFER_20261215/brief.pdf">Brief (PDF)</a>
+    <a href="../window/">Earlier study on shared states</a>
+  </div>
+  <p class="muted last">HDblast · AI-assisted theoretical research. The curves are calculations from the model.</p>
+</article>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://zenodo.org/records/25249393">Zenodo archive →</a></footer>
+<script>
+"use strict";
+const id = name=>document.getElementById(name);
+
+
+const theme = id("theme");
+function switchTheme(name){
+ document.documentElement.dataset.theme=name;
+ theme.querySelector("span").textContent=name==="dark"?"Light mode":"Dark mode";
+}
+switchTheme(document.documentElement.dataset.theme);
+theme.hidden=false;
+theme.addEventListener("click",()=>switchTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
+
+
+
+// x is the integrated production strength in radians. ell is the coupling ratio.
+// The average treats ell = 0 separately because its zero frequency is degenerate.
+function averageFraction(ell){
+ if(ell===0)return .5;
+ const L=ell*ell,D=Math.hypot(L,4);
+ return .5+.25*((4-L)/D)*((L+2)/D);
+}
+// Finite mean on [0,X]. Average each cosine analytically.
+function meanFraction(X,ell){
+ if(X===Infinity)return averageFraction(ell);
+ if(X===0)return 0;
+ // Express the mean using 1 - sinc to keep short exposures accurate.
+ function loss(u){
+  if(Math.abs(u)>.05)return 1-Math.sin(u)/u;
+  const t=u*u;
+  return t*(1/6-t*(1/120-t*(1/5040-t/362880)));
+ }
+ if(ell===0)return .5*loss(2*X);
+ const L=ell*ell,D=Math.hypot(4,L);
+ const a=Math.sqrt((4+L+D)/2),b=Math.SQRT2*ell/a;
+ const p=8/D/(D+L),q=(1+L/D)/2;
+ const self=p*p*(1-a*a/4)*loss(2*a*X)+q*q*(1-b*b/4)*loss(2*b*X);
+ const cross=2*p*q*((1-a*b/4)*loss((a+b)*X)+(1+a*b/4)*loss((a-b)*X));
+ return Math.max(0,(self+cross)/2);
+}
+function transfer(x,ell){
+ const baseline=Math.sin(x)**2;
+ if(ell===0){
+  return {n:2*baseline,n0:2*baseline,mean:1,mean0:1,fraction:baseline,baseline,average:.5,
+          p0:(1-baseline)**2,p1:2*baseline*(1-baseline),p2:baseline**2,pd:0};
+ }
+ const L=ell*ell, D=Math.hypot(L,4);
+ // Use the product of the two frequencies for the lower one to avoid cancellation.
+ const high=Math.sqrt((4+L+D)/2),low=Math.SQRT2*ell/high;
+ const h=8/D/(D+L),l=(1+L/D)/2;
+ const ch=Math.cos(high*x),cl=Math.cos(low*x);
+ const sh=Math.sin(high*x),sl=Math.sin(low*x);
+ const p0=(h*ch+l*cl)**2;
+ const p1=(h*high*sh+l*low*sl)**2/2;
+ const p2=(2*(ch-cl)/D)**2;
+ const pd=(2*(ell/high*sh-high/Math.SQRT2*sl)/D)**2;
+ // Equivalent to 1 - p0 - p1/2, evaluated from the occupied states at low yield.
+ const fraction=Math.min(1,p1/2+p2+pd);
+ const average=averageFraction(ell);
+ return {n:2*fraction,n0:2*baseline,mean:2*average,mean0:1,fraction,baseline,average,p0,p1,p2,pd};
+}
+
+const plot=id("plot"),meanPlot=id("meanPlot");
+const exposure=id("exposure"),strength=id("strength"),lower=id("meanStrength");
+const xButtons=[...document.querySelectorAll("[data-x]")];
+const lButtons=[...document.querySelectorAll("[data-l]")];
+const percent=f=>(100*f).toFixed(2)+"%";
+const textX=u=>u===0?"0":u===1?"π":u===.5?"π/2":u===1.5?"3π/2":
+ u===2.5?"5π/2":u===3.5?"7π/2":u+"π";
+function grid(node,labels,top){
+ labels.forEach(f=>{
+  const line=document.createElement("div"),label=document.createElement("span");
+  line.className="grid";
+  line.style.top=top(f)+"%";
+  label.textContent=f+"%";
+  line.append(label);
+  node.prepend(line);
+ });
+}
+grid(plot,[0,25,50,75,100],y=>100-y);
+grid(meanPlot,[20,35,50,65,80],y=>100*(80-y)/60);
+function draw(node,n,fn){
+ const pts=Array.from({length:n+1},(_,i)=>i+","+fn(i).toFixed(7));
+ id(node).setAttribute("points",pts.join(" "));
+}
+draw("controlCurve",1600,i=>500*(1-Math.sin(Math.PI*i/400)**2));
+// The left endpoint of the smooth curve is an open circle. The filled dot is the zero-coupling value.
+const rangeBtns=[...document.querySelectorAll("[data-r]")];
+let upper=Infinity;
+function compare(X){
+ upper=X;
+ const infinite=X===Infinity;
+ const label=infinite?"Limit":"X = "+textX(X);
+ id("open").hidden=!infinite;
+ id("meanHelp").textContent=infinite?
+ "The solid dot at zero gives 50%. The open circle marks the 62.5% limit as a positive strength approaches zero.":
+ "For "+label+", the average approaches 50% smoothly as scattering weakens. The dashed line gives the average without scattering.";
+ rangeBtns.forEach(btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.r===X)));
+ draw("meanCurve",1200,i=>1000*(.8-(i===0 && infinite ? .625 : meanFraction(X*Math.PI,i/200))));
+ render();
+}
+function gap(d){
+ if(Math.abs(d)<1e-13)return "the two energy fractions agree to the displayed precision.";
+ const difference=Math.abs(d)*100;
+ const magnitude=difference<.005?"less than 0.005":difference.toFixed(2);
+ return "scattering "+(d>0?"raises":"lowers")+" the energy fraction by "+magnitude+" percentage points.";
+}
+let previous,previousRange;
+function render(){
+ const ell=strength.valueAsNumber,u=exposure.valueAsNumber,s=ell.toFixed(2),x=textX(u);
+ const result=transfer(Math.PI*u,ell);
+ const {fraction,baseline,n}=result;
+ const average=meanFraction(upper*Math.PI,ell);
+ if(ell!==previous){
+  draw("curve",1600,i=>500*(1-transfer(Math.PI*i/400,ell).fraction));
+ }
+ if(ell!==previous||upper!==previousRange){
+  previous=ell;
+  previousRange=upper;
+  lower.value=strength.value;
+  lButtons.forEach(btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.l===ell)));
+  id("sRead").textContent=id("meanSetting").textContent="ℓ = "+s;
+  id("meanRead").textContent=percent(average);
+  id("meanText").textContent=(upper===Infinity?"Limiting average":"Average for X = "+textX(upper))+" at ℓ = "+s+". "+(Math.abs(average-.5)<1e-13?
+   "This matches the 50% average without scattering.":(100*Math.abs(average-.5)).toFixed(2)+
+   " percentage points "+(average>.5?"above":"below")+" the 50% average without scattering.");
+  id("meanCursor").style.left=id("meanPoint").style.left=100*ell/6+"%";
+  id("meanPoint").style.top=100*(.8-average)/.6+"%";
+  lower.setAttribute("aria-valuetext",s+" times conversion strength. Average share "+percent(average)+".");
+ }
+ xButtons.forEach(btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.x===u)));
+ id("xRead").textContent="x = "+x;
+ id("chosen").textContent=percent(fraction);
+ id("baseline").textContent=percent(baseline);
+ id("controlPoint").style.left=id("chosenPoint").style.left=id("cursor").style.left=25*u+"%";
+ id("chosenPoint").style.top=100*(1-fraction)+"%";
+ id("controlPoint").style.top=100*(1-baseline)+"%";
+ const difference=fraction-baseline;
+ plot.classList.toggle("near",Math.abs(difference)<.04);
+ id("delta").className=Math.abs(difference)<1e-13?"same":difference>0?"more":"less";
+ id("delta").textContent="At x = "+x+" and ℓ = "+s+", "+gap(difference);
+ for(const key of ["p0","p1","p2","pd"]){
+  id(key).textContent=percent(result[key]);
+  id(key).nextElementSibling.style.setProperty("--rate",100*result[key]+"%");
+ }
+ id("countText").textContent="Mean pair count "+n.toFixed(6)+" out of 2. Divide by 2 to get the energy fraction of "+percent(fraction)+".";
+ exposure.setAttribute("aria-valuetext",u+" times pi");
+ strength.setAttribute("aria-valuetext",s+" times conversion strength");
+ id("live").textContent="Exposure "+x+", strength "+s+". New particles retain "+percent(fraction)+
+  " versus "+percent(baseline)+" with scattering off. "+id("meanText").textContent+" Average share "+percent(average)+".";
+}
+function tap(node,control,steps,divisor){
+ function choose(e){
+  const rect=node.getBoundingClientRect();
+  control.value=String(Math.round(steps*(e.clientX-rect.left)/rect.width)/divisor);
+  render();
+ }
+ node.addEventListener("pointerdown",e=>{
+  if(e.button!==0)return;
+  node.setPointerCapture(e.pointerId);
+  choose(e);
+ });
+ node.addEventListener("pointermove",e=>{if(node.hasPointerCapture(e.pointerId))choose(e)});
+}
+tap(plot,exposure,800,200);
+tap(meanPlot,strength,600,100);
+xButtons.forEach(btn=>btn.addEventListener("click",()=>{exposure.value=btn.dataset.x;render()}));
+lButtons.forEach(btn=>btn.addEventListener("click",()=>{strength.value=btn.dataset.l;render()}));
+strength.addEventListener("input",render);
+exposure.addEventListener("input",render);
+lower.addEventListener("input",()=>{strength.value=lower.value;render()});
+rangeBtns.forEach(btn=>btn.addEventListener("click",()=>compare(+btn.dataset.r)));
+id("reset").addEventListener("click",()=>{exposure.value="1";strength.value="1";compare(Infinity)});
+compare(Infinity);
+id("lab").hidden=id("ensemble").hidden=false;
+</script>
+</body>
+</html>
