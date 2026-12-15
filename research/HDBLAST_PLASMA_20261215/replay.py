@@ -1,4 +1,4 @@
-"""Run the four calculations, compare the five CSVs and check the offline chart."""
+"""Run the five calculations, compare the six CSVs and check the offline chart."""
 import argparse
 from collections import Counter
 import csv
@@ -19,11 +19,11 @@ def read(name,size):
 
 
 def replay(write):
-    for script in ('bound','source','equilibrium','onset'):
+    for script in ('bound','source','equilibrium','onset','duration'):
         extra = ['--write'] if write else []
         subprocess.run([sys.executable,'-I','-B','-u',str(ROOT/(script+'.py')),*extra],
                        check=True)
-    sizes = dict(bound=388,source=56,equilibrium=384,threshold=12,onset=20)
+    sizes = dict(bound=388,source=56,equilibrium=384,threshold=12,onset=20,duration=4)
     tables = {name:read(name,size) for name,size in sizes.items()}
     assert Counter(r['regime'] for r in tables['equilibrium'])==dict(
         smooth=20,soft=225,below_floor=139)
@@ -56,7 +56,7 @@ def replay(write):
         for row in at_rate('onset'):
             assert 0 < float(row['k_min']) < float(row['k_max'])
             assert float(row['early_gap'])>0 and float(row['late_gap'])>0
-    print('Verified',sum(sizes.values()),'rows in five tables and all 392 chart inputs')
+    print('Verified',sum(sizes.values()),'rows in six tables and all 392 chart inputs')
 
 
 if __name__=='__main__':
