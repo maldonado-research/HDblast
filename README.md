@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-branching="20261215" -->
+**How much energy can go to hidden radiation?**
+
+We let a charged fluid gradually stop absorbing energy from the field. All 40 strong-drag examples reach the trial target of 0.10 extra neutrino units when the interaction fades over 5% of the distance to the field minimum and 0.10% of later decay energy returns to hidden particles.
+
+The proposed switch still needs a physical cause. A simple decay into fermions falls far short of the required visible heating on the original trajectories.
+
+[Two-page brief](research/HDBLAST_BRANCHING_20261215/brief.pdf) · [Try both experiments](https://maldonado-research.github.io/HDblast/branching/) · [Charged transition](research/HDBLAST_BRANCHING_20261215/handoff.md) · [Particle test](research/HDBLAST_BRANCHING_20261215/yukawa.md) · [Study and code](research/HDBLAST_BRANCHING_20261215/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25218502)
+
 <!-- data-hdb-discharge="20261215" -->
 **How much work must the field do to heat visible matter?**
 

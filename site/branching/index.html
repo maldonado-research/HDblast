@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much energy can go to hidden radiation? · HDblast</title>
+<meta name="description" content="Explore how a small hidden branching fraction changes extra radiation in 45 model histories at three scalar decay rates.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/branching/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f3a;--teal:#006458;--rust:#ac4315;--muted:#425d64;--rule:#c5d4ce;--paper:#f7f7f2}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(960px,92%);margin:auto}
+nav,footer,.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem}
+nav,footer{padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+nav a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+a{color:#005b59;text-underline-offset:.2em}
+a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #b14b15;outline-offset:3px}
+header{padding:2rem 0 1.45rem}
+h1,h2{font:500 clamp(1.6rem,3.6vw,2rem)/1.13 Georgia,serif;margin:.6rem 0}
+h1{font-size:clamp(2rem,5.25vw,3.35rem);max-width:16em;text-wrap:balance}
+.tag{letter-spacing:.105em;text-transform:uppercase;font-size:.78rem;font-weight:750;color:var(--teal)}
+header p{font-size:1.08rem;max-width:48rem;margin:.8rem 0 0}
+.panel,article{border:1px solid var(--rule);border-radius:1.05rem;background:white;padding:clamp(1rem,3.2vw,2rem)}
+.panel{font-variant-numeric:tabular-nums}
+label,legend,figcaption{font-weight:680}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select,.choice span{background:white;border:1px solid #89a49e;border-radius:.45rem;padding:.48rem .75rem;min-height:2.7rem}
+select{width:100%;display:block;margin-top:.35rem;font-weight:550}
+select:disabled{cursor:default;opacity:1;background:#f1f4f3;color:var(--muted)}
+button:hover,.choice span:hover{background:#edf7f4}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-bottom:1.35rem;font-size:.95rem}
+fieldset{border:0;min-width:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:.35rem}
+.choice{display:flex;gap:.3rem}
+.choice label{cursor:pointer;position:relative;flex:auto}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:block;text-align:center}
+.choice input:checked+span{background:#13484b;color:white;border-color:#13484b}
+.choice input:focus-visible+span{outline:3px solid #b14b15;outline-offset:2px}
+.slider{border-block:1px solid var(--rule);padding:1rem 0 1.2rem}
+#percent,#latePercent{font:600 1.7rem/1.2 Georgia,serif;color:var(--teal)}
+#branch,#late{display:block;width:100%;min-height:2rem;margin:.2rem 0 0;accent-color:var(--teal)}
+.steps{display:flex;gap:.4rem;flex-wrap:wrap}
+.steps button{min-height:2.25rem;padding:.3rem .7rem;font-size:.88rem}
+#reset{color:#005b59;background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:.19em}
+.muted{font-size:.92rem;color:var(--muted)}
+.ticks{font-size:.82rem;color:var(--muted);margin:0 0 .45rem}
+dl{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:.8rem;margin:1.3rem 0 1.45rem}
+dt{font-size:.9rem;color:var(--muted)}
+dd{margin:.22rem 0 0;font-weight:660;line-height:1.25;font-size:clamp(1.2rem,2.7vw,1.68rem)}
+#count{color:var(--teal)}
+figure{margin:0}
+figcaption{margin-bottom:.45rem}
+.key{font-size:.84rem;font-weight:500;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.key span{display:flex;align-items:center;gap:.45rem}
+.key span:before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--teal)}
+.key .over:before{border-radius:2px;background:var(--rust)}
+.key .limit:before{border-radius:0;border-left:2px dashed var(--ink);background:none;width:0;height:1.05rem}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:.94rem}
+th,td{padding:.43rem 0;border-bottom:1px solid #e1e8e5;white-space:nowrap;font-weight:500}
+thead th{color:var(--muted);font-size:.82rem;font-weight:650}
+th:first-child{text-align:left;width:4.5rem}
+td:last-child,th:last-child{width:5.4rem}
+td.values{width:9.2rem}
+.axis,.track{margin:0 1rem 0 .5rem}
+.axis{display:flex;justify-content:space-between;font-weight:450}
+.track{height:1.5rem;position:relative;isolation:isolate;background:linear-gradient(90deg,#e3f2eb var(--position),#fbefe7 var(--position))}
+.track:before{content:"";position:absolute;left:var(--position);top:0;bottom:0;border-left:2px dashed var(--ink);transform:translateX(-1px)}
+.track b{position:absolute;top:calc(50% - 1px);height:2px;background:var(--ink)}
+.track i{position:absolute;border-radius:50%;height:.57rem;width:.57rem;background:var(--teal);top:50%;transform:translate(-50%,-50%)}
+.track i.over{border-radius:1px;background:var(--rust)}
+aside{background:#e7f2ee;padding:1rem 1.2rem;border-radius:.6rem;margin:1rem 0 0}
+article{margin-top:1.45rem}
+article p{max-width:48rem}
+article h2:first-child{margin-top:0}
+.formula{font:1.34rem/1.6 Georgia,serif;letter-spacing:.01em;color:#005b59}
+details{border-top:1px solid var(--rule);padding-top:1rem}
+summary{cursor:pointer;font-weight:680}
+footer{border-bottom:0;margin-block:.75rem}
+@media(max-width:790px){
+  .controls{grid-template-columns:1fr 1fr}
+  td:last-child,th:last-child{width:4.1rem}
+}
+@media(max-width:610px){
+  header{padding:1.4rem 0}
+  header p{font-size:1rem}
+  .controls{font-size:.89rem;gap:.7rem}
+  select,.choice span{padding-inline:.45rem}
+  .slider{padding:.8rem 0}
+  dl{grid-template-columns:1fr 1fr}
+  dl div:nth-child(2){grid-row:2;grid-column:1/-1}
+  dt{font-size:.84rem}
+  table{font-size:.84rem}
+  th:first-child{width:3rem}
+  td.values,th.values{width:6rem}
+  .values span{display:block}
+  td:last-child,th:last-child{width:3.5rem}
+  .axis,.track{margin-inline:.4rem}
+  .axis{font-size:.75rem}
+  .track{height:2rem}
+  .track i{height:.42rem;width:.42rem}
+  .steps button{min-height:2.55rem}
+}
+@media(max-width:395px){
+  .panel{padding:.75rem}
+  .controls{font-size:.83rem}
+  .axis,.track{margin-inline:.18rem}
+  td.values,th.values{width:4.55rem}
+  td:last-child,th:last-child{width:3.05rem}
+  th:first-child{width:2.8rem}
+  .axis{font-size:.67rem}
+  .choice span{padding-inline:.12rem}
+}
+#fade{margin-top:1.45rem}
+#fade h2{margin-top:.35rem}
+#fade p{max-width:50rem}
+#fade .slider{margin-bottom:1rem}
+#fade .choice{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem}
+#fade small{display:block;font-size:.83rem;font-weight:480}
+#fade dl{grid-template-columns:1fr 1fr 1.3fr 1.2fr;margin-bottom:.7rem}
+#fade dd{font-size:clamp(1.05rem,2.3vw,1.38rem)}
+#fadeCount{color:var(--teal)}
+#fade .hint{margin:.25rem 0 .75rem}
+@media(max-width:790px){
+  #fade dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #fade dl div:nth-child(2){grid-area:auto}
+  #fade .choice{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:410px){
+  #fade dd{font-size:1rem}
+  #fade dt{font-size:.8rem}
+}
+@media(max-width:355px){
+  #fade dl{grid-template-columns:1fr}
+}
+@media print{*{print-color-adjust:exact}body{background:white;font-size:10pt}figure{break-inside:avoid}button,.steps{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Research"><a href="../">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BRANCHING_20261215/README.md">Study and code →</a></nav>
+<main>
+<header>
+<div class="tag">Reheating · 15 December 2026</div>
+<h1>How much energy can go to hidden radiation?</h1>
+<p>A decaying scalar field can heat both ordinary and hidden particles. At the slowest decay rate and strongest earlier drag tested here, sending just 0.5% of its decay energy to hidden particles cuts the number of histories meeting the 0.10 target from 40 to 16.</p>
+</header>
+<noscript><p>At this setting the extra radiation spans 0.09505–0.10364 neutrino units. Enable JavaScript to change the settings, or open the study above for the calculations.</p></noscript>
+<section hidden class="panel" aria-label="Hidden branching experiment" id="experiment">
+<div class="controls">
+  <label>Decay rate / mass
+    <select id="rate"><option>0.01</option><option>0.03</option><option>0.10</option></select>
+  </label>
+  <label>Earlier drag
+    <select id="drag"><option>0.01</option><option>0.03</option><option>0.10</option><option selected>0.30</option></select>
+  </label>
+  <label>Initial charge q₀
+    <select id="charge"><option value="all">All charges</option></select>
+  </label>
+  <fieldset><legend>Trial target</legend>
+    <div class="choice">
+      <label><input type="radio" name="target" value="0.10" checked><span>0.10</span></label>
+      <label><input type="radio" name="target" value="0.20"><span>0.20</span></label>
+    </div>
+  </fieldset>
+</div>
+<div class="slider">
+  <div class="line"><label for="branch">Hidden share of decay energy</label><span id="percent" aria-hidden="true">0.50%</span></div>
+  <input type="range" id="branch" min="0" max="7" step="0.01" value="0.50">
+  <div class="line ticks" aria-hidden="true"><span>0%</span><span>7%</span></div>
+  <div class="line">
+    <div class="steps" role="group" aria-label="Set hidden share">
+      <button data-share="0">0%</button><button data-share="0.5">0.5%</button><button data-share="1">1%</button><button data-share="3">3%</button>
+    </div>
+    <button id="reset">Reset</button>
+  </div>
+</div>
+<dl role="status" aria-atomic="true">
+  <div><dt>At or below target</dt><dd id="count"></dd></div>
+  <div><dt>Extra radiation ΔN<sub>eff</sub></dt><dd id="range"></dd></div>
+  <div><dt>Max share for all</dt><dd id="maximum"></dd></div>
+</dl>
+<figure>
+  <figcaption class="line">
+    <span>Extra radiation by initial charge</span>
+    <span class="key"><span>Meets target</span><span class="over">Above</span><span class="limit" id="targetLabel"></span></span>
+  </figcaption>
+  <table aria-label="Extra radiation in neutrino units and number of histories at or below the trial target">
+    <thead><tr><th scope="col">q₀</th><th scope="col" aria-label="Range plot"><span class="axis" aria-hidden="true"><span id="min"></span><span id="max"></span></span></th><th class="values" scope="col">ΔN<sub>eff</sub></th><th scope="col">Meet</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="muted">The markers show the lowest and highest values for each charge. The scale adjusts to include the trial target. Counts use unrounded values. The maximum share is the rounded limit for all selected histories to meet the target. Lower drag settings have data only for q₀ = ⅓.</p>
+</figure>
+<aside id="baseline"></aside>
+</section>
+<article>
+<h2>Why a small share matters</h2>
+<p>In the <a href="../discharge/">earlier delayed decay test</a>, the hidden radiation cools as space expands. The oscillating scalar field then heats visible particles. Divert some of that energy into hidden particles and two things happen. Hidden radiation increases, and the visible radiation we compare it with decreases.</p>
+<p>Let <i>b</i> be the fraction diverted, so 0.5% means <i>b</i> = 0.005. Let Δ₀ be the extra radiation if all the scalar energy went to visible particles. In equivalent neutrino units, the new value is</p>
+<p class="formula">ΔN<sub>eff</sub> = (Δ₀ + B<sub>ν</sub> b) / (1 − b).</p>
+<p>Even if the original hidden radiation becomes negligible, the decay itself leaves at least B<sub>ν</sub> b / (1 − b). At 0.5% this alone gives about 0.0144 extra units.</p>
+<details>
+  <summary>Assumptions and calculation</summary>
+  <p>Within each history the total decay rate stays fixed. Both radiation fluids dilute in the same way, the visible gas starts empty, the branching fraction is constant and the sectors exchange no energy afterwards. The total radiation and the expansion history therefore stay unchanged.</p>
+  <p>We assume prompt visible thermalization and standard visible entropy dilution with B<sub>ν</sub> = (4/7) × 10.75 × (10.75/106.75)<sup>1/3</sup> ≈ 2.858. For a target <i>d</i> and Δ₀ ≤ <i>d</i>, the largest permitted fraction is (<i>d</i> − Δ₀) / (B<sub>ν</sub> + <i>d</i>). If Δ₀ already exceeds <i>d</i>, no nonnegative share works.</p>
+  <p>The controls select among <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DISCHARGE_20261215/delayed.csv">135 baseline calculations</a> covering 45 histories at three total decay rates. Earlier drag labels the interaction before scalar decay. Only the strongest drag has a scan over initial charge. The coupling also changes in that scan, so the differences cannot be attributed to charge alone.</p>
+</details>
+<p class="muted">Changing the hidden share keeps the total decay rate fixed. A change in total drag would require solving the dynamics again. The two trial targets illustrate the sensitivity of this model. The counts describe a finite set of simulations and carry no statistical confidence level. These results provide no observational evidence for a higher-dimensional origin of the Big Bang.</p>
+</article>
+<section hidden class="panel" id="fade" aria-labelledby="fadeTitle">
+  <div class="tag">Separate model · Gradual switch</div>
+  <h2 id="fadeTitle">What if the hidden interaction fades?</h2>
+  <p>Here the field keeps supplying hidden energy and charge while both sources fade to zero. The total drag changes during the switch. This test uses all 40 histories with earlier drag 0.30, a final decay rate divided by mass of 0.01 and a trial target of 0.10. The controls above have no effect here.</p>
+  <div class="slider">
+    <div class="line"><label for="late">Hidden share of decays after the switch</label><span id="latePercent" aria-hidden="true">0.10%</span></div>
+    <input type="range" min="0" max="0.70" step="0.01" value="0.10" id="late">
+    <div class="line ticks" aria-hidden="true"><span>0%</span><span>0.70%</span></div>
+    <div class="steps" role="group" aria-label="Set hidden share after the switch">
+      <button data-late="0">0%</button><button data-late="0.1">0.1%</button><button data-late="0.2">0.2%</button><button data-late="0.5">0.5%</button>
+    </div>
+  </div>
+  <fieldset aria-describedby="distance">
+    <legend>Field displacement during the switch</legend>
+    <p class="muted hint" id="distance">Choose a fraction of the field’s starting distance to the potential minimum. Each option shows how many histories meet the target.</p>
+    <div class="choice" id="distances"></div>
+  </fieldset>
+  <dl role="status" aria-atomic="true">
+    <div><dt>At or below 0.10</dt><dd id="fadeCount"></dd></div>
+    <div><dt>Max late share for all</dt><dd id="lateCap"></dd></div>
+    <div><dt>Extra radiation ΔN<sub>eff</sub></dt><dd id="fadeRange"></dd></div>
+    <div><dt>Charge increase</dt><dd id="gain"></dd></div>
+  </dl>
+  <p class="muted">The charge increase is measured in a comoving volume during the switch. The late hidden share redirects only decay energy released after both sources turn off, leaving the earlier charge increase unchanged. The assumed fading law still needs a particle model.</p>
+  <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BRANCHING_20261215/handoff.md">Read the gradual switch calculation →</a>
+</section>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://doi.org/10.5281/zenodo.25218502">Research archive on Zenodo →</a></footer>
+<!-- Each row is [drag, q0, rate, delta] in the order of delayed.csv. -->
+<script type="application/json" id="histories">
+[
+  [0.01, 0.333333333333, 0.01, 0.0034502463802],
+  [0.01, 0.333333333333, 0.03, 0.00687563640575],
+  [0.01, 0.333333333333, 0.1, 0.0132085676719],
+  [0.03, 0.333333333333, 0.01, 0.0102432235848],
+  [0.03, 0.333333333333, 0.03, 0.0203757834826],
+  [0.03, 0.333333333333, 0.1, 0.0390603680696],
+  [0.1, 0.333333333333, 0.01, 0.0328352175733],
+  [0.1, 0.333333333333, 0.03, 0.0649352010263],
+  [0.1, 0.333333333333, 0.1, 0.123598899667],
+  [0.3, 0.333333333333, 0.01, 0.0876846360093],
+  [0.3, 0.333333333333, 0.03, 0.17112438796],
+  [0.3, 0.333333333333, 0.1, 0.32019984247],
+  [0.3, 0.333333333333, 0.01, 0.0882528949503],
+  [0.3, 0.333333333333, 0.03, 0.172210758411],
+  [0.3, 0.333333333333, 0.1, 0.322176265205],
+  [0.1, 0.333333333333, 0.01, 0.0334671153568],
+  [0.1, 0.333333333333, 0.03, 0.0661742720504],
+  [0.1, 0.333333333333, 0.1, 0.125932303472],
+  [0.3, 0.333333333333, 0.01, 0.0888346570084],
+  [0.3, 0.333333333333, 0.03, 0.173322662665],
+  [0.3, 0.333333333333, 0.1, 0.324198415786],
+  [0.3, 0.333333333333, 0.01, 0.088230208664],
+  [0.3, 0.333333333333, 0.03, 0.172167393044],
+  [0.3, 0.333333333333, 0.1, 0.322097384458],
+  [0.1, 0.333333333333, 0.01, 0.0334426171249],
+  [0.1, 0.333333333333, 0.03, 0.0661262413159],
+  [0.1, 0.333333333333, 0.1, 0.125841870056],
+  [0.3, 0.333333333333, 0.01, 0.0887992227534],
+  [0.3, 0.333333333333, 0.03, 0.173254946363],
+  [0.3, 0.333333333333, 0.1, 0.324075285378],
+  [0.3, 0.35, 0.01, 0.0873444614569],
+  [0.3, 0.35, 0.03, 0.170473367246],
+  [0.3, 0.35, 0.1, 0.319014024091],
+  [0.3, 0.375, 0.01, 0.0868040428036],
+  [0.3, 0.375, 0.03, 0.169438932326],
+  [0.3, 0.375, 0.1, 0.31712934361],
+  [0.3, 0.4, 0.01, 0.0862274860361],
+  [0.3, 0.4, 0.03, 0.168335066311],
+  [0.3, 0.4, 0.1, 0.315117509887],
+  [0.3, 0.45, 0.01, 0.0849658472456],
+  [0.3, 0.45, 0.03, 0.165918622535],
+  [0.3, 0.45, 0.1, 0.310711097989],
+  [0.3, 0.5, 0.01, 0.0835583194644],
+  [0.3, 0.5, 0.03, 0.16322124008],
+  [0.3, 0.5, 0.1, 0.305788555502],
+  [0.3, 0.55, 0.01, 0.0820014307876],
+  [0.3, 0.55, 0.03, 0.160235752369],
+  [0.3, 0.55, 0.1, 0.300335507755],
+  [0.3, 0.6, 0.01, 0.0802881528979],
+  [0.3, 0.6, 0.03, 0.15694808788],
+  [0.3, 0.6, 0.1, 0.294324755242],
+  [0.3, 0.35, 0.01, 0.0879098885082],
+  [0.3, 0.35, 0.03, 0.171554475388],
+  [0.3, 0.35, 0.1, 0.320981264388],
+  [0.3, 0.375, 0.01, 0.0873650481891],
+  [0.3, 0.375, 0.03, 0.170511825383],
+  [0.3, 0.375, 0.1, 0.319082252793],
+  [0.3, 0.4, 0.01, 0.0867838789479],
+  [0.3, 0.4, 0.03, 0.169399391842],
+  [0.3, 0.4, 0.1, 0.317055478645],
+  [0.3, 0.45, 0.01, 0.0855125273429],
+  [0.3, 0.45, 0.03, 0.166964915244],
+  [0.3, 0.45, 0.1, 0.312617642843],
+  [0.3, 0.5, 0.01, 0.0840947874087],
+  [0.3, 0.5, 0.03, 0.164248589063],
+  [0.3, 0.5, 0.1, 0.307662132198],
+  [0.3, 0.55, 0.01, 0.0825273858379],
+  [0.3, 0.55, 0.03, 0.161243624341],
+  [0.3, 0.55, 0.1, 0.302175253618],
+  [0.3, 0.6, 0.01, 0.080803521314],
+  [0.3, 0.6, 0.03, 0.157936383848],
+  [0.3, 0.6, 0.1, 0.296130598295],
+  [0.3, 0.35, 0.01, 0.0884887496657],
+  [0.3, 0.35, 0.03, 0.172660991474],
+  [0.3, 0.35, 0.1, 0.322994019205],
+  [0.3, 0.375, 0.01, 0.0879393810458],
+  [0.3, 0.375, 0.03, 0.171609932016],
+  [0.3, 0.375, 0.1, 0.321080347339],
+  [0.3, 0.4, 0.01, 0.0873534895856],
+  [0.3, 0.4, 0.03, 0.170488731062],
+  [0.3, 0.4, 0.1, 0.319038294673],
+  [0.3, 0.45, 0.01, 0.0860721993035],
+  [0.3, 0.45, 0.03, 0.168035810844],
+  [0.3, 0.45, 0.1, 0.314568341706],
+  [0.3, 0.5, 0.01, 0.0846440179981],
+  [0.3, 0.5, 0.03, 0.165300125068],
+  [0.3, 0.5, 0.1, 0.309579163892],
+  [0.3, 0.55, 0.01, 0.0830658774457],
+  [0.3, 0.55, 0.03, 0.162275274596],
+  [0.3, 0.55, 0.1, 0.304057771397],
+  [0.3, 0.6, 0.01, 0.081331210331],
+  [0.3, 0.6, 0.03, 0.158948069735],
+  [0.3, 0.6, 0.1, 0.297978569833],
+  [0.3, 0.35, 0.01, 0.0878873153087],
+  [0.3, 0.35, 0.03, 0.171511320118],
+  [0.3, 0.35, 0.1, 0.320902750134],
+  [0.3, 0.375, 0.01, 0.0873426515434],
+  [0.3, 0.375, 0.03, 0.170468998066],
+  [0.3, 0.375, 0.1, 0.319004310466],
+  [0.3, 0.4, 0.01, 0.086761666445],
+  [0.3, 0.4, 0.03, 0.169356906491],
+  [0.3, 0.4, 0.1, 0.316978132458],
+  [0.3, 0.45, 0.01, 0.0854907025077],
+  [0.3, 0.45, 0.03, 0.166923149479],
+  [0.3, 0.45, 0.1, 0.312541550185],
+  [0.3, 0.5, 0.01, 0.0840733700185],
+  [0.3, 0.5, 0.03, 0.164207578943],
+  [0.3, 0.5, 0.1, 0.307587354146],
+  [0.3, 0.55, 0.01, 0.0825063877067],
+  [0.3, 0.55, 0.03, 0.161203390785],
+  [0.3, 0.55, 0.1, 0.30210182393],
+  [0.3, 0.6, 0.01, 0.0807829451648],
+  [0.3, 0.6, 0.03, 0.157896930386],
+  [0.3, 0.6, 0.1, 0.296058519076],
+  [0.3, 0.35, 0.01, 0.0884534921486],
+  [0.3, 0.35, 0.03, 0.172593603378],
+  [0.3, 0.35, 0.1, 0.322871460933],
+  [0.3, 0.375, 0.01, 0.0879043993863],
+  [0.3, 0.375, 0.03, 0.171543056104],
+  [0.3, 0.375, 0.1, 0.320958681674],
+  [0.3, 0.4, 0.01, 0.0873187955519],
+  [0.3, 0.4, 0.03, 0.17042238905],
+  [0.3, 0.4, 0.1, 0.318917559105],
+  [0.3, 0.45, 0.01, 0.0860381104744],
+  [0.3, 0.45, 0.03, 0.167970591688],
+  [0.3, 0.45, 0.1, 0.314449560793],
+  [0.3, 0.5, 0.01, 0.0846105647494],
+  [0.3, 0.5, 0.03, 0.165236084087],
+  [0.3, 0.5, 0.1, 0.30946243116],
+  [0.3, 0.55, 0.01, 0.0830330776063],
+  [0.3, 0.55, 0.03, 0.162212443263],
+  [0.3, 0.55, 0.1, 0.303943137366],
+  [0.3, 0.6, 0.01, 0.0812990674324],
+  [0.3, 0.6, 0.03, 0.158886452183],
+  [0.3, 0.6, 0.1, 0.297866035279]
+]
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const histories = JSON.parse(byId("histories").textContent);
+const B = (4/7) * 10.75 * Math.cbrt(10.75/106.75);
+const charges = [...new Set(histories.map(row => row[1]))].sort((a,b) => a-b);
+const qLabel = q => q === charges[0] ? "⅓" : q.toFixed(3);
+const charge = byId("charge"), branch = byId("branch");
+const limits = numbers => [Math.min(...numbers), Math.max(...numbers)];
+const formatted = (a,b) => a === b ? a.toFixed(5) : a.toFixed(5) + "–" + b.toFixed(5);
+const shareText = n => n < 0 ? "Infeasible" : (100*n).toFixed(4) + "%";
+for (const q of charges) charge.add(new Option(qLabel(q),q));
+
+function draw(){
+  const drag = Number(byId("drag").value), rate = Number(byId("rate").value);
+  const target = Number(document.querySelector('[name="target"]:checked').value);
+  const b = Number(branch.value)/100;
+  const percent = Number(branch.value).toFixed(2) + "%";
+  byId("percent").textContent = percent;
+  branch.setAttribute("aria-valuetext",percent);
+  if(drag !== 0.3){
+    charge.disabled = true;
+    charge.value = charges[0];
+  } else if(charge.disabled){
+    charge.disabled = false;
+    charge.value = "all";
+  }
+  const data = histories.filter(([g,q,r]) =>
+    g === drag && r === rate && (charge.value === "all" || q === Number(charge.value))
+  ).map(([,q,,base]) => ({q,base,delta:(base+B*b)/(1-b)}));
+  const meets = rows => rows.filter(row => row.delta <= target).length;
+  const [lo,hi] = limits(data.map(row => row.delta));
+  const [start,end] = limits(data.map(row => row.base));
+  byId("count").textContent = meets(data) + " of " + data.length;
+  byId("range").textContent = formatted(lo,hi);
+  byId("maximum").textContent = shareText((target-end)/(B+target));
+  byId("targetLabel").textContent = "Target " + target.toFixed(2);
+  const lower = Math.min(target,lo), upper = Math.max(target,hi);
+  const padding = Math.max(0.002,(upper-lower)*0.10);
+  const x0 = Math.max(0,Math.floor((lower-padding)*1000)/1000);
+  const x1 = Math.ceil((upper+padding)*1000)/1000;
+  const x = value => 100*(value-x0)/(x1-x0);
+  byId("min").textContent = x0.toFixed(3);
+  byId("max").textContent = x1.toFixed(3);
+  const rows = byId("rows");
+  rows.style.setProperty("--position",x(target)+"%");
+  rows.replaceChildren();
+  function dot(value){
+    return '<i class="' + (value > target ? "over" : "") + '" style="left:' + x(value) + '%"></i>';
+  }
+  for (const q of charges){
+    const selected = data.filter(row => row.q === q);
+    if(!selected.length) continue;
+    const [a,c] = limits(selected.map(row => row.delta));
+    const row = rows.insertRow();
+    const line = '<b style="left:'+x(a)+'%;width:'+(x(c)-x(a))+'%"></b>';
+    const graph = '<div class="track" aria-hidden="true">'+line+dot(a)+(c===a ? "" : dot(c))+'</div>';
+    const values = a.toFixed(5)+(a===c ? "" : "–<span>"+c.toFixed(5)+"</span>");
+    row.innerHTML = '<th scope="row">'+qLabel(q)+'</th><td>'+graph+'</td><td class="values">'+values+
+      '</td><td>'+meets(selected)+' of '+selected.length+'</td>';
+  }
+  const zeroPass = data.filter(row => row.base <= target).length;
+  const zeroCount = data.length === 1 ? "the history " + (zeroPass ? "meets" : "misses") :
+    zeroPass + " of " + data.length + " meet";
+  byId("baseline").textContent = "With no hidden share, " + zeroCount +
+    " the target. The baseline extra radiation " + (start===end ? "is " : "spans ") + formatted(start,end) +
+    ". The decay by itself contributes " + (B*b/(1-b)).toFixed(5) + " extra units at " + percent + ".";
+}
+byId("experiment").addEventListener("input",draw);
+document.querySelectorAll("[data-share]").forEach(button =>
+  button.addEventListener("click",() => {branch.value = button.dataset.share; draw();})
+);
+byId("reset").addEventListener("click",() => {
+  byId("rate").value = "0.01";
+  byId("drag").value = "0.30";
+  charge.value = "all";
+  document.querySelector('[name="target"][value="0.10"]').checked = true;
+  branch.value = "0.50";
+  draw();
+});
+draw();
+byId("experiment").hidden = false;
+</script>
+<!-- Earlier drag 0.30 in charged.csv order, with [parameter, delta, visible_at_off, visible, charge_ratio]. -->
+<script type="application/json" id="charged">
+[
+  [0.01, 0.0887364090231, 4.39070817667e-05, 8.60730729634, 1.00939551123],
+  [0.025, 0.0903463353425, 0.000113121363461, 8.60728687935, 1.02361878933],
+  [0.05, 0.0931173517339, 0.000237712262934, 8.60473274717, 1.04766921543],
+  [0.075, 0.0960010671787, 0.000374322107982, 8.59902245845, 1.07214791182],
+  [0.1, 0.099000989136, 0.000523505901958, 8.59015364049, 1.09705132722],
+  [0.2, 0.112237456936, 0.00125717653607, 8.52321921782, 1.2008341766],
+  [0.01, 0.0893109910093, 4.38766036169e-05, 8.60188317091, 1.0093911093],
+  [0.025, 0.0909306649708, 0.000113045197354, 8.60184606876, 1.02360776655],
+  [0.05, 0.0937186464084, 0.000237559589558, 8.59925420178, 1.0476470986],
+  [0.075, 0.0966202554024, 0.000374091755434, 8.59349370664, 1.07211460994],
+  [0.1, 0.0996390358404, 0.000523195853856, 8.58456216852, 1.09700673201],
+  [0.2, 0.112961401617, 0.00125651013958, 8.51725200776, 1.20074305619],
+  [0.01, 0.0898992225158, 4.38453561737e-05, 8.5963380809, 1.00938662011],
+  [0.025, 0.0915288707363, 0.000112967115528, 8.59628385724, 1.02359652586],
+  [0.05, 0.0943342140744, 0.000237403097957, 8.59365333605, 1.04762454634],
+  [0.075, 0.0972541382174, 0.000373855673366, 8.5878414741, 1.07208065489],
+  [0.1, 0.100292224469, 0.000522878134358, 8.57884581433, 1.0969612651],
+  [0.2, 0.113702557502, 0.00125582756501, 8.51115192179, 1.20065017353],
+  [0.01, 0.0892880523629, 4.38778212135e-05, 8.60209956799, 1.00939128471],
+  [0.025, 0.0909073372677, 0.000113048240051, 8.6020631327, 1.02360820579],
+  [0.05, 0.0936946415357, 0.000237565688177, 8.59947277263, 1.04764797988],
+  [0.075, 0.0965955362424, 0.000374100956407, 8.59371428126, 1.07211593687],
+  [0.1, 0.0996135638189, 0.00052320823736, 8.58478524544, 1.09700850887],
+  [0.2, 0.11293249982, 0.00125653675009, 8.51749006776, 1.20074668647],
+  [0.01, 0.089863394327, 4.38472607106e-05, 8.59667559663, 1.00938689304],
+  [0.025, 0.0914924351744, 0.000112971874433, 8.59662241694, 1.02359720925],
+  [0.05, 0.0942967212052, 0.000237412635126, 8.59399425074, 1.04762591737],
+  [0.075, 0.0972155299023, 0.000373870060163, 8.58818551649, 1.07208271905],
+  [0.1, 0.100252440287, 0.000522897494962, 8.57919375968, 1.096964029],
+  [0.2, 0.113657414545, 0.00125586914955, 8.51152321265, 1.20065581925],
+  [0.01, 0.088391424308, 4.39263325819e-05, 8.60921022218, 1.00938168658],
+  [0.025, 0.0899941160953, 0.000113170189949, 8.60918157645, 1.02358526372],
+  [0.05, 0.0927530086536, 0.000237811871265, 8.60662007309, 1.04760543674],
+  [0.075, 0.0956244911233, 0.000374473776157, 8.60090907702, 1.07205681439],
+  [0.1, 0.0986120375372, 0.000523710270513, 8.59204498873, 1.09693550745],
+  [0.2, 0.111796779108, 0.00125758653348, 8.52516729382, 1.20063862241],
+  [0.01, 0.087843339596, 4.39568735685e-05, 8.61223078822, 1.00935935656],
+  [0.025, 0.0894345165692, 0.000113247665899, 8.61218917627, 1.02353122976],
+  [0.05, 0.0921741519333, 0.000237969936935, 8.60961610376, 1.0475030324],
+  [0.075, 0.0950262525433, 0.000374714411243, 8.60390394998, 1.07191112991],
+  [0.1, 0.0979942385409, 0.00052403439141, 8.59504704185, 1.09675106099],
+  [0.2, 0.111097665763, 0.00125823459297, 8.52825347679, 1.20033281029],
+  [0.01, 0.0872585704746, 4.39894005777e-05, 8.61544950632, 1.00933502068],
+  [0.025, 0.0888374345146, 0.000113330198329, 8.61539419833, 1.02347251953],
+  [0.05, 0.0915565372232, 0.000238138327875, 8.61280894678, 1.0473923532],
+  [0.075, 0.0943880451177, 0.000374970690312, 8.60709544665, 1.07175455659],
+  [0.1, 0.0973353195565, 0.00052437937854, 8.59824562698, 1.09655400448],
+  [0.2, 0.110353308586, 0.00125892101444, 8.53153246744, 1.20001462678],
+  [0.01, 0.0859788361147, 4.40603766455e-05, 8.62247628202, 1.00927982914],
+  [0.025, 0.0875306652482, 0.000113510352525, 8.62239145471, 1.02334014512],
+  [0.05, 0.0902049393585, 0.000238505885045, 8.61977995438, 1.04714537404],
+  [0.075, 0.0929917996427, 0.000375529693646, 8.61406264618, 1.07140904231],
+  [0.1, 0.0958944724372, 0.000525130905109, 8.60522542385, 1.09612433531],
+  [0.2, 0.108731295041, 0.00126040134176, 8.53864574411, 1.19935847734],
+  [0.01, 0.0845509097892, 4.41392400858e-05, 8.63028213425, 1.00921490397],
+  [0.025, 0.0860724639492, 0.000113710617091, 8.63016499385, 1.02318608026],
+  [0.05, 0.0886970672335, 0.000238914315665, 8.62752432688, 1.04686343386],
+  [0.075, 0.0914351100369, 0.000376149853001, 8.62180002945, 1.07102298966],
+  [0.1, 0.0942896516404, 0.000525962392496, 8.6129696422, 1.09565552984],
+  [0.2, 0.106936846004, 0.00126200639576, 8.54644456323, 1.19872476265],
+  [0.01, 0.0829711899349, 4.42260871743e-05, 8.63886278433, 1.00913864429],
+  [0.025, 0.0844592116936, 0.000113931231019, 8.63871044328, 1.02300811316],
+  [0.05, 0.0870297351385, 0.000239363707186, 8.63603644166, 1.0465477874],
+  [0.075, 0.0897157829224, 0.000376830065215, 8.63029789466, 1.07060626058],
+  [0.1, 0.0925201914846, 0.000526869967052, 8.62146033245, 1.09517066966],
+  [0.2, 0.104980230483, 0.00126369799152, 8.5548207504, 1.19822552509],
+  [0.01, 0.0812324639745, 4.43212004235e-05, 8.64822017438, 1.00904898898],
+  [0.025, 0.0826837857011, 0.000114172835701, 8.64802933908, 1.02280481289],
+  [0.05, 0.0851969177072, 0.000239854344775, 8.6453146509, 1.04620730778],
+  [0.075, 0.0878300222493, 0.000377567963786, 8.63954535437, 1.07018851073],
+  [0.1, 0.0905855892507, 0.000527845264699, 8.63066872502, 1.09472942742],
+  [0.2, 0.102883253409, 0.00126539704486, 8.5635610616, 1.19810922566],
+  [0.01, 0.0889631414036, 4.38960476493e-05, 8.60379738346, 1.009377275],
+  [0.025, 0.0905755317976, 0.000113094505692, 8.6037519403, 1.02357422557],
+  [0.05, 0.0933513087931, 0.000237660152598, 8.60115251988, 1.04758331695],
+  [0.075, 0.0962406053726, 0.000374244833381, 8.59539112802, 1.07202354717],
+  [0.1, 0.0992469317091, 0.000523402061478, 8.58646411066, 1.09689100745],
+  [0.2, 0.112517258945, 0.00125692330073, 8.51920948393, 1.20054802854],
+  [0.01, 0.0884105835054, 4.39268904666e-05, 8.60683543046, 1.00935493311],
+  [0.025, 0.0900113827784, 0.000113172734203, 8.6067768483, 1.02352017692],
+  [0.05, 0.0927677777922, 0.000237819708304, 8.60416557533, 1.04748093058],
+  [0.075, 0.0956375703468, 0.000374487666218, 8.59840272602, 1.07187795638],
+  [0.1, 0.0986242162565, 0.00052372904488, 8.58948255195, 1.09670676944],
+  [0.2, 0.111812759569, 0.00125757623115, 8.5223100653, 1.20024320579],
+  [0.01, 0.0878211481964, 4.39597325643e-05, 8.61007218734, 1.00933058958],
+  [0.025, 0.089409555348, 0.000113256052019, 8.60999973217, 1.02346146503],
+  [0.05, 0.092145289185, 0.000237989652678, 8.60737598558, 1.04737030347],
+  [0.075, 0.0949943644202, 0.000374746232776, 8.60161147053, 1.07172153914],
+  [0.1, 0.09796017757, 0.00052407700466, 8.59269801692, 1.09651001853],
+  [0.2, 0.111062819811, 0.00125826763134, 8.52560367163, 1.19992630025],
+  [0.01, 0.0865315881607, 4.40313731975e-05, 8.61713621899, 1.00927540129],
+  [0.025, 0.088092795578, 0.00011343786166, 8.6170338829, 1.02332914357],
+  [0.05, 0.0907834374564, 0.000238360477326, 8.61438326713, 1.04712357185],
+  [0.075, 0.0935876149372, 0.000375310031457, 8.60861423874, 1.07137659489],
+  [0.1, 0.0965085882877, 0.000524834734307, 8.59971253386, 1.09608135738],
+  [0.2, 0.109429203113, 0.00125975801276, 8.53274610283, 1.1992738531],
+  [0.01, 0.0850933318103, 4.41109376162e-05, 8.62498000559, 1.00921051761],
+  [0.025, 0.0866240953411, 0.00011363987011, 8.62484499224, 1.02317524576],
+  [0.05, 0.089264805154, 0.000238772335501, 8.6221645467, 1.04684216501],
+  [0.075, 0.0920199279209, 0.000375935187571, 8.61638771086, 1.07099162041],
+  [0.1, 0.094892555185, 0.000525672626217, 8.60749178983, 1.09561433463],
+  [0.2, 0.10762286841, 0.00126137276351, 8.54057248153, 1.19864601825],
+  [0.01, 0.0835029795559, 4.41985100233e-05, 8.63359809111, 1.00913436152],
+  [0.025, 0.0850000451012, 0.000113862284365, 8.63342751824, 1.02299763027],
+  [0.05, 0.0875864343236, 0.000239225240032, 8.63071301853, 1.04652751139],
+  [0.075, 0.0902893631976, 0.000376620462834, 8.62492094318, 1.07057678109],
+  [0.1, 0.0931116977992, 0.000526586587975, 8.61601648075, 1.09513248618],
+  [0.2, 0.105654553568, 0.00126307286392, 8.54897224548, 1.19815601498],
+  [0.01, 0.0817535506535, 4.42943595846e-05, 8.64299109003, 1.00904491127],
+  [0.025, 0.0832137658258, 0.000114105708819, 8.64278167329, 1.02279498582],
+  [0.05, 0.0857425749097, 0.000239719380886, 8.64002566718, 1.04618878531],
+  [0.075, 0.0883924449649, 0.000377363302272, 8.63420155255, 1.07016226233],
+  [0.1, 0.0911658904647, 0.000527567929279, 8.62525611533, 1.09469627612],
+  [0.2, 0.103546756907, 0.0012647778455, 8.55772856935, 1.19805425297],
+  [0.01, 0.0895484382897, 4.3864998651e-05, 8.59826383565, 1.00937277594],
+  [0.025, 0.0911707528536, 0.000113016918659, 8.59820115411, 1.02356296919],
+  [0.05, 0.0939638094459, 0.000237504641022, 8.59556288928, 1.04756076181],
+  [0.075, 0.0968713401122, 0.000374010197939, 8.58974993263, 1.07198962792],
+  [0.1, 0.0998968921452, 0.000523086228367, 8.58075857509, 1.09684563854],
+  [0.2, 0.113254868564, 0.00125624396461, 8.51311896963, 1.20045568645],
+  [0.01, 0.0889912994631, 4.38961513936e-05, 8.60131975409, 1.00935042193],
+  [0.025, 0.0906019449844, 0.000113095919767, 8.60124375369, 1.02350890558],
+  [0.05, 0.0933754922349, 0.000237665725903, 8.59859334061, 1.04745839416],
+  [0.075, 0.0962633942763, 0.000374255285401, 8.59277861323, 1.07184413365],
+  [0.1, 0.0992691435638, 0.000523416147122, 8.58379374671, 1.0966616149],
+  [0.2, 0.11254485824, 0.00125690187897, 8.51623420479, 1.20015187924],
+  [0.01, 0.0883970870871, 4.39293169349e-05, 8.60457494573, 1.00932607059],
+  [0.025, 0.0899952596583, 0.000113180043635, 8.6044848881, 1.02345019214],
+  [0.05, 0.0927480146316, 0.000237837264019, 8.60182169406, 1.04734782081],
+  [0.075, 0.0956150723543, 0.000374516197865, 8.5960049672, 1.071687877],
+  [0.1, 0.0985998654552, 0.000523767154121, 8.5870264366, 1.09646517806],
+  [0.2, 0.111789208672, 0.00125759837062, 8.51954267585, 1.19983628512],
+  [0.01, 0.087097473204, 4.40016394248e-05, 8.61167702694, 1.00927088577],
+  [0.025, 0.0886682779281, 0.000113363551443, 8.61155671192, 1.02331792536],
+  [0.05, 0.0913756725686, 0.000238211439178, 8.60886600144, 1.04710134379],
+  [0.075, 0.0941975779266, 0.000375084911611, 8.60304402479, 1.07134351844],
+  [0.1, 0.097137289121, 0.000524531238576, 8.59407635724, 1.09603755202],
+  [0.2, 0.110143732513, 0.0012590990234, 8.52671472008, 1.19918763527],
+  [0.01, 0.0856486553229, 4.40819225459e-05, 8.61955951843, 1.00920604478],
+  [0.025, 0.087188844107, 0.000113567347466, 8.61940614688, 1.02316419919],
+  [0.05, 0.0898460409601, 0.00023862680925, 8.6166849149, 1.0468204845],
+  [0.075, 0.0926186507862, 0.000375715184823, 8.61085427735, 1.07095965034],
+  [0.1, 0.0955097982596, 0.00052537568535, 8.60189129862, 1.09557235802],
+  [0.2, 0.108325263122, 0.00126072366201, 8.53456902366, 1.19856582628],
+  [0.01, 0.0840474424235, 4.41702380058e-05, 8.62821575586, 1.00912999492],
+  [0.025, 0.0855537648775, 0.000113791605592, 8.62802645079, 1.02298694427],
+  [0.05, 0.08815639701, 0.000239083309894, 8.62527041426, 1.04650684873],
+  [0.075, 0.0908766121415, 0.000376405639604, 8.61942350634, 1.07054674791],
+  [0.1, 0.0937173067633, 0.000526296176166, 8.61045056618, 1.09509359564],
+  [0.2, 0.106345021616, 0.00126243240722, 8.54299257579, 1.19808527678],
+  [0.01, 0.0822870927444, 4.42668411802e-05, 8.63764499454, 1.0090407546],
+  [0.025, 0.0837564124646, 0.000114036892, 8.63741648082, 1.02278497125],
+  [0.05, 0.0863012744199, 0.000239581032824, 8.63461808351, 1.04616991785],
+  [0.075, 0.0889683161891, 0.000377153526616, 8.62873779623, 1.07013553642],
+  [0.1, 0.091760077384, 0.000527283684574, 8.61972190431, 1.09466253528],
+  [0.2, 0.104226219458, 0.00126414336815, 8.55176488644, 1.19799837647],
+  [0.01, 0.0889403171602, 4.38972575205e-05, 8.60401333019, 1.0093774508],
+  [0.025, 0.090552320453, 0.000113097529124, 8.60396855841, 1.02357466543],
+  [0.05, 0.093327423493, 0.000237666213054, 8.60137065223, 1.04758419835],
+  [0.075, 0.0962160089518, 0.000374253978011, 8.59561127178, 1.07202487272],
+  [0.1, 0.0992215855574, 0.000523414371496, 8.58668676515, 1.09689278051],
+  [0.2, 0.112488495455, 0.00125694978495, 8.51944716962, 1.20055163777],
+  [0.01, 0.0883879378705, 4.39280882708e-05, 8.60705067978, 1.00935510939],
+  [0.025, 0.089988353085, 0.000113175727552, 8.60699277596, 1.02352061736],
+  [0.05, 0.0927440791178, 0.000237825709205, 8.60438302864, 1.04748181126],
+  [0.075, 0.0956131654201, 0.000374496723022, 8.59862220283, 1.07187927817],
+  [0.1, 0.0985990663799, 0.00052374124053, 8.58970455308, 1.09670853415],
+  [0.2, 0.111784211047, 0.00125760252096, 8.5225471778, 1.20024677547],
+  [0.01, 0.0877986888462, 4.39609177734e-05, 8.61028671711, 1.00933076615],
+  [0.025, 0.0893867150962, 0.000113259013976, 8.6102149474, 1.02346190553],
+  [0.05, 0.0921217850743, 0.0002379955915, 8.60759273834, 1.04737118207],
+  [0.075, 0.0949701590212, 0.000374755198183, 8.60183025966, 1.07172285468],
+  [0.1, 0.0979352320476, 0.000524089081562, 8.59291934519, 1.09651177102],
+  [0.2, 0.111034494058, 0.00125829372249, 8.52584020245, 1.19992981886],
+  [0.01, 0.0865095209769, 4.40325318477e-05, 8.61734926315, 1.00927557773],
+  [0.025, 0.0880703540612, 0.000113440757465, 8.61724762706, 1.02332958195],
+  [0.05, 0.0907603425717, 0.000238366285602, 8.61459857381, 1.04712444054],
+  [0.075, 0.0935638287233, 0.000375318805315, 8.60883161022, 1.07137788763],
+  [0.1, 0.0964840714265, 0.000524846563487, 8.59993247868, 1.09608306957],
+  [0.2, 0.109401340227, 0.00125978370292, 8.53298147411, 1.19927722377],
+  [0.01, 0.0850716767677, 4.4112068262e-05, 8.62519153777, 1.00921069239],
+  [0.025, 0.0866020726928, 0.000113642696254, 8.62505723909, 1.02317567746],
+  [0.05, 0.0892421395351, 0.000238778006887, 8.62237838278, 1.04684301237],
+  [0.075, 0.0919965804057, 0.000375943761916, 8.61660364469, 1.07099287007],
+  [0.1, 0.0948684855578, 0.000525684199747, 8.60771033932, 1.09561597558],
+  [0.2, 0.10759547941, 0.00126139806729, 8.54080675795, 1.19864915406],
+  [0.01, 0.0834817485307, 4.41996117034e-05, 8.63380813202, 1.00913453216],
+  [0.025, 0.084978453059, 0.000113865038621, 8.63363828826, 1.02299804792],
+  [0.05, 0.0875642088789, 0.000239230771177, 8.63092540676, 1.04652831909],
+  [0.075, 0.0902664637443, 0.000376628835121, 8.625135469, 1.07057795526],
+  [0.1, 0.0930880825467, 0.000526597906696, 8.61623367718, 1.09513400684],
+  [0.2, 0.105627630693, 0.00126309782932, 8.54920558715, 1.19815878214],
+  [0.01, 0.0817327462372, 4.4295431873e-05, 8.64319971337, 1.00904507373],
+  [0.025, 0.0831926063658, 0.000114108390445, 8.64299103983, 1.02279537729],
+  [0.05, 0.0857207895222, 0.000239724772255, 8.64023668493, 1.04618952301],
+  [0.075, 0.088369990113, 0.000377371477506, 8.63441475974, 1.07016330752],
+  [0.1, 0.0911427216312, 0.000527579007097, 8.62547206973, 1.09469759593],
+  [0.2, 0.103520264656, 0.00126480257589, 8.55796127933, 1.19805644015],
+  [0.01, 0.0895127888909, 4.38668910826e-05, 8.5986006487, 1.00937304947],
+  [0.025, 0.0911344991292, 0.000113021647384, 8.59853901831, 1.02356365353],
+  [0.05, 0.0939265034208, 0.000237514118424, 8.59590312015, 1.04756213301],
+  [0.075, 0.0968329235709, 0.000374024496527, 8.59009330338, 1.0719916899],
+  [0.1, 0.0998573046078, 0.000523105473969, 8.58110586224, 1.09684839646],
+  [0.2, 0.113209941576, 0.00125628535191, 8.51348967895, 1.2004612992],
+  [0.01, 0.088955929124, 4.38980249214e-05, 8.60165547933, 1.0093506962],
+  [0.025, 0.0905659750601, 0.000113100601372, 8.60158054112, 1.02350959083],
+  [0.05, 0.0933384777558, 0.000237675110057, 8.59893251288, 1.04745976421],
+  [0.075, 0.0962252768565, 0.00037426944653, 8.59312094465, 1.07184618973],
+  [0.1, 0.0992298625823, 0.000523435213798, 8.58414001621, 1.09666435973],
+  [0.2, 0.112500266827, 0.0012569429628, 8.51660402407, 1.20015743006],
+  [0.01, 0.0883620077104, 4.39311707373e-05, 8.60490954904, 1.00932634533],
+  [0.025, 0.0899595856126, 0.000113184676086, 8.6048205649, 1.02345087748],
+  [0.05, 0.0927113040024, 0.000237846551003, 8.6021597746, 1.04734918757],
+  [0.075, 0.0955772665034, 0.000374530215992, 8.59634622741, 1.07168992328],
+  [0.1, 0.0985609035414, 0.000523786035082, 8.58737165853, 1.09646790373],
+  [0.2, 0.111744964876, 0.00125763914449, 8.51991159254, 1.19984175598],
+  [0.01, 0.0870630060358, 4.40034516531e-05, 8.6120093153, 1.0092711603],
+  [0.025, 0.0886332263122, 0.000113368080364, 8.61189009688, 1.02331860736],
+  [0.05, 0.0913396006795, 0.000238220521932, 8.60920182991, 1.04710269501],
+  [0.075, 0.0941604262808, 0.000375098630202, 8.60338307821, 1.07134552898],
+  [0.1, 0.0970989961093, 0.000524549732352, 8.59441942681, 1.09604021456],
+  [0.2, 0.110100210494, 0.00125913917229, 8.5270818398, 1.19919287464],
+  [0.01, 0.0856148310391, 4.40836909684e-05, 8.61988945305, 1.0092063167],
+  [0.025, 0.0871544458297, 0.000113571767444, 8.6197372014, 1.02316487071],
+  [0.05, 0.0898106385443, 0.000238635678016, 8.61701845543, 1.04682180233],
+  [0.075, 0.0925821832221, 0.000375728591695, 8.61119109526, 1.07096159342],
+  [0.1, 0.0954722025167, 0.000525393779934, 8.60223219993, 1.09557490906],
+  [0.2, 0.108282479243, 0.00126076320978, 8.53493445082, 1.19857069844],
+  [0.01, 0.0840142789397, 4.41719611558e-05, 8.62854337163, 1.00913026037],
+  [0.025, 0.0855200376198, 0.000113795913241, 8.62835520943, 1.02298759381],
+  [0.05, 0.0881216804157, 0.000239091959638, 8.62560170501, 1.04650810452],
+  [0.075, 0.0908408425486, 0.000376418731111, 8.61975813776, 1.07054857296],
+  [0.1, 0.0936804186552, 0.000526313873363, 8.6107893681, 1.09509595863],
+  [0.2, 0.106302962707, 0.00126247143024, 8.54335656404, 1.19808957312],
+  [0.01, 0.0822545933742, 4.42685184345e-05, 8.63797040913, 1.00904100726],
+  [0.025, 0.0837233585559, 0.000114041086271, 8.63774306069, 1.0227855799],
+  [0.05, 0.0862672426588, 0.000239589464518, 8.63494724797, 1.0461710643],
+  [0.075, 0.0889332382969, 0.000377166310993, 8.62907038355, 1.07013716005],
+  [0.1, 0.0917238835508, 0.000527301006725, 8.62005878324, 1.09466458468],
+  [0.2, 0.104184828821, 0.00126418202957, 8.5521279126, 1.19800176823]
+]
+</script>
+<script>
+"use strict";
+const fading = JSON.parse(byId("charged").textContent);
+const late = byId("late");
+const widths = [...new Set(fading.map(row=>row[0]))].sort((a,b)=>a-b);
+for(const width of widths){
+  const label = document.createElement("label");
+  label.innerHTML = '<input type="radio" name="width" value="'+width+'"'+(width===.05 ? ' checked' : '')+
+    '><span>'+(width*100)+'%<small></small></span>';
+  byId("distances").append(label);
+}
+
+function drawFade(){
+  const share = Number(late.value)/100;
+  const text = Number(late.value).toFixed(2)+"%";
+  late.setAttribute("aria-valuetext",text);
+  byId("latePercent").textContent = text;
+  for(const input of byId("distances").querySelectorAll("input")){
+    const rows = fading.filter(row=>row[0]===Number(input.value));
+    const values = rows.map(([,delta,early,total,ratio])=>{
+      // Only the post-switch part of the comoving visible energy is split.
+      const remaining = 1-early/total;
+      const b = share*remaining;
+      return {delta:(delta+B*b)/(1-b), cap:(.10-delta)/((B+.10)*remaining),
+              gain:100*(ratio-1)};
+    });
+    const count = values.filter(row=>row.delta<=.10).length+" of "+rows.length;
+    input.parentElement.querySelector("small").textContent = count;
+    if(!input.checked) continue;
+    const [low,high] = limits(values.map(row=>row.gain));
+    byId("fadeCount").textContent = count;
+    byId("fadeRange").textContent = formatted(...limits(values.map(row=>row.delta)));
+    byId("lateCap").textContent = shareText(Math.min(...values.map(row=>row.cap)));
+    byId("gain").textContent = low.toFixed(2)+"–"+high.toFixed(2)+"%";
+  }
+}
+byId("fade").addEventListener("input",drawFade);
+document.querySelectorAll("[data-late]").forEach(button =>
+  button.addEventListener("click",()=>{late.value=button.dataset.late; drawFade();})
+);
+drawFade();
+byId("fade").hidden = false;
+</script>
+</body>
+</html>
