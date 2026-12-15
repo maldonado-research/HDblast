@@ -2,7 +2,7 @@
 
 Ricardo Maldonado · HDblast · 15 December 2026
 
-[Two-page brief](brief.pdf) · [Explore 253 spacings](https://maldonado-research.github.io/HDblast/delay/) · [Numerical table](delay.csv) · [Zenodo edition](https://doi.org/10.5281/zenodo.25245465) · [License](LICENSE)
+[Two-page brief](brief.pdf) · [Shared bosons](overlap.md) · [Explore 253 spacings](https://maldonado-research.github.io/HDblast/delay/) · [Numerical table](delay.csv) · [Zenodo edition](https://doi.org/10.5281/zenodo.25245465) · [License](LICENSE)
 
 **The number of available states can be a very poor guide to how many actually fill.** In a model with 64 occupied donors and 64 empty pair modes, the same 64 complete conversion pulses can produce one pair or 64. The difference is the waiting time between pulses. At an intermediate spacing, reducing the transfer probability of each isolated pulse from 100% to 50% nearly doubles the yield.
 
@@ -40,7 +40,16 @@ The bandwidth coefficient and the use of independent wave packets have establish
 
 [Bernal and Fong](https://arxiv.org/abs/2609.17681) study expansion opening fermion states in a specific seesaw cosmology. [Bhusal et al.](https://doi.org/10.1088/1475-7516/2026/06/064) examine Pauli suppression and fragmentation in a quartic inflaton model. Their sectors and production mechanisms differ from this benchmark. Neither their reheating rates nor their temperature laws follow from our bounds.
 
-**Next physical test.** Let two different parent momenta share daughter modes. Check exactly which pair correlations survive, allow the daughters to scatter independently and compare a finite many-body solution with a kinetic approximation. The central uncertainty is whether the interaction can keep opening accessible states while respecting the energy budget. A count of particles by itself cannot establish equilibrium.
+## What changes when two parents share a boson?
+
+In a [four-pulse calculation](overlap.md), two parent momenta have distinct outgoing fermions and share two boson modes. All pairs have the same total energy. A donor converts and returns, leaving a relative phase that lets a second donor access a previously blocked combination. Three donors can now transfer all three pairs with certainty. The total free energy and momentum remain fixed. Giving every fermion its own boson would have limited the count to two.
+
+This example assumes selected momenta and controlled timing. A 5% error in one pulse area lowers the three-pair probability to 72.25%. Averaging that area over a full cycle gives 25% and a mean count of 1.97444. The [second chart](https://maldonado-research.github.io/HDblast/delay/#three) varies that one pulse. The brief and first chart describe the original matched case.
+
+* **Control cost.** For arbitrarily large powers of two $K$, [a construction with two fixed coupling patterns](capacity.md) approaches $K+1$ pairs from $K$ independently addressable donors of one family and a single reusable donor of the other. The required absolute pulse area grows at least as $K^{3/2}$. The construction can take far longer.
+* **A short expansion interval.** With [two selected plane-wave modes](volume.md) and the specified bound on the sum of Yukawa strengths, even the probability of all three transfers is below $1.058\times10^{-12}$. Keeping a [whole momentum region fixed](slab.md) instead, the limiting upper bound on that probability is about $2.901\times10^{-5}$. The latter calculation retains three incoming donors and disjoint outgoing fermion sets. The effect of sharing on count probabilities is bounded by a constant times the inverse square root of the volume.
+
+**Next physical test.** Increase the incoming population with the volume, admit shared fermions and let daughters scatter independently. Compare an explicit many-body calculation with a kinetic approximation at the same density. The dilute limit alone cannot establish whether a plasma forms.
 
 ## Reproduction
 
@@ -51,6 +60,6 @@ sha256sum -c SHA256SUMS
 python3 -I -B replay.py
 ~~~
 
-[delay.py](delay.py) uses integer arithmetic for the Hermite limit on a quarter-step grid, and floating-point matrices for the three pulse sequences. Its optional **--write** flag regenerates [delay.csv](delay.csv). Columns give $x$, the dimension-capped path limit, its minimum with two short-time bounds, and means for angles $\pi/2,\pi/4,\pi/64$. The [independent check](independent.py) uses triangular response equations, a separate eigensolver and rational bounds for the two expansion examples. The replay also runs [short pulses](short.py), [several directions](multi.py), [constant coupling](chain.py) and [finite contacts](finite.py), then checks the embedded chart against all 253 rows. The remaining [PDF instructions](fonts.md) are optional.
+[delay.py](delay.py) uses integer arithmetic for the Hermite limit on a quarter-step grid, and floating-point matrices for the three pulse sequences. Its optional **--write** flag regenerates [delay.csv](delay.csv). Columns give $x$, the dimension-capped path limit, its minimum with two short-time bounds, and means for angles $\pi/2,\pi/4,\pi/64$. The [independent check](independent.py) uses triangular response equations, a separate eigensolver and rational bounds for the two expansion examples. The replay also runs [short pulses](short.py), [several directions](multi.py), [constant coupling](chain.py) and [finite contacts](finite.py), then checks the embedded chart against all 253 rows. It also tests [elementary particles](overlap.py), [area bounds](area.py), [angular geometry and signs](walsh.py), [finite box probabilities](volume.py) and [increasing volumes](slab.py). The remaining [PDF instructions](fonts.md) are optional.
 
 AI assisted with analysis, code, verification and writing. These are theoretical calculations and numerical checks. Independent scientific review is welcome.

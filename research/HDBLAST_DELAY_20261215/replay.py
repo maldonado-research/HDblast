@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def main():
-    for name in ('short', 'multi', 'chain', 'finite', 'independent'):
+    for name in ('short', 'multi', 'chain', 'finite', 'independent', 'overlap', 'area', 'walsh', 'volume', 'slab'):
         subprocess.run([sys.executable, '-I', '-B', str(HERE/(name+'.py'))], check=True)
     ref = runpy.run_path(str(HERE/'delay.py'))
     with (HERE/'delay.csv').open(encoding='utf8', newline='') as stream:
@@ -28,6 +28,7 @@ def main():
     html = (HERE.parents[1]/'site/delay/index.html').read_text(encoding='utf8')
     embedded = html.split('<script type="application/json" id="counts">')[1].split('</script>')[0]
     assert json.loads(embedded) == stored and 'zenodo.org/records/25245465' in html
+    assert all(marker in html for marker in ('id="three"', 'id="area"', 'overlap.md', 'capacity.md', 'slab.md'))
     print('Verified 253 rows, 759 pulse counts and embedded chart data')
 
 

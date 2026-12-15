@@ -225,6 +225,42 @@ fieldset p{margin:.66rem 0 .16rem}
  #plot,#phase,#zoomChart,.pair dt{forced-color-adjust:none}
 }
 @media print{button{display:none}*{print-color-adjust:exact}section,article{break-inside:avoid}body{font-size:10pt}}
+/* Three-pair model */
+#three .frame{align-items:center}
+#three .results{padding-block:.4rem}
+#three .results p{margin-top:.66rem}
+#three .pair dd{font-size:clamp(1.35rem,3vw,1.78rem)}
+#three .pair dt{font-size:.84rem}
+#three .pair dt:before{width:1.26rem}
+#areaChart{position:relative;margin:1.45rem 1.08rem .52rem 3.5rem;height:9rem;cursor:crosshair;touch-action:pan-y;user-select:none}
+#areaChart svg{width:100%;height:100%;position:relative;overflow:visible;fill:none}
+#threePath{stroke:var(--sea);stroke-width:2.75;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#areaChart .grid span{right:calc(100% + .78rem)}
+#areaChart .grid:nth-of-type(4){border-top:2px dashed var(--rust)}
+#areaStem{position:absolute;inset-block:0;border-left:1px solid var(--ink)}
+#areaPoint{position:absolute;width:.96rem;height:.96rem;background:var(--sea);border:2px solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--sea);transform:translate(-50%,-50%)}
+#areaTicks{position:relative;margin:0 1.08rem 0 3.5rem;height:1.35rem;font-size:.8rem;color:var(--muted)}
+#areaTicks span{position:absolute;transform:translateX(-50%)}
+#areaLabel{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem .4rem;font-size:.94rem;font-weight:650}
+#areaRatio{color:var(--sea);font-size:1.09rem}
+#area{display:block;width:100%;height:2.45rem;margin:.24rem 0;accent-color:var(--sea)}
+#areaPresets{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;gap:.36rem}
+#areaPresets button{font-size:.89rem;padding:.44rem .1rem}
+#areaPresets button[aria-pressed=true]{background:var(--cool);border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+@media(max-width:925px){
+ #three .pair dt{font-size:.81rem;gap:.36rem}
+ #three .pair dt:before{width:1rem}
+ #areaPresets{gap:.24rem}
+ #areaPresets button{font-size:.78rem}
+}
+@media(max-width:400px){
+ #three .pair dt{font-size:.76rem;min-height:2.42rem}
+ #three .pair dd{font-size:1.28rem}
+}
+@media(forced-colors:active){
+ #areaChart{forced-color-adjust:none}
+ #areaPresets button[aria-pressed=true]{outline:2px solid CanvasText}
+}
 </style>
 </head>
 <body>
@@ -371,6 +407,47 @@ fieldset p{margin:.66rem 0 .16rem}
   </div>
   <p class="muted last">AI-assisted theoretical research. These calculations provide no observational evidence for a higher-dimensional origin of the Big Bang.</p>
 </article>
+<section id="three" aria-labelledby="threeTitle">
+  <div class="tag">A different model · Shared bosons</div>
+  <h2 id="threeTitle">Can two parent momenta produce three pairs at one energy?</h2>
+  <p>Yes, with four carefully chosen pulses. In the first chart each boson mode has its own fermion partner. Here two families of fermions share the same boson modes. The second pulse can change the phase of the first pair, freeing its original combination for another donor. All three conversions can then succeed even at zero energy spread.</p>
+  <div id="areaLab" class="frame" hidden>
+    <figure>
+      <dl class="pair">
+        <div><dt>Three pairs</dt><dd id="probability">100.00%</dd></div>
+        <div><dt>Uniform average</dt><dd>25%</dd></div>
+      </dl>
+      <div id="areaChart" aria-hidden="true">
+        <svg viewBox="0 0 800 200" preserveAspectRatio="none"><polyline id="threePath"></polyline></svg>
+        <span id="areaStem"></span><span id="areaPoint"></span>
+      </div>
+      <div id="areaTicks" aria-hidden="true">
+        <span style="left:0">0</span><span style="left:25%">0.5</span><span style="left:50%">1</span><span style="left:75%">1.5</span><span style="left:100%">2</span>
+      </div>
+      <figcaption class="muted">Probability of all three pairs versus second pulse area divided by its tuned value.</figcaption>
+    </figure>
+    <div class="results">
+      <div id="areaLabel"><label for="area">Second pulse area ratio</label> <span id="areaRatio">s = 1.00</span></div>
+      <input id="area" type="range" min="0" max="2" step="0.01" value="1" aria-describedby="areaHelp">
+      <div id="areaPresets" role="group" aria-label="Offset from the tuned pulse area">
+        <button type="button" data-s="0.95">−5%</button>
+        <button type="button" data-s="0.99">−1%</button>
+        <button type="button" data-s="1">Tuned</button>
+        <button type="button" data-s="1.01">+1%</button>
+        <button type="button" data-s="1.05">+5%</button>
+      </div>
+      <p id="areaHelp">Pulse area is the strength integrated over time. Vary only the second pulse. At <i>s</i> = 1 its area is 5π/√3.</p>
+      <p class="muted">P(3) = [cos(4π<i>s</i>) − cos(3π<i>s</i>)]² / 4</p>
+    </div>
+  </div>
+  <p class="note">The tuned sequence gives all three pairs with certainty. Changing the second pulse area by 1% in either direction lowers the probability to 98.77%. A 5% change lowers it to 72.25%.</p>
+  <p>If the area ratio is uniform from 0 to 2, the chance of three pairs averages 25%. Across all outcomes the mean count is about 1.97444 pairs. This example assumes selected modes and external pulse control.</p>
+  <p>Three incoming particles become more dilute as the volume grows. In a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/slab.md">separate calculation with a fixed range of momenta</a>, the effect of sharing on count probabilities tends to zero in that limit. A dense plasma requires a different test.</p>
+  <div class="sources">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/overlap.md">Four-pulse calculation</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/capacity.md">Cost of reaching more modes</a>
+  </div>
+</section>
 </main>
 <footer><span>Ricardo Maldonado · HDblast</span><a href="https://zenodo.org/records/25245465">Zenodo archive →</a></footer>
 <!-- CSV order: x,hermite,cap,full,half,weak. -->
@@ -748,7 +825,7 @@ function show(i){
  plot.setAttribute("aria-valuetext",text);
  id("announce").textContent=text;
 }
-document.querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>show(index)));
+document.querySelectorAll("input[name=pulse]").forEach(input=>input.addEventListener("change",()=>show(index)));
 jumps.forEach(btn=>btn.addEventListener("click",()=>show(+btn.dataset.i)));
 id("down").addEventListener("click",()=>show(index-1));
 id("up").addEventListener("click",()=>show(index+1));
@@ -772,6 +849,45 @@ plot.addEventListener("pointerdown",e=>{
 plot.addEventListener("pointermove",e=>{if(plot.hasPointerCapture(e.pointerId))pick(e)});
 show(40);
 id("lab").hidden=false;
+</script>
+<!-- Three-pair model -->
+<script>
+(()=>{
+ const slider=id("area"), chart=id("areaChart");
+ const presets=[...id("areaPresets").querySelectorAll("button")];
+ const probability=s=>((Math.cos(4*Math.PI*s)-Math.cos(3*Math.PI*s))/2)**2;
+ grid(chart,["0%","25%","50%","75%","100%"]);
+ id("threePath").setAttribute("points",Array.from({length:801},(_,k)=>k+","+(200*(1-probability(k/400)))).join(" "));
+ function display(){
+  const s=slider.valueAsNumber, p=probability(s);
+  const ratio=s.toFixed(2), label=(100*p).toFixed(2)+"%";
+  id("areaRatio").textContent="s = "+ratio;
+  id("probability").textContent=label;
+  slider.setAttribute("aria-valuetext",ratio+" times the tuned area, "+label+" probability of all three pairs");
+  id("areaPoint").style.left=id("areaStem").style.left=(50*s)+"%";
+  id("areaPoint").style.top=(100*(1-p))+"%";
+  presets.forEach(btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.s===s)));
+ }
+ slider.addEventListener("input",display);
+ presets.forEach(btn=>btn.addEventListener("click",()=>{
+  slider.value=btn.dataset.s;
+  display();
+  slider.focus({preventScroll:true});
+ }));
+ function selectArea(e){
+  const box=chart.getBoundingClientRect();
+  slider.value=(Math.round(200*(e.clientX-box.left)/box.width)/100).toFixed(2);
+  display();
+ }
+ chart.addEventListener("pointerdown",e=>{
+  if(e.button!==0)return;
+  chart.setPointerCapture(e.pointerId);
+  selectArea(e);
+ });
+ chart.addEventListener("pointermove",e=>{if(chart.hasPointerCapture(e.pointerId))selectArea(e)});
+ display();
+ id("areaLab").hidden=false;
+})();
 </script>
 </body>
 </html>
