@@ -145,6 +145,69 @@ footer{margin-bottom:1rem}
  .bar>span:first-child::before,.track,.legend i{forced-color-adjust:none}
 }
 @media print{*{print-color-adjust:exact}body{font-size:9pt;background:white}#population{break-before:page}}
+
+/* Additional static-box comparison. The original expansion and shell charts stay separate. */
+#supplement{--accent:#804022}
+#supplement .tag{color:var(--clay)}
+#supplement .legend{margin:.1rem 0 .95rem}
+#supplement .legend .particles{background:var(--sea);width:.76rem;height:.76rem;border-radius:50%}
+#supplement .legend .bath{background:var(--rust);width:.65rem;height:.65rem;transform:rotate(45deg);border-radius:0}
+#thermals{--height:12.25rem;--labels:2.2rem;--margin:3.6rem;margin:1.05rem 0 0}
+#thermals legend{margin-bottom:.75rem}
+#crossAxis{margin-left:var(--margin);position:relative}
+#crossAxis .level{position:absolute;left:0;right:0;border-top:1px solid var(--rule);pointer-events:none}
+#crossAxis .level.mid{border-top:1px dashed #849694}
+#crossAxis .level span{position:absolute;right:calc(100% + .55rem);transform:translateY(-54%);font-weight:500;font-size:.85rem;color:var(--muted)}
+#crossChoices{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+#crossChoices .column{display:block;position:relative;height:calc(var(--height) + var(--labels));border-radius:.28rem}
+#crossChoices label:hover .column{background:#00665e0b}
+#crossChoices input:checked+.column{background:#00665e11;box-shadow:0 0 0 1.5px var(--sea) inset;color:var(--sea)}
+#crossChoices .pointPair{position:relative;display:block;height:var(--height)}
+#crossChoices .point{position:absolute;display:block}
+#crossChoices .particles{background:var(--sea);width:.76rem;height:.76rem;border-radius:50%;transform:translate(-50%,-50%);left:calc(50% - min(22%,.56rem))}
+#crossChoices .bath{background:var(--rust);width:.66rem;height:.66rem;transform:translate(-50%,-50%) rotate(45deg);left:calc(50% + min(22%,.56rem))}
+#crossChoices b{display:block;position:absolute;left:50%;bottom:.36rem;transform:translateX(-50%);font-size:.92rem;white-space:nowrap;font-weight:540}
+#crossChoices input:checked+.column b{font-weight:780}
+#crossRead{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:.75rem}
+#crossRead button{display:none}
+#crossRead>div{border-top:2px solid var(--rule);padding:.4rem 0 0}
+#crossRead>div:nth-child(2){color:var(--sea);border-color:currentColor}
+#crossRead>div:last-child{color:var(--clay);border-color:currentColor}
+#crossRead dt{font-size:.9rem}
+#crossRead dd{font-size:1.3rem}
+#supplement .separate{margin:1rem 0 .55rem;padding:.68rem .95rem;border-left:3px solid var(--sea);background:var(--light);max-width:none;font-size:.95rem}
+@media(max-width:740px){
+ #thermals{--height:10.5rem;--labels:2.05rem;--margin:3rem}
+ #crossChoices b{font-size:.77rem}
+ #crossAxis .level span{font-size:.77rem;right:calc(100% + .35rem)}
+ #crossChoices .particles{width:.61rem;height:.61rem}
+ #crossChoices .bath{width:.53rem;height:.53rem}
+ #crossRead{gap:.5rem}
+ #crossRead dd{font-size:1.13rem}
+}
+@media(max-width:600px){
+ #thermals{--height:9.6rem;--labels:2.9rem}
+ #crossChoices b{font-size:.79rem;transform:translateX(-50%) rotate(-65deg);bottom:.95rem}
+ #crossRead{grid-template-columns:1fr;gap:.4rem}
+ #crossRead>div{display:flex;justify-content:space-between;align-items:center;gap:.4rem;border-top-width:1px;padding:.24rem 0 0}
+ #crossRead dd{font-size:1rem}
+ #supplement .separate{font-size:.91rem}
+}
+@media(max-width:420px){
+ #thermals{--margin:2.6rem}
+ #crossRead .stepper{display:flex;align-items:center;justify-content:space-between;gap:.25rem}
+ #crossRead button{display:inline-grid;place-items:center;background:white;color:var(--sea);font:600 1.15rem/1 system-ui,sans-serif;border:1px solid var(--sea);border-radius:.45rem;width:2.55rem;height:2.55rem}
+ #crossRead button:disabled{opacity:.45;cursor:default}
+ #boxRatio{min-width:2.95rem;text-align:center}
+ #crossChoices .particles{width:.48rem;height:.48rem}
+ #crossChoices .bath{width:.42rem;height:.42rem}
+ #crossAxis .level span{font-size:.73rem}
+}
+@media(forced-colors:active){
+ #crossChoices .point,#supplement .legend i{forced-color-adjust:none}
+ #crossChoices input:checked+.column{outline:2px solid CanvasText}
+}
+@media print{#supplement{break-before:page}}
 </style>
 </head>
 <body>
@@ -241,9 +304,46 @@ footer{margin-bottom:1rem}
     <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/shell.md">Equations and checks</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/shell.csv">Shell data</a></p>
   </details>
 </section>
+<section id="supplement" aria-labelledby="boxTitle">
+  <div class="tag">GitHub supplement · Two states in a static box</div>
+  <h2 id="boxTitle">Can a little warming change how many particles remain?</h2>
+  <p>Both states start full and the bath starts empty. After five isolated lifetimes, about <strong>9.1%</strong> of the particles remain if the bath stays cold. When its temperature scale θ matches the energy gap <i>d</i> between the states, about <strong>44%</strong> remain.</p>
+  <p>θ is the temperature the bath would reach with complete energy transfer. The gap <i>d</i> is just one millionth of the mean particle energy.</p>
+  <div id="boxLive" hidden>
+    <fieldset id="thermals">
+      <legend>Temperature scale divided by energy gap, θ/d</legend>
+      <div class="legend"><span><i class="particles"></i>Particles remaining</span><span><i class="bath"></i>Energy in bath</span></div>
+      <div id="crossAxis">
+        <div id="crossChoices"></div>
+      </div>
+    </fieldset>
+    <p class="muted">Select a column or use the arrow keys. Settings are equally spaced. Circles measure the share of initial particles left. Diamonds measure the share of initial energy in the bath.</p>
+    <dl id="crossRead" aria-live="polite" aria-atomic="true">
+      <div><dt>Selected θ/d</dt><dd class="stepper"><button type="button" aria-label="Previous temperature scale" id="crossBack">←</button><span id="boxRatio"></span><button type="button" aria-label="Next temperature scale" id="crossNext">→</button></dd></div>
+      <div><dt>Particles remaining</dt><dd id="boxSurvival"></dd></div>
+      <div><dt>Energy in bath</dt><dd id="boxEnergy"></dd></div>
+    </dl>
+    <details>
+      <summary>Read all eleven settings and the model assumptions</summary>
+      <p>The box does not expand and receives no new particles. In units where the mean energy is 1, the levels have energies 1 ± d/2 with d = 10⁻⁶. Their isolated decay rates are γ = 10⁻³. The temperature follows T = θ(V/2)<sup>1/4</sup>, where V is the bath energy and the initial energy is 2. The zero setting describes an ideal cold reservoir.</p>
+      <p>The reduced equation keeps the temperature dependence of the mixing between the states and drops exponentially small thermal populations. Two numerical methods agree on both fractions to within 2 × 10⁻⁹. That agreement checks the computation. How a physical bath would produce this response remains open.</p>
+      <div class="scroll" role="region" aria-label="Two-state fractions at five isolated lifetimes" tabindex="0">
+        <table>
+          <caption>Fractions at γt = 5. Particle number and energy use different denominators. The digits allow comparison of the numerical methods.</caption>
+          <thead><tr><th scope="col">θ/d</th><th scope="col">Particles remaining</th><th scope="col">Bath energy</th></tr></thead>
+          <tbody id="crossTable"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+  <p class="separate"><strong>A separate expansion bound.</strong> Using species-specific masses in the kinetic stress and allowing arbitrary incoming pair phases, a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/split.md">revised proof</a> excludes 99% visibility through <strong>a = 113</strong> at Δ = 10⁻⁴ and B = 1. The stronger proof does not imply slower heating. The two-state model would need its own check that the phase term satisfies the transfer bound.</p>
+  <p><strong>Starting with an empty bath.</strong> In a separate expanding model, the bath warms as it receives energy and cools as the universe expands. At a mass spread and width parameter both equal to 0.0001, the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/cooling.md">thermal calculation</a> also excludes 99% through 113. It assumes immediate equilibration and no incoming pair coherence. See <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/first.md">how the energy first appears</a>.</p>
+  <p class="muted">This GitHub supplement is absent from the <a href="https://zenodo.org/records/25231629">Zenodo archive of the study</a>.</p>
+  <p class="last"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/cold.md">Cold limit and two-state model</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/warm.md">Warm bath conditions</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/crossover.csv">Numerical data</a></p>
+</section>
 <article>
   <h2>What is still missing?</h2>
-  <p>To predict when energy becomes visible, we need to determine how the physical bath resolves the decay products and follow the energy shared by all momenta as the bath changes. Neither calculation establishes the temperature of a primordial plasma.</p>
+  <p>A thermal rate model assumes the bath has equilibrated. To test that assumption we need to evolve scattering among the decay products themselves. These calculations do not establish the temperature of a primordial plasma.</p>
   <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OVERLAP_20261215/README.md">Research and reproducible calculations</a> · <a href="https://zenodo.org/records/25231629">Zenodo record</a></p>
   <p class="muted last">AI-assisted theoretical research. The calculations provide no observational evidence for a higher-dimensional origin of the Big Bang.</p>
 </article>
@@ -490,6 +590,62 @@ function updateShell(){
 }
 updateShell();
 document.querySelectorAll(".js").forEach(v=>v.hidden=false);
+</script>
+<!-- CSV order: temperature_scale_over_gap,surviving_fraction,bath_energy_fraction. -->
+<script type="application/json" id="crossover">[
+["0","0.0909621090","0.9090379331"],
+["0.01","0.0909621090","0.9090379331"],
+["0.1","0.0936464418","0.9063536013"],
+["0.25","0.1693006029","0.8306994618"],
+["0.5","0.3236047189","0.6763953620"],
+["1","0.4393448881","0.5606551733"],
+["2","0.4832769712","0.5167230638"],
+["4","0.4957235984","0.5042764198"],
+["10","0.4993290043","0.5006710030"],
+["100","0.5000150040","0.4999849967"],
+["1000","0.5000218739","0.4999781262"]
+]</script>
+<script>
+(()=>{
+  "use strict";
+  const element=id=>document.getElementById(id);
+  const data=JSON.parse(element("crossover").textContent);
+  const percent=value=>(100*Number(value)).toFixed(4)+"%";
+  const axis=element("crossAxis"), choices=element("crossChoices");
+  for(const tick of [0,25,50,75,100]){
+    const level=document.createElement("div");
+    level.className="level"+(tick===50?" mid":"");
+    level.setAttribute("aria-hidden","true");
+    level.style.top="calc(var(--height) * "+(1-tick/100)+")";
+    level.innerHTML="<span>"+tick+"%</span>";
+    axis.insertBefore(level,choices);
+  }
+  choices.innerHTML=data.map(([ratio,p,v],i)=>{
+    const description="Temperature scale over gap "+ratio+", "+percent(p)+" of particles remain and "+percent(v)+" of energy is in the bath";
+    return '<label><input name="boxSetting" type="radio" value="'+i+'" aria-label="'+description+'">'+
+      '<span class="column"><span class="pointPair" aria-hidden="true">'+
+      '<span class="point particles" style="top:'+100*(1-p)+'%"></span>'+
+      '<span class="point bath" style="top:'+100*(1-v)+'%"></span>'+
+      '</span><b>'+ratio+'</b></span></label>';
+  }).join("");
+  element("crossTable").innerHTML=data.map(([ratio,p,v])=>
+    '<tr><th scope="row">'+ratio+'</th><td>'+p+'</td><td>'+v+'</td></tr>').join("");
+  function draw(i){
+    const [ratio,p,v]=data[i];
+    choices.querySelectorAll("input")[i].checked=true;
+    element("boxRatio").textContent=ratio;
+    element("crossBack").disabled=i===0;
+    element("crossNext").disabled=i===data.length-1;
+    element("boxSurvival").textContent=percent(p);
+    element("boxEnergy").textContent=percent(v);
+    element("crossTable").querySelectorAll("tr").forEach((r,j)=>r.classList.toggle("active",i===j));
+  }
+  choices.addEventListener("change",event=>draw(Number(event.target.value)));
+  element("crossBack").addEventListener("click",()=>draw(+choices.querySelector("input:checked").value-1));
+  element("crossNext").addEventListener("click",()=>draw(+choices.querySelector("input:checked").value+1));
+  draw(data.findIndex(r=>r[0]==="1"));
+  element("boxLive").hidden=false;
+})();
 </script>
 </body>
 </html>
