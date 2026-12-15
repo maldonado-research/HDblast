@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How fast can a local source populate distinct pair states? · HDblast</title>
+<meta name="description" content="Compare the mean number of matched pairs from 64 pulses with an upper bound. Explore how waiting between contacts changes their phase overlap.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/delay/">
+<script>
+document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+ color-scheme:light;
+ --paper:#f7f7f2;--card:white;--ink:#132f3c;--muted:#425863;--rule:#c4d2d0;--edge:#819792;
+ --sea:#00665e;--cool:#e8f4f0;--clay:#a34016;--warm:#fff2e8;--rust:#b74715;--band:#ee9661;
+ --rail:#e6edec;--focus:#6845bc;--axis:#cedbd9;--tip:#152f3b;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --paper:#0d1b21;--card:#142931;--ink:#f2f7f7;--muted:#bbced0;--rule:#39555b;--edge:#729093;
+ --sea:#6cdac7;--cool:#183e3c;--clay:#ffb382;--warm:#3d2c25;--rust:#e88c59;--band:#ffc093;
+ --rail:#2c434b;--focus:#c7b4ff;--axis:#425c64;--tip:#f0f6fa;
+}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.54 system-ui,sans-serif}
+main,nav,footer{width:min(992px,92%);margin:auto}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem}
+nav,footer{padding:1rem 0}
+nav{border-bottom:1px solid var(--rule)}
+nav>a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+nav .row{gap:1.4rem}
+a{color:var(--sea);text-underline-offset:.2em}
+a:hover{color:var(--clay)}
+header{padding:1.65rem 0 1.6rem}
+h1,h2{font:500 clamp(1.5rem,3.5vw,2rem)/1.15 Georgia,serif;margin:.5rem 0 .75rem;text-wrap:balance}
+h1{max-width:57rem;font-size:clamp(2.04rem,4.65vw,3rem);letter-spacing:-.015em}
+.tag{letter-spacing:.105em;text-transform:uppercase;font-size:.78rem;font-weight:760;color:var(--sea)}
+p{max-width:54rem;margin:.8rem 0}
+header p{font-size:1.08rem;margin-bottom:0}
+section,article{background:var(--card);border:1px solid var(--rule);border-radius:1rem;padding:clamp(1rem,3vw,1.8rem);margin-bottom:1.15rem}
+section,output,table{font-variant-numeric:tabular-nums}
+h2:first-child{margin-top:0}
+fieldset,legend,figure,dl,dd{padding:0;margin:0;border:0;min-width:0}
+legend,.title{font:680 1.05rem/1.35 system-ui,sans-serif}
+legend{margin-bottom:.62rem}
+label,input,button,summary{cursor:pointer}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.muted,caption{color:var(--muted);font-size:.93rem}
+.small{font-size:.85rem;color:var(--muted)}
+button{min-height:2.73rem;padding:.55rem .85rem;background:var(--card);color:var(--sea);border:1px solid var(--edge);border-radius:.55rem;font:640 .94rem/1.15 system-ui,sans-serif}
+button:hover{background:var(--cool)}
+button:disabled{opacity:.48;cursor:default}
+#theme{display:inline-flex;gap:.46rem;align-items:center;padding:.33rem .65rem;min-height:2.4rem;font-size:.85rem}
+#theme svg{width:1.08rem;height:1.08rem}
+.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.choiceGrid label{display:block;position:relative}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.choiceGrid label>span{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:635;min-height:2.95rem;border:1px solid var(--edge);border-radius:.55rem;padding:.55rem .35rem;text-align:center}
+.choiceGrid label>span::before{content:"";border-radius:50%;height:.73rem;width:.73rem;border:1.5px solid var(--edge);flex:none}
+.choiceGrid label:hover>span{background:var(--cool)}
+.choiceGrid input:checked+span{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea);color:var(--sea);background:var(--cool)}
+.choiceGrid input:checked+span::before{background:var(--sea);border-color:var(--sea);box-shadow:0 0 0 2px var(--cool) inset}
+details{border-top:1px solid var(--rule);padding-top:.95rem;margin-top:1rem}
+summary{font-weight:660}
+details p:last-child{margin-bottom:.05rem}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.87rem}
+th,td{white-space:nowrap;padding:.4rem .56rem;border-bottom:1px solid var(--rule)}
+th{font-weight:625}
+tr>:first-child{text-align:left}
+caption{text-align:left;padding:.65rem 0}
+tr.selected{background:var(--cool)}
+.sources{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem 1.28rem;margin-top:.9rem}
+.last{margin-bottom:0}
+footer{margin-bottom:1rem}
+
+
+
+.choiceGrid{gap:.66rem;grid-template-columns:repeat(3,1fr)}
+.choiceGrid label>span{height:100%;font-size:.97rem}
+.choiceGrid b{font-weight:680}
+.choiceGrid em{font:500 .87rem system-ui,sans-serif}
+ .choiceGrid label>span small{display:block;font-size:.81rem;font-weight:520;color:var(--muted);margin-top:.2rem}
+fieldset p{margin:.66rem 0 .16rem}
+.page{padding-top:1rem;border-top:1px solid var(--rule);margin-top:.9rem}
+.page h2{font-size:1.68rem;margin:0}
+.steps{display:flex;align-items:center;gap:.45rem}
+.steps button{min-height:2.63rem;min-width:2.63rem;font-size:1.15rem;line-height:1;padding:.2rem}
+#target{font-weight:650;text-align:center;min-width:6.4rem}
+.frame{display:grid;grid-template-columns:1.7fr 1fr;gap:1.8rem;align-items:start;margin-top:.9rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.68rem}
+.pair>div{padding:.75rem .9rem;background:var(--cool);color:var(--sea);border-radius:.64rem}
+.pair dt{font-size:.91rem;font-weight:650}
+.pair dd{font-size:clamp(1.7rem,3.4vw,2.2rem);font-weight:680;letter-spacing:-.025em;line-height:1.15;margin-top:.15rem}
+
+.pair>div:last-child{background:var(--warm);color:var(--clay)}
+.pair dt{display:flex;align-items:center;gap:.6rem}
+.pair dt:before{content:"";display:block;width:1.72rem;border-top:3px solid currentColor;flex:none}
+.pair div:nth-child(2) dt:before{border-top-style:dashed}
+.jumps{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin:.95rem 0}
+.jumps button{font-size:.84rem;font-weight:660;min-height:2.35rem;padding:.42rem .76rem;color:var(--sea)}
+.jumps button[aria-pressed=true]{background:var(--cool);border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.axis{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.65rem;margin-top:.88rem}
+.axis strong{font-size:.92rem}
+.axis span{font-size:.82rem;color:var(--muted)}
+.graph{--margin:2.32rem;--end:1.15rem}
+#plot{position:relative;height:13.6rem;margin:.98rem var(--end) .58rem var(--margin);touch-action:pan-y;cursor:crosshair;user-select:none}
+#plot:focus-visible{outline-offset:9px}
+#plot svg{display:block;width:100%;height:100%;position:relative;overflow:visible}
+#plot polyline{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#selected{stroke:var(--sea);stroke-width:3.2!important}
+
+#cap{stroke:var(--rust);stroke-dasharray:7 6;stroke-width:2.8}
+.grid{position:absolute;left:0;right:0;border-top:1px solid var(--axis);pointer-events:none}
+.grid span{position:absolute;right:calc(100% + .86rem);transform:translateY(-55%);font-size:.8rem;color:var(--muted)}
+#cursor{position:absolute;width:0;border-left:1.3px solid var(--ink);top:0;bottom:0;pointer-events:none}
+#marker{position:absolute;width:1.03rem;height:1.03rem;background:var(--sea);border:2px solid var(--card);transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;box-shadow:0 0 0 1px var(--sea)}
+#ticks{height:1.46rem;position:relative;margin-left:var(--margin);margin-right:var(--end);font-size:.8rem;color:var(--muted)}
+#ticks span{position:absolute;transform:translateX(-50%)}
+.graph figcaption{text-align:center;font-size:.91rem;font-weight:620}
+#how{font-size:.86rem;text-align:center;margin:.52rem auto 0;max-width:27rem}
+.results{border-left:1px solid var(--rule);padding-left:1.78rem}
+.results h3{margin:.16rem 0 .56rem;font-size:1.19rem;line-height:1.35}
+.results p{margin:.28rem 0;font-size:.91rem}
+
+#capMarker{position:absolute;width:1.06rem;height:1.06rem;border:2px solid var(--card);outline:1px solid var(--rust);transform:translate(-50%,-50%);background:var(--rust);pointer-events:none}
+#plot.overlap #capMarker{width:1.27rem;height:1.27rem;border-width:0}
+#plot.overlap #marker{box-shadow:none}
+#how{max-width:33rem}
+#phase{display:block;width:min(100%,13rem);margin:.6rem auto .78rem}
+#phase .guides{fill:none;stroke:var(--rule)}
+#phase .ring{fill:none;stroke:var(--edge);stroke-width:1.3}
+#phase circle.mode{fill:var(--sea)}
+#centroid{stroke:var(--rust);stroke-width:2.7}
+#meanPoint{fill:var(--clay);stroke:var(--card);stroke-width:1.25}
+#phaseRead{font-size:.98rem;display:flex;align-items:baseline;justify-content:center;gap:.25rem .5rem;flex-wrap:wrap;color:var(--clay);background:var(--warm);border-radius:.56rem;padding:.62rem}
+#overlap{font-size:1.23rem;line-height:1.14}
+#phaseText{margin-top:.76rem}
+#finding{padding:.84rem 1.05rem;border-radius:.6rem;background:var(--cool);font-size:.96rem;margin:1.2rem 0 .4rem}
+#zoom{padding:.93rem 1.15rem .77rem;border:1px solid var(--rule);border-radius:.66rem;margin:.8rem 0}
+#zoom .axis{margin:0}
+#zoomChart{position:relative;height:5.5rem;margin:.95rem .95rem .64rem 3.6rem}
+#zoomChart svg{width:100%;height:100%;position:relative;display:block;overflow:visible;fill:none}
+#detail{vector-effect:non-scaling-stroke;stroke:var(--sea);stroke-width:2.6}
+#zoomPoint{position:absolute;width:.84rem;height:.84rem;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid var(--card);background:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+#zoomChart .grid span{font-size:.78rem}
+#zoom figcaption{font-size:.86rem;color:var(--muted);text-align:center}
+.scroll{padding:.23rem 0 .5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{border-left:4px solid var(--sea);margin:1.04rem 0;padding:.1rem .1rem .1rem 1rem}
+@media(max-width:925px){
+ .frame{gap:1.3rem;grid-template-columns:1.47fr 1fr}
+ .results{padding-left:1.15rem}
+ .choiceGrid{gap:.45rem}
+ .pair dt{font-size:.86rem;gap:.47rem}
+ .choiceGrid label>span{gap:.43rem;font-size:.93rem}
+ .jumps button{padding:.39rem .57rem;font-size:.82rem}
+}
+@media(max-width:765px){
+ .frame{grid-template-columns:1fr;gap:1.16rem}
+ .results{border:0;border-top:1px solid var(--rule);padding:.92rem 0 0}
+ .explain{display:grid;grid-template-columns:12rem auto;gap:1.36rem;align-items:center}
+ #phase{margin:0}
+ .choiceGrid label>span em{display:block;margin-top:.18rem}
+ #plot{height:11.85rem}
+}
+@media(max-width:565px){
+ main,nav,footer{width:93%}
+ header{padding:1.24rem 0}
+ header p{font-size:1rem}
+ nav .row{gap:.82rem}
+ .tag{font-size:.73rem}
+ section,article{padding:.94rem}
+ .choiceGrid{gap:.35rem}
+ .choiceGrid label>span{font-size:.86rem;gap:.28rem;padding:.55rem .18rem}
+ .choiceGrid em{font-size:.82rem}
+ .choiceGrid label>span::before{display:none}
+ input:checked+span b{text-decoration:underline;text-underline-offset:.21rem}
+ legend{font-size:.96rem;margin-bottom:.5rem}
+ .muted,.results p{font-size:.91rem}
+ .page h2{font-size:1.47rem}
+ .steps{width:100%;justify-content:space-between}
+ #target{font-size:1.13rem}
+ .frame{margin-top:.7rem;gap:.9rem}
+ .pair{gap:.5rem}
+ .pair>div{padding:.62rem .7rem}
+ .pair dt{font-size:.85rem}
+ .pair dt:before{width:1.35rem}
+ .axis strong,.graph figcaption{font-size:.87rem}
+ .axis span,#how{font-size:.81rem}
+ #plot{height:10.75rem}
+ .graph{--margin:1.76rem;--end:1rem}
+ .grid span{right:calc(100% + .8rem);font-size:.76rem}
+ #ticks{font-size:.77rem}
+ .explain{display:block}
+ #phase{margin:.64rem auto;width:11.5rem}
+ #finding{font-size:.9rem;padding:.77rem .86rem}
+ .jumps{display:grid;grid-template-columns:repeat(3,1fr);margin:.77rem 0}
+ .jumps button{padding:.48rem .3rem;min-height:2.74rem;font-size:.82rem}
+ footer{font-size:.9rem}
+}
+@media(max-width:465px){
+ .choiceGrid label>span small{font-size:.72rem}
+ .choiceGrid label>span{padding-left:.06rem;padding-right:.06rem}
+}
+@media(max-width:390px){
+ .choiceGrid label>span small{font-size:.68rem}
+
+ section,article{padding:.78rem}
+ nav{font-size:.9rem}
+ #theme{font-size:.79rem;min-height:2.4rem}
+ #theme svg{display:none}
+ .choiceGrid label>span{font-size:.82rem}
+ .pair>div{padding:.59rem .44rem}
+ .pair dt{font-size:.78rem;gap:.3rem}
+ .pair dt:before{width:1.06rem}
+ .pair dd{font-size:1.48rem}
+ .jumps button{font-size:.78rem}
+ #zoom{padding:.76rem}
+}
+@media(forced-colors:active){
+ input:checked+span{outline:2px solid CanvasText}
+ #plot,#phase,#zoomChart,.pair dt{forced-color-adjust:none}
+}
+@media print{button{display:none}*{print-color-adjust:exact}section,article{break-inside:avoid}body{font-size:10pt}}
+</style>
+</head>
+<body>
+<nav aria-label="Research">
+  <a href="../">← HDblast</a>
+  <div class="row">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/brief.pdf">Brief (PDF)</a>
+    <button id="theme" type="button" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7" fill="none"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg>
+      <span>Dark mode</span>
+    </button>
+  </div>
+</nav>
+<main>
+
+<header>
+  <div class="tag">Pair production · 15 Dec 2026</div>
+  <h1>How fast can a local source populate distinct pair states?</h1>
+  <p>In this model, 64 complete pulses with no gaps fill just one combination of pair states. Waiting between pulses lets different energies accumulate different phases. With the right spacing, the same 64 pulses fill all 64 states.</p>
+</header>
+<noscript>
+  <section>
+    <h2>Comparing 64 equally spaced pulses</h2>
+    <p>The horizontal coordinate <i>x</i> = <i>WT</i>/(2π) combines the angular frequency width <i>W</i> and the elapsed time <i>T</i> between first and last contact. At <i>x</i> = 10, pulses with 50% isolated transfer produce a mean of 10.152 pairs. Complete pulses give 5.090. The upper bound rounds up to 14.856.</p>
+    <p>At <i>x</i> = 63 the successive contacts address mutually orthogonal combinations. The two means reach 32 and 64 respectively. Enable JavaScript to explore all 253 spacings or view the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/delay.csv">numerical table</a>.</p>
+  </section>
+</noscript>
+<section id="lab" hidden aria-label="Pulse timing experiment">
+  <fieldset>
+    <legend>Transfer probability for one pulse into an empty band</legend>
+    <div class="choiceGrid">
+      <label><input type="radio" name="pulse" value="3" checked><span><span><b>100%</b> <em>· π/2</em><small id="read3"></small></span></span></label>
+      <label><input type="radio" name="pulse" value="4"><span><span><b>50%</b> <em>· π/4</em><small id="read4"></small></span></span></label>
+      <label><input type="radio" name="pulse" value="5"><span><span><b>0.241%</b> <em>· π/64</em><small id="read5"></small></span></span></label>
+    </div>
+    <p class="muted">Choose a pulse angle θ. The percentages give sin² θ, rounded. The counts show the mean after all 64 pulses at the selected spacing.</p>
+  </fieldset>
+  <div class="page">
+    <div class="row">
+      <h2>Change the time between pulses</h2>
+      <div class="steps">
+        <button id="down" type="button" aria-label="Decrease x by 0.25">←</button>
+        <output id="target" aria-live="off">x = 10</output>
+        <button id="up" type="button" aria-label="Increase x by 0.25">→</button>
+      </div>
+    </div>
+    <div class="frame">
+      <div>
+        <dl class="pair">
+          <div><dt>Mean pairs</dt><dd id="mean"></dd></div>
+          <div><dt>Upper bound</dt><dd id="limit"></dd></div>
+        </dl>
+        <div class="jumps" role="group" aria-label="Choose a timing example">
+          <button type="button" data-i="0">No gaps · 0</button>
+          <button type="button" data-i="40">Compare · 10</button>
+          <button type="button" data-i="252">Orthogonal · 63</button>
+        </div>
+        <figure class="graph">
+          <div class="axis"><strong>Mean pair count</strong><span id="context"></span></div>
+          <div id="plot" tabindex="0" role="slider" aria-label="Time and bandwidth product x" aria-valuemin="0" aria-valuemax="63" aria-valuenow="10" aria-describedby="how">
+            <svg aria-hidden="true" viewBox="0 0 1008 512" preserveAspectRatio="none">
+              <polyline id="cap"></polyline><polyline id="selected"></polyline>
+            </svg>
+            <span id="cursor"></span><span id="capMarker"></span><span id="marker"></span>
+          </div>
+          <div id="ticks" aria-hidden="true">
+            <span style="left:0">0</span><span style="left:15.873%">10</span><span style="left:31.746%">20</span><span style="left:47.619%">30</span><span style="left:63.492%">40</span><span style="left:79.365%">50</span><span style="left:100%">63</span>
+          </div>
+          <figcaption>Time and bandwidth product, <i>x</i> = <i>WT</i>/(2π)</figcaption>
+        </figure>
+        <p id="how" class="muted">Tap or drag the chart, or use the arrow keys. Each point is a separate 64-pulse calculation. The dashed line connects upper bounds for the band.</p>
+      </div>
+      <div class="results">
+        <h3>What does the next pulse see?</h3>
+        <div class="explain">
+          <svg id="phase" viewBox="-110 -110 220 220" role="img" aria-labelledby="phaseTitle phaseDesc">
+            <title id="phaseTitle">Phase changes between neighboring pulses</title>
+            <desc id="phaseDesc"></desc>
+            <path class="guides" d="M-96 0H96 M0 -96V96"/>
+            <circle class="ring" r="96"/>
+            <g id="dots"></g>
+            <line id="centroid" x1="0" y1="0"/>
+            <circle id="meanPoint" r="4.9"/>
+          </svg>
+          <div>
+            <div id="phaseRead"><strong id="overlap"></strong> overlap</div>
+            <p id="phaseText">Each dot shows a mode’s phase change relative to the lowest energy. The orange line shows the average phase vector. Its length as a fraction of the radius gives the overlap between successive combinations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figure id="zoom" hidden>
+      <div class="axis"><strong>Weak pulses · Magnified mean</strong><span>Vertical range 0.140–0.155</span></div>
+      <div id="zoomChart" aria-hidden="true">
+        <svg viewBox="0 0 1008 150" preserveAspectRatio="none"><polyline id="detail"></polyline></svg>
+        <span id="zoomPoint"></span>
+      </div>
+      <figcaption>Same horizontal range from <i>x</i> = 0 to 63. The upper bound lies above this view.</figcaption>
+    </figure>
+    <p id="finding"></p>
+    <p id="announce" class="sr" role="status" aria-atomic="true"></p>
+    <details>
+      <summary>How to read the upper bound</summary>
+      <p>Take a band of at most 64 initially empty matched pair modes. In the band the source always couples through one fixed combination, rotated only by the free evolution of the modes. The upper bound allows arbitrary timing and strength within this model. Outside channels may be present as long as every contact uses the same direction inside the band.</p>
+      <p>The curve takes the smallest of four bounds at each sampled <i>x</i>. The Hermite bound limits how fast successive combinations can spread through the band. The two elementary bounds constrain the first gains above a single occupied combination.</p>
+      <div class="scroll" role="region" aria-label="Bounds at the selected time and bandwidth" tabindex="0">
+        <table>
+          <caption id="caption"></caption>
+          <thead><tr><th scope="col">Constraint</th><th scope="col">Upper bound</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Band size</th><td>64</td></tr>
+            <tr><th scope="row">Hermite, capped at 64</th><td id="hermite"></td></tr>
+            <tr><th scope="row">1 + π<i>x</i></th><td id="linear"></td></tr>
+            <tr><th scope="row">1 + (π<i>x</i>)²</th><td id="quadratic"></td></tr>
+            <tr class="selected"><th scope="row">Combined bound</th><td id="combined"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Values round upward. The bound can leave room above the best possible schedule. See the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/bound.md">derivation and assumptions</a>.</p>
+    </details>
+  </div>
+</section>
+<article>
+  <div class="tag">Model assumptions</div>
+  <h2>Why waiting can help</h2>
+  <p>Each allowed pair joins one boson mode to its own fermion mode. The partners can appear or disappear together. A fermion state holds at most one particle, so reusing a filled combination blocks another conversion.</p>
+  <p>The example gives 64 fresh, occupied donors one pulse each. Every contact uses the same equal weights for 64 pair energies. Between contacts the energies acquire different phases. The next donor can therefore reach a combination that overlaps less with the previous one.</p>
+  <p class="note">At <i>x</i> = 10 the 50% pulses give about 10.152 pairs, compared with 5.090 for the 100% pulses. The probability for one isolated transfer is a poor guide to the yield of the whole sequence.</p>
+  <details>
+    <summary>What are the units and angles?</summary>
+    <p>With ℏ = 1, <i>W</i> bounds the spread of pair energies in angular frequency units. The pair energies are separated by <i>W</i>/64 and span 63<i>W</i>/64. <i>T</i> is the time from the first contact to the last. Each of the 63 gaps lasts <i>T</i>/63.</p>
+    <p>For a mode numbered <i>j</i> from 0 to 63, the phase change in one gap relative to the lowest energy is 2π<i>jx</i>/(64 × 63). The diagram reports the magnitude of the mean unit vector. Zero means orthogonal combinations. Unit overlap means identical combinations up to an overall phase.</p>
+    <p>At <i>x</i> = 0 the ordered pulses have no gaps. The ideal mean is 1 − cos¹²⁸ θ. At <i>x</i> = 63 all 64 combinations are mutually orthogonal and the mean is 64 sin² θ. The ideal pulses assume arbitrarily short, strong contacts with a fixed rotation angle.</p>
+  </details>
+</article>
+<article>
+  <h2>How far does the model apply?</h2>
+  <p>The calculation assumes exact matching and freely evolving pairs between contacts. It leaves open how a physical source supplies the donors, controls the timing and accounts for the energy involved. The study separately examines <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/finite.md">finite pulse durations</a> and <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/expansion.md">cosmological expansion</a>.</p>
+  <div class="sources">
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/README.md">Study guide</a>
+    <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DELAY_20261215/delay.csv">Chart data (CSV)</a>
+    <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_DELAY_20261215">Code and data</a>
+    <a href="../shared/">Earlier study on shared states</a>
+  </div>
+  <p class="muted last">AI-assisted theoretical research. These calculations provide no observational evidence for a higher-dimensional origin of the Big Bang.</p>
+</article>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://zenodo.org/records/25245465">Zenodo archive →</a></footer>
+<!-- CSV order: x,hermite,cap,full,half,weak. -->
+<script type="application/json" id="counts">[
+["0","1","1","1","1","0.142963301821"],
+["0.25","2.00000001","1.61685028","1.00325780209","1.01741199046","0.1433399903"],
+["0.5","2.50000001","2.50000001","1.01297564429","1.06805637856","0.144329483007"],
+["0.75","3.00000001","3.00000001","1.02902418103","1.14828315416","0.145601221579"],
+["1","3.41742431","3.41742431","1.05126634979","1.25442512351","0.146830190761"],
+["1.25","3.82109166","3.82109166","1.0795823156","1.38364916634","0.14784172555"],
+["1.5","4.20871216","4.20871216","1.11385374215","1.53348004263","0.148620637831"],
+["1.75","4.57930422","4.57930422","1.15395537496","1.70141004349","0.149227614982"],
+["2","4.94177474","4.94177474","1.1997666306","1.88517311484","0.149720226186"],
+["2.25","5.29521623","5.29521623","1.2511763699","2.08295947991","0.150129046063"],
+["2.5","5.64168111","5.64168111","1.3080734249","2.29315760059","0.15047042041"],
+["2.75","5.98283107","5.98283107","1.37034342984","2.5141428311","0.15075880822"],
+["3","6.31880534","6.31880534","1.43787684207","2.74444735265","0.151006875528"],
+["3.25","6.65051352","6.65051352","1.51057099973","2.98290268259","0.151222835344"],
+["3.5","6.97853456","6.97853456","1.58832292406","3.2284671283","0.151411831938"],
+["3.75","7.30316237","7.30316237","1.67102783599","3.48007378934","0.151578423614"],
+["4","7.62478953","7.62478953","1.75858557068","3.73675345059","0.151726755024"],
+["4.25","7.94372313","7.94372313","1.85090146794","3.99774832683","0.151859764562"],
+["4.5","8.2601935","8.2601935","1.94788038655","4.26238641948","0.151979465176"],
+["4.75","8.57441559","8.57441559","2.04942609965","4.5299607051","0.152087705356"],
+["5","8.88657914","8.88657914","2.15544676736","4.79982380187","0.152186214152"],
+["5.25","9.19684371","9.19684371","2.2658551437","5.07148485396","0.152276277699"],
+["5.5","9.50534955","9.50534955","2.38056336064","5.34451366244","0.152358829435"],
+["5.75","9.81222351","9.81222351","2.49948289086","5.61843980428","0.152434755301"],
+["6","10.11757711","10.11757711","2.62252939053","5.89282807504","0.152504899628"],
+["6.25","10.42150943","10.42150943","2.74962243538","6.16736335607","0.152569908304"],
+["6.5","10.72411035","10.72411035","2.88068084473","6.4417751481","0.15263026994"],
+["6.75","11.02546069","11.02546069","3.01562305984","6.71575092232","0.152686461587"],
+["7","11.3256334","11.3256334","3.15437153076","6.98899761243","0.152738943304"],
+["7.25","11.62469502","11.62469502","3.29685209209","7.26131701054","0.152788072971"],
+["7.5","11.92270614","11.92270614","3.44298969099","7.53254492953","0.152834130219"],
+["7.75","12.2197222","12.2197222","3.59270909761","7.80247544112","0.152877394816"],
+["8","12.51579404","12.51579404","3.74593894317","8.0709118935","0.152918138446"],
+["8.25","12.81096847","12.81096847","3.90261079859","8.33773445496","0.152956574525"],
+["8.5","13.10528864","13.10528864","4.06265521913","8.60285007024","0.152992874365"],
+["8.75","13.39879445","13.39879445","4.22600273731","8.86612539989","0.153027213085"],
+["9","13.69152289","13.69152289","4.39258762338","9.12742982069","0.153059761302"],
+["9.25","13.98350831","13.98350831","4.56234670451","9.38669629265","0.153090653727"],
+["9.5","14.27478265","14.27478265","4.73521566629","9.64387943216","0.153120001094"],
+["9.75","14.56537574","14.56537574","4.91113029843","9.89889560417","0.153147918799"],
+["10","14.8553154","14.8553154","5.09003002692","10.1516597166","0.153174519304"],
+["10.25","15.14462768","15.14462768","5.27185649607","10.4021403379","0.153199891575"],
+["10.5","15.433337","15.433337","5.45655008482","10.6503239526","0.153224110362"],
+["10.75","15.72146627","15.72146627","5.64405138745","10.8961610412","0.153247254927"],
+["11","16.00903705","16.00903705","5.83430455277","11.1395980392","0.15326940236"],
+["11.25","16.29606961","16.29606961","6.02725564163","11.380627472","0.153290613611"],
+["11.5","16.58258308","16.58258308","6.22284932719","11.6192569584","0.15331094098"],
+["11.75","16.86859552","16.86859552","6.42103060144","11.8554603655","0.153330440812"],
+["12","17.15412398","17.15412398","6.6217479472","12.0892059861","0.153349167674"],
+["12.25","17.43918461","17.43918461","6.82495147655","12.3205023409","0.153367164614"],
+["12.5","17.7237927","17.7237927","7.03058979247","12.5493708482","0.153384469342"],
+["12.75","18.00796276","18.00796276","7.23861191803","12.7758013139","0.153401123085"],
+["13","18.29170856","18.29170856","7.44897032009","12.9997771501","0.153417165518"],
+["13.25","18.57504319","18.57504319","7.66161882888","13.2213174028","0.153432627831"],
+["13.5","18.8579791","18.8579791","7.87650964426","13.4404522564","0.153447537924"],
+["13.75","19.14052813","19.14052813","8.09359548934","13.6571822507","0.153461926713"],
+["14","19.42270158","19.42270158","8.31283249976","13.8715011884","0.153475823708"],
+["14.25","19.70451023","19.70451023","8.5341779199","14.0834348686","0.153489252"],
+["14.5","19.98596436","19.98596436","8.75758724191","14.2930187835","0.153502232701"],
+["14.75","20.2670738","20.2670738","8.9830165897","14.5002605503","0.15351478949"],
+["15","20.54784795","20.54784795","9.21042548336","14.705161024","0.153526944745"],
+["15.25","20.82829578","20.82829578","9.43977430373","14.9077501552","0.153538715886"],
+["15.5","21.10842592","21.10842592","9.67102155614","15.1080663686","0.153550119201"],
+["15.75","21.38824661","21.38824661","9.90412649449","15.3061217818","0.153561173168"],
+["16","21.66776576","21.66776576","10.1390517668","15.5019219368","0.153571895039"],
+["16.25","21.94699095","21.94699095","10.3757606365","15.6954991439","0.153582298169"],
+["16.5","22.22592948","22.22592948","10.6142143656","15.8868931386","0.15359239535"],
+["16.75","22.50458835","22.50458835","10.8543750929","16.0761187183","0.153602201233"],
+["17","22.78297427","22.78297427","11.096208363","16.263184432","0.153611729315"],
+["17.25","23.06109373","23.06109373","11.3396800891","16.448123725","0.153620989977"],
+["17.5","23.33895296","23.33895296","11.5847540539","16.6309765447","0.153629993423"],
+["17.75","23.61655795","23.61655795","11.8313950588","16.8117590835","0.153638751443"],
+["18","23.89391448","23.89391448","12.079571337","16.9904817042","0.153647274726"],
+["18.25","24.17102812","24.17102812","12.3292512374","17.167178159","0.15365557144"],
+["18.5","24.44790425","24.44790425","12.5804008456","17.3418878756","0.153663649845"],
+["18.75","24.72454804","24.72454804","12.8329874242","17.5146275359","0.15367151955"],
+["19","25.00096451","25.00096451","13.0869817078","17.6854084701","0.153679189111"],
+["19.25","25.27715848","25.27715848","13.3423542842","17.8542641902","0.153686665028"],
+["19.5","25.55313463","25.55313463","13.5990733395","18.0212331293","0.153693954072"],
+["19.75","25.82889746","25.82889746","13.8571084156","18.1863318227","0.153701064167"],
+["20","26.10445135","26.10445135","14.1164325805","18.3495719719","0.153708002228"],
+["20.25","26.37980052","26.37980052","14.3770184792","18.5109864996","0.153714773474"],
+["20.5","26.65494906","26.65494906","14.6388362097","18.6706125484","0.153721383526"],
+["20.75","26.92990093","26.92990093","14.9018574291","18.8284660643","0.153727838988"],
+["21","27.20465996","27.20465996","15.1660573886","18.984558703","0.153734145489"],
+["21.25","27.47922986","27.47922986","15.4314106217","19.1389225892","0.153740307259"],
+["21.5","27.75361424","27.75361424","15.6978889623","19.2915934058","0.153746329017"],
+["21.75","28.02781659","28.02781659","15.965466034","19.4425862024","0.153752216318"],
+["22","28.30184031","28.30184031","16.2341191384","19.5919123019","0.153757973778"],
+["22.25","28.57568867","28.57568867","16.5038245405","19.7396029228","0.153763604848"],
+["22.5","28.84936488","28.84936488","16.7745556435","19.8856922056","0.153769113535"],
+["22.75","29.12287202","29.12287202","17.0462879049","20.0301940938","0.153774504553"],
+["23","29.39621312","29.39621312","17.3190005596","20.1731193838","0.153779781705"],
+["23.25","29.66939109","29.66939109","17.5926714565","20.3144983512","0.153784947828"],
+["23.5","29.94240878","29.94240878","17.8672754105","20.4543635713","0.153790006359"],
+["23.75","30.21526896","30.21526896","18.1427895942","20.5927277393","0.15379496133"],
+["24","30.48797432","30.48797432","18.4191950743","20.7296009998","0.153799815887"],
+["24.25","30.76052747","30.76052747","18.6964711446","20.8650126995","0.153804572376"],
+["24.5","31.03293095","31.03293095","18.97459388","20.9989938665","0.153809233776"],
+["24.75","31.30518725","31.30518725","19.2535420638","21.1315558518","0.15381380356"],
+["25","31.57729877","31.57729877","19.5332985077","21.2627080716","0.153818284339"],
+["25.25","31.84926788","31.84926788","19.813843818","21.392478995","0.153822678063"],
+["25.5","32.12109685","32.12109685","20.095155183","21.5208981474","0.153826987338"],
+["25.75","32.39278792","32.39278792","20.3772129052","21.6479754705","0.153831215177"],
+["26","32.66434326","32.66434326","20.6600014701","21.773719611","0.153835363747"],
+["26.25","32.93576499","32.93576499","20.9435026686","21.8981582388","0.15383943468"],
+["26.5","33.20705518","33.20705518","21.2276946582","22.0213194377","0.153843430279"],
+["26.75","33.47821584","33.47821584","21.5125591831","22.143211694","0.15384735317"],
+["27","33.74924895","33.74924895","21.7980823462","22.2638428692","0.153851205153"],
+["27.25","34.02015641","34.02015641","22.0842469986","22.3832399329","0.153854987599"],
+["27.5","34.29094011","34.29094011","22.3710321233","22.5014295982","0.153858702564"],
+["27.75","34.56160188","34.56160188","22.6584208419","22.6184188597","0.153862352348"],
+["28","34.83214349","34.83214349","22.9464008351","22.7342147964","0.153865938443"],
+["28.25","35.10256669","35.10256669","23.2349558905","22.8488437928","0.153869462007"],
+["28.5","35.37287319","35.37287319","23.5240656708","22.9623312669","0.153872924892"],
+["28.75","35.64306466","35.64306466","23.8137146251","23.0746826877","0.153876329123"],
+["29","35.91314271","35.91314271","24.1038919895","23.1859043678","0.153879675929"],
+["29.25","36.18310894","36.18310894","24.3945823631","23.296022236","0.153882966295"],
+["29.5","36.45296491","36.45296491","24.6857659375","23.4050604913","0.153886201902"],
+["29.75","36.72271213","36.72271213","24.9774284552","23.5130230406","0.153889384544"],
+["30","36.99235209","36.99235209","25.2695607044","23.6199154555","0.153892515223"],
+["30.25","37.26188625","37.26188625","25.5621479667","23.7257633516","0.153895594779"],
+["30.5","37.53131603","37.53131603","25.8551708033","23.8305897832","0.15389862476"],
+["30.75","37.80064282","37.80064282","26.1486162328","23.9343970501","0.153901606752"],
+["31","38.06986799","38.06986799","26.4424766143","24.0371900159","0.153904541564"],
+["31.25","38.33899286","38.33899286","26.7367377756","24.1389941393","0.15390742992"],
+["31.5","38.60801876","38.60801876","27.0313804755","24.2398313999","0.153910273253"],
+["31.75","38.87694695","38.87694695","27.3263930111","24.3397024326","0.153913072975"],
+["32","39.14577869","39.14577869","27.6217693564","24.4386114315","0.153915829721"],
+["32.25","39.41451521","39.41451521","27.9174957384","24.53658387","0.153918544121"],
+["32.5","39.6831577","39.6831577","28.2135529225","24.633640717","0.153921217518"],
+["32.75","39.95170736","39.95170736","28.5099305096","24.7297808675","0.153923851165"],
+["33","40.22016532","40.22016532","28.8066241638","24.8250078892","0.153926445549"],
+["33.25","40.48853273","40.48853273","29.1036203476","24.9193474601","0.15392900122"],
+["33.5","40.7568107","40.7568107","29.4008996172","25.0128195953","0.15393151945"],
+["33.75","41.02500031","41.02500031","29.6984529296","25.1054213512","0.153934001353"],
+["34","41.29310262","41.29310262","29.9962777518","25.1971557177","0.153936447278"],
+["34.25","41.5611187","41.5611187","30.2943605961","25.2880487894","0.153938857716"],
+["34.5","41.82904955","41.82904955","30.5926815583","25.3781196755","0.153941233882"],
+["34.75","42.09689619","42.09689619","30.8912330376","25.4673634662","0.153943576764"],
+["35","42.36465961","42.36465961","31.1900144643","25.555782628","0.153945886586"],
+["35.25","42.63234078","42.63234078","31.4890121839","25.6434039116","0.153948163794"],
+["35.5","42.89994065","42.89994065","31.788205534","25.7302455572","0.153950409561"],
+["35.75","43.16746014","43.16746014","32.0875884833","25.8163005258","0.153952624757"],
+["36","43.43490019","43.43490019","32.3871626463","25.9015708209","0.153954809493"],
+["36.25","43.70226168","43.70226168","32.6869139449","25.9860841247","0.153956964181"],
+["36.5","43.96954551","43.96954551","32.986820596","26.0698578329","0.153959089965"],
+["36.75","44.23675254","44.23675254","33.2868783177","26.1528825679","0.153961187609"],
+["37","44.50388362","44.50388362","33.5870912097","26.2351599399","0.153963257111"],
+["37.25","44.77093959","44.77093959","33.8874444582","26.3167188838","0.153965298866"],
+["37.5","45.03792128","45.03792128","34.1879147101","26.3975759588","0.153967314001"],
+["37.75","45.30482949","45.30482949","34.4884996796","26.4777191831","0.153969303174"],
+["38","45.57166501","45.57166501","34.7892063581","26.557149855","0.153971266282"],
+["38.25","45.83842863","45.83842863","35.0900188118","26.6358985414","0.153973203709"],
+["38.5","46.10512112","46.10512112","35.3909115484","26.7139809546","0.15397511658"],
+["38.75","46.37174322","46.37174322","35.6918846115","26.7913821698","0.153977005451"],
+["39","46.63829569","46.63829569","35.9929484338","26.8681032708","0.153978870113"],
+["39.25","46.90477925","46.90477925","36.2940854806","26.9441769125","0.153980710959"],
+["39.5","47.17119461","47.17119461","36.5952673857","27.0196179259","0.153982529121"],
+["39.75","47.43754248","47.43754248","36.8964969678","27.0944080113","0.15398432505"],
+["40","47.70382356","47.70382356","37.1977888473","27.1685481564","0.153986098436"],
+["40.25","47.97003852","47.97003852","37.4991232794","27.2420736612","0.153987849691"],
+["40.5","48.23618804","48.23618804","37.8004680575","27.3149984101","0.153989579969"],
+["40.75","48.50227278","48.50227278","38.1018293689","27.3873001756","0.153991289611"],
+["41","48.76829339","48.76829339","38.4032270421","27.4589799968","0.1539929782"],
+["41.25","49.0342505","49.0342505","38.7046383438","27.5300765091","0.153994646187"],
+["41.5","49.30014475","49.30014475","39.006025932","27.6006025462","0.153996294759"],
+["41.75","49.56597675","49.56597675","39.3074001488","27.67053124","0.153997924142"],
+["42","49.83174711","49.83174711","39.6087874421","27.7398638673","0.153999533805"],
+["42.25","50.09745644","50.09745644","39.9101610858","27.8086432682","0.154001124256"],
+["42.5","50.36310532","50.36310532","40.2114768364","27.8768810714","0.154002696732"],
+["42.75","50.62869433","50.62869433","40.5127502309","27.9445448409","0.154004251327"],
+["43","50.89422406","50.89422406","40.8140163103","28.0116363305","0.154005787392"],
+["43.25","51.15969505","51.15969505","41.1152430551","28.0782036976","0.154007305514"],
+["43.5","51.42510787","51.42510787","41.416376867","28.1442571451","0.154008806996"],
+["43.75","51.69046305","51.69046305","41.7174398494","28.2097574514","0.154010291782"],
+["44","51.95576116","51.95576116","42.0184784344","28.2747071569","0.154011759092"],
+["44.25","52.2210027","52.2210027","42.3194536227","28.3391611845","0.154013209622"],
+["44.5","52.4861882","52.4861882","42.6202989913","28.403128003","0.154014644763"],
+["44.75","52.75131819","52.75131819","42.9210450071","28.4665599859","0.154016064278"],
+["45","53.01639316","53.01639316","43.2217535221","28.529460864","0.154017467241"],
+["45.25","53.28141362","53.28141362","43.5223763762","28.5918942442","0.154018854497"],
+["45.5","53.54638005","53.54638005","43.8228293242","28.6538664375","0.154020227547"],
+["45.75","53.81129295","53.81129295","44.1231535265","28.7153192281","0.154021585935"],
+["46","54.0761528","54.0761528","44.4234321478","28.7762580664","0.154022928567"],
+["46.25","54.34096006","54.34096006","44.7236050801","28.8367578306","0.154024256488"],
+["46.5","54.6057152","54.6057152","45.0235629235","28.896822101","0.154025571338"],
+["46.75","54.87041868","54.87041868","45.3233604914","28.9563790765","0.154026872389"],
+["47","55.13507095","55.13507095","45.623111028","29.0154366199","0.154028158349"],
+["47.25","55.39967245","55.39967245","45.9227390009","29.0740844396","0.154029430531"],
+["47.5","55.66422364","55.66422364","46.2220988994","29.1323226204","0.154030690753"],
+["47.75","55.92872493","55.92872493","46.5212628018","29.1900615929","0.154031937939"],
+["48","56.19317676","56.19317676","46.8203872987","29.2473125307","0.154033170555"],
+["48.25","56.45757955","56.45757955","47.1193773161","29.3041849715","0.154034390279"],
+["48.5","56.72193372","56.72193372","47.4180345639","29.3606745059","0.154035599162"],
+["48.75","56.98623967","56.98623967","47.716452443","29.4166678356","0.154036795666"],
+["49","57.25049781","57.25049781","48.0148513071","29.4721805835","0.154037977957"],
+["49.25","57.51470854","57.51470854","48.3131122023","29.5273492993","0.154039148217"],
+["49.5","57.77887226","57.77887226","48.6109582594","29.5821638237","0.154040308799"],
+["49.75","58.04298934","58.04298934","48.9085078988","29.6364784455","0.154041457544"],
+["50","58.30706019","58.30706019","49.2060771566","29.6903146095","0.154042592235"],
+["50.25","58.57108517","58.57108517","49.5035199905","29.7438464468","0.154043715749"],
+["50.5","58.83506466","58.83506466","49.8004404027","29.7970565872","0.154044830854"],
+["50.75","59.09899903","59.09899903","50.0969828993","29.8497539492","0.154045934529"],
+["51","59.36288864","59.36288864","50.3936097832","29.9019672667","0.154047024045"],
+["51.25","59.62673385","59.62673385","50.690149418","29.953924206","0.154048103268"],
+["51.5","59.89053501","59.89053501","50.9860221649","30.0055987896","0.154049175541"],
+["51.75","60.15429249","60.15429249","51.2813913779","30.0567347351","0.154050236628"],
+["52","60.41800661","60.41800661","51.5769465387","30.1073691283","0.154051283081"],
+["52.25","60.68167773","60.68167773","51.8725053164","30.1578078888","0.154052320196"],
+["52.5","60.94530618","60.94530618","52.1672011285","30.2080159481","0.154053352156"],
+["52.75","61.2088923","61.2088923","52.4611871979","30.2576406813","0.154054372965"],
+["53","61.4724364","61.4724364","52.7555098481","30.306726749","0.154055378105"],
+["53.25","61.73593883","61.73593883","53.0500246417","30.3556976236","0.154056374989"],
+["53.5","61.99939989","61.99939989","53.3434132112","30.4045119059","0.154057369099"],
+["53.75","62.26281991","62.26281991","53.6357371708","30.4526704913","0.154058351817"],
+["54","62.5261992","62.5261992","53.9286050969","30.5002192034","0.154059316945"],
+["54.25","62.78953806","62.78953806","54.2220385691","30.5477630446","0.154060275086"],
+["54.5","63.0528368","63.0528368","54.5140100083","30.5952663352","0.154061233861"],
+["54.75","63.31609573","63.31609573","54.8042870161","30.642001035","0.154062180662"],
+["55","63.57931515","63.57931515","55.0953541093","30.687992403","0.154063106452"],
+["55.25","63.84249533","63.84249533","55.3877070258","30.7341330185","0.154064026752"],
+["55.5","64","64","55.678229408","30.7804295388","0.154064952931"],
+["55.75","64","64","55.9659244782","30.8257875718","0.154065866208"],
+["56","64","64","56.2545900242","30.8701505409","0.154066752411"],
+["56.25","64","64","56.545895104","30.9148755371","0.154067634727"],
+["56.5","64","64","56.8351502381","30.9601107043","0.154068531551"],
+["56.75","64","64","57.1195565644","31.0041668964","0.154069414469"],
+["57","64","64","57.4046993785","31.0467452145","0.154070259419"],
+["57.25","64","64","57.6949237295","31.0899577779","0.154071101503"],
+["57.5","64","64","57.9835919523","31.1343485545","0.154071973052"],
+["57.75","64","64","58.2639447259","31.1772668926","0.154072830877"],
+["58","64","64","58.5434226677","31.2177679822","0.154073630833"],
+["58.25","64","64","58.8320554393","31.2591667037","0.154074425834"],
+["58.5","64","64","59.1218157067","31.3030322953","0.154075277124"],
+["58.75","64","64","59.3978729663","31.3452237054","0.154076120383"],
+["59","64","64","59.6677354479","31.3831686679","0.154076869162"],
+["59.25","64","64","59.9524737433","31.4219550975","0.154077599785"],
+["59.5","64","64","60.2465649909","31.4656800376","0.154078435082"],
+["59.75","64","64","60.5204553367","31.5081807776","0.154079286839"],
+["60","64","64","60.7742471027","31.5429639699","0.154079977957"],
+["60.25","64","64","61.0474799515","31.5771572998","0.154080602904"],
+["60.5","64","64","61.3501402959","31.6208016249","0.154081416332"],
+["60.75","64","64","61.6309670397","31.6661012629","0.154082327946"],
+["61","64","64","61.8611369259","31.6975804815","0.154082967535"],
+["61.25","64","64","62.101906143","31.7224572287","0.154083389691"],
+["61.5","64","64","62.4121121288","31.7639169741","0.154084125005"],
+["61.75","64","64","62.7250488631","31.8175364868","0.154085207167"],
+["62","64","64","62.9328079032","31.8486329594","0.154085867846"],
+["62.25","64","64","63.0897415656","31.8526639199","0.154085843746"],
+["62.5","64","64","63.3758722048","31.87886227","0.154086198866"],
+["62.75","64","64","63.7843030462","31.9514909804","0.154087667997"],
+["63","64","64","64","32","0.15408874649"]
+]</script>
+
+<script>
+"use strict";
+const id = name=>document.getElementById(name);
+const rows=JSON.parse(id("counts").textContent);
+
+const theme = id("theme");
+function switchTheme(name){
+ document.documentElement.dataset.theme=name;
+ theme.querySelector("span").textContent=name==="dark"?"Light mode":"Dark mode";
+}
+switchTheme(document.documentElement.dataset.theme);
+theme.hidden=false;
+theme.addEventListener("click",()=>switchTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
+
+const choice=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+
+const data=rows.map(row=>row.map(Number));
+const plot=id("plot");
+const angles=["π/2","π/4","π/64"];
+const dots=[];
+for(let j=0;j<64;j++){
+ const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
+ dot.setAttribute("r","2.65");
+ dot.setAttribute("class","mode");
+ id("dots").append(dot);
+ dots.push(dot);
+}
+function grid(target,labels){
+ labels.forEach((label,i)=>{
+  const line=document.createElement("div");
+  line.className="grid";
+  line.style.top=100*(1-i/(labels.length-1))+"%";
+  line.setAttribute("aria-hidden","true");
+  line.innerHTML="<span>"+label+"</span>";
+  target.prepend(line);
+ });
+}
+grid(plot,[0,16,32,48,64]);
+grid(id("zoomChart"),["0.140","0.145","0.150","0.155"]);
+function line(column){
+ return data.map((v,i)=>[4*i,512-8*v[column]].join(",")).join(" ");
+}
+id("cap").setAttribute("points",line(2));
+id("detail").setAttribute("points",data.map((v,i)=>[4*i,10000*(.155-v[5])].join(",")).join(" "));
+const count=(x,j)=>x.toFixed(j===5?6:3);
+const ceiling=x=>(Math.ceil(Math.round(1e8*x)/1e5)/1000).toFixed(3);
+const setting=x=>String(x);
+const jumps=[...document.querySelectorAll(".jumps button")];
+
+function phases(x){
+ let a=0,b=0;
+ for(let j=0;j<64;j++){
+  const angle=2*Math.PI*j*x/(64*63);
+  const u=Math.cos(angle), v=-Math.sin(angle);
+  a+=u/64;
+  b+=v/64;
+  dots[j].setAttribute("cx",96*u);
+  dots[j].setAttribute("cy",96*v);
+ }
+ id("centroid").setAttribute("x2",96*a);
+ id("centroid").setAttribute("y2",96*b);
+ id("meanPoint").setAttribute("cx",96*a);
+ id("meanPoint").setAttribute("cy",96*b);
+ const overlap=Math.hypot(a,b).toFixed(5);
+ id("overlap").textContent=overlap;
+ id("phaseDesc").textContent="At x = "+x+", the average of the 64 relative phase vectors has length "+overlap+" on the unit circle.";
+ return overlap;
+}
+let index=40,col=0;
+function show(i){
+ index=Math.min(252,Math.max(0,i));
+ const j=+choice("pulse");
+ if(col!==j){
+  col=j;
+  id("selected").setAttribute("points",line(col));
+  id("zoom").hidden=col!==5;
+  id("context").textContent="Pulse angle "+angles[col-3];
+ }
+ const row=data[index];
+ const [x,h,cap,full,half,weak]=row;
+ const mean=row[col];
+ const label="x = "+setting(x);
+ id("target").textContent=label;
+ id("down").disabled=index===0;
+ id("up").disabled=index===252;
+ jumps.forEach(btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.i===index)));
+ for(let k=3;k<6;k++){
+  const entry=count(row[k],k);
+  id("read"+k).textContent=entry+(+entry===1?" pair":" pairs");
+ }
+ id("mean").textContent=count(mean,col);
+ id("limit").textContent=ceiling(cap);
+ const left=100*index/252+"%";
+ for(const key of ["cursor","capMarker","marker","zoomPoint"])id(key).style.left=left;
+ id("capMarker").style.top=100*(1-cap/64)+"%";
+ id("marker").style.top=100*(1-mean/64)+"%";
+ id("zoomPoint").style.top=100*(.155-weak)/.015+"%";
+ plot.classList.toggle("overlap",cap-mean<3);
+ const overlap=phases(x);
+ const description=index===0?"All 64 dots coincide. With no time between pulses, the source reaches just one combination. The count can approach one even when a single transfer succeeds only half the time.":
+ index===252?"The 64 dots are evenly spaced. Every contact addresses a combination orthogonal to all earlier ones. A complete pulse can transfer each donor into a fresh combination.":
+ "At "+label+", the 50% pulses give "+count(half,4)+" pairs and complete pulses give "+count(full,3)+". "+
+ (half>full?"Here the smaller pulse angle yields more pairs.":"Here the complete pulses yield more pairs.");
+ id("finding").textContent=description;
+ id("caption").textContent="Bounds at "+label+" for up to 64 matched pair modes.";
+ id("hermite").textContent=h.toFixed(8);
+ const piX=3141592654n*BigInt(index);
+ const scaled=n=>(Number(n)/1e8).toFixed(8);
+ const upper=(num,d)=>scaled(100000000n+(num*100000000n+d-1n)/d);
+ id("linear").textContent=upper(piX,4000000000n);
+ id("quadratic").textContent=upper(piX**2n,4000000000n**2n);
+ id("combined").textContent=cap.toFixed(8);
+ const text=label+", angle "+angles[col-3]+", mean pairs "+count(mean,col)+", upper bound "+ceiling(cap)+", overlap "+overlap;
+ plot.setAttribute("aria-valuenow",setting(x));
+ plot.setAttribute("aria-valuetext",text);
+ id("announce").textContent=text;
+}
+document.querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>show(index)));
+jumps.forEach(btn=>btn.addEventListener("click",()=>show(+btn.dataset.i)));
+id("down").addEventListener("click",()=>show(index-1));
+id("up").addEventListener("click",()=>show(index+1));
+plot.addEventListener("keydown",e=>{
+ const where={ArrowLeft:index-1,ArrowDown:index-1,ArrowRight:index+1,ArrowUp:index+1,
+              PageDown:index-20,PageUp:index+20,Home:0,End:252};
+ if(Object.hasOwn(where,e.key)){
+  e.preventDefault();
+  show(where[e.key]);
+ }
+});
+function pick(e){
+ const rect=plot.getBoundingClientRect();
+ show(Math.round(252*(e.clientX-rect.left)/rect.width));
+}
+plot.addEventListener("pointerdown",e=>{
+ if(e.button!==0)return;
+ plot.setPointerCapture(e.pointerId);
+ pick(e);
+});
+plot.addEventListener("pointermove",e=>{if(plot.hasPointerCapture(e.pointerId))pick(e)});
+show(40);
+id("lab").hidden=false;
+</script>
+</body>
+</html>
