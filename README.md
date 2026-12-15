@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-plasma="20261215" -->
+**Can the first decay products fit?**
+
+Three of four earlier decay histories provide too little energy for all the emitted leptons to occupy distinct quantum states. In the fastest case, even giving leptons all the visible energy would leave room for only 45.8% of them.
+
+If the particles stay in this isolated gas, the heating history must change. Other reactions could change the particle count instead. We also found that the first low-momentum modes fill so quickly in the model that the assumed decay timing needs a separate test.
+
+[Two-page brief](research/HDBLAST_PLASMA_20261215/brief.pdf) · [Explore the lepton count](https://maldonado-research.github.io/HDblast/plasma/) · [Energy bound](research/HDBLAST_PLASMA_20261215/bound.md) · [First occupied modes](research/HDBLAST_PLASMA_20261215/onset.md) · [Study and code](research/HDBLAST_PLASMA_20261215/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25224331)
+
 <!-- data-hdb-portal="20261215" -->
 **Can the particle gas heat visible matter?**
 
