@@ -24,6 +24,8 @@ These are positive-time guarantees in the specified models. At flat resonance an
 
 A [two-family extension](scattering.md) lets a daughter fermion from each family scatter into new species and return. The new species gain particles while the total pair yield initially decreases. At leading order the decrease in pair count is one fifth of the mean number of redirected fermions. This is a coherent effect. In a separate one-dimensional calculation with two donors, the sign switches near 1.68 in B and 1.59 in F. Each crossing is unique through time 2 for that input. A macroscopic plasma has many more channels.
 
+**How general is the initial reduction?** For a weak source with fixed phase, arbitrary unitary scattering that acts only from two pairs onward can only lower the fourth-order yield or leave it unchanged. The [sharp bound](variance.md) gives the largest possible loss and shows why reversing the source phase can change the sign. For the [constant two-family interaction](strength.md) the fourth-order loss is at least one fifth of the redirected count at any duration. This last comparison holds for coefficients in the production strength. The finite-strength crossing example above shows why that qualification matters.
+
 ## How to check it
 
 The [previous study](../HDBLAST_DELAY_20261215/density.md) obtained a fourth-order coefficient for finite density. This edition uses tapered coupling profiles and a sharp initial band. It proves a finite time interval for these new profiles. The [common proof](window.md) first sums absolute values of connected momentum diagrams. At high orders it pairs the vacuum bosons while retaining the fermion operators. The second count gives a convergent series that controls the tail uniformly in volume. The [signed sum](diagrams.md) and [sharper estimate](radius.md) further improve the flat case. A [local sixth-derivative bound](local.md) independently guarantees the initial signs on a shorter interval.
@@ -47,6 +49,8 @@ The numerical replay uses the Python 3.12 standard library. It also checks the p
 | [sixth.py](sixth.py) | Polynomial reconstruction from integer momentum sums over 14 grids and a fifteenth check |
 | [redistribution.py](redistribution.py) | Error bounds for two-body scattering and its inverse at fixed density |
 | [scatter.py](scatter.py) | Exact checks on 512 initial patterns and two finite-time sign changes |
+| [variance.py](variance.py) | Ordered integrals, 27 noncommuting pulse schedules and signed-drive counterexamples |
+| [strength.py](strength.py) | Constant-coupling response and momentum sums through side 32 |
 | [radius.py](radius.py) | Refined kernel and fermion bounds, including the 0.04 guarantee using the sixth coefficient |
 
 ## What the literature changes
