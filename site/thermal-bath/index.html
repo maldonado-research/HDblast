@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the hot bath become visible radiation? · HDblast</title>
+<meta name="description" content="Explore the entropy limit on converting a hidden thermal bath into visible radiation. Compare four histories in which the scalar field redirects its heat instead.">
+<style>
+:root{--bg:#f6f5f0;--ink:#142e3b;--sub:#415c69;--blue:#17577b;--sea:#086f66;--rust:#a54b17;--rule:#c9d6d5;--tint:#e8f4f1;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+nav,main,footer{max-width:982px;margin:auto;padding-inline:24px}
+nav,footer,.between,.inline,.key{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+nav,footer,.between{justify-content:space-between}
+nav,footer{padding-block:20px;font-size:.92rem}
+nav{border-bottom:1px solid var(--rule);font-weight:650}
+footer{border-top:1px solid var(--rule);margin-top:1.4rem}
+a,summary{color:var(--blue);text-underline-offset:.2em}
+header{padding:32px 0 13px}
+.kicker{color:var(--sea);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:730}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2{font:500 1.7rem/1.15 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.15rem,5.2vw,3.55rem);letter-spacing:-.04em;margin:.24em 0}
+p{margin:.7em 0}
+header p{font-size:1.09rem;max-width:830px}
+h3{font-size:1.06rem;line-height:1.35}
+sub,sup{line-height:0}
+.panel{border:1px solid var(--rule);border-radius:15px;background:var(--white);padding:clamp(15px,3.2vw,32px);font-variant-numeric:tabular-nums}
+.controls,.notes{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+label,summary,button,input[type=range]{cursor:pointer}
+legend,label,summary{font-weight:650}
+input,button{font:inherit}
+input[type=range]{width:100%;height:34px;margin:.4rem 0 0;accent-color:var(--sea)}
+fieldset{min-width:0;padding:0;margin:0;border:0}
+legend{padding:0}
+.options{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:.52em 0 .45em}
+.options label{position:relative}
+.options input{position:absolute;opacity:0}
+.options span,button{display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--rule);font-weight:650;color:var(--blue);background:var(--white);padding:.42em .25em;min-height:40px}
+.options input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.options span:hover,button:hover{border-color:var(--blue);background:#f2f8fa}
+.options input:focus-visible+span,:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.small,details,footer{font-size:.92rem;color:var(--sub)}
+fieldset p{margin:.3em 0 0}
+.panel h2{margin-bottom:.45em}
+.results{display:grid;grid-template-columns:1fr 1fr 1fr;margin:1.35rem 0 1.15rem;padding:1rem 1.25rem;background:var(--tint);border-radius:8px;gap:.64rem;align-items:end}
+dt{font-size:.88rem;color:var(--sub);font-weight:550}
+dd{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:680;letter-spacing:-.025em}
+.results>div:first-child dd,output{color:var(--sea)}
+output{font-weight:700}
+figure{--left:50px;--right:18px;margin-top:1.3rem}
+.key{gap:.25em 1.5em;font-size:.9rem;padding:.3em 0}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key span::before{content:"";width:22px;border-top:3px solid currentColor}
+.green{color:var(--sea)}
+.rust{color:var(--rust)}
+.key .rust::before{border-top-style:dashed;border-width:2px}
+svg{display:block;width:100%;overflow:visible;cursor:crosshair;touch-action:pan-y;user-select:none}
+.axis{fill:var(--sub);font-size:13px}
+.axis .guide{stroke:var(--rule);stroke-width:1}
+.axis .threshold{stroke:var(--rust);stroke-width:2;stroke-dasharray:6 4}
+.axis .curve{stroke:var(--sea);stroke-width:3;fill:none;stroke-linejoin:round}
+.axis .area{fill:var(--sea);opacity:.08}
+.axis .sight{stroke:var(--ink);stroke-dasharray:3 3;stroke-width:1.25}
+.axis circle{fill:var(--sea);stroke:var(--white);stroke-width:2}
+#charge{width:calc(100% - var(--left) - var(--right) + 16px);margin:.1rem 0 .35rem calc(var(--left) - 8px);display:block}
+button{padding:.45em .8em;font-size:.88rem}
+.callout{border-left:3px solid var(--sea);padding:.25em 0 .25em .9em;margin:.8rem 0 .2rem;font-size:.96rem}
+.second{border-top:1px solid var(--rule);margin-top:1.45rem;padding-top:1.3rem}
+table{border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;margin:.65em 0 1em;width:100%}
+th,td{padding:.58em .5em;border-bottom:1px solid var(--rule)}
+th{font-size:.9rem}
+caption{text-align:left;font-size:.9rem;color:var(--sub);padding:.1rem 0 .2rem}
+tr>*:first-child{text-align:left}
+.timing{width:48%;text-align:center;position:relative}
+.ruler{position:relative;height:14px;background:#eef2f3;border-radius:3px}
+.ruler::after{content:'';position:absolute;width:2px;background:var(--ink);top:-6px;bottom:-6px;left:72.7273%}
+.fill{position:absolute;top:0;height:100%;background:var(--sea);border-radius:3px}
+.after{background:var(--rust)}
+.edges{display:flex;justify-content:space-between;gap:6px;font-size:.84rem;color:var(--sub)}
+.notes{gap:26px;margin:1.6rem auto}
+.notes section{border-top:1px solid var(--rule);padding:1rem 0 0}
+details{padding:1rem 0;border-top:1px solid var(--rule)}
+details p{max-width:815px}
+.equation{font:1.12rem/1.6 Georgia,serif;color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ main,nav,footer{padding-inline:14px}
+ .controls,.notes{gap:18px}
+ .options span{font-size:.88rem;padding:.46em .12em}
+ .key{gap:.3em 1em}
+ .results{padding:.86rem}
+ .results dt{font-size:.82rem}
+ .timing{width:36%}
+}
+@media(max-width:655px){
+ .controls,.notes{grid-template-columns:1fr}
+ .results{grid-template-columns:1fr;gap:.3rem;padding:.8rem;margin:1rem 0}
+ .results>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px}
+ dd{font-size:1.08rem}
+ header{padding-top:20px}
+ header p{font-size:1rem}
+ .options{margin:.48em 0 .35em}
+ .axis{font-size:12px}
+ .small,details,footer,.key,.callout{font-size:.9rem}
+ .notes section{padding:.88em 0 0}
+ th,td{padding:.6em .3em;font-size:.87rem}
+ .timing{width:32%}
+ figure{--left:39px;--right:17px}
+}
+@media(max-width:490px){
+ .timing{display:none}
+ .options{grid-template-columns:repeat(3,1fr)}
+ .options span{font-size:.93rem}
+ h3{font-size:1rem}
+ th,td{font-size:.84rem}
+ .key{font-size:.83rem}
+}
+@media(forced-colors:active){
+ .axis path,.axis line,.axis circle{stroke:CanvasText}
+ .axis text{fill:CanvasText}
+ .options input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}
+}
+@media print{
+ body{background:white}
+ figure,.notes,.second,details{break-inside:avoid}
+ .panel{padding:1rem}
+ input[type=range],button{display:none}
+ *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Study navigation"><a href="https://maldonado-research.github.io/HDblast/">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/README.md">Study and data</a></nav>
+<main>
+<header>
+<div class="kicker">Thermal bath · 15 December 2026</div>
+<h1>Can the hot bath become visible radiation?</h1>
+<p>Suppose a hidden sector held the heat of the early universe. How much could pass to ordinary particles while preserving or increasing entropy? Explore the limit, then see what changes if the field sends new heat directly to ordinary particles.</p>
+</header>
+<noscript><p>At a bath coefficient of 1,000 and squared charge 0.50, the entropy limit allows at most 59.19% of the energy to become visible at fixed radiation budget. Enable JavaScript to vary these assumptions or read the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/entropy.csv">numerical table</a>.</p></noscript>
+<section class="panel" id="chart" aria-label="Two ways to heat visible particles" hidden>
+<h2>Converting the heat already present</h2>
+<div class="controls">
+ <div>
+  <div class="between"><label for="sector">Bath coefficient <i>C</i></label><output id="c-value" for="sector"></output></div>
+  <input type="range" min="1" max="6" step=".01" value="3" id="sector" aria-describedby="sector-help">
+  <div class="edges" aria-hidden="true"><span>10</span><span>100</span><span>1,000</span><span>10⁴</span><span>10⁵</span><span>10⁶</span></div>
+  <p class="small" id="sector-help">Larger values give the hidden sector more ways to store heat. Each equal step between labels multiplies <i>C</i> by ten.</p>
+ </div>
+ <fieldset>
+  <legend>Extra radiation target Δ<i>N</i><sub>eff</sub></legend>
+  <div class="options">
+   <label><input type="radio" name="target" value=".05"><span>0.05</span></label>
+   <label><input type="radio" name="target" value=".1"><span>0.10</span></label>
+   <label><input type="radio" name="target" value=".2"><span>0.20</span></label>
+   <label><input type="radio" name="target" value=".3" checked><span>0.30</span></label>
+   <label><input type="radio" name="target" value=".5"><span>0.50</span></label>
+   <label><input type="radio" name="target" value="1"><span>1.00</span></label>
+  </div>
+  <p class="small">These trial ceilings express the leftover radiation in units of one neutrino species. A lower ceiling requires more energy in visible particles.</p>
+ </fieldset>
+</div>
+<dl class="results" aria-live="polite" aria-atomic="true">
+ <div><dt>Maximum visible share</dt><dd id="share"></dd></div>
+ <div><dt>Minimum Δ<i>N</i><sub>eff</sub></dt><dd id="neff"></dd></div>
+ <div><dt>Minimum budget factor for target</dt><dd id="growth"></dd></div>
+</dl>
+<figure aria-labelledby="curve-title">
+ <figcaption>
+  <h3 id="curve-title">Visible share of the radiation budget</h3>
+  <div class="key"><span class="green">Entropy ceiling at fixed budget</span><span class="rust" id="target-share"></span></div>
+ </figcaption>
+ <svg id="plot" class="axis" aria-hidden="true"></svg>
+ <input id="charge" type="range" min="0" max="0.99" step="0.01" value=".5" aria-describedby="charge-help">
+ <div class="between">
+  <label for="charge">Squared charge <i>q</i>² &nbsp;<output id="charge-value" for="charge"></output></label>
+  <button type="button" id="reset">Reset all</button>
+ </div>
+ <p class="small" id="charge-help">Drag the slider or select a point on the curve. At fixed energy the model assigns a lower starting entropy to a more highly charged bath. Values near 1 are formal extrapolations.</p>
+ <p class="callout" id="comparison"></p>
+</figure>
+<section class="second" aria-labelledby="timing-title">
+ <h2 id="timing-title">Redirecting future heat</h2>
+ <p>In a separate calculation the hidden radiation remains isolated and continues to cool. At a chosen time the scalar field starts heating visible particles exclusively. We keep the total drag fixed. An earlier switch leaves less energy in the hidden sector.</p>
+ <table>
+  <caption id="caption"></caption>
+  <thead><tr><th scope="col">Drag <i>g</i></th><th class="timing" scope="col">Before ← End of acceleration → After</th><th scope="col">Latest switch<br>in e-folds</th><th scope="col">Δ<i>N</i><sub>eff</sub> if switched<br>at the end</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table>
+ <p class="small">Zero marks the end of accelerated expansion. Negative values come before the end and positive values after it. One e-fold multiplies the scale factor by about 2.72. The timing calculation uses only the selected extra radiation target and the four simulated histories.</p>
+ <p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/switch.csv">All switch times</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/exit.md">Derivation and assumptions</a></p>
+</section>
+</section>
+<section class="second" aria-labelledby="split-title">
+ <h2 id="split-title">What if both sources share their energy?</h2>
+ <p>In a separate model, a chemical potential changes the force on the field. At the end of acceleration, allow the field and the fluid to pool all their energy. In the original example with initial drag 0.30, the charged fluid holds <strong>20.89%</strong> of the total. To leave at most 0.20 extra neutrino units it could hold at most <strong>19.97%</strong> under these assumptions.</p>
+ <p>Even the most favorable instantaneous split leaves at least 0.2205 extra units in all five examples with this drag. These fixed results use a thermal coefficient of 1,000, an initial charge parameter of 1/3 and no additional entropy reservoir. The controls above apply to the other two tests.</p>
+ <p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/exit.md#4-can-pooling-the-scalar-and-fluid-energies-rescue-the-strongest-drag">How the limit follows from entropy</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/remap.csv">Ten recalculated histories</a></p>
+</section>
+<div class="notes">
+ <section>
+  <h2>What is the radiation budget?</h2>
+  <p>During pure radiation expansion the energy density ρ falls in proportion to 1/<i>a</i>⁴, where <i>a</i> is the scale factor. The product <i>a</i>⁴ρ stays constant. A budget factor of two would require this product to double. Expansion of radiation alone cannot supply it.</p>
+  <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/entropy.csv">Check the entropy limits →</a>
+ </section>
+ <section>
+  <h2>What do the numbers establish?</h2>
+  <p>The entropy bound tests how much heat the final sectors can accommodate. Reaching that bound would also require a physical way to distribute the heat. HDblast has yet to derive the interaction that switches the heating channel or prepares the initial fluctuations.</p>
+  <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/refit.md">See the fluctuation tests →</a>
+ </section>
+</div>
+<details>
+ <summary>How the entropy limit is calculated</summary>
+ <p>We assume a charged thermal bath with coefficient <i>C</i> = (<i>N</i><sub>c</sub>/2π)². We let the charge dissipate freely. The final state has a neutral hidden bath with the same coefficient and a visible bath with 106.75 effective degrees of freedom. The two baths share the available energy. We compare thermodynamic entropy in the same comoving volume, with no other entropy reservoir.</p>
+ <p>Write <i>f</i> for the visible share, <i>R</i> for the final <i>a</i>⁴ρ divided by the initial value and γ = [106.75/(45π²<i>C</i>)]<sup>1/4</sup>. The final entropy must be at least as large as the initial entropy, which gives</p>
+ <p class="equation"><i>R</i><sup>3/4</sup> [γ<i>f</i><sup>3/4</sup> + (1 − <i>f</i>)<sup>3/4</sup>] ≥ (1 + 2<i>q</i>²)<sup>−3/4</sup>.</p>
+ <p>The upper crossing for <i>R</i> = 1 yields the maximum visible share at fixed budget. To find the smallest budget factor for the target, we use the required visible share and solve for <i>R</i>, allowing only factors at or above 1. The trial range includes small <i>C</i> where the gravity approximation may break down.</p>
+ <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BATH_20261215/bath.md">Thermal bath model</a> · <a href="https://arxiv.org/abs/2612.08191">Source for the charged bath</a></p>
+</details>
+<details>
+ <summary>From leftover energy to extra radiation</summary>
+ <p>Assume the hidden energy continues to redshift like radiation, with no further transfer. The visible sector separately conserves entropy as its effective degrees of freedom fall from 106.75 to 10.75 near neutrino decoupling. In this approximation the extra radiation is</p>
+ <p class="equation">Δ<i>N</i><sub>eff</sub> = (4/7) × 10.75 × (10.75/106.75)<sup>1/3</sup> × (1 − <i>f</i>)/<i>f</i>.</p>
+ <p>The targets are illustrative. The effect of a particular hidden component on cosmological observations also depends on how it behaves, including whether it can stream freely.</p>
+ <p>The timing comparison uses input <code>0-16384</code>, descent parameter <i>m</i> = 0.02, and the four-dimensional approximation after a logarithmic radius gain of 7 from contact. A sudden change in the destination of the scalar heat leaves the homogeneous expansion unchanged because both fluids have radiation pressure.</p>
+</details>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://doi.org/10.5281/zenodo.25216780">Zenodo archive</a></footer>
+<script type="application/json" id="samples">[{"g":0.01,"delta":0.05,"n":-0.372789523773406,"delta_at_end":0.256135865892589},{"g":0.01,"delta":0.1,"n":-0.21215981149357788,"delta_at_end":0.256135865892589},{"g":0.01,"delta":0.2,"n":-0.054897645021497965,"delta_at_end":0.256135865892589},{"g":0.01,"delta":0.3,"n":0.03463409916335536,"delta_at_end":0.256135865892589},{"g":0.01,"delta":0.5,"n":0.14360542177387003,"delta_at_end":0.256135865892589},{"g":0.01,"delta":1.0,"n":0.2818285154333324,"delta_at_end":0.256135865892589},{"g":0.03,"delta":0.05,"n":-0.5810016355419236,"delta_at_end":0.5213406677795651},{"g":0.03,"delta":0.1,"n":-0.4071083309924717,"delta_at_end":0.5213406677795651},{"g":0.03,"delta":0.2,"n":-0.23402801467501888,"delta_at_end":0.5213406677795651},{"g":0.03,"delta":0.3,"n":-0.13387166499360603,"delta_at_end":0.5213406677795651},{"g":0.03,"delta":0.5,"n":-0.009978112394122718,"delta_at_end":0.5213406677795651},{"g":0.03,"delta":1.0,"n":0.1509740875909955,"delta_at_end":0.5213406677795651},{"g":0.1,"delta":0.05,"n":-0.7198195968231573,"delta_at_end":0.5921747644174593},{"g":0.1,"delta":0.1,"n":-0.5201966202457129,"delta_at_end":0.5921747644174593},{"g":0.1,"delta":0.2,"n":-0.31789596472688686,"delta_at_end":0.5921747644174593},{"g":0.1,"delta":0.3,"n":-0.19885089571675962,"delta_at_end":0.5921747644174593},{"g":0.1,"delta":0.5,"n":-0.049204850421830315,"delta_at_end":0.5921747644174593},{"g":0.1,"delta":1.0,"n":0.14990393818155212,"delta_at_end":0.5921747644174593},{"g":0.3,"delta":0.05,"n":-0.7515650974224855,"delta_at_end":0.5897193301532371},{"g":0.3,"delta":0.1,"n":-0.5429057881715096,"delta_at_end":0.5897193301532371},{"g":0.3,"delta":0.2,"n":-0.331319750524699,"delta_at_end":0.5897193301532371},{"g":0.3,"delta":0.3,"n":-0.20677516150041697,"delta_at_end":0.5897193301532371},{"g":0.3,"delta":0.5,"n":-0.050212344774024587,"delta_at_end":0.5897193301532371},{"g":0.3,"delta":1.0,"n":0.15802321423447552,"delta_at_end":0.5897193301532371}]</script>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const timings=JSON.parse(get('samples').textContent);
+const ref=106.75/(45*Math.PI**2), nu=(4/7)*10.75*(10.75/106.75)**(1/3);
+const sector=get('sector'),charge=get('charge'),plot=get('plot');
+const pct=x=>(100*x).toFixed(Math.min(x,1-x)<.0001?6:Math.min(x,1-x)<.01?4:2)+'%';
+const number=x=>x.toLocaleString('en-US',{maximumSignificantDigits:5});
+const capacity=(C,f)=>Math.pow(ref/C,.25)*f**.75+(1-f)**.75;
+function ceiling(C,t){
+  const initial=(1+2*t)**(-.75);
+  let left=ref/(ref+C),right=1;
+  if(capacity(C,1)>=initial)return 1;
+  for(let i=0;i<60;i++){
+    const mid=(left+right)/2;
+    if(capacity(C,mid)>=initial)left=mid;
+    else right=mid;
+  }
+  return left;
+}
+function estimate(C,t,d){
+  const top=ceiling(C,t),needed=nu/(nu+d);
+  const factor=f=>Math.max(1,capacity(C,f)**(-4/3)/(1+2*t));
+  return {top,needed,min:nu*(1-top)/top,R:factor(needed),all:factor(1)};
+}
+function ticks(){
+  const style=getComputedStyle(plot),w=plot.clientWidth;
+  const l=parseFloat(style.getPropertyValue('--left')),r=parseFloat(style.getPropertyValue('--right'));
+  return {w,l,width:w-l-r};
+}
+function draw(C,t,info){
+  const {w,l,width}=ticks();
+  if(!w)return;
+  const h=w<520?207:242,y0=15,x=v=>l+v*width/.99,y=f=>y0+h*(1-f);
+  const right=x(.99);
+  plot.setAttribute('viewBox','0 0 '+w+' '+(y0+h+29));
+  let svg='';
+  for(const v of [0,.25,.5,.75,1]){
+    svg+='<line class="guide" x1="'+l+'" y1="'+y(v)+'" x2="'+right+'" y2="'+y(v)+'"/>';
+    svg+='<text x="'+(l-7)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v*100+'%</text>';
+  }
+  for(const v of (w<310?[0,.25,.50,.75,.99]:[0,.2,.4,.6,.8,.99])){
+    svg+='<text x="'+x(v)+'" y="'+(y(0)+20)+'" text-anchor="middle">'+v.toFixed(2)+'</text>';
+  }
+  const points=[];
+  for(let j=0;j<=198;j++){
+    const v=j/200;
+    points.push(x(v).toFixed(3)+','+y(ceiling(C,v)).toFixed(3));
+  }
+  const path='M'+points.join(' L');
+  svg+='<path class="area" d="'+path+' L'+right+','+y(0)+' L'+l+','+y(0)+' Z"/>';
+  svg+='<path class="curve" d="'+path+'"/>';
+  svg+='<line class="threshold" x1="'+l+'" y1="'+y(info.needed)+'" x2="'+right+'" y2="'+y(info.needed)+'"/>';
+  svg+='<line class="sight" x1="'+x(t)+'" y1="'+y(0)+'" x2="'+x(t)+'" y2="'+y(info.top)+'"/>';
+  svg+='<circle cx="'+x(t)+'" cy="'+y(info.top)+'" r="6"/>';
+  plot.innerHTML=svg;
+}
+function timing(delta){
+  get('caption').innerHTML='Latest switch for Δ<i>N</i><sub>eff</sub> ≤ '+delta.toFixed(2);
+  const selected=timings.filter(r=>r.delta===delta);
+  get('rows').innerHTML=selected.map(r=>{
+    const start=(Math.min(r.n,0)+.8)*100/1.1;
+    const size=Math.abs(r.n)*100/1.1;
+    const color=r.n>0?' after':'';
+    const when=(r.n>0?'+':'−')+Math.abs(r.n).toFixed(3);
+    return '<tr><th scope="row">'+r.g.toFixed(2)+'</th><td class="timing"><div class="ruler" aria-hidden="true"><span class="fill'+color+'" style="left:'+start+'%;width:'+size+'%"></span></div></td><td>'+when+'</td><td>'+r.delta_at_end.toFixed(3)+'</td></tr>';
+  }).join('');
+}
+function update(){
+  const C=10**sector.valueAsNumber,t=charge.valueAsNumber;
+  const d=Number(document.querySelector('input[name="target"]:checked').value);
+  const result=estimate(C,t,d);
+  get('c-value').textContent=number(C);
+  sector.setAttribute('aria-valuetext',number(C));
+  get('charge-value').textContent=t.toFixed(2);
+  get('share').textContent=pct(result.top);
+  get('target-share').textContent='Target requires '+pct(result.needed)+' visible';
+  get('neff').textContent=number(result.min);
+  get('growth').textContent=number(result.R)+'×';
+  get('comparison').textContent='At this charge, the hidden bath must retain at least '+pct(1-result.top)+' of a fixed budget. '+(result.R>1?'To reach the selected target, the combined radiation budget a⁴ρ must grow by a factor of at least '+number(result.R)+'.':'The selected target requires no extra budget under this entropy test.')+' Full transfer to visible particles requires a minimum factor of '+number(result.all)+'.';
+  draw(C,t,result);
+  timing(d);
+}
+function pick(e){
+  const {l,width}=ticks();
+  charge.value=String(.99*(e.clientX-plot.getBoundingClientRect().left-l)/width);
+  update();
+}
+plot.addEventListener('pointerdown',e=>{
+  plot.setPointerCapture(e.pointerId);
+  pick(e);
+});
+plot.addEventListener('pointermove',e=>{if(plot.hasPointerCapture(e.pointerId)&&e.buttons)pick(e)});
+get('reset').addEventListener('click',()=>{
+  sector.value='3';
+  charge.value='.5';
+  document.querySelector('input[name="target"][value=".3"]').checked=true;
+  update();
+});
+get('chart').addEventListener('input',update);
+get('chart').hidden=false;
+window.addEventListener('resize',update);
+update();
+</script>
+</body>
+</html>

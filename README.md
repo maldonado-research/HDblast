@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-thermal-bath="20261215" -->
+**Can a hidden bath heat the visible universe?**
+
+A field that slows down by heating a charged fluid must also account for the energy stored in its charge. We tested a force that respects this requirement and keeps total fluid entropy from decreasing. In the strongest original example, changing the force at the earlier reference crossing reduces the remaining accelerated expansion from 56.44 to 35.05 e-folds.
+
+Starting the model earlier, stronger drag gives a hotter fluid but leaves more hidden radiation. Even if the field and fluid share all their energy at the end of acceleration, five strong-drag examples must leave at least 0.2205 extra neutrino units under the stated assumptions. The model still needs a calculation of primordial fluctuations.
+
+[Two-page brief](research/HDBLAST_THERMAL_BATH_20261215/brief.pdf) · [Explore the radiation limits](https://maldonado-research.github.io/HDblast/thermal-bath/) · [Field evolution](research/HDBLAST_THERMAL_BATH_20261215/evolve.md) · [Entropy bounds](research/HDBLAST_THERMAL_BATH_20261215/exit.md) · [Research and code](research/HDBLAST_THERMAL_BATH_20261215/) · [Zenodo](https://doi.org/10.5281/zenodo.25216780)
+
 <!-- data-hdb-scalar-power="20261214" -->
 **Can the pulse explain primordial fluctuations?**
 
