@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a detector tell the sources apart? · HDblast</title>
+<meta name="description" content="Compare four ways to count outgoing particle pairs. See how detector resolution changes the number of conversions needed to distinguish two theoretical sources.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/resolution/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f3c;--sea:#00665e;--muted:#425863;--rule:#c4d2d0;--light:#ecf6f2;--clay:#a34016;--tint:#fff3e9}
+body{margin:0;color:var(--ink);background:#f7f7f2;font:1rem/1.54 system-ui,sans-serif}
+main,nav,footer{width:min(992px,92%);margin:auto}
+nav,footer,.legend,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem}
+nav,footer{padding:1.2rem 0}
+nav{border-bottom:1px solid var(--rule)}
+nav a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+a{color:#005b59;text-underline-offset:.2em}
+a:hover{color:var(--clay)}
+header{padding:1.65rem 0 1.5rem}
+h1,h2{font:500 clamp(1.55rem,3.5vw,2rem)/1.15 Georgia,serif;margin:.5rem 0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.3vw,3.45rem)}
+h2:first-child{margin-top:0}
+.tag{letter-spacing:.11em;text-transform:uppercase;font-size:.78rem;font-weight:750;color:var(--sea)}
+p{max-width:52rem;margin:.8rem 0}
+header p{font-size:1.08rem;max-width:55rem;margin-bottom:0}
+section,article{background:white;border:1px solid var(--rule);border-radius:1rem;padding:clamp(1rem,3vw,1.8rem);margin-bottom:1.15rem}
+section{font-variant-numeric:tabular-nums}
+fieldset,legend,dl,dd{padding:0;margin:0;border:0;min-width:0}
+legend{font:680 1.06rem/1.35 system-ui,sans-serif;margin-bottom:.6rem}
+label,input,button,summary{cursor:pointer}
+label{display:block;position:relative}
+input[type=radio]{position:absolute;margin:0;opacity:0;width:1px;height:1px}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--clay);outline-offset:3px}
+.muted{color:var(--muted);font-size:.93rem}
+#widths,#regions{display:grid;grid-template-columns:repeat(7,1fr);gap:.55rem}
+#regions{grid-template-columns:repeat(4,1fr)}
+label>span,button{display:flex;align-items:center;justify-content:center;background:white;color:var(--ink);font:620 1rem/1.2 system-ui,sans-serif;min-height:2.8rem;border:1px solid #92a7a1;border-radius:.55rem}
+label:hover>span,button:hover{background:var(--light)}
+#widths input:checked+span{background:var(--sea);color:white;border-color:var(--sea)}
+#regions label>span{flex-direction:column;gap:.34rem;padding:.62rem .3rem}
+#regions input:checked+span{background:var(--light);border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+#regions small{color:var(--muted);font-size:.91rem;font-weight:480}
+.key{display:inline-flex;align-items:center;gap:.5rem;font-weight:650;white-space:nowrap}
+.dot{display:inline-block;width:.69rem;height:.69rem;background:var(--col);flex-shrink:0}
+.bands{--col:var(--sea);border-radius:50%}
+.low{--col:#3d57a6}
+.mid{--col:#8e387d;transform:rotate(45deg);width:.61rem;height:.61rem}
+.high{--col:#b4430b;clip-path:polygon(50% 0,100% 100%,0 100%);width:.84rem;height:.81rem}
+.hint{margin:.55rem 0 1.18rem}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:1.25rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+.result{padding:1rem 1.25rem;background:var(--light);border-radius:.7rem;display:flex;flex-direction:column;justify-content:center}
+#total{font-size:clamp(1.8rem,4.4vw,2.65rem);font-weight:680;color:var(--sea);line-height:1.22;letter-spacing:-.02em;margin:.45rem 0}
+#parents{margin:.55rem 0 0}
+.probs{padding:.4rem .3rem}
+.probs dl{margin-top:.4rem}
+.probs dl div{display:flex;justify-content:space-between;gap:.55rem;padding:.42rem 0;border-bottom:1px solid #dce5e2}
+.probs dl div:last-child{border:none;color:var(--clay)}
+.probs dd{font-weight:700}
+#status{max-width:none;margin:1rem 0 0;padding:.8rem 1rem;background:var(--tint);border-left:3px solid var(--clay)}
+details{border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
+summary{font-weight:660}
+.scroll{overflow:auto}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:.93rem}
+caption{text-align:left;color:var(--muted);padding:.7rem 0}
+tr>:first-child{text-align:left}
+td,th{padding:.46rem .38rem;border-bottom:1px solid #dde6e3;white-space:nowrap}
+th{font-weight:650}
+tr.active{background:var(--light)}
+td.current{font-weight:740;box-shadow:inset 0 0 0 2px var(--sea)}
+.legend,.tools{justify-content:flex-start;font-size:.93rem;gap:.5rem 1.3rem}
+.legend{margin-top:1.3rem}
+.tools{gap:.5rem}
+button{color:var(--sea);padding:.5rem .9rem;font-size:.93rem}
+figure{margin:1.1rem 0}
+.axis{font-weight:650;font-size:.93rem}
+#plot{position:relative;height:20rem;margin:.95rem 0 .7rem 3.65rem}
+#ticks{display:grid;grid-template-columns:repeat(7,1fr);margin-left:3.65rem;text-align:center}
+#ticks span,.line{font-size:.86rem;color:var(--muted)}
+#ticks .active{color:var(--sea);font-weight:780}
+figcaption{text-align:center;margin:.3rem 0 0 3.65rem}
+.line{position:absolute;width:100%;border-top:1px solid #cbd7d4;pointer-events:none}
+.line span{position:absolute;right:calc(100% + .65rem);transform:translateY(-55%)}
+.line.cap{border-top:1.5px dashed var(--muted)}
+.column{position:absolute;top:-5%;bottom:0;width:calc(100% / 7);cursor:pointer}
+.column.active{background:#ecf6f2}
+.point{position:absolute;max-width:calc(100% / 28);display:grid;width:1.72rem;height:1.72rem;place-items:center;transform:translate(-50%,-50%);cursor:pointer}
+.point.active::before{content:'';pointer-events:none;position:absolute;border:2px solid var(--ink);border-radius:50%;width:1.21rem;height:1.21rem}
+.point .dot{pointer-events:none}
+#reading{font-size:1rem;margin:.95rem 0}
+.last{margin-bottom:0}
+footer{margin-bottom:1rem}
+@media(max-width:760px){
+ #regions{grid-template-columns:1fr 1fr}
+ #widths{gap:.38rem}
+ .split{gap:.9rem}
+ .result{padding:.9rem}
+ .probs{padding:.4rem 0}
+ .legend{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+ .point{width:1.38rem;height:1.38rem}
+ .point.active::before{width:1.08rem;height:1.08rem}
+}
+@media(max-width:600px){
+ .split{grid-template-columns:1fr;gap:.6rem}
+ .probs{padding:.21rem .25rem 0}
+ .result{padding:1rem}
+ .muted,.legend,table{font-size:.88rem}
+ header{padding:1.35rem 0}
+ header p{font-size:1rem}
+ label>span,legend{font-size:.95rem}
+ #regions small{font-size:.84rem}
+ #status{font-size:.95rem;padding:.7rem .78rem}
+ #plot{height:16rem;margin-left:2.8rem}
+ #ticks,figcaption{margin-left:2.8rem}
+ #ticks span,.line{font-size:.78rem}
+ .line span{right:calc(100% + .42rem)}
+ .point{width:.98rem;height:.98rem}
+ .point.active::before{width:.78rem;height:.78rem;border-width:1.5px}
+ #plot .dot{width:.5rem;height:.5rem}
+ #plot .mid{width:.45rem;height:.45rem}
+ #plot .high{width:.56rem;height:.56rem}
+}
+@media(max-width:410px){
+ #widths{gap:.25rem}
+ #regions{gap:.38rem}
+ #regions label>span{font-size:.84rem}
+ .tag{font-size:.72rem}
+ section,article{padding:.8rem}
+ .key{gap:.36rem}
+ .tools button{padding:.45rem .58rem;font-size:.84rem}
+ .legend{font-size:.81rem}
+}
+@media(forced-colors:active){
+ input:checked+span,.point.active,td.current{outline:2px solid CanvasText}
+ .dot{forced-color-adjust:none}
+}
+@media print{*{print-color-adjust:exact}body{font-size:10pt;background:white}.tools{display:none}section,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Research"><a href="../">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESOLUTION_20261215/README.md">Study and code →</a></nav>
+<main>
+<header>
+  <div class="tag">Detector resolution · 15 Dec 2026</div>
+  <h1>Can a detector tell the sources apart?</h1>
+  <p>Two theoretical sources have the same distribution of free arrival times and the same chance of producing a particle pair. On average, Source + gives the pair a tiny amount of energy. Source − takes the same amount back. Could a simple count reveal which source was present?</p>
+</header>
+<noscript>Enable JavaScript to compare detector settings or open the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESOLUTION_20261215/design.csv">numerical table</a>.</noscript>
+<div id="view" hidden>
+<section aria-label="Choose a detector setting">
+  <fieldset>
+    <legend>Energy resolution in parts per million (ppm)</legend>
+    <div id="widths"></div>
+  </fieldset>
+  <p class="muted hint">Zero gives an ideal energy measurement. Larger numbers add more Gaussian noise. Labels show rounded standard deviations relative to the parent energy.</p>
+  <fieldset>
+    <legend>Which pairs count toward the decision?</legend>
+    <div id="regions"></div>
+  </fieldset>
+  <p class="muted hint" id="interval"></p>
+  <div class="split">
+    <div class="result">
+      <strong>Detected conversions needed</strong>
+      <span id="total"></span>
+      <span>for at most 5% average decision error</span>
+      <p class="muted" id="parents"></p>
+    </div>
+    <div class="probs">
+      <strong>Expected pairs inside the region</strong>
+      <div class="muted">Per million detected conversions</div>
+      <dl>
+        <div><dt>Source +</dt><dd id="plus"></dd></div>
+        <div><dt>Source −</dt><dd id="minus"></dd></div>
+        <div><dt>Absolute difference</dt><dd id="difference"></dd></div>
+      </dl>
+    </div>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="muted">Each decision compares two known sources with equal prior probabilities. All counts are nominal model estimates. No detector observations enter this calculation.</p>
+  <details>
+    <summary>Check the 5% threshold</summary>
+    <p id="check"></p>
+    <p>Each conversion gives one yes or no. With independent conversions, the total number of yes answers follows a binomial distribution. For each possible count, choose the source that makes that count more likely. The average error is half the sum of the smaller probabilities across all possible counts.</p>
+    <p class="muted last">The extra digits show how the numerical search chose a sample size. Small changes to the model inputs can shift those last digits.</p>
+  </details>
+</section>
+<section aria-labelledby="ordering">
+  <h2 id="ordering">Which rule needs the fewest detections?</h2>
+  <p>With perfect resolution, the highest threshold accepts about 37 pairs per million for Source + and 47 for Source −. That large relative difference applies to very few pairs. Pooling three intervals uses much more of the spectrum. As the detector blurs those intervals, the advantage can reverse.</p>
+  <div class="legend" id="keys"></div>
+  <figure>
+    <div class="axis">Required detections · logarithmic scale</div>
+    <div id="plot" role="img" aria-describedby="reading"></div>
+    <div id="ticks" aria-hidden="true"></div>
+    <figcaption class="axis">Resolution (ppm)</figcaption>
+  </figure>
+  <div class="tools">
+    <button type="button" id="ideal">Ideal resolution</button>
+    <button type="button" id="blur">About 40 ppm</button>
+  </div>
+  <p id="reading" aria-live="polite"></p>
+  <p class="muted">Lower points mean fewer conversions. Each step up the numbered scale multiplies the count by ten. Points above the dashed line exceed the search limit of one billion. The seven settings are equally spaced for comparison. Select a point or use the controls above.</p>
+  <details>
+    <summary>Read all 28 sample sizes</summary>
+    <div class="scroll" role="region" tabindex="0" aria-label="Minimum conversions by detector setting">
+      <table>
+        <caption>Nominal minimum conversions at 5% average error. &gt;1B means the search reached one billion without meeting the target.</caption>
+        <thead id="head"></thead>
+        <tbody id="values"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+</div>
+<article>
+  <h2>What the count can miss</h2>
+  <p>The three intervals favor Source − at about 20 ppm and Source + at about 40 ppm. Because the probabilities vary continuously, somewhere in between they must agree. At that resolution even an unlimited sample of these yes or no decisions would leave the two sources equally plausible.</p>
+  <p>The detector model assumes a calibrated energy offset, a known Gaussian response, independent conversions and no background events. The incoming particle estimates also assume every conversion is detected. Uncertain calibration, missed events or a different source could change the comparison.</p>
+  <details>
+    <summary>Energy units and counting rules</summary>
+    <p>Let Ω be the parent energy and <i>E</i> the measured pair energy. The dimensionless energy coordinate is <i>S</i> = 1 + (<i>E</i>/Ω − 1)/(1 − √0.9996). Thus <i>S</i> = 1 means the pair carries the parent energy. A change of one unit in <i>S</i> corresponds to about 200.02 ppm of Ω.</p>
+    <p>The single thresholds count all pairs above the indicated value of <i>S</i>. The combined rule counts a pair once if 1.055 &lt; <i>S</i> ≤ 1.188, 1.366 &lt; <i>S</i> ≤ 1.557 or <i>S</i> &gt; 1.728. These are four specific choices. The full energy measurement may carry more information.</p>
+    <p>The probabilities here are conditional on conversion. The expected number of incoming parents equals the required number of conversions divided by the common conversion probability.</p>
+  </details>
+  <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESOLUTION_20261215/README.md">Study and code</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESOLUTION_20261215/design.csv">Numerical results</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TIMING_20261215/README.md">The two sources</a> · <a href="../work/">Energy accounting</a></p>
+  <p class="muted last">AI-assisted theoretical research. This example provides no observational evidence for a higher-dimensional origin of the Big Bang.</p>
+</article>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="../">More research →</a></footer>
+<!-- CSV order: test,width,ppm,plus,minus,n,err,prev,incidents. -->
+<script type="application/json" id="design">[
+["1.2",0.0,0.0,0.2332810626608203,0.2282634550732166,76304,0.04999895834826197,0.05000080570590416,1169909099960.87],
+["1.374",0.0,0.0,0.09702310468240877,0.1008449454982794,66044,0.04999807227647735,0.05000013803126722,1012600605444.219],
+["1.7935",0.0,0.0,3.675276084632328e-05,4.743536007490597e-05,3972596,0.04999997804268112,0.05000000703192878,60908683828739.66],
+["bands",0.0,0.0,0.3096088825969727,0.3218539613432154,15592,0.04999375726444431,0.05000088152120717,239059848587.0974],
+["1.2",0.01,2.000200040009892,0.2336565267500082,0.2287207546118269,78956,0.0499980061742453,0.05000011488248769,1210570126028.916],
+["1.374",0.01,2.000200040009892,0.09711247790013867,0.1008872300395973,67741,0.04999923790369766,0.05000027791641551,1038619369108.425],
+["1.7935",0.01,2.000200040009892,4.749492692811699e-05,5.966172329297083e-05,3902788,0.04999997267898335,0.05000000731464065,59838372777548.78],
+["bands",0.01,2.000200040009892,0.3090845420740533,0.3210757230106721,16241,0.04999864787856476,0.05000043416142107,249010454136.9323],
+["1.2",0.025,5.00050010002473,0.2355999287045497,0.2310682151636697,94268,0.04999903042227863,0.05000030897883864,1445336955272.479],
+["1.374",0.025,5.00050010002473,0.09759293974914093,0.1011298297582981,77413,0.04999801020771084,0.05000010214468237,1186912523003.654],
+["1.7935",0.025,5.00050010002473,0.0001099797530974661,0.0001277882338088905,4049291,0.04999999014412897,0.05000001132914591,62084587823569.53],
+["bands",0.025,5.00050010002473,0.3063729591488171,0.3171692849061043,19921,0.04999374939522713,0.05000051773119037,305432994080.5264],
+["1.2",0.05,10.00100020004946,0.2421370856195841,0.2387386176965977,171124,0.0499993466739999,0.05000024860978399,2623709436224.888],
+["1.374",0.05,10.00100020004946,0.0994520794007297,0.1022590871047446,124547,0.04999932917482881,0.05000002542228667,1909581000639.893],
+["1.7935",0.05,10.00100020004946,0.0004022215826370731,0.0004223028504689838,11057274,0.04999999497059317,0.05000000118370385,169532468459854.3],
+["bands",0.05,10.00100020004946,0.298051882855652,0.3057036967665718,38952,0.0499983695617913,0.05000219805754465,597220319533.39],
+["1.2",0.1,20.00200040009892,0.2621571859016886,0.2607370897826288,1036201,0.04999987313005047,0.0500000160192417,15887253345677.2],
+["1.374",0.1,20.00200040009892,0.1084981025143809,0.1096988202448035,729588,0.04999991235641763,0.05000011510277275,11186197845751.87],
+["1.7935",0.1,20.00200040009892,0.002115405435124932,0.002068358468585623,10206186,0.04999998896428763,0.05000000165286884,156483406863247.4],
+["bands",0.1,20.00200040009892,0.2798198876907175,0.2820304863277625,447360,0.04999998927183472,0.05000036025984413,6859018334012.562],
+["1.2",0.2,40.00400080019784,0.3007890812567076,0.3005199844781246,31423677,0.04999999835287292,0.0500000016734152,481794475735624.3],
+["1.374",0.2,40.00400080019784,0.1472204093585447,0.1473384554769117,97534869,0.04999999901878213,0.05000000001609126,1495425283164596.0],
+["1.7935",0.2,40.00400080019784,0.01065116324117325,0.01060940982108064,65288015,0.04999999962092427,0.0500000011341258,1001009683199855.0],
+["bands",0.2,40.00400080019784,0.2672563824050219,0.2671775215499924,340746151,0.04999999988274864,0.05000000025754084,5224392205278105.0],
+["1.2",0.4,80.00800160039569,0.353420217173896,0.3533647109020377,802654109,0.04999999998555005,0.05000000003649703,1.230646291465826e+16],
+["1.374",0.4,80.00800160039569,0.2323381260081836,0.232310353412609,-1,-1.0,-1.0,-1.0],
+["1.7935",0.4,80.00800160039569,0.05504732683144953,0.05505682003807461,-1,-1.0,-1.0,-1.0],
+["bands",0.4,80.00800160039569,0.279457091045921,0.2794293053420922,-1,-1.0,-1.0,-1.0]
+]</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const rows = JSON.parse(byId("design").textContent);
+const widths = [...new Set(rows.map(r=>r[1]))].sort((a,b)=>a-b);
+const regions = ["bands","1.2","1.374","1.7935"];
+const shape = ["bands","low","mid","high"];
+const names = ["Three intervals","S > 1.2","S > 1.374","S > 1.7935"];
+const subtitles = ["Count any one","Above +40 ppm","Above +74.8 ppm","Above +158.7 ppm"];
+const values = widths.map(w=>regions.map(test=>rows.find(r=>r[1]===w && r[0]===test)));
+const integer = n=>n.toLocaleString("en-US");
+const digits = (x,s=7)=>x.toLocaleString("en-US",{maximumSignificantDigits:s});
+const count = n=>n===-1?">1B":integer(n);
+const ppm = i=>Math.round(values[i][0][2]);
+const at = i=>i===0?"With ideal resolution":"At about "+ppm(i)+" ppm";
+const key = j=>'<span class="key"><i aria-hidden="true" class="dot '+shape[j]+'"></i>'+names[j]+'</span>';
+const number = x=>{
+  const k = Math.min(5,Math.floor(Math.log10(x)/3));
+  return digits(x/1000**k,3)+[""," thousand"," million"," billion"," trillion"," quadrillion"][k];
+};
+const plot = byId("plot");
+let widthIndex=0, regionIndex=0;
+byId("widths").innerHTML=widths.map((w,i)=>
+  '<label><input type="radio" name="width" value="'+i+'" aria-label="'+(i?ppm(i)+' ppm':'0 ppm, ideal')+'"><span>'+ppm(i)+'</span></label>').join("");
+byId("regions").innerHTML=regions.map((test,j)=>
+  '<label><input type="radio" name="region" value="'+j+'"><span>'+key(j)+'<small>'+subtitles[j]+'</small></span></label>').join("");
+byId("widths").addEventListener("change",e=>show(+e.target.value,regionIndex));
+byId("regions").addEventListener("change",e=>show(widthIndex,+e.target.value));
+byId("ideal").addEventListener("click",()=>show(0,regionIndex));
+byId("blur").addEventListener("click",()=>show(5,regionIndex));
+byId("keys").innerHTML=regions.map((_,j)=>key(j)).join("");
+byId("head").innerHTML='<tr><th scope="col">ppm</th>'+names.map(n=>'<th scope="col">'+n+'</th>').join("")+'</tr>';
+byId("values").innerHTML=values.map((group,i)=>
+  '<tr><th scope="row">'+ppm(i)+'</th>'+group.map(r=>'<td>'+count(r[5])+'</td>').join("")+'</tr>').join("");
+byId("ticks").innerHTML=widths.map((_,i)=>'<span>'+ppm(i)+'</span>').join("");
+// The top strip is reserved for runs that did not reach the target by one billion.
+const topPct = n=>n===-1 ? 0 : 10+18*(9-Math.log10(n));
+const columns=widths.map((_,i)=>'<div class="column" data-width="'+i+'" style="left:'+100*i/7+'%"></div>');
+const grid=[">1B","1B","100M","10M","1M","100k","10k"].map((text,i)=>
+  '<div class="line '+(i===1?'cap':'')+'" style="top:'+(i===0?0:10+(i-1)*18)+'%;'+(i===0?'border:none':'')+'"><span>'+text+'</span></div>');
+const points=values.flatMap((group,i)=>group.map((row,j)=>{
+  const n=row[5];
+  const title=ppm(i)+' ppm · '+names[j]+' · '+(n===-1?'over one billion':integer(n))+' conversions';
+  return '<div title="'+title+'" data-width="'+i+'" data-region="'+j+'" class="point" style="left:'+
+    (i+(j+.5)/4)*100/7+'%;top:'+topPct(n)+'%"><span class="dot '+shape[j]+'"></span></div>';
+}));
+plot.innerHTML=[...columns,...grid,...points].join("");
+plot.setAttribute("aria-label","Conversions needed at seven detector resolutions. Read all 28 sample sizes in the table below. The lowest point shifts from the three intervals to S above 1.2 between about 20 and 40 ppm.");
+plot.addEventListener("click",event=>{
+  const target=event.target.closest("[data-width]");
+  if(target) show(+target.dataset.width,target.hasAttribute("data-region")?+target.dataset.region:regionIndex);
+});
+
+function show(i,j){
+  widthIndex=i;
+  regionIndex=j;
+  const [test,width,precision,p,q,n,err,prev,incidents]=values[i][j];
+  byId("widths").querySelectorAll("input")[i].checked=true;
+  byId("regions").querySelectorAll("input")[j].checked=true;
+  byId("interval").textContent=test==="bands"?
+    "Count each pair once if its measured energy S lies in (1.055, 1.188], (1.366, 1.557] or above 1.728. S = 1 means the pair carries the parent energy.":
+    "Count pairs with measured energy more than "+digits((+test-1)*200.020004001,6)+" ppm above the parent energy. S = 1 corresponds to the parent energy.";
+  byId("total").textContent=n===-1?"Over 1 billion":integer(n);
+  byId("parents").textContent=n===-1?"The search stopped before finding the minimum.":
+    "About "+number(incidents)+" incoming parents on average if every conversion is detected.";
+  byId("plus").textContent=digits(1e6*p);
+  byId("minus").textContent=digits(1e6*q);
+  byId("difference").textContent=digits(1e6*Math.abs(p-q));
+  const [hi,lo]=p>q?["Source +","Source −"]:["Source −","Source +"];
+  if(n===-1){
+    byId("status").textContent=at(i)+", even one billion conversions leave the average error above 5% for this rule.";
+    byId("check").textContent="The search reports a lower bound only. It gives no decision threshold at the target error for this setting.";
+  }else{
+    const a=Math.min(p,q),b=Math.max(p,q);
+    const l0=Math.log1p((b-a)/(1-b)),l1=Math.log1p((b-a)/a);
+    const k=Math.ceil(n*l0/(l0+l1));
+    byId("status").textContent="Choose "+hi+" if at least "+integer(k)+" of the "+integer(n)+
+      " conversions fall inside the selected region. Otherwise choose "+lo+".";
+    byId("check").textContent="At "+integer(n)+" detections, the predicted average error is "+
+      (100*err).toFixed(10)+"%. With one fewer detection, the best possible error for this count is "+(100*prev).toFixed(10)+"%.";
+  }
+  ["#ticks span",".column","#values tr"].forEach(selector=>document.querySelectorAll(selector)
+    .forEach((el,x)=>el.classList.toggle("active",x===i)));
+  document.querySelectorAll(".point").forEach(el=>el.classList.toggle("active",+el.dataset.width===i && +el.dataset.region===j));
+  document.querySelectorAll("#values td").forEach((el,x)=>el.classList.toggle("current",x===4*i+j));
+  const ranked=values[i].map(r=>r[5]===-1?Infinity:r[5]);
+  const best=Math.min(...ranked),winner=ranked.indexOf(best);
+  const other=winner===j ? (j===0?3:0) : j;
+  const comparison=ranked[other]===Infinity ? " needs over one billion." :
+    " needs "+digits(ranked[other]/best,3)+" times as many.";
+  byId("reading").textContent=at(i)+", the lowest requirement is "+integer(best)+" detections for "+
+    (winner===0?"the three intervals":names[winner])+". "+(other===0?"Pooling three intervals":"Using "+names[other])+comparison;
+}
+show(0,0);
+byId("view").hidden=false;
+</script>
+</body>
+</html>
