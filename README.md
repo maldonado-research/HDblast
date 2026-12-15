@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-overlap="20261215" -->
+**How long can quantum mixing delay visible energy?**
+
+In one model, 160 species of heavy particles can feed visible radiation. If the decay products partly reveal which species decayed, does the delay in energy transfer disappear?
+
+For a mass spread of one part in 10,000 and a resolution cap of one, visible radiation cannot hold 99% of the energy outside the hidden sector through an expansion factor of 117 under the original production rule. Even with arbitrary incoming particle–antiparticle phases, the calculation excludes that threshold through 105. Neither limit predicts when a plasma forms.
+
+[Two-page brief](research/HDBLAST_OVERLAP_20261215/brief.pdf) · [Compare limits](https://maldonado-research.github.io/HDblast/overlap/) · [Expansion proof](research/HDBLAST_OVERLAP_20261215/expansion.md) · [Pairing phases](research/HDBLAST_OVERLAP_20261215/pairs.md) · [Study and code](research/HDBLAST_OVERLAP_20261215/README.md) · [Zenodo](https://zenodo.org/records/25231629)
+
 <!-- data-hdb-resolution="20261215" -->
 **Can counts tell us which way energy flows?**
 
