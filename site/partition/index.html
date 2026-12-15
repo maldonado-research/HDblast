@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does the energy go? · HDblast</title>
+<meta name="description" content="Follow a wave packet through a quantum model. See why an internal chain can gain more than the incoming kinetic energy in a rare outcome, and check the full energy balance.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/partition/">
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:#f6f6f1;--surface:#fff;--ink:#142f37;--muted:#425d65;--line:#cbd9d6;
+ --teal:#006760;--soft:#e2f2ed;--rust:#a53d16;--focus:#6550af;--edge:#738a91;
+ --grid:#dce5e1;--shade:#eff3f0;
+}
+@media(prefers-color-scheme:dark){:root{
+ --paper:#0b1b21;--surface:#122a32;--ink:#f0f7f2;--muted:#bdd0d2;--line:#39575e;
+ --teal:#76e1cf;--soft:#1b4545;--rust:#ffab80;--focus:#cebbff;--edge:#8da8af;
+ --grid:#304a52;--shade:#19343b;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;margin:0 auto;width:min(94%,62rem);font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3,p,figure,fieldset,dl,dd,ol{margin:0}
+h1,h2,h3{font:normal clamp(1.65rem,4vw,2.1rem)/1.14 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.45rem,6.6vw,4.25rem)}
+h3{font-size:clamp(1.4rem,3vw,1.72rem)}
+p{max-width:78ch;margin-top:.75rem}
+nav,footer,.spread{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem 1rem;flex-wrap:wrap}
+nav,footer{padding:1.1rem 0;color:var(--muted);border-bottom:1px solid var(--line);font-size:.92rem}
+nav a:first-child{font-weight:780;text-decoration:none;letter-spacing:.055em;color:var(--ink)}
+footer{border-bottom:none;border-top:1px solid var(--line);padding-bottom:2rem}
+a,summary{color:var(--teal);text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--rust)}
+:focus-visible,.radios input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;top:-8em;padding:.9rem;background:var(--surface)}
+.skip:focus{top:.2rem}
+header{padding:clamp(1.2rem,3vw,2rem) 0 .35rem}
+header p{font-size:clamp(1.05rem,2.1vw,1.18rem);max-width:76ch}
+section{margin:1.15rem 0;padding:clamp(.9rem,3.3vw,1.9rem);background:var(--surface);border:1px solid var(--line);border-radius:.85rem}
+article{padding:1.1rem .2rem 1.8rem}
+article h2:not(:first-child){margin-top:1.6rem}
+.caption,figcaption,caption,small{font-size:.91rem;color:var(--muted)}
+fieldset,legend{padding:0;border:none;min-width:0}
+legend,summary,label,.emph{font-weight:650}
+summary{cursor:pointer;padding:.45rem 0}
+details{margin-top:1.05rem;border-top:1px solid var(--line);padding-top:.6rem}
+.controls,.result,.readout{display:grid;gap:1.15rem 2rem;align-items:start}
+.controls{grid-template-columns:1fr 1fr 1.28fr;margin:.95rem 0 .7rem}
+.controls legend{font-size:.94rem}
+.radios{display:flex;gap:.35rem;margin-top:.4rem}
+.radios label{position:relative;flex:1;min-width:0}
+.radios input{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.radios span{display:block;text-align:center;border-radius:.45rem;border:1px solid var(--edge);font-size:.96rem;padding:.64rem .22rem;min-height:44px}
+.radios input:hover+span{color:var(--teal);border-color:var(--teal)}
+.radios input:checked+span{border-color:var(--teal);background:var(--teal);color:var(--surface)}
+.result{grid-template-columns:1.1fr 1fr;border-block:1px solid var(--line);margin:1.15rem 0 1.45rem;align-items:center;padding:1.35rem 0}
+svg{display:block;width:100%;height:auto}
+#paths{max-width:29rem;margin:auto}
+#paths text{fill:var(--ink);font:16px system-ui,sans-serif}
+#paths .fraction{font-weight:bold;font-size:19px;fill:var(--teal)}
+#paths .chain{fill:var(--rust)}
+#paths .route{stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stats{padding:.15rem 0}
+.stats dt{font-size:.93rem;color:var(--muted);font-weight:600}
+.stats dd{font:normal clamp(1.98rem,4vw,2.65rem)/1.25 Georgia,serif;color:var(--rust);font-variant-numeric:lining-nums tabular-nums}
+.stats dd+dt{margin-top:.6rem}
+.note{padding:.85rem 1rem;border-left:3px solid var(--teal);background:var(--soft);margin-top:1rem;max-width:none}
+.steps{list-style:none;padding:0;margin-top:1rem}
+.steps li{display:grid;grid-template-columns:12.5rem minmax(5rem,1fr) 6rem;column-gap:.8rem;align-items:center;border-top:1px solid var(--line);font-size:.97rem}
+.steps li:last-child{font-weight:bold;color:var(--rust)}
+.steps li>span:first-child{padding:.48rem 0}
+.steps li>span:last-child{text-align:right;font-weight:650;white-space:nowrap}
+.track{position:relative;height:100%;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 12.5%);border-right:1px solid var(--grid)}
+.track i{position:absolute;top:calc(50% - .45rem);height:.9rem;background:var(--teal)}
+.track i:before,.track i:after{content:"";position:absolute;border-left:1px solid var(--edge);bottom:100%;height:calc(100% + .8rem)}
+.track i:before{left:0}
+.track i:after{right:0;bottom:auto;top:100%}
+.steps li:first-child i,.steps li:nth-child(4) i{background:var(--ink)}
+.steps li:first-child i:before,.steps li:last-child i:before,.steps li:last-child i:after{display:none}
+.steps li:nth-child(4) i:before{left:auto;right:0}
+.steps li:nth-child(4) i:after{right:auto;left:0}
+.steps li:last-child i{background:var(--rust)}
+.steps li{overflow:hidden}
+figcaption{margin-top:.75rem}
+table{width:100%;border-collapse:collapse;text-align:right;margin:.95rem 0;font-size:.97rem}
+caption{text-align:left;padding-bottom:.6rem}
+th,td{padding:.55rem .4rem;border-bottom:1px solid var(--line)}
+th{font-weight:630}
+tbody th,tfoot th,thead th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead th{color:var(--muted)}
+tfoot{font-weight:bold;background:var(--soft)}
+tfoot td,tfoot th{border-block:2px solid var(--teal)}
+#account tbody td:nth-child(3){color:var(--rust)}
+#comparison tbody tr:nth-child(5) th,#comparison tbody tr:nth-child(5) td{border-top:2px solid var(--edge)}
+#comparison tbody tr.active{background:var(--soft)}
+#comparison tbody tr.active th{color:var(--teal)}
+#comparison tbody tr.active th:before{content:"• ";font-weight:bold}
+.readout{grid-template-columns:repeat(3,1fr);gap:.4rem 1.4rem;margin:1.2rem 0 .75rem}
+.readout div{font-size:.88rem;color:var(--muted);font-weight:600;border-top:3px solid var(--teal);padding-top:.35rem}
+.readout div:nth-child(2){border-top:3px dashed var(--rust)}
+.readout div:nth-child(3){border-top:3px dotted var(--ink)}
+.readout b{display:block;font-size:1.18rem;color:var(--ink)}
+.trace{display:grid;grid-template-columns:3.25rem minmax(0,1fr);margin:.75rem .45rem .4rem 0}
+.axis,.ticks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.axis{flex-direction:column;align-items:flex-end;margin:-.6rem .6rem -.6rem 0}
+.ticks{grid-column:2;margin-top:.6rem;position:relative;height:1.55em}
+.ticks span{position:absolute;white-space:nowrap}
+.ticks span:first-child{left:0}
+.ticks span:nth-child(2){left:25%;transform:translateX(-50%)}
+.ticks span:nth-child(3){left:50%;transform:translateX(-50%)}
+.ticks span:nth-child(4){left:75%;transform:translateX(-50%)}
+.ticks span:last-child{right:0}
+#beatsChart{height:clamp(10rem,23vw,13rem);overflow:visible}
+#beatsChart *{fill:none;vector-effect:non-scaling-stroke}
+input[type=range]{grid-column:2;width:calc(100% + 1rem);margin:0 -.5rem;min-height:44px;cursor:pointer;accent-color:var(--teal)}
+#phaseLabel{font-size:.95rem}
+#clock{font-weight:700}
+.note,.stats p{font-size:.96rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:745px){
+ .controls{grid-template-columns:1fr 1fr;gap:.72rem 1.1rem}
+ .controls fieldset:last-child{grid-column:1/-1}
+ .result{grid-template-columns:1fr;gap:.65rem}
+ .stats dl{display:grid;grid-template-columns:1fr 1fr;gap:.3rem .65rem}
+ .stats dd+dt{margin-top:0}
+ .stats dt{font-size:.86rem;grid-row:1}
+ .stats dd{font-size:clamp(1.58rem,6vw,2.2rem);grid-row:2}
+ .steps li{grid-template-columns:minmax(7.5rem,30%) 1fr 4.8rem;gap:.5rem;font-size:.85rem}
+ table{font-size:clamp(.72rem,2.8vw,.94rem)}
+ th,td{padding:.53rem .2rem}
+ .readout{gap:.6rem}
+ .readout div{font-size:.8rem}
+ .readout b{font-size:1rem}
+}
+@media(max-width:450px){
+ nav,footer{gap:.6rem;font-size:.82rem}
+ .controls legend,.radios span{font-size:.86rem}
+ .controls{gap:.7rem}
+ .steps li{grid-template-columns:1fr auto;column-gap:.3rem;row-gap:0}
+ .steps li>span:first-child{padding:.38rem 0 .08rem}
+ .track{height:1.35rem;grid-row:2;grid-column:1/-1;margin-bottom:.4rem}
+ .track i:before,.track i:after{display:none}
+ .ticks,.axis{font-size:.75rem}
+ .ticks span:nth-child(2),.ticks span:nth-child(4){display:none}
+ .trace{grid-template-columns:2.35rem minmax(0,1fr)}
+ #account,#comparison{font-size:clamp(.73rem,3.3vw,.88rem)}
+ th,td{padding:.52rem .1rem}
+ thead th{vertical-align:bottom}
+}
+@media(max-width:350px){nav time{order:3;width:100%}section{padding:.65rem}#account,#comparison{font-size:.705rem}}
+@media(forced-colors:active){
+ .radios input:checked+span{outline:2px solid Highlight;outline-offset:-4px}
+ .radios input:focus-visible+span{outline:3px dashed Highlight;outline-offset:3px}
+ .track i{background:CanvasText!important}
+ #paths .route,#beatsChart path{stroke:CanvasText}
+}
+@media print{
+ :root{color-scheme:light}
+ body{width:100%;font-size:10pt}
+ nav,input[type=range],.radios label:has(input:not(:checked)),.skip,.back{display:none}
+ section{border:none;padding:.6rem 0}
+ figure,table,.result,h1,h2,h3{break-inside:avoid}
+ .result{grid-template-columns:1fr 1fr}
+ svg,.track,.radios{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+<nav aria-label="Study navigation"><a href="https://maldonado-research.github.io/HDblast/">HDblast</a><time datetime="2026-12-15">15 December 2026</time><a href="https://maldonado-research.github.io/HDblast/band/">Previous study</a></nav>
+<main id="main">
+<header>
+<h1>Where does the energy go?</h1>
+<p>In this quantum model a particle arrives with <strong>5 units</strong> of kinetic energy on average. In a rare outcome, it stays near the interaction region while a disturbance travels down an internal chain. The chain gains <strong>more than 6 units</strong> in that outcome. How can the energy balance?</p>
+<p>The particle still interacts with its surroundings. That interaction carries negative energy. The <a href="#donors">two donors</a> in the region can also release energy when they turn into pairs of new particles.</p>
+</header>
+<noscript><p>The comparison table below covers all eight examples. Enable JavaScript to explore each energy balance and vary the time in the graph.</p></noscript>
+<div id="explorer" hidden>
+<section aria-labelledby="explore-title" id="choose">
+<h2 id="explore-title">Follow a wave packet</h2>
+<p>The particle can pass through or reflect. In either case it travels freely away from the region. In the third outcome, called the <strong>guided branch</strong>, only the disturbance travels away along the chain.</p>
+<div class="controls">
+<fieldset><legend>Quantum phase</legend>
+<div class="radios">
+<label><input type="radio" name="case" value="A" checked><span>Case A</span></label>
+<label><input type="radio" name="case" value="B"><span>Case B</span></label>
+</div></fieldset>
+<fieldset><legend>Fermion scattering</legend>
+<div class="radios">
+<label><input type="radio" name="scatter" value="off" checked><span>Off</span></label>
+<label><input type="radio" name="scatter" value="on"><span>On</span></label>
+</div></fieldset>
+<fieldset><legend>Incoming energy spread</legend>
+<div class="radios">
+<label><input type="radio" name="packet" value="narrow"><span>Narrow</span></label>
+<label><input type="radio" name="packet" value="broad" checked><span>Broad</span></label>
+</div></fieldset>
+</div>
+<p class="caption">A and B change how the two possible orders of conversion interfere. Scattering lets the two new fermions change species together. The incoming packet has a uniform distribution of energies from <b id="window"></b>.</p>
+<div class="result">
+<figure>
+<svg id="paths" viewBox="0 0 440 222" role="img" aria-labelledby="routeTitle routeDesc">
+<title id="routeTitle">Three possible outcomes</title>
+<desc id="routeDesc"></desc>
+<rect x="161" y="5" width="118" height="120" rx="7" fill="var(--soft)" stroke="var(--teal)" stroke-dasharray="4 4"/>
+<text x="220" y="29" text-anchor="middle">Interaction</text>
+<text x="220" y="48" text-anchor="middle">region</text>
+<g class="route" stroke="var(--ink)">
+<path d="M8 54H24Q32 54 35 47T42 54Q49 71 55 52T67 49T78 55T90 54H143M134 48L143 54L134 60"/>
+</g>
+<text x="8" y="26">Incoming</text>
+<g class="route" stroke="var(--teal)">
+<path d="M188 79H10M19 73L10 79L19 85M252 79H430M421 73L430 79L421 85"/>
+</g>
+<text x="8" y="107">Reflected</text>
+<text class="fraction" x="8" y="131" id="R"></text>
+<text x="432" y="107" text-anchor="end">Transmitted</text>
+<text class="fraction" x="432" y="131" text-anchor="end" id="F"></text>
+<g class="route" stroke="var(--rust)">
+<path d="M220 79V215M214 206L220 215L226 206"/>
+<g fill="var(--surface)">
+<circle cx="220" cy="79" r="10" fill="var(--rust)"/>
+<circle cx="220" cy="107" r="6"/><circle cx="220" cy="133" r="6"/>
+<circle cx="220" cy="159" r="6"/><circle cx="220" cy="185" r="6"/>
+</g>
+</g>
+<text x="197" y="166" text-anchor="end">Guided</text>
+<text class="fraction chain" id="P" x="197" y="190" text-anchor="end"></text>
+<text x="242" y="166">Internal chain</text>
+</svg>
+<figcaption>Arrows show routes. The percentages give the probability of each outcome.</figcaption>
+</figure>
+<div class="stats">
+<dl>
+<dt>Chain energy in the guided branch · h/P</dt>
+<dd id="conditional"></dd>
+<dt>Chain energy per incoming packet · h</dt>
+<dd id="gain"></dd>
+</dl>
+<p>The guided branch has probability <b id="prob"></b>. Multiply the conditional energy h/P by this probability to get the packet mean h. The chain remains in its ground state when the particle escapes freely.</p>
+</div>
+</div>
+<p id="announce" class="sr-only" role="status" aria-atomic="true"></p>
+<h3 id="balance-title">Inside the guided branch</h3>
+<p>Each donor has energy 2.125. A conversion leaves a boson and a fermion with one unit each, releasing the remaining ⅛. The interaction energy falls below zero. Both changes help supply the chain, while the localized particle keeps some kinetic energy.</p>
+<figure aria-labelledby="balance-title">
+<ol class="steps">
+<li><span>Incoming kinetic</span><span class="track" aria-hidden="true"><i id="bar0"></i></span><span id="value0"></span></li>
+<li><span>Conversion release</span><span class="track" aria-hidden="true"><i id="bar1"></i></span><span id="value1"></span></li>
+<li><span>Interaction decrease</span><span class="track" aria-hidden="true"><i id="bar2"></i></span><span id="value2"></span></li>
+<li><span>Kinetic energy kept</span><span class="track" aria-hidden="true"><i id="bar3"></i></span><span id="value3"></span></li>
+<li><span>Chain gain</span><span class="track" aria-hidden="true"><i id="bar4"></i></span><span id="value4"></span></li>
+</ol>
+<figcaption>Late-time means in model energy units, conditional on this branch. Each grid interval spans one unit. The incoming mean here can differ slightly from 5 because the probability of entering the branch depends on energy.</figcaption>
+</figure>
+<p class="note">The interaction energy in this branch averages <strong id="signedV"></strong>. Abruptly removing the interaction while holding the state fixed would cost <strong id="cost"></strong> units on average.</p>
+</section>
+<section aria-labelledby="full-title">
+<div class="spread"><h2 id="full-title">The whole packet</h2><a href="#choose" class="back">Change settings</a></div>
+<p>The source particle brings 5 units of kinetic energy. The two donors bring 4.25 more. The chain starts at zero, and there is no external switch doing work. The total must stay at <strong>9.25</strong>.</p>
+<table id="account">
+<caption><b id="chosen"></b>. These late-time averages include each branch’s probability. The free column combines reflection and transmission.</caption>
+<thead><tr><th scope="col">Final energy</th><th scope="col">Free</th><th scope="col">Guided</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kinetic</th><td id="free0"></td><td id="guided0"></td><td id="sum0"></td></tr>
+<tr><th scope="row">Donors left</th><td id="free1"></td><td id="guided1"></td><td id="sum1"></td></tr>
+<tr><th scope="row">New pairs</th><td id="free2"></td><td id="guided2"></td><td id="sum2"></td></tr>
+<tr><th scope="row">Chain</th><td id="free3"></td><td id="guided3"></td><td id="sum3"></td></tr>
+<tr><th scope="row">Interaction</th><td id="free4"></td><td id="guided4"></td><td id="sum4"></td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td id="free5"></td><td id="guided5"></td><td id="sum5"></td></tr></tfoot>
+</table>
+<p>Across both branches the mean number of converted donors is <b id="number"></b>. Their conversions release <b id="released"></b> units. The particle gains <b id="kinetic"></b> units of kinetic energy on average, even as the chain gains energy too.</p>
+<p class="caption">The entries are numerical estimates rounded independently. The digits help compare small terms and do not give rigorous error bounds.</p>
+</section>
+<section aria-labelledby="beat-title">
+<div class="spread"><h2 id="beat-title">Why average over time?</h2><a href="#choose" class="back">Change settings</a></div>
+<p>The guided wave can contain several localized patterns of the source particle. If two patterns share a range of chain energies, they can interfere. Their relative phase changes with time, so individual parts of the energy balance can keep oscillating. The oscillations cancel in the total.</p>
+<p class="note" id="narrow" hidden>For the narrow packet, the patterns that could interfere in these observables have disjoint chain energy ranges. Each energy term approaches a steady value. Choose the <a href="#choose">broad packet</a> to see the oscillations.</p>
+<div id="broad">
+<p id="beatIntro"></p>
+<figure>
+<figcaption id="beatCaption">The curves show differences from the long-time means per incoming packet. Each displayed unit is <b>10<sup id="exponent"></sup></b> model energy units. The vertical scale adapts to the setting.</figcaption>
+<div class="readout">
+<div>Kinetic <span class="sr-only">solid line</span><b id="dT"></b></div>
+<div>Interaction <span class="sr-only">dashed line</span><b id="dV"></b></div>
+<div>Donors + pairs <span class="sr-only">dotted line</span><b id="dN"></b></div>
+</div>
+<div class="trace">
+<div class="axis" aria-hidden="true"><span id="high"></span><span>0</span><span id="low"></span></div>
+<svg id="beatsChart" viewBox="0 0 900 216" preserveAspectRatio="none" role="img" aria-labelledby="beatGraphTitle beatGraphDesc">
+<title id="beatGraphTitle">Oscillations about the mean in the broad packet</title>
+<desc id="beatGraphDesc">The solid kinetic, dashed interaction and dotted combined donor and pair changes add to zero at each time. Use the slider to read the values.</desc>
+<path stroke="var(--grid)" d="M0 0H900M0 216H900M225 0V216M450 0V216M675 0V216"/>
+<path stroke="var(--edge)" d="M0 108H900"/>
+<path id="traceT" stroke="var(--teal)" stroke-width="2.4"/>
+<path id="traceV" stroke="var(--rust)" stroke-width="2.4" stroke-dasharray="7 4"/>
+<path id="traceN" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>
+<path id="cursor" stroke="var(--ink)" stroke-width="1.3"/>
+</svg>
+<div class="ticks" aria-hidden="true"><span>10 000</span><span>10 300</span><span>10 600</span><span>10 900</span><span>11 200</span></div>
+<input type="range" id="time" min="10000" max="11200" step="2" value="10600" aria-labelledby="phaseLabel" aria-describedby="beatCaption">
+</div>
+<div class="spread"><label id="phaseLabel" for="time">Model time <span id="clock"></span></label><small>Use the slider or its arrow keys.</small></div>
+</figure>
+<p class="caption">This illustration evaluates the late-time formula with a flat incoming phase. The time window sets the phases in that formula. It gives no bound on when the actual packet would approach this behavior. The chain energy stays constant in the formula.</p>
+</div>
+</section>
+</div>
+<section aria-labelledby="compare-title">
+<h2 id="compare-title">Scattering changes two averages in opposite directions</h2>
+<p>In both phases, for both packet widths, scattering makes the guided branch less likely. The chain gains more energy when that branch occurs. The probability falls enough that the chain gains less energy per incoming packet overall.</p>
+<table id="comparison">
+<caption>Numerical estimates for all eight preparations. P is the guided probability, h the chain energy per incoming packet and h/P the chain energy conditional on that branch.</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Packet</th><th scope="col">P</th><th scope="col">h</th><th scope="col">h/P</th></tr></thead>
+<tbody>
+<tr id="A-off-narrow"><th scope="row">A off</th><td>Narrow</td><td>0.1979%</td><td>0.012891</td><td>6.5132</td></tr>
+<tr id="A-on-narrow"><th scope="row">A on</th><td>Narrow</td><td>0.1908%</td><td>0.012612</td><td>6.6107</td></tr>
+<tr id="B-off-narrow"><th scope="row">B off</th><td>Narrow</td><td>0.0788%</td><td>0.005040</td><td>6.3962</td></tr>
+<tr id="B-on-narrow"><th scope="row">B on</th><td>Narrow</td><td>0.0513%</td><td>0.003302</td><td>6.4398</td></tr>
+<tr id="A-off-broad"><th scope="row">A off</th><td>Broad</td><td>0.1971%</td><td>0.012840</td><td>6.5140</td></tr>
+<tr id="A-on-broad"><th scope="row">A on</th><td>Broad</td><td>0.1909%</td><td>0.012624</td><td>6.6114</td></tr>
+<tr id="B-off-broad"><th scope="row">B off</th><td>Broad</td><td>0.0785%</td><td>0.005023</td><td>6.3966</td></tr>
+<tr id="B-on-broad"><th scope="row">B on</th><td>Broad</td><td>0.0513%</td><td>0.003305</td><td>6.4411</td></tr>
+</tbody>
+</table>
+<p class="caption">The narrow packet spans 4.999 to 5.001. The broad packet spans 4.98 to 5.02. In case B the broad packet crosses the threshold for one extra guided mode, near 4.994 with scattering off and 5.013 with scattering on.</p>
+</section>
+<article>
+<h2 id="donors">Why two donors matter</h2>
+<p>One donor can make a pair of particles. Sending a disturbance down the chain with only one donor would require more than 5.06 units of incoming kinetic energy. That rules out the guided branch throughout the window from 4.98 to 5.02.</p>
+<p>With two donors, the guided branch has strictly positive probability for <strong>every</strong> normalized packet supported in this window that arrives from the left with the donors unconverted and the environment in its ground state. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PARTITION_20261215/selection.md">proof for this cell</a> covers both phases and scattering settings.</p>
+<p>Suppose each donor slot is filled with probability <i>p</i> and each trial uses the same packet. If the slots fill independently, multiply both P and h in the table by <b>p²</b>. If the slots always fill together, multiply both by <b>p</b>. At half filling these factors are ¼ and ½. The conditional energy h/P stays the same whenever both donors can be present.</p>
+<h2>Why the interaction must be negative</h2>
+<p>In this model the chain’s excitation band starts at 6.125. The incoming kinetic energy never exceeds 5.02, and two conversions can release at most 0.25. Even if the source kept no kinetic energy, the guided branch would still need <strong>at least 0.855 units</strong> from a decrease in the interaction energy. This bound follows directly from the energy ranges.</p>
+<details>
+<summary>How the model and the energy balance work</summary>
+<p>A nonrelativistic particle moves along one line. Conversion and fermion scattering act only in a fixed region of length 9.7. The kinetic operator is −(1/20) d²/dx², with K = 5 and ℏ = 1. A single cell begins with two donors and no new pairs. Each conversion flips a shared spin. The two spin axes have an angle whose cosine is ¾ for A and ¼ for B.</p>
+<p>The spin and an internal chain begin in their joint ground state. The chain extends indefinitely in one direction and has a continuous excitation band from 6.125 to 10.125 above ground. Its index labels an internal degree of freedom. It is separate from the particle’s position.</p>
+<p>Write T for kinetic energy, N for the number of converted donors, V for interaction energy and h for chain excitation. Donors and pairs together carry 4.25 − N/8. Subtracting their initial energy from both sides gives the packet balance <b>5 = T + V + h − N/8</b>. All quantities here are means over both branches.</p>
+<p>For a localized mode of energy β, an incoming component at energy E gives the chain E − β. The calculation weights this by the outgoing probability for each mode and integrates over incident energy. The guided part of T + V + h − N/8 divided by P gives the incoming energy assigned to that branch.</p>
+</details>
+<details>
+<summary>How to interpret the numerical results</summary>
+<p>The <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_OUTGOING_20261215">earlier calculation</a> measured probability currents at a single energy. Here the model uses normalized packets with a uniform distribution in energy. The calculation resolves both additional mode thresholds and includes the localized particle’s tails outside the interaction region.</p>
+<p>For the broad packet, modes of the same spatial parity can share chain energies. Each interfering pair contributes an oscillation at its energy difference. These terms average to zero over a long time. Opposite parities do not mix in the displayed energy terms. Reproducing the oscillations also requires specifying the packet phase.</p>
+<p>The values use a finite numerical representation of the spatial problem. Checks of conservation and convergence test these estimates. They do not certify exact errors or establish a complete description of every possible initial state.</p>
+</details>
+<p class="caption">Energy transported along the chain does not by itself establish heating or thermal equilibrium. The model contains no cosmic expansion and supplies no evidence for a plasma or a cosmological origin scenario.</p>
+</article>
+</main>
+<footer><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_PARTITION_20261215">Equations, data and code</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PARTITION_20261215/brief.pdf">Research brief (PDF)</a><a href="https://doi.org/10.5281/zenodo.25254481">Zenodo archive</a></footer>
+<script type="application/json" id="ledger">[{"setting":"A-off","packet":"narrow","R":0.01467110956427,"F":0.98334963582,"P":0.001979254616089,"T_free":5.09559716153,"N_free":0.8439474765287,"T_loc":0.0009264312641761,"N_loc":0.002135520683477,"V":-0.003654560243237,"h":0.01289134210253},{"setting":"A-off","packet":"broad","R":0.01451326903382,"F":0.983515545477,"P":0.001971185489182,"T_free":5.095630892893,"N_free":0.8438945744706,"T_loc":0.0009211846602866,"N_loc":0.002126808380428,"V":-0.003639737594302,"h":0.01284033289695},{"setting":"A-on","packet":"narrow","R":0.00421708389265,"F":0.9938750707227,"P":0.001907845384983,"T_free":5.168924419638,"N_free":1.427709188023,"T_loc":0.001045926528021,"N_loc":0.002547694538754,"V":-0.003800336227721,"h":0.0126121003835},{"setting":"A-on","packet":"broad","R":0.004393559603804,"F":0.9936969552895,"P":0.001909485106622,"T_free":5.16890794589,"N_free":1.427649068264,"T_loc":0.001046183877675,"N_loc":0.002549881494703,"V":-0.003803635817446,"h":0.01262437476873},{"setting":"B-off","packet":"narrow","R":0.01278903368349,"F":0.9864230040707,"P":0.0007879622461074,"T_free":5.134815143669,"N_free":1.110039642249,"T_loc":0.0002290518474442,"N_loc":0.0009241660831112,"V":-0.001213674176466,"h":0.005039954703617},{"setting":"B-off","packet":"broad","R":0.01269885309827,"F":0.9865158434998,"P":0.0007853034019204,"T_free":5.134853855702,"N_free":1.110244208894,"T_loc":0.0002281113308904,"N_loc":0.0009210377266228,"V":-0.001209578192829,"h":0.005023266987625},{"setting":"B-on","packet":"narrow","R":0.004829095286739,"F":0.994658202348,"P":0.000512702365576,"T_free":5.087811203027,"N_free":0.7229977241861,"T_loc":0.0001859048744578,"N_loc":0.0006693145278599,"V":-0.0008404437735759,"h":0.00330171571294},{"setting":"B-on","packet":"broad","R":0.00497616347807,"F":0.9945107175335,"P":0.000513118988444,"T_free":5.087848475974,"N_free":0.7233147942943,"T_loc":0.0001855941751717,"N_loc":0.0006696740348724,"V":-0.0008410654567566,"h":0.003305053848137}]</script>
+<script type="application/json" id="beats">[{"setting":"A-off","gap":0.03925021549333,"T_re":-3.160666419303e-10,"T_im":-8.250860977809e-11,"N_re":1.877822977878e-11,"N_im":4.90202200295e-12,"V_re":3.184139649476e-10,"V_im":8.312137409157e-11},{"setting":"A-on","gap":0.03934802976891,"T_re":-7.573428541709e-11,"T_im":-2.241197449164e-11,"N_re":4.54598755914e-12,"N_im":1.345289741016e-12,"V_re":7.630251602088e-11,"V_im":2.258013042957e-11},{"setting":"B-off","gap":0.01132850594286,"T_re":7.626312854737e-09,"T_im":-4.140442966701e-09,"N_re":8.839358092239e-09,"N_im":-4.799023950404e-09,"V_re":-6.521392972626e-09,"V_im":3.540564907435e-09},{"setting":"B-off","gap":0.0273290779855,"T_re":-5.976481320144e-09,"T_im":-1.423617755562e-08,"N_re":-1.918151046033e-09,"N_im":-4.569099677061e-09,"V_re":5.73671245768e-09,"V_im":1.366504013956e-08},{"setting":"B-off","gap":0.03081140932653,"T_re":-5.285291293485e-08,"T_im":-3.465355472687e-08,"N_re":-8.311548834765e-08,"N_im":-5.449552284196e-08,"V_re":4.246347691009e-08,"V_im":2.784161438388e-08},{"setting":"B-off","gap":0.03865758392836,"T_re":-9.489892847042e-11,"T_im":-1.263402682558e-11,"N_re":-7.317024906631e-12,"N_im":-9.74125740341e-13,"V_re":9.398429636271e-11,"V_im":1.251226057626e-11},{"setting":"B-off","gap":0.03901579351253,"T_re":-6.086330362792e-12,"T_im":-1.27965679831e-11,"N_re":8.093451793281e-13,"N_im":1.701656004804e-12,"V_re":6.187497170773e-12,"V_im":1.300927216752e-11},{"setting":"B-on","gap":0.01506270635474,"T_re":1.577376473882e-07,"T_im":-2.886123990963e-07,"N_re":2.433507726033e-07,"N_im":-4.452586396838e-07,"V_re":-1.273188001502e-07,"V_im":2.329550679236e-07},{"setting":"B-on","gap":0.02372596078015,"T_re":-3.173369976561e-09,"T_im":-1.191629352304e-08,"N_re":-6.621312417355e-09,"N_im":-2.486363167729e-08,"V_re":2.345705922025e-09,"V_im":8.808339554494e-09},{"setting":"B-on","gap":0.02384483215272,"T_re":-1.117860982515e-07,"T_im":-4.118061492454e-07,"N_re":-2.35857851524e-07,"N_im":-8.688711308881e-07,"V_re":8.230386686862e-08,"V_im":3.031972580965e-07},{"setting":"B-on","gap":0.03424703575769,"T_re":-1.315948721414e-08,"T_im":2.907525281296e-08,"N_re":-1.66714057228e-08,"N_im":3.683466751024e-08,"V_re":1.10755614992e-08,"V_im":-2.44709193751e-08},{"setting":"B-on","gap":0.0387886671349,"T_re":-2.229301409811e-10,"T_im":-4.903226778749e-11,"N_re":-1.006181827287e-11,"N_im":-2.213042013132e-12,"V_re":2.21672402497e-10,"V_im":4.875563507248e-11},{"setting":"B-on","gap":0.03919268877141,"T_re":-4.735388876017e-11,"T_im":-1.092536622982e-11,"N_re":2.528357305049e-12,"N_im":5.833360309098e-13,"V_re":4.766992694662e-11,"V_im":1.09982817394e-11}]</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const put = (id, value) => { get(id).textContent = value; };
+const records = JSON.parse(get('ledger').textContent);
+const modes = JSON.parse(get('beats').textContent);
+const choice = field => document.querySelector('input[name="' + field + '"]:checked').value;
+const format = (v, digits = 6, plus = false) => {
+  const magnitude = Math.abs(v).toFixed(digits);
+  const sign = Number(magnitude) === 0 ? '' : v < 0 ? '−' : plus ? '+' : '';
+  return sign + magnitude;
+};
+const percent = v => format(100*v, 4) + '%';
+const time = get('time');
+const order = ['T', 'V', 'N'];
+let samples = [];
+let power = 0;
+
+function routes(r, label) {
+  const p = percent(r.P);
+  const desc = 'Reflected ' + percent(r.R) + ', transmitted ' + percent(r.F) + ', guided ' + p + '.';
+  for (const key of ['R', 'F', 'P']) put(key, percent(r[key]));
+  put('routeDesc', desc);
+  put('prob', p);
+  put('conditional', format(r.h / r.P, 4));
+  put('gain', format(r.h));
+  put('announce', label + '. ' + desc + ' Chain energy in the guided branch ' +
+      format(r.h / r.P, 4) + ', per incoming packet ' + format(r.h) + '.');
+}
+
+function conditional(r) {
+  const incoming = (r.h + r.T_loc + r.V - r.N_loc/8) / r.P;
+  const changes = [incoming, r.N_loc/(8*r.P), -r.V/r.P, -r.T_loc/r.P, r.h/r.P];
+  let total = 0;
+  changes.forEach((value, i) => {
+    if (i === 4) total = 0;
+    const bar = get('bar' + i);
+    bar.style.left = 12.5 * Math.min(total, total + value) + '%';
+    bar.style.width = 12.5 * Math.abs(value) + '%';
+    put('value' + i, format(value, 4, i === 1 || i === 2));
+    total += value;
+  });
+  put('signedV', format(r.V/r.P, 4));
+  put('cost', format(-r.V/r.P, 4));
+}
+
+function packet(r) {
+  const free = [r.T_free, (17/8) * (2*(r.R+r.F) - r.N_free), 2*r.N_free, 0, 0];
+  const guided = [r.T_loc, (17/8) * (2*r.P - r.N_loc), 2*r.N_loc, r.h, r.V];
+  for (const col of [free, guided]) col.push(col.reduce((x, y) => x + y, 0));
+  free.forEach((v, i) => {
+    put('free' + i, format(v));
+    put('guided' + i, format(guided[i]));
+    put('sum' + i, format(v + guided[i]));
+  });
+  const n = r.N_free + r.N_loc;
+  put('number', format(n, 5));
+  put('released', format(n/8));
+  put('kinetic', format(r.T_free + r.T_loc - 5));
+}
+
+// A coefficient includes both members of its conjugate pair.
+// Donors and pairs together change by minus one eighth of the N change.
+function deviations(pairs, t) {
+  const d = {T:0, V:0, N:0};
+  for (const row of pairs) {
+    const c = Math.cos(row.gap*t), s = Math.sin(row.gap*t);
+    for (const k of order) d[k] += row[k + '_re']*c + row[k + '_im']*s;
+  }
+  d.N *= -0.125;
+  return d;
+}
+
+function readTime() {
+  const t = time.valueAsNumber;
+  const i = (t - Number(time.min)) / Number(time.step);
+  const x = 900 * i / (samples.length - 1);
+  get('cursor').setAttribute('d', 'M' + x + ' 0V216');
+  put('clock', t.toLocaleString('en-US'));
+  const values = order.map(k => format(samples[i][k] / 10**power, 3, true));
+  order.forEach((k, j) => put('d' + k, values[j]));
+  time.setAttribute('aria-valuetext', 'Time ' + t + ', kinetic ' + values[0] +
+    ', interaction ' + values[1] + ', donors and pairs ' + values[2] +
+    ', in units of ten to the power ' + power + '.');
+}
+
+function plot(setting, label) {
+  const pairs = modes.filter(row => row.setting === setting);
+  const count = pairs.length === 1 ? 'one interfering pair' : pairs.length + ' interfering pairs';
+  put('beatIntro', label + '. The calculation gives ' + count + ' of localized patterns.');
+  samples = [];
+  let peak = 0;
+  for (let t = Number(time.min); t <= Number(time.max); t += Number(time.step)) {
+    const d = deviations(pairs, t);
+    peak = Math.max(peak, ...order.map(k => Math.abs(d[k])));
+    samples.push(d);
+  }
+  power = Math.floor(Math.log10(peak));
+  const limit = Math.ceil(peak / 10**power * 1.04);
+  put('exponent', format(power, 0));
+  put('high', '+' + limit);
+  put('low', '−' + limit);
+  for (const k of order) {
+    const path = samples.map((d, i) => {
+      const y = 108 * (1 - d[k] / (limit * 10**power));
+      return (i ? 'L' : 'M') + 900*i/(samples.length - 1) + ' ' + y.toFixed(3);
+    }).join('');
+    get('trace' + k).setAttribute('d', path);
+  }
+  readTime();
+}
+
+function update() {
+  const setting = choice('case') + '-' + choice('scatter');
+  const width = choice('packet');
+  const broad = width === 'broad';
+  const label = 'Case ' + setting[0] + ', scattering ' + choice('scatter') + ', ' + width + ' packet';
+  const r = records.find(row => row.setting === setting && row.packet === width);
+  put('window', broad ? '4.98 to 5.02' : '4.999 to 5.001');
+  put('chosen', label);
+  routes(r, label);
+  conditional(r);
+  packet(r);
+  for (const row of records) {
+    get(row.setting + '-' + row.packet).classList.toggle('active', row === r);
+  }
+  get('narrow').hidden = broad;
+  get('broad').hidden = !broad;
+  if (broad) plot(setting, label);
+}
+
+for (const radio of document.querySelectorAll('.controls input')) radio.addEventListener('change', update);
+time.addEventListener('input', readTime);
+update();
+get('explorer').hidden = false;
+</script>
+</body>
+</html>

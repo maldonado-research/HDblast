@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-partition="20261215" -->
+**When does energy escape along the internal chain?**
+
+One donor can produce new particles. In the energy range studied here, it takes two donors to send energy down the internal chain. If the two slots fill independently, doubling the filling probability quadruples the chance of that outcome.
+
+In four numerical examples the moving source stays near the interaction region in about 0.05% to 0.20% of outcomes. There, the binding energy matters. Counting the chain excitation alone would overstate the energy available after separation. This result concerns a single quantum cell with prepared donors.
+
+[Two-page brief](research/HDBLAST_PARTITION_20261215/brief.pdf) · [Explore the energy balance](https://maldonado-research.github.io/HDblast/partition/) · [Why two donors matter](research/HDBLAST_PARTITION_20261215/selection.md) · [Long-time limits](research/HDBLAST_PARTITION_20261215/late.md) · [Study and code](research/HDBLAST_PARTITION_20261215/README.md) · [Zenodo](https://zenodo.org/records/25254481)
+
 <!-- data-hdb-band="20261215" -->
 **Who supplies the energy when the first particles form?**
 
