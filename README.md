@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-unitary="20261215" -->
+**Where does the extra pair energy come from?**
+
+When one particle converts into two, their average energy can appear to exceed the original energy. In one model the interaction carries the opposite amount. When a smooth pulse turns the interaction on and off, the pulse supplies the difference. In the example shown, the cost per conversion is about 6% of the parent energy.
+
+The study bounds the yield when no extra energy is available. A separate example shows how a stored excitation can supply energy while an external control still sets the timing. Both examples assume an initially empty pair sector.
+
+[Two-page brief](research/HDBLAST_UNITARY_20261215/brief.pdf) · [Compare the energies](https://maldonado-research.github.io/HDblast/unitary/) · [Yield bound](research/HDBLAST_UNITARY_20261215/threshold.md) · [Energy store](research/HDBLAST_UNITARY_20261215/reservoir.md) · [Study and code](research/HDBLAST_UNITARY_20261215/README.md) · [Zenodo](https://zenodo.org/records/25241420)
+
 <!-- data-hdb-feedback="20261215" -->
 **Can a burst of low-energy particles make a thermal plasma?**
 
