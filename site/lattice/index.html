@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/lattice/">
+<title>How often does the memory reset? · HDblast</title>
+<style>
+:root{--bg:#f4f6f3;--paper:#fff;--ink:#122b36;--a:#006d69;--b:#9d3f17;--line:#ccd9d6;--dim:#475e68;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1e27;--paper:#142e39;--ink:#edf5f4;--a:#77dfd0;--b:#ffac77;--line:#385766;--dim:#bccfd4}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1040px;padding:22px 4%;background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,sans-serif}
+nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.88rem;color:var(--dim)}
+nav b{letter-spacing:.1em;color:var(--a)}
+h1{text-wrap:balance;font:500 clamp(2.1rem,5vw,3.65rem)/1.08 Georgia,serif;max-width:24ch;margin:28px 0 14px;letter-spacing:-.025em}
+h2{font-size:1.2rem;margin:0 0 8px}p{max-width:77ch;margin:8px 0 18px}
+a{color:var(--a);text-underline-offset:3px}
+section{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:clamp(12px,2.8vw,26px);margin:18px 0}
+.controls,.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.controls{margin-top:18px}
+label{font-size:.93rem;font-weight:600;display:block}
+input,select{display:block;margin:7px 0 0;padding:0;width:100%;height:32px;accent-color:var(--a)}
+button,select{border-radius:6px;border:1px solid var(--line);color:var(--ink);background:var(--bg);padding:4px 9px;font:inherit;cursor:pointer}
+button{font-size:.9rem;min-height:36px}
+button:hover,select:hover{border-color:var(--a)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+output{float:right;color:var(--a);font-variant-numeric:tabular-nums}
+svg{width:100%;display:block;overflow:visible;cursor:crosshair;touch-action:pan-y;user-select:none}
+svg text{font:12px system-ui;fill:var(--dim)}
+.cap{font-size:.9rem;color:var(--dim);margin:8px 0 14px}.a{color:var(--a)}.b{color:var(--b)}
+.stat div{border-top:3px solid;padding:10px 0 5px}
+.stat strong{font:500 clamp(1.45rem,3vw,1.8rem)/1.45 Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--ink);font-size:.97rem}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{font-weight:600;cursor:pointer;color:var(--a)}
+footer{margin:25px 0 10px}
+@media(max-width:560px){.controls,.stat{grid-template-columns:1fr;gap:11px}h1{margin-top:18px}}
+@media print{body{color:#000;background:white}.ex,nav,button{display:none}section{break-inside:avoid}}
+</style>
+<nav><b>HDblast</b> 15 December 2026 <a href="https://maldonado-research.github.io/HDblast/memory/">Reservoir study</a></nav>
+<main>
+<h1>How often does the memory reset?</h1>
+<p>Two particles in the same cell can each turn into a new pair. Their conversion order matters because they interact with a shared quantum memory. Changing a phase gives two cases, A and B. Both have the same elementary reaction strengths.</p>
+<p>Compare the fraction of the initial mean energy carried by the new particles with scattering switched on and off. A positive difference means they retain more energy with scattering. The pulse duration is fixed at <b>9.7 model time units</b>.</p>
+<noscript>At full occupation, three dimensions and hopping 0.005, case B loses energy from scattering at reset rate 0.1 and gains energy at rate 1. Enable JavaScript for the controls.</noscript>
+<section id="tool" hidden>
+<h2>Effect of scattering in percentage points</h2>
+<div class="cap">The lines show the calculation without hopping. Shading bounds how far the results can move when fermions hop between cells. Wider shading means less certainty about the sign.</div>
+<svg role="img" aria-label="Effect of scattering against the rate of memory resets. Case A is solid. Case B is dashed. The numbers below follow the selected rate." id="chart"></svg>
+<p class="cap" style="text-align:center">Memory resets per cell per unit time</p>
+<div aria-live="polite" aria-atomic="true">
+<div class="stat">
+<div class="a"><b>A · solid line</b><strong id="A"></strong><span id="aMsg"></span></div>
+<div class="b"><b>B · dashed line</b><strong id="B"></strong><span id="bMsg"></span></div>
+</div>
+</div>
+<p id="explain" class="cap"></p>
+<div class="controls">
+<label>Reset rate <output for="rate" id="rr"></output><input id="rate" type="range" min="0" max="100" step="1" value="10"></label>
+<label>Spatial dimensions<select id="dim"><option value="1">1 · chain</option><option value="2">2 · square lattice</option><option value="3" selected>3 · cubic lattice</option></select></label>
+<label>Donor occupation <output for="fill" id="ff"></output><input id="fill" type="range" min="50" max="100" step="1" value="100"></label>
+<label>Hopping amplitude <output for="hop" id="jj"></output><input id="hop" type="range" min="0" max="20" step="1" value="10"></label>
+</div>
+<div class="ex"><button id="start">Slow resets</button><button id="end">Fast resets</button><button id="part">Partial occupation</button><button id="bare">No hopping</button></div>
+<details><summary>How to read the bounds</summary>
+<p>The vertical marker selects one of 101 rates. Both energy differences are calculated at each rate. The lines connecting samples are guides. The bands are conservative bounds on means at those samples. They are not confidence intervals. If a band reaches zero, the bound leaves the sign open.</p>
+<p>For donor occupation <i>p</i> per family and single-cell difference <i>g</i> with both donors present, the no-hopping result is <i>p g</i>. In dimension <i>d</i> with hopping <i>J</i> the change from that value is at most <i>8 d (9.7 J)² / p</i>. Multiply by 100 for percentage points. Displayed bounds round outward and include numerical error. A narrow interval may appear as a line.</p>
+<p>Use <a download="rates.csv" id="csv" href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATTICE_CHART_20261215/rates.csv">the 101-rate table</a> for the single-cell values. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATTICE_20261215/certificate.md">proof</a> covers continuous rate intervals from 0 to 0.1 and 0.75 to 1 over durations 9.6 to 9.8, at the specified occupations and hopping strengths.</p></details>
+</section>
+<h2>What the calculation tests</h2>
+<p>A cell has two donor modes, one per family. Occupations are initially independent. The memory can be reset even if the particles do not move. The lattice can grow at a fixed initial density. Mean external work vanishes by symmetry. This selected time window tests a mechanism. A physical origin for the memory, an expanding universe and a thermal plasma remain open questions.</p>
+</main>
+<footer><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_LATTICE_20261215">Equations and code</a> <a href="https://doi.org/10.5281/zenodo.25251113">Zenodo study</a> <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_LATTICE_CHART_20261215">Chart data</a> <span>Ricardo Maldonado · AI-assisted study</span></footer>
+<script type="text/plain" id="raw">r,g_A_T9.7,g_B_T9.7
+0.00,0.5793021081,-0.5858530413
+0.01,0.5480346851,-0.5459576894
+0.02,0.5188454755,-0.5085202361
+0.03,0.4915950022,-0.4733820702
+0.04,0.4661532327,-0.4403952032
+0.05,0.4423989337,-0.4094215362
+0.06,0.4202190690,-0.3803321797
+0.07,0.3995082400,-0.3530068205
+0.08,0.3801681650,-0.3273331334
+0.09,0.3621071931,-0.3032062341
+0.10,0.3452398532,-0.2805281711
+0.11,0.3294864330,-0.2592074523
+0.12,0.3147725875,-0.2391586054
+0.13,0.3010289740,-0.2203017685
+0.14,0.2881909125,-0.2025623099
+0.15,0.2761980696,-0.1858704736
+0.16,0.2649941631,-0.1701610499
+0.17,0.2545266883,-0.1553730691
+0.18,0.2447466617,-0.1414495156
+0.19,0.2356083831,-0.1283370625
+0.20,0.2270692136,-0.1159858244
+0.21,0.2190893685,-0.1043491268
+0.22,0.2116317254,-0.0933832924
+0.23,0.2046616436,-0.0830474404
+0.24,0.1981467978,-0.0733033015
+0.25,0.1920570216,-0.0641150440
+0.26,0.1863641622,-0.0554491127
+0.27,0.1810419452,-0.0472740785
+0.28,0.1760658484,-0.0395604981
+0.29,0.1714129835,-0.0322807838
+0.30,0.1670619873,-0.0254090809
+0.31,0.1629929188,-0.0189211554
+0.32,0.1591871639,-0.0127942870
+0.33,0.1556273467,-0.0070071711
+0.34,0.1522972466,-0.0015398268
+0.35,0.1491817207,0.0036264895
+0.36,0.1462666323,0.0085093634
+0.37,0.1435387829,0.0131252979
+0.38,0.1409858500,0.0174897830
+0.39,0.1385963288,0.0216173602
+0.40,0.1363594770,0.0255216840
+0.41,0.1342652646,0.0292155783
+0.42,0.1323043261,0.0327110891
+0.43,0.1304679161,0.0360195343
+0.44,0.1287478684,0.0391515497
+0.45,0.1271365571,0.0421171321
+0.46,0.1256268610,0.0449256799
+0.47,0.1242121295,0.0475860300
+0.48,0.1228861519,0.0501064941
+0.49,0.1216431279,0.0524948906
+0.50,0.1204776405,0.0547585757
+0.51,0.1193846301,0.0569044723
+0.52,0.1183593714,0.0589390968
+0.53,0.1173974509,0.0608685840
+0.54,0.1164947463,0.0626987110
+0.55,0.1156474071,0.0644349188
+0.56,0.1148518366,0.0660823332
+0.57,0.1141046754,0.0676457840
+0.58,0.1134027853,0.0691298229
+0.59,0.1127432346,0.0705387405
+0.60,0.1121232850,0.0718765821
+0.61,0.1115403782,0.0731471625
+0.62,0.1109921243,0.0743540798
+0.63,0.1104762906,0.0755007286
+0.64,0.1099907913,0.0765903119
+0.65,0.1095336775,0.0776258526
+0.66,0.1091031284,0.0786102044
+0.67,0.1086974430,0.0795460616
+0.68,0.1083150317,0.0804359685
+0.69,0.1079544094,0.0812823285
+0.70,0.1076141884,0.0820874119
+0.71,0.1072930718,0.0828533641
+0.72,0.1069898481,0.0835822128
+0.73,0.1067033847,0.0842758744
+0.74,0.1064326234,0.0849361611
+0.75,0.1061765753,0.0855647866
+0.76,0.1059343161,0.0861633715
+0.77,0.1057049820,0.0867334492
+0.78,0.1054877654,0.0872764702
+0.79,0.1052819117,0.0877938076
+0.80,0.1050867153,0.0882867607
+0.81,0.1049015169,0.0887565598
+0.82,0.1047256998,0.0892043696
+0.83,0.1045586877,0.0896312933
+0.84,0.1043999417,0.0900383756
+0.85,0.1042489579,0.0904266066
+0.86,0.1041052652,0.0907969240
+0.87,0.1039684230,0.0911502166
+0.88,0.1038380191,0.0914873270
+0.89,0.1037136683,0.0918090538
+0.90,0.1035950101,0.0921161541
+0.91,0.1034817072,0.0924093460
+0.92,0.1033734443,0.0926893106
+0.93,0.1032699262,0.0929566939
+0.94,0.1031708768,0.0932121087
+0.95,0.1030760376,0.0934561366
+0.96,0.1029851669,0.0936893294
+0.97,0.1028980383,0.0939122111
+0.98,0.1028144398,0.0941252787
+0.99,0.1027341732,0.0943290045
+1.00,0.1026570526,0.0945238367
+</script>
+<script>
+"use strict";
+const el=s=>document.getElementById(s),chart=el("chart"),csv=el("raw").textContent.trim()+"\n";
+el("csv").href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);
+const data=csv.trim().split("\n").slice(1).map(row=>row.split(",").map(Number));
+el("tool").hidden=false;
+let width;
+const sign=x=>(x<0?"−":x>0?"+":"")+Math.abs(x).toFixed(2);
+function render(){
+ const i=+el("rate").value,d=+el("dim").value,p=+el("fill").value/100,j=+el("hop").value/2000;
+ const err=800*d*(9.7*j)**2/p+1e-7;
+ el("rr").value=(i/100).toFixed(2); el("ff").value=Math.round(100*p)+"%";el("jj").value=j.toFixed(4);
+ el("rate").setAttribute("aria-valuetext",el("rr").value); el("hop").setAttribute("aria-valuetext",el("jj").value);
+ el("fill").setAttribute("aria-valuetext",el("ff").value);
+ el("explain").textContent="At reset rate "+(i/100).toFixed(2)+", hopping can shift either result by at most "+(j?(Math.ceil(err*100)/100).toFixed(2):"0")+" percentage points.";
+ width=Math.floor(chart.clientWidth);
+ const h=width<460?240:295;
+ chart.setAttribute("viewBox","0 0 "+width+" "+h);
+ const scale=60*p+err>=78?100:80;const X=k=>37+(width-54)*k/100,Y=y=>10+(h-38)*(1-y/scale)/2;
+ let html="";
+ for(const y of [-scale,-scale/2,0,scale/2,scale]){
+  html+='<path stroke="var(--'+(y?"line":"dim")+')" stroke-width="'+(y?1:1.4)+'" d="M37 '+Y(y)+'H'+(width-17)+'"/><text text-anchor="end" x="31" y="'+(Y(y)+4)+'">'+(y>0?"+":"")+y+'</text>';
+ }
+ for(let k=0;k<=100;k+=width<430?25:10)html+='<text text-anchor="middle" x="'+X(k)+'" y="'+(h-6)+'">'+k/100+'</text>';
+ for(const c of [1,2]){
+  const vals=data.map(row=>100*p*row[c]), letter=c===1?"a":"b", color="var(--"+letter+")";
+  const list=delta=>vals.map((v,k)=>X(k)+","+Y(v+delta));
+  html+='<polygon fill="'+color+'" fill-opacity=".16" points="'+list(err).concat(list(-err).reverse()).join(" ")+'"/>';
+  html+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+(c===1?"none":"6 4")+'" points="'+list(0).join(" ")+'"/>';
+  const low=Math.floor((vals[i]-err)*100)/100, high=Math.ceil((vals[i]+err)*100)/100;
+  el(letter.toUpperCase()).textContent=sign(low)+" to "+sign(high);
+  el(letter+"Msg").textContent=low>0?"Scattering increases the energy.":high<0?"Scattering decreases the energy.":"The sign is unresolved by the displayed bound.";
+ }
+ html+='<path d="M'+X(i)+' 10V'+(h-28)+'" stroke="var(--ink)" stroke-dasharray="2 3"/>';
+ for(const c of [1,2])html+='<circle cx="'+X(i)+'" cy="'+Y(100*p*data[i][c])+'" r="5" fill="var(--'+(c===1?"a":"b")+')" stroke="var(--paper)" stroke-width="2"/>';
+ chart.innerHTML=html;
+}
+for(const input of document.querySelectorAll("input,select"))input.addEventListener("input",render);
+for(const [btn,rate,fill,hop] of [["start",10,100,10],["end",100,100,10],["part",10,75,6],["bare",10,100,0]]){
+ el(btn).onclick=()=>{el("rate").value=rate;el("dim").value=3;el("fill").value=fill;el("hop").value=hop;render()};
+}
+chart.addEventListener("pointerdown",e=>{
+ el("rate").value=Math.round(100*(e.clientX-chart.getBoundingClientRect().left-37)/(width-54));render();
+});
+window.addEventListener("resize",render);
+render();
+</script>
+</html>

@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths: &inputs
       - 'research/HDBLAST_LATTICE_20261215/**'
+      - 'research/HDBLAST_LATTICE_CHART_20261215/**'
+      - 'site/lattice/**'
       - '.github/workflows/lattice.yml'
   push:
     branches: [main]
@@ -27,6 +29,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/HDBLAST_LATTICE_20261215/
+            /research/HDBLAST_LATTICE_CHART_20261215/
+            /site/lattice/
       - name: Install authenticated numerical wheels
         run: |
           cat > "$RUNNER_TEMP/numerical-requirements.txt" <<'WHEELS'
@@ -45,3 +49,6 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS
           python -I -B replay.py
+          cd ../HDBLAST_LATTICE_CHART_20261215
+          sha256sum -c SHA256SUMS
+          python -I -B verify.py
