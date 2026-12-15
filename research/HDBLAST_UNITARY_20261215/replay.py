@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     if not __debug__:
         raise RuntimeError('Keep assertions enabled')
-    for name in ('threshold', 'example', 'driven', 'bound', 'reservoir'):
+    for name in ('threshold', 'example', 'driven', 'bound', 'reservoir', 'autonomous'):
         subprocess.run([sys.executable, '-I', '-B', HERE/(name+'.py')], check=True)
     ev = runpy.run_path(str(HERE/'evolution.py'))
     independent = runpy.run_path(str(HERE/'independent.py'))

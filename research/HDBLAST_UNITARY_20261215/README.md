@@ -2,7 +2,7 @@
 
 Ricardo Maldonado · HDblast · 15 December 2026
 
-[Two-page brief](brief.pdf) · [Interactive energy comparison](https://maldonado-research.github.io/HDblast/unitary/) · [Numerical table](release.csv) · [Zenodo](https://doi.org/10.5281/zenodo.25241420) · [License](LICENSE)
+[Two-page brief on the timed models](brief.pdf) · [Autonomous clock](autonomous.md) · [Interactive energy comparison](https://maldonado-research.github.io/HDblast/unitary/) · [Numerical table](release.csv) · [Zenodo](https://doi.org/10.5281/zenodo.25241420) · [License](LICENSE)
 
 HDblast asks whether a higher-dimensional event could supply the hot initial state of our universe. Here we examine one step after an energetic parent has been prepared. When it produces two particles over a short time, their average energy can exceed the energy of the parent. **What pays for the difference?**
 
@@ -14,7 +14,8 @@ We start with an empty pair sector and evolve the amplitudes for conversion and 
 2. **A short release with no additional energy is tightly constrained.** For a specified separable channel, duration at most 98.064 and an initially empty continuum, the [normalized yield](threshold.md) is below $4\times10^{-43}$ if the mean free pair energy cannot exceed 0.5. The normalization divides probability by the time integral of the squared coupling. The result allows arbitrary complex time dependence. The same rounded bound holds with the indicated slow expansion of a single parent level and nonpositive interaction work. For ordinary pulses of one sign a separate estimate proves a positive work cost under a limit on integrated strength.
 3. **Extremely small and zero are different outcomes.** With a hard cutoff a [17-bin complex envelope](example.md) meets the mean energy constraint with normalized yield near $1.18\times10^{-57}$. It is a mathematical example with extreme cancellation. Its preparation by a physical parent has not been shown. The [sensitivity calculation](threshold.md) also shows how little of the strongest guarantee survives uncertainty in the spectral amplitude.
 4. **A stored excitation changes the energy budget.** In a [separate two-level model](reservoir.md) with cutoff 0.04, releasing about 2.78% of the parent energy from storage per conversion allows zero mean switch work. At strength 0.015 the conversion probability is about 0.0023471. The proof gives a unique balancing gap within a stated bracket and a normalized yield above 0.21 there. A clock still times the pulse and work still fluctuates.
-5. **Waiting need not liberate the particles.** With constant coupling a [state below threshold](bound.md) can retain a large fraction of the original parent. At cutoff 2 and strength 0.015 the probability of finding the bare parent tends to about 76.96%. Reducing the strength to 0.005 gives a limiting probability below $3\times10^{-10}$. Both are properties of the chosen continuum at fixed bare energy.
+5. **The timing can come from within a closed Hamiltonian.** In the [autonomous extension](autonomous.md), a clock wave packet passes through a fixed interaction region. At time $5U$ the joint probability of a pair and a clock beyond the region is above 0.176%. At a unique gap in the stated bracket the clock has unchanged mean energy but greater energy variance. The clock starts with about 16 times the parent energy. The construction requires this preparation and proves a finite-time result.
+6. **Waiting need not liberate the particles.** With constant coupling a [state below threshold](bound.md) can retain a large fraction of the original parent. At cutoff 2 and strength 0.015 the probability of finding the bare parent tends to about 76.96%. Reducing the strength to 0.005 gives a limiting probability below $3\times10^{-10}$. Both are properties of the chosen continuum at fixed bare energy.
 
 ## Relation to earlier work
 
@@ -24,7 +25,7 @@ The Hamiltonian belongs to the Friedrichs–Lee family. See [Giacosa](https://ar
 
 The trade between concentration and yield has precedents in the superoscillation literature, including [Katzav and Schwartz](https://arxiv.org/abs/1209.6572), [Schwartz and Perlsman](https://arxiv.org/abs/1402.3089) and [Kempf and Prain](https://arxiv.org/abs/1510.04353v1). Here the constraint is a one-sided first energy moment of an emitted continuum. The proofs and numerical checks below concern that particular constraint. No priority claim is made.
 
-**Next priority.** Replace the external pulse with an autonomous energy source and quantify its recoil and timing uncertainty using the same angular channel. Test whether a useful outgoing yield remains after including the energy in correlations, release time, expansion and a physically derived interaction spectrum. Many particles, scattering, inverse reactions in a bath, plasma formation and any higher-dimensional production mechanism remain open.
+**Next priority.** Test a sequence of emissions with the same clock. Bound how the clock disturbance, correlations and cost of preparing the store accumulate at fixed energy supply. Compare the finite-time construction with scattering at long times, then include expansion and a physically derived interaction spectrum. Many particles, scattering, inverse reactions in a bath, plasma formation and any higher-dimensional production mechanism remain open.
 
 ## Reproduce the study
 
@@ -36,4 +37,4 @@ sha256sum -c SHA256SUMS
 python3 -I -B replay.py
 ~~~
 
-[Replay](replay.py) runs the rational and interval checks, the independent high-precision construction, two time evolutions, the energy-store comparison and all 12 embedded chart rows. The [PDF generator](brief.py) additionally uses ReportLab 4.4.9. To rebuild the brief run **python3 -I -B brief.py**. These are AI-assisted theoretical results. Independent review and reproduction are welcome.
+[Replay](replay.py) runs the rational and interval checks, the independent high-precision construction, two time evolutions, the energy-store comparison, the autonomous clock inequalities and all 12 embedded chart rows. The [PDF generator](brief.py) additionally uses ReportLab 4.4.9. To rebuild the brief run **python3 -I -B brief.py**. These are AI-assisted theoretical results. Independent review and reproduction are welcome.
