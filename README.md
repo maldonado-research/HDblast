@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-resolution="20261215" -->
+**Can counts tell us which way energy flows?**
+
+In a quantum scattering model, two sources give the same fraction of pairs above the parent energy, about 58%. Yet one supplies energy on average and the other takes it back. The sizes of the gains and losses matter.
+
+For any fixed finite set of energy thresholds, the model allows two sources that agree on every bin and differ in the direction of transfer. A calibrated mean resolves the sign. If we know the two possible sources in advance, a few carefully chosen energy ranges can sometimes tell them apart.
+
+[Two-page brief](research/HDBLAST_RESOLUTION_20261215/brief.pdf) · [Compare detectors](https://maldonado-research.github.io/HDblast/resolution/) · [Two-bin example](research/HDBLAST_RESOLUTION_20261215/basis.md) · [Proof](research/HDBLAST_RESOLUTION_20261215/continuation.md) · [Study and code](research/HDBLAST_RESOLUTION_20261215/README.md) · [Zenodo](https://zenodo.org/records/25229469)
+
 <!-- data-hdb-work="20261215" -->
 **Who pays for a rapid decay?**
 
@@ -7,7 +16,7 @@ When a quantum source can recoil, it can give energy to a particle pair or take 
 
 A separate calculation follows decays during expansion with an externally timed pulse. Two pulses give similar percentages of extra energy per pair, yet the numbers of pairs differ by over 18 orders of magnitude. A percentage alone cannot tell us how much the universe heats up.
 
-[Two-page brief](research/HDBLAST_WORK_20261215/brief.pdf) · [Explore pulse duration](https://maldonado-research.github.io/HDblast/work/) · [Quantum source](research/HDBLAST_WORK_20261215/clock.md) · [Expansion tests](research/HDBLAST_WORK_20261215/ensemble.md) · [Study and code](research/HDBLAST_WORK_20261215/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25228049)
+[Two-page brief](research/HDBLAST_WORK_20261215/brief.pdf) · [Explore pulse duration](https://maldonado-research.github.io/HDblast/work/) · [Quantum source](research/HDBLAST_WORK_20261215/clock.md) · [Expansion tests](research/HDBLAST_WORK_20261215/ensemble.md) · [Study and code](research/HDBLAST_WORK_20261215/README.md) · [Zenodo](https://zenodo.org/records/25228049)
 
 <!-- data-hdb-soft="20261215" -->
 **Can crowded low-momentum modes heat the universe?**
