@@ -31,7 +31,7 @@ if __name__ == "__main__":
     for test in ("limits", "audit", "pairs", "pairs_check", "coherent", "unitarity", "vertex", "connection",
                  "connection_check", "leakage", "spectrum", "stress", "cold", "cold_check",
                  "crossover_check", "warm", "split", "split_check", "first", "initial_bound",
-                 "cooling", "cooling_check", "shell"):
+                 "cooling", "cooling_check", "delay", "shell"):
         print("Checking", test, flush=True)
         subprocess.run([sys.executable, "-I", "-B", test + ".py"], cwd=ROOT, check=True)
     print("All checks passed")
