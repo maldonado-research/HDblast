@@ -136,7 +136,7 @@ For the reference, test first against free translation. Each outgoing $d$ contri
 
 Replacing free translation with true free motion changes the normalized free state by less than $8Tc_3/(27K^2)<0.000011$ and the projector by at most twice that. Subtract this projector error and $\varepsilon$ from 0.000489 before squaring. This test and the downstream position test are distinct measurements.
 
-[Arithmetic replay](autonomous.py) checks the numerical inequalities using rational bounds. No clock momentum grid is used. A static Hamiltonian removes prescribed switching but still requires a prepared clock and store. The high carrier momentum, long packet, narrow band and single internal excitation limit what follows for a plasma. The behavior after the specified readout and reuse of the clock for many emissions remain open.
+[Arithmetic replay](autonomous.py) checks the numerical inequalities using rational bounds. No clock momentum grid is used. A static Hamiltonian removes prescribed switching but still requires a prepared clock and store. The high carrier momentum, long packet, narrow band and single internal excitation limit what follows for a plasma. A [shared clock calculation](sequence.md) treats repeated use on separate sites. The behavior after the specified readout remains open.
 
 ## Related work
 
