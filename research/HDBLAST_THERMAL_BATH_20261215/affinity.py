@@ -112,3 +112,27 @@ def remap():
                         and all(r[k]==B.row[k] for k in ('case','g','n')))
         outputs.append(solve(B,0,1/9,length))
     return outputs
+
+
+def vary(reference):
+    """Vary the initial charge, adjusting F to keep the same Q at the match."""
+    outputs=[]
+    for B,row in zip(histories(),reference,strict=True):
+        assert B.row['case']==row['case'] and B.g==row['g']
+        assert B.row.get('stretch',1)==row['stretch']
+        if B.g!=.30:
+            continue
+        last=row
+        for q in (.35,.375,.4,.45,.5,.55,.6):
+            result=solve(B,0,q*q,row['L_m'])
+            # F at fixed initial H, Q, w and C scales as q/(1+2q^2)^(3/4).
+            ratio=sqrt(G(q*q)/G(1/9))
+            direct=(result['F_over_kappa_initial']/row['F_over_kappa_initial']
+                    *(density(q*q)/density(1/9))**.25)
+            assert abs(ratio-direct)<1e-11
+            assert result['joint_delta_floor']<last['joint_delta_floor']
+            assert result['joint_X_pivot']<last['joint_X_pivot']
+            assert result['F_over_kappa_initial']>12 and result['kappa_max_ratio']<1.2
+            outputs.append(dict(q_initial=q,F_relative=ratio)|result)
+            last=result
+    return outputs

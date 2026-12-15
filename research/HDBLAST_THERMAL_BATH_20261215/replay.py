@@ -1,4 +1,4 @@
-"""Check the archived input hashes, then reproduce the twelve numerical tables."""
+"""Check the archived input hashes, then reproduce the thirteen numerical tables."""
 import argparse
 from pathlib import Path
 import csv
@@ -51,8 +51,10 @@ def run(write):
     check('switch',curves,24,write)
     check('refit',points,20,write)
     check('affinity',affinity.run(),8,write)
-    check('remap',affinity.remap(),10,write)
-    print('Verified twelve tables with 295 rows.')
+    histories=affinity.remap()
+    check('remap',histories,10,write)
+    check('variation',affinity.vary(histories),35,write)
+    print('Verified thirteen tables with 330 rows.')
 
 
 if __name__=='__main__':

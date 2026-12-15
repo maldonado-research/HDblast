@@ -95,3 +95,32 @@ This test needs no branching ratio. We compare it to a separate numerical root f
 [The calculation](affinity.py) also relocates the reference crossing at the upper visible share $f_{\max}$ by increasing the log comoving harmonic by $\tfrac14\ln[f_{\max}/(1-\beta)]$. For the original .30 case the remaining expansion changes from 56.234 to 56.194 e-folds. The columns beginning with **joint** use this optimistic split. The unprefixed pivot values use the decoupled scenario. **growth_point2** gives the multiplicative budget needed to satisfy entropy at .2, bounded below by one.
 
 These restrictions depend on the leading equation of state, the assumed entropy accounting, the time of decay and the selected thermal normalization. A phase transition, prolonged decay, extra entropy reservoir or a different history can change them. The target .2 is illustrative throughout.
+
+## 5. Sensitivity to the initial charge and coupling
+
+The baseline $q_0=1/3$ was chosen for illustration. To test how much it matters, repeat the five strongest-drag histories with seven other initial charges. Fix the length, initial scalar state, radiation energy density, $C=1000$, $r_J=1$ and $Q_0$. This requires changing the coupling scale at the same time. The [thermal relations](bath.md) imply
+
+$$
+ \frac{F_\phi(q_0)}{F_\phi(1/3)}
+ =\sqrt{\frac{G(q_0^2)}{G(1/9)}},\qquad
+ G(t)=\frac{t}{(1+2t)^{3/2}}.
+$$
+
+Thus the rows represent different choices of microscopic parameters. Within each history $F_\phi$ is constant. The [solver](affinity.py) checks the ratio using the initial temperature and force normalization. It evolves the charge, locates the end of acceleration and the reference crossing, then computes the entropy bound. The reversal check continues along the alternative trajectory with no decay. Both integrations are repeated for each row.
+
+| $q_0$ | Relative $F_\phi$ | Minimum $\Delta N_{\rm eff}$ with redistribution | $\Delta N_{\rm eff}$ with decoupling | $T_*/H_{\rm phys,*}$ at maximum visible share |
+|---:|---:|---:|---:|---:|
+| 1/3 | 1.000 | .22053–.22482 | .75467–.76360 | 7.482–7.512 |
+| .350 | 1.036 | .20837–.21248 | .75191–.76080 | 7.353–7.382 |
+| .375 | 1.086 | .19032–.19415 | .74752–.75634 | 7.150–7.178 |
+| .400 | 1.133 | .17263–.17619 | .74284–.75159 | 6.938–6.965 |
+| .450 | 1.216 | .13877–.14184 | .73257–.74118 | 6.487–6.512 |
+| .500 | 1.286 | .10757–.11018 | .72109–.72955 | 6.004–6.027 |
+| .550 | 1.345 | .07951–.08171 | .70836–.71667 | 5.493–5.514 |
+| .600 | 1.393 | .05489–.05670 | .69431–.70247 | 4.957–4.976 |
+
+The ranges span the five histories at each setting. See [baseline](remap.csv) and [35 variations](variation.csv). The latter uses the same column definitions plus **q_initial** and **F_relative**. No interpolation between samples or monotonicity theorem is assumed.
+
+**The .2 target separates two different physical problems.** At .350 the initial state still requires too much final entropy for the target under the assumed species content. At .375 the entropy test permits the target, but leaving the bath isolated gives over .74 extra units. A process must actually remove charge and transfer most of the hidden energy. At .550 even a trial target of .10 is permitted by the entropy inequality. The price in these examples is a lower temperature relative to the expansion rate.
+
+Why does the bound change so much? In the original history, raising $q_0$ from 1/3 to .55 changes the bath energy share from .209 to .199, while $t_e$ rises from .142 to .418. In the formula in section 4 the entropy demand depends on $\beta/(1+2t_e)$. The change in charge accounts for most of its reduction. The ability to discharge into a neutral final state is essential to this optimistic comparison. No kinetics or new entropy sink has been supplied. If the charge stays trapped, the bound can be much stronger.

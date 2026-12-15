@@ -21,9 +21,11 @@ A [recent five-dimensional model of warm inflation](https://arxiv.org/abs/2612.0
 | .10 | 56.58 | 4.13 | .302 |
 | .30 | 56.23 | 7.48 | .755 |
 
-**Can we improve the last column just by changing the split?** Pool all the field and fluid energy and allow any instantaneous split at the same endpoint, with no other entropy reservoir. For initial drag .30 the [entropy bound](exit.md#4-can-pooling-the-scalar-and-fluid-energies-rescue-the-strongest-drag) still requires at least .2205 extra neutrino units in all five examples. In the original .30 history the bath already holds 20.89% of the energy. The illustrative target of .20 extra units requires at most 19.97%. At drag .10 the bound is much lower, leaving room for an alternative decay mechanism.
+**Can we improve the last column just by changing the split?** Pool all the field and fluid energy and allow any instantaneous split at the same endpoint, with no other entropy reservoir. For initial drag .30 and initial charge parameter 1/3 the [entropy bound](exit.md#4-can-pooling-the-scalar-and-fluid-energies-rescue-the-strongest-drag) still requires at least .2205 extra neutrino units in all five examples. In the original .30 history the bath already holds 20.89% of the energy. The illustrative target of .20 extra units requires at most 19.97%. At drag .10 the bound is much lower, leaving room for an alternative decay mechanism.
 
-Increasing the initial drag here makes the high-temperature approximation more plausible but leaves more energy in hidden radiation. The last column depends on the exit. A comparison with observations needs the actual perturbations of this fluid and a likelihood. The calculations do not establish a higher-dimensional origin of the Big Bang.
+**The initial charge matters.** In [35 additional histories](exit.md#5-sensitivity-to-the-initial-charge-and-coupling) we change the initial charge and the coupling scale together. At charge .350, entropy still forbids the trial target .20 in all five strong-drag examples. At .375 it permits the target, yet leaving the bath isolated gives more than .74 extra units. We need a mechanism to discharge the fluid and heat visible particles.
+
+At the baseline charge, increasing the initial drag here makes the high-temperature approximation more plausible but leaves more energy in hidden radiation. The last column depends on the exit. A comparison with observations needs the actual perturbations of this fluid and a likelihood. The calculations do not establish a higher-dimensional origin of the Big Bang.
 
 ## Which assumptions can be kept?
 
@@ -47,6 +49,6 @@ sha256sum -c SHA256SUMS
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -I -B replay.py
 ```
 
-[Replay](replay.py) checks the previous input manifest and recomputes twelve CSV tables with 295 rows. It compares each numeric field at relative tolerance 0.000003 and runs the tighter internal checks described in the notes. The optional PDF generator [brief.py](brief.py) requires ReportLab and DejaVu fonts. The interactive page is [self-contained](../../site/thermal-bath/index.html).
+[Replay](replay.py) checks the previous input manifest and recomputes thirteen CSV tables with 330 rows. It compares each numeric field at relative tolerance 0.000003 and runs the tighter internal checks described in the notes. The optional PDF generator [brief.py](brief.py) requires ReportLab and DejaVu fonts. The interactive page is [self-contained](../../site/thermal-bath/index.html).
 
 AI-assisted theoretical and numerical research. This study has not been externally peer reviewed. [License](LICENSE) covers text, figures and data under CC BY 4.0 and code under MIT.
