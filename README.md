@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-shared="20261215" -->
+**Can a thermal-looking spectrum hide an ordered source?**
+
+In a model of 1,000 encounters, the particle count in one boson mode comes within 0.61% of a thermal distribution in total variation. Its partners still reveal the order of production. Counting the first and last 500 outputs separately gives a difference of at least 48.31% from every model that treats all outputs as interchangeable.
+
+After 1,017 random exchanges between halves, the difference first falls below 1%. Dividing the outputs into quarters still reveals a difference above 1.72%. This tests what particle counts can show about mixing. Whether a plasma forms remains open.
+
+[Two-page brief](research/HDBLAST_SHARED_20261215/brief.pdf) · [Explore the counts](https://maldonado-research.github.io/HDblast/shared/) · [Test of order](research/HDBLAST_SHARED_20261215/thermal.md) · [Random exchanges](research/HDBLAST_SHARED_20261215/exchange.md) · [Study and code](research/HDBLAST_SHARED_20261215/README.md) · [Zenodo](https://zenodo.org/records/25243579)
+
 <!-- data-hdb-unitary="20261215" -->
 **Where does the extra pair energy come from?**
 
