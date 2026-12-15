@@ -36,7 +36,7 @@ With fresh pairings, the reduction in energy supplied by the reservoir more than
 
 A hypothesis in which an earlier event feeds the visible sector must specify how its products share energy and lose coherence. Counting pairs or matching initial transition rates cannot determine even the sign of the energy effect here. The calculation begins with **prepared donors** and empty daughter modes. The grid is one dimensional. The reservoir and event clock are assumptions. There is no calculation here of a higher-dimensional source, cosmological expansion, a temperature, a thermal plasma or an astronomical observable. The results neither establish a cosmic origin nor determine which rule nature selects.
 
-The priority is to derive the rate and memory time from a shared local interaction, increase the number of occupied donor modes and volume together at fixed density, and compare the relaxation and expansion times. The first waiting time and the midpoint intervention give concrete checks on a proposed reduction to rates.
+The [finite-density study](../HDBLAST_LATTICE_20261215/README.md) extends the coherent example to a lattice with mobile fermions, local memory loss and a number of occupied donor modes that grows with the volume. At two ranges of reset rates the calculation shows how memory loss can reverse the sign of the energy effect. The priority is to derive the memory time from a physical environment and compare relaxation and expansion. The first waiting time and the midpoint intervention give concrete checks on a proposed reduction to rates.
 
 ## Reproduction
 
