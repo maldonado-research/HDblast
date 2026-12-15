@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who pays for a rapid decay? · HDblast</title>
+<meta name="description" content="Compare the energy of a particle pair with the energy of the parent that produced it. A finite-time model shows how rapid switching can create a large gap.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/work/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f3c;--sea:#00665e;--muted:#425863;--rule:#c4d2d0;--light:#ecf6f2;--clay:#a34016;--rust:#c75a26;--tint:#fff3e9}
+body{margin:0;color:var(--ink);background:#f7f7f2;font:1rem/1.54 system-ui,sans-serif}
+main,nav,footer{width:min(992px,92%);margin:auto}
+nav,footer,.row,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem}
+nav,footer{padding:1.2rem 0}
+nav{border-bottom:1px solid var(--rule)}
+nav a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+a{color:#005b59;text-underline-offset:.2em}
+a:hover{color:var(--clay)}
+header{padding:1.65rem 0 1.5rem}
+h1,h2{font:500 clamp(1.55rem,3.5vw,2rem)/1.15 Georgia,serif;margin:.5rem 0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.3vw,3.45rem)}
+h2:first-child{margin-top:0}
+.tag{letter-spacing:.11em;text-transform:uppercase;font-size:.78rem;font-weight:750;color:var(--sea)}
+p{max-width:50rem;margin:.8rem 0}
+header p{font-size:1.08rem;max-width:53rem;margin-bottom:0}
+section,article{background:white;border:1px solid var(--rule);border-radius:1rem;padding:clamp(1rem,3vw,1.8rem);margin-bottom:1.15rem}
+section{font-variant-numeric:tabular-nums}
+fieldset,legend{padding:0;margin:0;border:0;min-width:0}
+fieldset{position:relative}
+legend,h3{font:680 1.04rem/1.35 system-ui,sans-serif}
+legend{margin-bottom:.5rem}
+label,input,button,summary{cursor:pointer}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--clay);outline-offset:3px}
+.muted{color:var(--muted);font-size:.93rem}
+#times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+label{position:relative;display:block}
+input[type=radio]{margin:0;position:absolute;opacity:0;width:1px;height:1px}
+#times span,button{display:grid;place-items:center;background:white;color:var(--ink);font:620 1rem/1.15 system-ui,sans-serif;min-height:2.8rem;border:1px solid #92a7a1;border-radius:.5rem}
+#times label:hover span,button:hover{background:var(--light)}
+#times input:checked+span{background:var(--sea);color:white;border-color:var(--sea)}
+.intro{margin:.7rem 0 1rem}
+#bars{border-top:1px solid var(--rule);padding-top:1rem}
+.legend{justify-content:flex-start;font-size:.91rem;font-weight:610;gap:.4rem 1.1rem}
+.legend span{display:inline-flex;align-items:center;gap:.42rem}
+.legend i{display:inline-block;border-radius:.2rem;width:1.35rem;height:.86rem;background:var(--sea)}
+.legend .gap,.track{background:repeating-linear-gradient(125deg,var(--rust) 0 5px,#e99765 5px 8px)}
+.charthead,.bar{display:grid;grid-template-columns:6.8rem minmax(1px,1fr) 7.6rem;align-items:center;gap:.8rem;padding:.4rem .8rem}
+.charthead{color:var(--muted);font-size:.86rem;font-weight:600;padding-top:.85rem}
+.charthead span:last-child,.bar b:last-child{text-align:right}
+.charthead span:nth-child(2){display:flex;justify-content:space-between}
+#choices{display:grid;gap:.2rem}
+.bar{min-height:2.85rem;border-radius:.45rem;box-shadow:0 0 0 1.5px transparent inset}
+.bar b{font-weight:570}
+.bar b:first-child{display:flex;align-items:center;gap:.55rem}
+.bar b:first-child::before{content:"";display:block;width:.78rem;height:.78rem;border-radius:50%;border:1.5px solid #849f99}
+.track{position:relative;display:block;height:1.28rem;border-radius:.22rem;overflow:hidden}
+.track span{display:block;background:var(--sea);height:100%}
+#choices label:hover .bar{background:#f1f6f3}
+#choices input:checked+.bar{background:var(--light);box-shadow:0 0 0 1.5px var(--sea) inset}
+#choices input:checked+.bar b{font-weight:740}
+#choices input:checked+.bar b:first-child::before{background:var(--sea);border-color:var(--sea);box-shadow:inset 0 0 0 2px white}
+#choices input:checked+.bar b:last-child{color:var(--clay)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.95rem;margin:1.2rem 0 .5rem}
+.stats div{border-top:2px solid var(--rule);padding:.58rem 0 0}
+.stats div:nth-child(2){border-color:var(--sea);color:var(--sea)}
+.stats div:nth-child(3){border-color:var(--rust);color:var(--clay)}
+.stats dt{font-size:.92rem;font-weight:600}
+.stats dd{margin:0;font-size:clamp(1.15rem,2.5vw,1.55rem);font-weight:640}
+#status{max-width:none;color:var(--ink);background:var(--tint);border-left:3px solid var(--clay);padding:.75rem 1rem;margin:.9rem 0}
+.bottom{margin-bottom:0}
+button{color:var(--sea);padding:.5rem .9rem;font-size:.91rem}
+#growth .row{margin-top:1.05rem}
+#growth .row span{font-weight:600}
+#scaled{font-size:1.2rem;color:var(--sea)}
+#curve{position:relative;height:12rem;margin:1.3rem 1.6rem .8rem 2.4rem;touch-action:pan-y;cursor:crosshair}
+#curve svg{width:100%;height:100%;position:relative;display:block;overflow:visible}
+#curve polyline{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;stroke:var(--sea);vector-effect:non-scaling-stroke}
+.grid,.vline,.marker{position:absolute;pointer-events:none}
+.grid{left:0;right:0;border-top:1px solid #c5d4ce}
+.vline{top:0;bottom:0;border-left:1px solid #dce5e2}
+.grid b,.ticks span{position:absolute;color:var(--muted);font-size:.84rem;white-space:nowrap;font-weight:500}
+.grid b{right:calc(100% + .65rem);transform:translateY(-55%)}
+.grid.limit{border-top:2px dashed var(--clay)}
+.grid.limit b{font-weight:750;color:var(--clay)}
+.ticks{position:relative;height:1.28rem;margin:0 1.6rem 0 2.4rem}
+.ticks span{transform:translateX(-50%)}
+.center{text-align:center;max-width:none;margin:.28rem 0}
+.marker{pointer-events:auto;height:.72rem;width:.72rem;background:var(--sea);border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid white}
+.marker.active{height:1.02rem;width:1.02rem;border:2px solid white;box-shadow:0 0 0 2.5px var(--ink)}
+#growth .legend{margin-top:1rem}
+#growth .legend i{width:.75rem;height:.75rem;border-radius:50%}
+#growth .legend .goal{background:transparent;border-radius:0;width:1.6rem;height:0;border-top:2px dashed var(--clay)}
+details{border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
+summary{font-weight:660}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:.92rem}
+caption{text-align:left;color:var(--muted);padding:.7rem 0}
+tr>:first-child{text-align:left}
+td,th{border-bottom:1px solid #dde6e3;padding:.44rem .3rem}
+tr.active{background:var(--light)}
+.scroll{overflow:auto}
+footer{margin-bottom:1rem}
+@media(max-width:740px){
+ .stats{grid-template-columns:1fr 1fr;gap:.6rem 1rem}
+ .stats dd{font-size:1.28rem}
+ .intro{font-size:.9rem}
+ #times{grid-template-columns:1fr 1fr}
+ .charthead,.bar{grid-template-columns:6.3rem 1fr 6.8rem;gap:.5rem;padding-left:.5rem;padding-right:.5rem}
+ table{font-size:.84rem}
+ td,th{padding:.44rem .28rem}
+}
+@media(max-width:540px){
+ .charthead,.bar{grid-template-columns:5.6rem 1fr 5.9rem;gap:.4rem;font-size:.92rem}
+ .bar b:first-child{gap:.35rem}
+ .charthead{font-size:.79rem}
+ .muted,.legend{font-size:.88rem}
+ header{padding:1.35rem 0}
+ header p{font-size:1rem}
+ #times span,legend{font-size:.95rem}
+ #curve{height:9.5rem;margin-left:1.95rem;margin-right:.75rem}
+ .ticks{margin-left:1.95rem;margin-right:.75rem}
+ .grid b{right:calc(100% + .4rem)}
+ .grid b,.ticks span{font-size:.78rem}
+ #status{font-size:.95rem;padding:.68rem .75rem}
+ #growth .row{align-items:flex-start}
+ .legend{gap:.25rem .7rem}
+ .legend i{width:1rem}
+ .stats dt{font-size:.87rem}
+}
+@media(max-width:410px){
+ .charthead,.bar{grid-template-columns:4.8rem 1fr 5.3rem;gap:.25rem;font-size:.82rem;padding-left:.35rem;padding-right:.35rem}
+ .bar b:first-child{gap:.23rem}
+ .bar b:first-child::before{width:.64rem;height:.64rem}
+ .charthead{font-size:.73rem}
+ .legend{font-size:.83rem}
+ .tag{font-size:.72rem}
+ section,article{padding:.8rem}
+ .stats dd{font-size:1.11rem}
+ .stats dt{font-size:.83rem}
+ .stats{gap:.6rem .72rem}
+}
+@media(forced-colors:active){
+ #times input:checked+span,#choices input:checked+.bar{outline:2px solid CanvasText}
+ .bar b:first-child::before,.track,.marker,.legend i{forced-color-adjust:none}
+ #curve polyline{stroke:CanvasText}
+}
+@media print{*{print-color-adjust:exact}body{font-size:10pt;background:white}button{display:none}section,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Research"><a href="../">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WORK_20261215/README.md">Study and code →</a></nav>
+<main>
+<header>
+  <div class="tag">Energy transfer · 15 Dec 2026</div>
+  <h1>Who pays for a rapid decay?</h1>
+  <p>In this model a particle can decay into two others. When the interaction switches on and off quickly, the pairs can carry far more energy than their parents alone would supply. The calculation measures the gap. Its physical source is still an open question.</p>
+</header>
+<noscript>To explore the charts, enable JavaScript or open the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WORK_20261215/ramps.csv">numerical results</a>.</noscript>
+<div id="view" hidden>
+<section aria-label="Compare switching times">
+  <fieldset>
+    <legend>Expansion at readout, <i>T</i> = ln <i>a</i></legend>
+    <div id="times"></div>
+  </fieldset>
+  <p class="muted intro">Choose how much the universe has expanded, then select a row. Each ramp time applies to all parents, even the ones born just before readout.</p>
+  <div id="bars">
+    <fieldset>
+      <legend>How much pair energy exceeds the parent reference?</legend>
+      <div class="legend"><span><i></i>Parent reference</span><span><i class="gap"></i>Excess energy</span></div>
+      <div class="charthead" aria-hidden="true"><span>Ramp time</span><span><span>0%</span><span>100%</span></span><span>Pair / parent</span></div>
+      <div id="choices"></div>
+    </fieldset>
+  </div>
+  <p class="muted">Each bar totals 100% of the pair energy in one calculation. Ramp time is a fraction of the time available to the oldest parent. The right column gives the ratio of pair energy to the parent reference.</p>
+  <dl class="stats">
+    <div><dt>Pair energy</dt><dd id="pair"></dd></div>
+    <div><dt>Parent reference</dt><dd id="ref"></dd></div>
+    <div><dt>Excess energy</dt><dd id="gap"></dd></div>
+    <div><dt>Pair count</dt><dd id="count"></dd></div>
+  </dl>
+  <p id="status" role="status"></p>
+  <p class="muted bottom">These are numerical coefficients per incoming parent, divided by the decay parameter η. Energies are comoving and use the field mass <i>m</i> as the energy unit. The reference weights each parent’s energy at readout by its transition probability.</p>
+  <details>
+    <summary>Six calculations at this readout</summary>
+    <div class="scroll" role="region" tabindex="0" aria-label="Numerical values by ramp duration">
+      <table>
+        <caption id="caption"></caption>
+        <thead><tr><th scope="col">Fraction</th><th scope="col">Time τ</th><th scope="col">Count</th><th scope="col">Pair</th><th scope="col">Parent</th><th scope="col">Excess</th><th scope="col">Ratio</th></tr></thead>
+        <tbody id="values"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+<section id="growth" aria-labelledby="test">
+  <h2 id="test">What happens as the ramp gets shorter?</h2>
+  <p>The model predicts that the excess energy eventually grows in inverse proportion to the ramp time. If that holds, multiplying the two should give a constant. For this particular ramp shape, the predicted limit is <strong>6/5, or 1.2</strong>.</p>
+  <div class="legend"><span><i></i>Time × excess</span><span><i class="goal"></i>Predicted limit</span></div>
+  <div class="row"><span aria-live="polite" aria-atomic="true">Product at <span id="portion"></span> &nbsp;<strong id="scaled"></strong></span><button type="button" id="short">Select shortest ramp</button></div>
+  <div role="img" id="curve" aria-describedby="compare">
+    <svg viewBox="0 0 960 320" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg>
+  </div>
+  <div class="ticks" id="ticks" aria-hidden="true"></div>
+  <p class="muted center">Number of halvings from the longest ramp</p>
+  <p id="deviation"></p>
+  <p id="compare"></p>
+  <p class="muted bottom">Choose a point on the line or use the ramp controls above. The line connects six calculated points. Time τ is in units of 1/<i>m</i>. This test varies the duration of the imposed interaction with the readout time held fixed.</p>
+</section>
+</div>
+<article>
+  <h2>Why the difference matters</h2>
+  <p>Changing the strength of an interaction can itself do work. Expansion changes the parent’s energy as well. The excess shown here is the difference between the final pair energy and the weighted parent reference. It cannot, by itself, tell us how much work the switch did or how much energy became heat.</p>
+  <p>For any fixed positive ramp time in this calculation, both the pair count and the final energy remain finite. As the ramps become very short, the pair count grows only logarithmically. The energy grows much faster. A model of the early universe would need to identify what drives the switch and where that energy comes from.</p>
+  <details>
+    <summary>How the calculation works</summary>
+    <p>The scale factor <i>a</i> starts at 1. Parents enter continuously until the final time. An individual parent has conformal age <i>L</i>, measured from birth to readout. The longest age is <i>L</i><sub>m</sub>. A ramp time τ = <i>L</i><sub>m</sub>/16, for instance, is shown as 1/16.</p>
+    <p>During a rise, the strength follows 3<i>x</i>² − 2<i>x</i>³, with <i>x</i> running from 0 to 1 over time τ. The fall uses the same rule in reverse. The two factors multiply. For an age shorter than 2τ the ramps overlap, reducing the effect on very young parents.</p>
+    <p>The parameter η sets the scale of the model’s decay probabilities. With <i>M</i> incoming parents, the count displayed here is the pair count divided by η<i>M</i>. The energy figures are the corresponding comoving energies in units of <i>m</i>, also divided by η<i>M</i>. Multiplying the coefficients by η gives the first-order estimates per incoming parent.</p>
+    <p>In the short-ramp limit, the count coefficient grows as ln(<i>L</i><sub>m</sub>/τ)/π and the leading excess coefficient is 6/(5τ). The prefactor 6/5 comes from integrating the square of the rise profile’s derivative from 0 to 1. It can change for a different profile.</p>
+    <p>This calculation uses an external switch. A large coefficient does not establish a physical energy supply. The first-order approximation may also fail as the duration becomes very short.</p>
+  </details>
+  <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WORK_20261215/ramps.md">Derivation</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WORK_20261215/ramps.csv">All 24 cases</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_WORK_20261215/README.md">Study and code</a></p>
+  <p class="muted bottom">AI-assisted theoretical research. This test provides no observational evidence for a higher-dimensional origin of the Big Bang.</p>
+</article>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://doi.org/10.5281/zenodo.25228049">Research archive on Zenodo →</a></footer>
+<!-- ramps.csv in order T,alpha,tau,N,E,R,Delta,ratio,scaled_Delta. -->
+<script type="application/json" id="ramps">[
+[0.31486,1.0,33431.141215,0.018901504838,0.009824048568204,0.009823665796299,3.827719045922e-07,1.000038964264,0.01066375132963],
+[0.31486,0.25,8357.78530375,1.718453760313,0.9372181137546,0.9371151585944,0.0001029551602238,1.000109863936,0.7170642708867],
+[0.31486,0.0625,2089.446325937,3.530679054048,1.99064688093,1.990021654574,0.0006252263555154,1.000314180679,1.088647426176],
+[0.31486,0.00390625,130.5903953711,4.99935816715,2.880883833682,2.871409228583,0.009474605098999,1.003299635943,1.031077021553],
+[0.31486,0.000244140625,8.161899710693,5.925123352076,3.576715690219,3.429175068833,0.1475406213865,1.043025106163,1.003509795842],
+[0.31486,1.52587890625e-05,0.5101187319183,6.81066428546,6.315550525423,3.962412057491,2.353138467932,1.59386515935,1.000316676075],
+[0.0258997,1.0,2555.698515227,0.005437845853165,0.0027373330428,0.002727206492199,1.012655060083e-05,1.003713158732,0.02156700861242],
+[0.0258997,0.25,638.9246288066,0.5055533662818,0.2559632768468,0.2546364299045,0.001326846942302,1.005210750649,0.7064626584115],
+[0.0258997,0.0625,159.7311572017,1.141275139079,0.5836300882642,0.5765551325862,0.007074955678029,1.012271082639,0.941742381335],
+[0.0258997,0.00390625,9.983197325104,2.123228016058,1.194226982178,1.07426806538,0.1199589167982,1.111665719818,0.9979779477518],
+[0.0258997,0.000244140625,0.623949832819,3.01542617513,3.449481321481,1.52631122245,1.923170099031,2.260011766109,0.9999680514773],
+[0.0258997,1.52587890625e-05,0.03899686455119,3.89878109055,32.74566257963,1.973839184263,30.77182339537,16.58983307288,1.000003857452],
+[0.00253203,1.0,248.3954382923,0.004831390700597,0.00251395430345,0.002416415375913,9.753892753659e-05,1.040365132795,0.02019018721334],
+[0.00253203,0.25,62.09885957307,0.453676039583,0.2399440900397,0.2270022736175,0.01294181642218,1.057011836119,0.669726700518],
+[0.00253203,0.0625,15.52471489327,1.043390642356,0.5932521569039,0.5222263969068,0.07102575999705,1.136005687223,0.9188788950266],
+[0.00253203,0.00390625,0.9702946808293,2.006678815659,2.235163527322,1.004505186317,1.230658341004,2.225138862165,0.9950843684954],
+[0.00253203,0.000244140625,0.06064341755183,2.897556693438,21.23241522423,1.450513179642,19.78190204459,14.63786439326,0.9997017880495],
+[0.00253203,1.52587890625e-05,0.003790213596989,3.78082288022,318.4918312378,1.892707153166,316.5991240846,168.2731693094,0.9999819207505],
+[0.000252628,1.0,24.76901528416,0.004775270990322,0.003359309327534,0.002387706509121,0.0009716028184135,1.406918863228,0.02005470421618],
+[0.000252628,0.25,6.192253821039,0.4488932710056,0.3535598671384,0.2244628623568,0.1290970047816,1.575137478985,0.6661678509529],
+[0.000252628,0.0625,1.54806345526,1.034417971032,1.227841738123,0.517261537515,0.7105802006085,2.373734849922,0.9166860338277],
+[0.000252628,0.00390625,0.09675396595374,1.9960129744,13.33632333826,0.9981221426099,12.33820119565,13.36141416859,0.9948082486782],
+[0.000252628,0.000244140625,0.006047122872109,2.886770714028,199.8208225119,1.443557673026,198.3772648389,138.4224726491,0.9996764129278],
+[0.000252628,1.52587890625e-05,0.0003779451795068,3.770028793675,3176.884853119,1.885242566768,3174.999610552,1685.133207322,0.9999798314534]
+]</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const inputs=JSON.parse(byId("ramps").textContent);
+const times=[...new Set(inputs.map(row=>row[0]))].sort((a,b)=>b-a);
+const graph=byId("curve");
+const choices=byId("choices");
+const fmt=(x,p=6)=>String(Number(x.toPrecision(p)));
+const fraction=a=>a===1?"1":"1/"+(1/a);
+const pct=(x,p=4)=>fmt(100*x,p)+"%";
+const halves=a=>Math.log2(1/a);
+const product=r=>r[2]*r[6];
+const xOf=r=>halves(r[1])/16;
+const yOf=r=>1-product(r)/1.6;
+let selected=3;
+let rows;
+byId("times").innerHTML=times.map((t,i)=>
+  '<label><input name="time" type="radio" value="'+t+'" '+(i===2?"checked":"")+'><span>'+fmt(t,7)+'</span></label>').join("");
+byId("times").addEventListener("change",e=>setTime(Number(e.target.value)));
+choices.addEventListener("change",e=>setRamp(Number(e.target.value)));
+byId("short").addEventListener("click",()=>setRamp(rows.length-1));
+
+function setTime(t){
+  rows=inputs.filter(r=>r[0]===t).sort((a,b)=>b[1]-a[1]);
+  choices.innerHTML=rows.map(([T,a,tau,n,E,R,d,k],i)=>{
+    const desc=fraction(a)+" of the longest ramp. Pair energy is "+fmt(k)+" times the parent reference.";
+    return '<label><input name="ramp" type="radio" value="'+i+'" aria-label="'+desc+'">'+
+      '<span class="bar"><b>'+fraction(a)+'</b><span class="track"><span style="width:'+100*R/E+'%"></span></span><b>'+fmt(k)+'×</b></span></label>';
+  }).join("");
+  byId("caption").textContent="T = "+fmt(t,7)+". Count and energies per incoming parent, divided by η. Energies in comoving units of m.";
+  byId("values").innerHTML=rows.map(r=>'<tr><th scope="row">'+fraction(r[1])+'</th>'+
+    r.slice(2,8).map(x=>'<td>'+fmt(x,8)+'</td>').join("")+'</tr>').join("");
+  const axis=rows.map(r=>'<div class="vline" style="left:'+100*xOf(r)+'%"></div>').join("")+
+    [0,.4,.8,1.2,1.6].map(y=>'<div class="grid'+(y===1.2?' limit':'')+'" style="top:'+100*(1-y/1.6)+'%"><b>'+y+'</b></div>').join("");
+  byId("ticks").innerHTML=rows.map(r=>'<span style="left:'+100*xOf(r)+'%">'+halves(r[1])+'</span>').join("");
+  const svg=graph.querySelector("svg");
+  graph.replaceChildren(svg);
+  graph.insertAdjacentHTML("afterbegin",axis);
+  svg.querySelector("polyline").setAttribute("points",rows.map(r=>[960*xOf(r),320*yOf(r)].join(",")).join(" "));
+  graph.insertAdjacentHTML("beforeend",rows.map(r=>'<div class="marker" style="top:'+100*yOf(r)+'%;left:'+100*xOf(r)+'%"></div>').join(""));
+  graph.setAttribute("aria-label","Ramp time times excess energy, compared with the predicted limit of 1.2. "+
+    rows.map(r=>halves(r[1])+" halvings gives "+fmt(product(r),7)).join(". "));
+  const [before,last]=rows.slice(-2);
+  byId("compare").textContent="Between the two shortest ramps the time shrinks by a factor of 16. The excess energy grows by a factor of "+
+    fmt(last[6]/before[6],5)+", while the pair count increases by "+pct(last[3]/before[3]-1,3)+".";
+  setRamp(selected);
+}
+function setRamp(i){
+  selected=i;
+  const row=rows[i];
+  const [t,a,tau,n,E,R,d]=row;
+  choices.querySelectorAll("input")[i].checked=true;
+  document.querySelectorAll("#values tr, #curve .marker").forEach((item,j)=>item.classList.toggle("active",j%rows.length===i));
+  byId("portion").textContent=fraction(a)+" of the longest ramp";
+  byId("scaled").textContent=fmt(product(row),7);
+  const difference=product(row)/1.2-1;
+  byId("deviation").textContent="At T = "+fmt(t,7)+", this product is "+(difference===0?"equal to":pct(Math.abs(difference),3)+(difference<0?" below":" above"))+" the predicted limit.";
+  byId("count").textContent=fmt(n);
+  byId("pair").textContent=fmt(E);
+  byId("ref").textContent=fmt(R);
+  byId("gap").textContent=fmt(d);
+  byId("status").textContent="For a ramp time of "+fmt(tau)+" in units of 1/m, the excess accounts for "+pct(d/E)+" of the final pair energy.";
+}
+function pick(e){
+  const rect=graph.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width;
+  const distance=rows.map(r=>Math.abs(xOf(r)-x));
+  setRamp(distance.indexOf(Math.min(...distance)));
+}
+graph.addEventListener("pointerdown",e=>{
+  if(e.button!==0) return;
+  graph.setPointerCapture(e.pointerId);
+  pick(e);
+});
+graph.addEventListener("pointermove",e=>{if(graph.hasPointerCapture(e.pointerId)) pick(e)});
+setTime(times[2]);
+byId("view").hidden=false;
+</script>
+</body>
+</html>
