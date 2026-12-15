@@ -14,6 +14,8 @@ In one HDblast model an oscillating field feeds 160 heavy fermion species, which
 2. [Why the empty boundary is delicate](stress.md). Positive particle decay rates can still send energy the wrong way for some states when the kinetic energies differ. A [thermal generator](cold.md), its [full fermionic construction](fock.md) and [positive power bound](warm.md) supply a consistent example. An [interactive two-state comparison](https://maldonado-research.github.io/HDblast/overlap/#supplement) isolates sensitivity to heating in a static box.
 3. [A different expansion test](split.md) permits arbitrary incoming pair phases, uses the individual masses in both production and free stress, and requires a bound on projected transfer. It gives 113 for a rate parameter of one at spread 0.0001. The thermal calculation above separately verifies the required transfer estimate for its own jump without incoming pairing.
 
+**What if the bath takes time to form?** A [delayed conversion test](delay.md) splits the visible energy into active and inactive parts. The 113-fold exclusion still holds in an example with more than 87.6% of the visible energy inactive through the first 0.01 e-fold. Five assumed conversion rates test sensitivity to this delay. This is an energy model without a microscopic scattering law.
+
 These additions are subsequent to [the Zenodo edition](https://zenodo.org/records/25231629). Its [original sources](https://github.com/maldonado-research/HDblast/tree/fb1ebe6f9883d84a81450861e3b39f102a226d4f/research/HDBLAST_OVERLAP_20261215) and PDF use a common mass for the energy accounting described below.
 
 ## Original study · How far must the universe expand?
