@@ -29,7 +29,13 @@ Repeated quantum interactions have an established literature. See [Ciccarello et
 
 Two recent preprints illustrate what a physical reheating calculation still needs. [Cosme](https://arxiv.org/abs/2612.17544) uses a momentum-dependent background with Pauli blocking and a phenomenological description of the energy loss of energetic Higgs particles. [Chávez et al.](https://arxiv.org/abs/2612.12005) study fermionic suppression and bosonic enhancement in a specific inflaton model. Their particle content, rates and cosmological predictions are separate from this benchmark.
 
-**Next priority.** Replace the random exchanges after production with energy- and momentum-conserving collisions during production. Permit return to an occupied shared mode, track correlations and test several momentum bins as the background expands. The labels here are encounter order. Establishing measurable labels that retain such information in an expanding plasma is an open problem.
+## What if particles return during production?
+
+In a [separate experiment with three reusable slots](returntest.md), the fermions can return and block later conversions. Two rotations give exactly the same individual transition probabilities for occupation states. Changing one phase lets a third mode participate. With half-filled donors the limiting mean count rises from 1 to 1.5. Removing the phase information at every encounter eliminates the difference. The [two-page brief](brief.pdf) and interactive curves concern the original fresh-output experiment.
+
+The [weakening source calculation](exposure.md) asks how much interaction is enough to forget the empty initial state. Suppose the encounter angle at step $n$ scales as $(1+(n-1)/100)^{-p}$, with $p>0$. Given a fixed finite set of accessible modes, constant donor filling and the specified coherent return rule, the system approaches its constrained equilibrium exactly when $p\le1/2$. At $p=3/4$, even with every donor filled the mean stays below 0.624 for all steps. Applying an angle law to cosmology would require deriving it from a physical interaction.
+
+**Next priority.** Derive the angular schedule and mode mixing for a specified expanding system. Let the set of accessible momentum states grow, include detuning and energy-conserving scattering, and test whether counts from distinguishable momentum bands preserve information about their origin. A finite set of degenerate outputs cannot settle those questions.
 
 ## Reproduce the results
 
@@ -46,5 +52,6 @@ The [replay](replay.py) checks all 410 data rows and their embedded copies in th
 * A [fermionic Fock-space calculation](verify.md) checks the reduced rule using all 32 five-donor input strings, including phase-sensitive observables.
 * Independent [waiting-time convolutions](renewal.py) and [population propagation](shared.py) agree within $1.5\times10^{-14}$ in individual probabilities in the reference run.
 * [Integer bounds](thermal.py) enclose the distances. A [second integer calculation](exchange.py) and [dense matrix powers](dense.py) check the exchange threshold. The [clock inequalities](clock.py) use rational bounds.
+* [Coherent return](returntest.py) compares unitary, dephased and randomly permuted slots. [Variable strengths](dilution.py) checks the three-slot schedule, including a second implementation of the fixed-angle evolution.
 
 [PDF build and font credits](fonts.md) are separate from the numerical replay. This study used AI assistance for analysis, computation and writing. Independent reproduction and critical review are welcome.
