@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-soft="20261215" -->
+**Can crowded low-momentum modes heat the universe?**
+
+In a model of the first decays, particles crowd into the lowest momentum states almost immediately. Even including their lepton partners, the entire band below the earlier momentum threshold carries less than 7.38 × 10⁻¹⁸ of the starting energy outside the hidden sector.
+
+A separate calculation includes all momenta. At the shortest time studied, the model assigns pairs at least 25.3% more energy on average than their parents would carry at readout, for every switching profile covered by the proof. A timed interaction can supply energy. We need to track that work before inferring how much heat the decays produce.
+
+[Two-page brief](research/HDBLAST_SOFT_20261215/brief.pdf) · [Explore the spectrum](https://maldonado-research.github.io/HDblast/soft/) · [Low-momentum bound](research/HDBLAST_SOFT_20261215/bounds.md) · [Pair energy](research/HDBLAST_SOFT_20261215/cost.md) · [Study and code](research/HDBLAST_SOFT_20261215/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25226079)
+
 <!-- data-hdb-plasma="20261215" -->
 **Can the first decay products fit?**
 
