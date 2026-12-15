@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-work="20261215" -->
+**Who pays for a rapid decay?**
+
+When a quantum source can recoil, it can give energy to a particle pair or take some back. In a static example, doubling the length of the interaction region reverses the transfer. In both cases the estimated mean change is less than ten parts per million of the parent energy.
+
+A separate calculation follows decays during expansion with an externally timed pulse. Two pulses give similar percentages of extra energy per pair, yet the numbers of pairs differ by over 18 orders of magnitude. A percentage alone cannot tell us how much the universe heats up.
+
+[Two-page brief](research/HDBLAST_WORK_20261215/brief.pdf) · [Explore pulse duration](https://maldonado-research.github.io/HDblast/work/) · [Quantum source](research/HDBLAST_WORK_20261215/clock.md) · [Expansion tests](research/HDBLAST_WORK_20261215/ensemble.md) · [Study and code](research/HDBLAST_WORK_20261215/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25228049)
+
 <!-- data-hdb-soft="20261215" -->
 **Can crowded low-momentum modes heat the universe?**
 
