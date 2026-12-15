@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-delay="20261215" -->
+**How fast can a local source populate distinct pair states?**
+
+In a model with 64 donor particles and 64 empty pair states, 64 complete pulses can produce just one pair or as many as 64. Waiting between pulses lets the states accumulate different phases. At one intermediate spacing, halving the pulse angle raises the mean from 5.09 to 10.15 pairs.
+
+The spread in pair energies sets a limit on how fast one coupling can fill new states. In an expanding example, the narrow band swept by the resonance holds barely one pair at most on average for a given parent momentum and helicity. Other energies can contribute. Plasma formation remains open.
+
+[Two-page brief](research/HDBLAST_DELAY_20261215/brief.pdf) · [Explore pulse spacing](https://maldonado-research.github.io/HDblast/delay/) · [Time bound](research/HDBLAST_DELAY_20261215/bound.md) · [Expansion](research/HDBLAST_DELAY_20261215/expansion.md) · [Study and code](research/HDBLAST_DELAY_20261215/README.md) · [Zenodo](https://zenodo.org/records/25245465)
+
 <!-- data-hdb-shared="20261215" -->
 **Can a thermal-looking spectrum hide an ordered source?**
 
