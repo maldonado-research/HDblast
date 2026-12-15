@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-feedback="20261215" -->
+**Can a burst of low-energy particles make a thermal plasma?**
+
+In one expanding model, immediate stimulation raises the number of particles reaching a first collision by a factor of about 98. Even then, they carry just 0.23% of the energy supplied. Limiting how quickly a new boson can affect the next emission nearly removes the burst.
+
+For both emission laws, the ideal thermal target needs more than twice the processed count at the same energy during the first 0.001 e-fold of expansion. This assumes no further particle production after the first collision. Which response law applies remains open.
+
+[Two-page brief](research/HDBLAST_FEEDBACK_20261215/brief.pdf) · [Explore the burst](https://maldonado-research.github.io/HDblast/feedback/) · [Particle counts](research/HDBLAST_FEEDBACK_20261215/count.md) · [Response laws](research/HDBLAST_FEEDBACK_20261215/response.md) · [Study and code](research/HDBLAST_FEEDBACK_20261215/README.md) · [Zenodo](https://zenodo.org/records/25238973)
+
 <!-- data-hdb-kinetics="20261215" -->
 **Can scattering make a thermal plasma?**
 
