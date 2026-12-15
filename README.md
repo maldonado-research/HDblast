@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-memory="20261215" -->
+**Can a reservoir’s memory reverse energy transfer?**
+
+Two initial particles can each turn into a pair and form again. In a finite model, scattering increases the average number of pairs at every positive time. How much energy those pairs retain depends on whether the reservoir remembers which reactions were available.
+
+Two rules give the same initial reaction rates. From time 3.75 to 4 in model units, scattering raises the energy in the new particles under one rule and lowers it under the other. The proof covers every initial reservoir label count of at least 16. In a separate quantum example, changing a phase moves the average effect from a gain of 5 percentage points to a loss of 9.78 points of initial energy. These tests leave the formation of a hot plasma open.
+
+[Two-page brief](research/HDBLAST_MEMORY_20261215/brief.pdf) · [Compare the rules](https://maldonado-research.github.io/HDblast/memory/) · [Proof for all sizes from 16](research/HDBLAST_MEMORY_20261215/crossing.md) · [Quantum example](research/HDBLAST_MEMORY_20261215/coherent.md) · [Study and code](research/HDBLAST_MEMORY_20261215/README.md) · [Zenodo](https://zenodo.org/records/25251113)
+
 <!-- data-hdb-transfer="20261215" -->
 **Can scattering leave more energy in the new particles?**
 
