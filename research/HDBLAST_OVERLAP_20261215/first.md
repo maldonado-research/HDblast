@@ -27,7 +27,7 @@ $$
  V'=\frac{a}{gq}\int\operatorname{tr}(\mathcal W F-hA)\,dC,
  \qquad dC=\frac{2\kappa^3y^2}{N\beta}\,dy .
 $$
-Free redshift changes the kinetic energy through the pressure law. Production changes the field and particles with opposite energy increments. Neither term contributes directly to $V'$. Assume a regular nonnegative solution conserving the stated total stress. We derive necessary asymptotics for such a solution, without assuming that the temperature is differentiable at the initial time.
+Free redshift changes the kinetic energy through the pressure law. Production changes the field and particles with opposite energy increments. Neither term contributes directly to $V'$. Use the [regular nonnegative solution](solution.md) conserving the stated total stress. We derive necessary asymptotics for such a solution, without assuming that the temperature is differentiable at the initial time.
 
 ## 2. Why the inverse reactions do not change the leading powers
 
