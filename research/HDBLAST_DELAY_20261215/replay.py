@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def main():
-    for name in ('short', 'multi', 'chain', 'finite', 'independent', 'overlap', 'area', 'walsh', 'volume', 'slab'):
+    for name in ('short', 'multi', 'chain', 'finite', 'independent', 'overlap', 'area', 'walsh', 'volume', 'slab', 'seriescheck', 'density'):
         subprocess.run([sys.executable, '-I', '-B', str(HERE/(name+'.py'))], check=True)
     ref = runpy.run_path(str(HERE/'delay.py'))
     with (HERE/'delay.csv').open(encoding='utf8', newline='') as stream:

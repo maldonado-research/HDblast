@@ -40,11 +40,13 @@ def compare():
     largest = 0.
     for _ in range(32):
         bound = 0.
+        integrated = 0.
         states = [initial, initial]
         for step in range(6):
-            g = (rng.normal(size=(3, 2))+1j*rng.normal(size=(3, 2)))/12
+            g = (rng.normal(size=(3, 2))+1j*rng.normal(size=(3, 2)))/(12 if _ < 16 else 120)
             cap = (sqrt(2)-1)*np.dot([1, 1, sqrt(2)], np.max(abs(g), axis=1))
             bound += cap
+            integrated += cap/(sqrt(2)-1)
             generators = []
             for j, terms in enumerate((shared, separate)):
                 block = np.einsum('ij,ijkl->kl', g, terms)
@@ -56,6 +58,7 @@ def compare():
             tv = .5*abs(p-q).sum()
             distance = np.linalg.norm(states[0]-states[1])
             assert tv <= distance+1e-13 and distance <= bound+1e-13
+            assert tv <= integrated**2+1e-13
             largest = max(largest, tv)
     assert largest > 1e-5
     print('32 shared versus independent tests, largest sampled count distance', largest)
@@ -73,6 +76,8 @@ def main():
     root2_hi = F('1.414213563')
     assert root2_hi**2 > 2
     assert ((root2_hi-1)*u)**2 < F('0.005488')**2*F(23,98)*(196*lower)**3
+    assert u**2 < F('0.00017551')*F(23,98)*(196*lower)**3
+    assert F('0.00017551')/32**3 < F('5.36e-9')
     print('m, mode count, lower, ratio, upper, count distance cap')
     for m in (1, 2, 4, 8, 16, 32):
         count, lo, ratio, hi = finite(m)

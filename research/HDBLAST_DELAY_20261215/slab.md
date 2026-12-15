@@ -58,3 +58,28 @@ Total variation is the largest absolute difference in probability assigned to an
 [slab.py](slab.py) counts lattice points by integer squared radii, sums the scalar norm budget and checks the inequalities. It does not evolve 20 million interacting modes. The count-distance guarantee follows analytically from the operator comparison. A separate numerical check evolves both Hamiltonians in the 18-state sector for 32 complex drive sequences and tests the operator norm and count-distance bounds at each step.
 
 For a larger supply the same norm argument replaces $\sqrt2$ in the B-contact comparison by the square root of the maximum number of A labels occupied, and conversely for A. If that number scales with volume, the small factor need no longer survive. Many momenta can also share fermions, breaking the encoding. This is why the three-donor result cannot settle the onset of a dense plasma.
+
+## A stronger bound for probabilities
+
+We can improve the vector estimate by tracking the probability of reaching a mode occupied by both families. On the encoded space let $R$ project onto configurations with at least one such mode. Let $H_\lambda=H_{\rm separate}+\lambda D$, with $D=(H_{\rm shared}-H_{\rm separate})/(\sqrt2-1)$ and $0\le\lambda\le\sqrt2-1$. For this section write $h_*=(23d V_m)^{-1/2}$. The preceding norm calculation implies
+$$
+ \|D\|\le h_*,\quad (I-R)D(I-R)=0,\quad
+ \|RH_\lambda(I-R)\|\le(1+\lambda)h_*.
+$$
+Indeed, every term of $D$ creates or removes a fermion on a label occupied by the other family. A transition from no common occupation to any common occupation must create one of these. Its block of $H_\lambda$ equals $(1+\lambda)RD(I-R)$.
+
+Start with the empty daughters and write $\Psi_\lambda(t)$ for the normalized evolved state. Variation of constants on the $R$ subspace, using the unitary generated there by $RH_\lambda R$, gives $\|R\Psi_\lambda(t)\|\le(1+\lambda)h_*t$. For a count event with projector $M$, propagate the normalized vector $(2M-I)\Psi_\lambda(U)$ backwards to $t$ and call the result $\Phi_\lambda(t)$. Since $M$ commutes with $R$, the same estimate backwards yields $\|R\Phi_\lambda(t)\|\le(1+\lambda)h_*(2U-t)$.
+
+The event probability is one half plus one half the expectation of $2M-I$. Differentiate the propagator in $\lambda$ using Duhamel's formula. The two derivative terms compensate the factor one half. Using $D=RD+(I-R)DR$ gives
+$$
+ |\partial_\lambda \Pr_\lambda(M)|
+ \le \int_0^U|\langle\Phi_\lambda(t),D(t)\Psi_\lambda(t)\rangle|\,dt
+ \le 2(1+\lambda)h_*^2 U^2.
+$$
+Integrating from zero to $\sqrt2-1$ and maximizing over events proves
+$$
+ \boxed{d_{\rm TV}\le U^2/(23d V_m)<0.00017551/m^3 .}
+$$
+This stronger **probability** bound uses the empty initial state and commutation of the final measurement with $R$. The table above reports the earlier, more general vector estimate. At $m=32$ this refinement gives a distance below $5.36\times10^{-9}$.
+
+[The finite-density calculation](density.md) changes the scaling by increasing the donor population with volume. It also allows shared fermions. It gives a coefficient at short times, with no extrapolation of that series to the full interval.
