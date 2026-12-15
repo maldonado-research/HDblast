@@ -61,4 +61,4 @@ $$
  \ge\frac{\ell a^3}{12u m_0}>0.0000174 .
 $$
 
-The timed source would have to handle both signs of energy transfer. The initial excitation, the taper and the timing have been assumed. A closed dynamical clock, its energy spread and a physical origin of the stored energy remain open.
+The timed source would have to handle both signs of energy transfer. The initial excitation, the taper and the timing have been assumed. The [autonomous extension](autonomous.md) replaces the external control with a prepared clock, measures its disturbance and leaves the physical origin of both preparations open.
