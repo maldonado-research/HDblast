@@ -2,11 +2,13 @@
 
 Ricardo Maldonado · HDblast · 15 December 2026
 
-[Two-page brief](brief.pdf) · [Explore particle budgets](https://maldonado-research.github.io/HDblast/kinetics/) · [Calculation](spectrum.md) · [Zenodo record](https://zenodo.org/records/25236515) · [License](LICENSE)
+[Two-page brief](brief.pdf) · [Explore particle budgets](https://maldonado-research.github.io/HDblast/kinetics/) · [Calculation](spectrum.md) · [Quantum occupation test](pauli.md) · [Zenodo record](https://zenodo.org/records/25236515) · [License](LICENSE)
 
 A few fast particles can carry as much energy as a whole population of cooler particles. How do we tell which population an initially empty visible sector has produced?
 
 In one expanding example, **the particles that have collided carry enough energy to pass the earlier cooling test, yet the thermal target requires over 9.12 times their number**. Two numerical methods estimate the factor at 9.51. Even with the most favorable distribution at that count, more than 76% of the processed energy has to move between momentum ranges to match the target. The distance is the total variation of normalized energy distributions. It does not measure energy lost.
+
+**A shortage overall can coexist with overcrowding at low momentum.** Give each pair one lepton and one Higgs particle. In [a test of the unprocessed particles](pauli.md), an isotropic assignment exceeds the Pauli limit in a narrow momentum band by $n=0.00048$. Changing which particle takes the higher energy can avoid that conflict without changing the total spectrum. At $n=0.0008$, keeping the lepton mean at or below one then requires over 6.42 particles per Higgs state on average in a particular band. This is allowed for bosons. It calls for checking quantum effects before treating that part of the gas as dilute.
 
 ## What was tested
 
@@ -37,6 +39,6 @@ sha256sum -c SHA256SUMS
 python3 -I -B replay.py
 ```
 
-[Replay](replay.py) runs ten programs. It checks the [table](kinetics.csv) against [series bounds](count.py), [independent quadrature](count_check.py) and the data embedded in the website. It then covers the supporting tests and compares results from [momentum discretization](spectrum.py), [birth-time integration](volterra_check.py), [outward bounds](enclosure.py) and a [kernel audit](audit.py). The programs check shared ranges, with the two numerical estimates printed for comparison. The routing check uses the three sibling files `delay.py`, `split.py` and `split_check.py` from `../HDBLAST_OVERLAP_20261215/`.
+[Replay](replay.py) runs twelve programs. It checks the [table](kinetics.csv) against [series bounds](count.py), [independent quadrature](count_check.py) and the data embedded in the website. It then covers the supporting tests and compares results from [momentum discretization](spectrum.py), [birth-time integration](volterra_check.py), [outward bounds](enclosure.py) and a [kernel audit](audit.py). It verifies the [occupation inequalities](pauli.py) and checks sample modes by [numerical integration](pauli_check.py). The programs check shared ranges, with the two numerical estimates printed for comparison. The routing check uses the three sibling files `delay.py`, `split.py` and `split_check.py` from `../HDBLAST_OVERLAP_20261215/`.
 
 The PDF is optional for the calculations. To regenerate it run `python3 -I -B brief.py` with ReportLab 4.4.9 and the DejaVu font files. The printed text summarizes this edition. Platform and font differences can change PDF bytes.

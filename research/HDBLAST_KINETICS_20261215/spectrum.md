@@ -14,6 +14,8 @@
 
 The reference $0.00467$ was sufficient for one cooling inequality. The estimated fraction of the emitted energy in processed particles is 8.76%, and the corresponding fraction of the count is 16.28%. The last row gives a lower limit over all possible spectra with that count and energy. The outgoing distribution has not been assumed thermal.
 
+The moving spectrum is summed over species. A [separate quantum capacity test](pauli.md) shows that assigning the two energies equally often to a lepton and a Higgs particle would overfill the lepton states in a narrow band at an earlier time. This limits the interpretation of the classical example.
+
 ## 1. A prescribed expanding source
 
 Use dimensionless comoving variables and the classical isotropic pool of [the binary processing model](pooled.md), including the rule that both incoming particles are removed from the unprocessed population on their first collision. There is no subsequent gain of particles in the baseline calculation. Define

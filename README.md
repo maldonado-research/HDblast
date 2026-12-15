@@ -5,9 +5,9 @@
 
 A few fast particles can carry as much energy as many cooler ones. In one expanding model, particles that have collided carry enough energy to pass an earlier cooling test.
 
-At the same energy, the thermal distribution needs over 9.12 times as many particles. More than 76% of the energy would have to move between momentum ranges. These limits apply to this model with no particle multiplication after emission.
+At the same energy, the thermal distribution needs over 9.12 times as many particles. More than 76% of the energy would have to move between momentum ranges. These limits apply to this model with no particle multiplication after emission. Despite the overall shortage, an isotropic assignment to leptons and Higgs particles overfills the available lepton states in a narrow momentum range.
 
-[Two-page brief](research/HDBLAST_KINETICS_20261215/brief.pdf) · [Explore particle counts](https://maldonado-research.github.io/HDblast/kinetics/) · [Expanding source](research/HDBLAST_KINETICS_20261215/spectrum.md) · [Spectral bounds](research/HDBLAST_KINETICS_20261215/count.md) · [Study and code](research/HDBLAST_KINETICS_20261215/README.md) · [Zenodo](https://zenodo.org/records/25236515)
+[Two-page brief](research/HDBLAST_KINETICS_20261215/brief.pdf) · [Explore particle counts](https://maldonado-research.github.io/HDblast/kinetics/) · [Expanding source](research/HDBLAST_KINETICS_20261215/spectrum.md) · [Spectral bounds](research/HDBLAST_KINETICS_20261215/count.md) · [Quantum occupation](research/HDBLAST_KINETICS_20261215/pauli.md) · [Study and code](research/HDBLAST_KINETICS_20261215/README.md) · [Zenodo](https://zenodo.org/records/25236515)
 
 <!-- data-hdb-overlap="20261215" -->
 **How long can quantum mixing delay visible energy?**

@@ -15,7 +15,8 @@ def main():
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1',
                OMP_NUM_THREADS='1', NUMEXPR_NUM_THREADS='1')
     for name in ('count', 'count_check', 'collisions', 'routing', 'pooled',
-                 'entropy', 'spectrum', 'volterra_check', 'enclosure', 'audit'):
+                 'entropy', 'spectrum', 'volterra_check', 'enclosure', 'audit',
+                 'pauli', 'pauli_check'):
         print('Checking', name, flush=True)
         subprocess.run([sys.executable, '-I', '-B', name+'.py'], check=True,
                        cwd=HERE, env=env)

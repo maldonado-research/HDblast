@@ -234,19 +234,18 @@ for i, (rate, text) in enumerate([('At most 650 H', 'Too few particles, even wit
 para(406, 'The outer bounds follow from inequalities. The middle value is a numerical estimate. '
      'No microscopic reaction rate is inferred. Matching the count still leaves the distribution '
      'of momenta and species to explain.', 446)
-label(left, 473, 'How the result was checked', 14.4, 'Serif', role='H2')
-para(496, 'Two methods follow the same expanding source. One tracks particles on a momentum '
-     'grid. The other integrates over their birth times. They agree within four parts per million '
-     'on the energy and count. A third calculation brackets the continuous solution using '
-     'outward rounding.', 547)
-para(570, 'The example prescribes the source and expansion for 0.01 e-fold and uses a cross '
-     'section of 16π divided by the squared center-of-mass energy. This deliberately strong '
-     'choice illustrates a possibility. The earlier quantum mixing calculation is separate.', 605)
+label(left, 473, 'Can a sparse gas still crowd its lowest energy states?', 14.4, 'Serif', role='H2')
+para(496, 'Yes. If each decay gives one lepton and one Higgs particle equal chances of taking '
+     'the lower energy, the model puts too many leptons in a narrow momentum range. '
+     'It exceeds the Pauli limit there before the scale factor has grown by 0.05%.', 533)
+para(556, 'Giving leptons a preference for the higher energy can avoid overfilling those states '
+     'while leaving the total spectrum unchanged. This crowds the Higgs states instead. '
+     'Bosons can share a state, but collisions involving those states may then be enhanced.', 606)
 line(left, 622, right, 622)
-label(left, 648, 'The next physical test', 12, 'Bold', teal, role='H2')
-para(671, 'Derive splitting and reverse reactions with screening, quantum statistics and finite '
-     'formation times. Let the new particles change subsequent collisions and compare the '
-     'evolving spectrum directly with the thermal target.', 707)
+label(left, 648, 'Checks and limits', 12, 'Bold', teal, role='H2')
+para(671, 'Two integrations agree within four parts per million on the processed energy and '
+     'count. The model prescribes the source, expansion and a strong scattering law. A '
+     'physical test needs separate species, quantum statistics and reverse reactions.', 707)
 finish_page()
 
 nums = [value for pair in sorted(parents.items()) for value in pair]
