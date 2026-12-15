@@ -3,11 +3,11 @@
 <!-- data-hdb-discharge="20261215" -->
 **How much work must the field do to heat visible matter?**
 
-The order of reheating changes how much hidden radiation survives. In 40 strong-drag examples, even the best timing of ordinary field decay leaves at least 0.2445 extra neutrino units when the transfer process works independently.
+How long the field takes to decay changes how much hidden radiation survives. In a fast transition with independent heating, all 40 strong-drag examples leave at least 0.2445 extra neutrino units.
 
-The earlier lower estimates require the field to help move heat into a hotter gas. We calculate the minimum energy and net charge loss needed. The interaction that could do this remains an open question.
+If a massive field oscillates and decays only into visible particles, expansion can dilute the hidden radiation. At the slowest rate tested the same examples give 0.0803–0.0888 extra units and keep all their hidden charge. We still need to explain what switches the interaction.
 
-[Compare the outcomes](https://maldonado-research.github.io/HDblast/discharge/) · [Heating order](research/HDBLAST_DISCHARGE_20261215/timing.md) · [Charge bounds](research/HDBLAST_DISCHARGE_20261215/charge.md) · [Study and code](research/HDBLAST_DISCHARGE_20261215/)
+[Compare the outcomes](https://maldonado-research.github.io/HDblast/discharge/) · [Delayed decay](research/HDBLAST_DISCHARGE_20261215/delayed.md) · [Heating order](research/HDBLAST_DISCHARGE_20261215/timing.md) · [Charge bounds](research/HDBLAST_DISCHARGE_20261215/charge.md) · [Study and code](research/HDBLAST_DISCHARGE_20261215/)
 
 <!-- data-hdb-thermal-bath="20261215" -->
 **Can a hidden bath heat the visible universe?**

@@ -225,7 +225,23 @@ function main() {
     return buffer.toString('utf8');
   });
   const result=compute(...files);
-  verifySite(result,fs.readFileSync(path.join(__dirname,'../../site/discharge/index.html'),'utf8'));
+  const inputs=['match.csv','retimed.csv'].flatMap((name,i)=>{
+    const buffer=fs.readFileSync(path.join(__dirname,'../HDBLAST_SCALAR_POWER_20261214',name));
+    check(crypto.createHash('sha256').update(buffer).digest('hex')===[
+      '39ae8f0c4ed99f9894137c3fa49fe19e525bc69b218ddde158baac51e2308626',
+      '0c02af56d0a2db2cad7bcbe401a77a2a14abb69d942cf5fcf582fa59a5eb6b39'
+    ][i],name);
+    return parse(buffer.toString('utf8'));
+  });
+  result.delayed=require('./delayed.cjs')(files.flatMap(parse),inputs);
+  console.log('Small-width coefficient',require('./limit.cjs')(result.delayed));
+  const site=fs.readFileSync(path.join(__dirname,'../../site/discharge/index.html'),'utf8');
+  for(const d of [.01,.03,.10]) {
+    const selected=result.delayed.filter(a=>a.rate===d && a.drag===.30).map(a=>a.delta);
+    const summary=Math.min(...selected).toFixed(4)+'–'+Math.max(...selected).toFixed(4);
+    check(site.includes(summary),'Late decay range '+summary);
+  }
+  verifySite(result,site);
   for(const [name,rows] of Object.entries(result)) {
     const expected=fs.readFileSync(path.join(__dirname,name+'.csv'),'utf8').trim().split(/\r?\n/);
     const computed=csvText(rows).trim().split('\n');
@@ -236,7 +252,7 @@ function main() {
       for(let j=0;j<b.length;j++) {
         if(a[j]===b[j]) continue;
         check(j>0 && a[j]!=='' && b[j]!=='',name+' missing field');
-        close(Number(a[j]),Number(b[j]),1e-10);
+        close(Number(a[j]),Number(b[j]),name==='delayed'?1e-7*Math.abs(Number(b[j])):1e-10);
       }
     }
     console.log('Reproduced',rows.length,name);
