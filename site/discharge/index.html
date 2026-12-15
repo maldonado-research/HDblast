@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much work must the field do? · HDblast</title>
+<meta name="description" content="Compare how reheating order and hidden charge affect leftover radiation in 40 model histories.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/discharge/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f2;color:#142f3a;font:1rem/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(940px,92%);margin:auto}
+nav,footer{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;padding:1.2rem 0;border-bottom:1px solid #b8c9c4}
+a{color:#005b59;text-underline-offset:.19em}
+a:hover{color:#9c3413}
+nav a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+header{padding:2.6rem 0 1.3rem}
+header p{max-width:730px;font-size:1.1rem}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12}
+h1{font-size:clamp(2rem,5.1vw,3.35rem);margin:.65rem 0;max-width:17em}
+h2{font-size:clamp(1.5rem,3.6vw,2.05rem);margin:1.2rem 0 .65rem}
+.tag{letter-spacing:.105em;text-transform:uppercase;font-size:.78rem;font-weight:750;color:#01645f}
+.box{border:1px solid #bfd0c9;border-radius:1rem;padding:clamp(.85rem,3.2vw,2.05rem);background:white}
+.choice{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .4rem}
+.choice label{cursor:pointer;border:1px solid #7f9c99;padding:.49rem .74rem;border-radius:.4rem;font-weight:650;font-variant-numeric:tabular-nums}
+.choice label:hover{background:#e3f3ee}
+[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.choice label:first-child{padding-inline:.95rem}
+.hint{font-size:.9rem;color:#415962;margin:.8rem 0 1.2rem}
+figure{display:none;margin:1.4rem 0 0}
+.row{display:grid;grid-template-columns:minmax(12em,1fr) 1.7fr 8.7em;align-items:center;gap:1rem;margin:1.05rem 0}
+.track{height:1rem;background:#edf1ed;border-radius:3px;position:relative}
+.track:before{content:"";position:absolute;left:12.5%;height:1.5rem;top:-.25rem;border-left:2px dashed #172734}
+.track:after{content:"";position:absolute;left:25%;height:1.5rem;top:-.25rem;border-left:2px solid #172734}
+.fill{display:block;height:100%;background:#236a73;border-radius:3px}
+.r0{background:#087458}
+.r1{background:#b25421}
+.r3{background:#58618b}
+.r4{background:#5f7178}
+.num{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:.35rem 1rem;flex-wrap:wrap;font-size:.86rem;color:#324f58}
+.legend span{padding-left:.5rem;border-left:2px dashed #172734}
+.legend span+span{border-left-style:solid}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:.93rem}
+caption{text-align:left;font-weight:bold;padding:.9rem 0}
+tr{border-top:1px solid #cad9d4}
+td,th{padding:.6rem .2rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+td:first-child,th:first-child{width:15%}
+aside{background:#e2f1eb;padding:.9rem 1rem;border-radius:.5rem;margin-top:1.3rem;color:#134b42}
+section{margin:2rem 0}
+section p{max-width:78ch}
+details{border-top:1px solid #afc4bf;padding:.85rem 0}
+summary{cursor:pointer;font-weight:650}
+footer{border-top:1px solid #b8c9c4;border-bottom:0;font-size:.9rem}
+@media(max-width:720px){
+.row{grid-template-columns:1fr auto;gap:.5rem .2rem;font-size:.91rem}
+.track{grid-area:2/1/3/3}
+.choice label{flex:1 1 20%;text-align:center}
+table{font-size:.84rem}
+td,th{hyphens:auto}
+}
+@media(max-width:480px){
+table,tbody,tr,td{display:block}
+thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+tr{padding:.6rem 0}
+td,td:first-child{width:100%;padding:.2rem 0;display:flex;justify-content:space-between;gap:.2rem;text-align:right}
+td:before{content:attr(data-label);font-weight:600;text-align:left}
+}
+@media print{body{background:white;font-size:10pt}header{padding:1rem 0}*{print-color-adjust:exact}.box{break-inside:avoid}}
+</style>
+<style>#s0:checked~figure.f0{display:block} #s0:checked~.choice [for=s0]{background:#13484b;color:white} #s0:focus-visible~.choice [for=s0]{outline:3px solid #bd560d;outline-offset:2px}
+#s1:checked~figure.f1{display:block} #s1:checked~.choice [for=s1]{background:#13484b;color:white} #s1:focus-visible~.choice [for=s1]{outline:3px solid #bd560d;outline-offset:2px}
+#s2:checked~figure.f2{display:block} #s2:checked~.choice [for=s2]{background:#13484b;color:white} #s2:focus-visible~.choice [for=s2]{outline:3px solid #bd560d;outline-offset:2px}
+#s3:checked~figure.f3{display:block} #s3:checked~.choice [for=s3]{background:#13484b;color:white} #s3:focus-visible~.choice [for=s3]{outline:3px solid #bd560d;outline-offset:2px}
+#s4:checked~figure.f4{display:block} #s4:checked~.choice [for=s4]{background:#13484b;color:white} #s4:focus-visible~.choice [for=s4]{outline:3px solid #bd560d;outline-offset:2px}
+#s5:checked~figure.f5{display:block} #s5:checked~.choice [for=s5]{background:#13484b;color:white} #s5:focus-visible~.choice [for=s5]{outline:3px solid #bd560d;outline-offset:2px}
+#s6:checked~figure.f6{display:block} #s6:checked~.choice [for=s6]{background:#13484b;color:white} #s6:focus-visible~.choice [for=s6]{outline:3px solid #bd560d;outline-offset:2px}
+#s7:checked~figure.f7{display:block} #s7:checked~.choice [for=s7]{background:#13484b;color:white} #s7:focus-visible~.choice [for=s7]{outline:3px solid #bd560d;outline-offset:2px}</style>
+</head>
+<body>
+<nav><a href="../">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DISCHARGE_20261215/README.md">Study and code ↗</a></nav>
+<main><header><span class="tag">Reheating · 15 December 2026</span><h1>Where does the hidden heat go?</h1><p>Suppose a field has enough energy to heat ordinary particles. Can it also help a colder hidden fluid shed its energy? The answer changes with the order of heating and the fate of the hidden charge.</p></header>
+<div class="box" role="group" aria-labelledby="choose"><p id="choose" class="tag">Choose the initial charge parameter</p><input type="radio" aria-label="Initial charge one third" name="charge" id="s0">
+<input type="radio" aria-label="Initial charge 0.350" name="charge" id="s1">
+<input type="radio" aria-label="Initial charge 0.375" name="charge" id="s2">
+<input type="radio" aria-label="Initial charge 0.400" name="charge" id="s3">
+<input type="radio" aria-label="Initial charge 0.450" name="charge" id="s4">
+<input type="radio" aria-label="Initial charge 0.500" name="charge" id="s5">
+<input type="radio" aria-label="Initial charge 0.550" name="charge" id="s6" checked>
+<input type="radio" aria-label="Initial charge 0.600" name="charge" id="s7"><div class="choice"><label for="s0">⅓</label><label for="s1">0.350</label><label for="s2">0.375</label><label for="s3">0.400</label><label for="s4">0.450</label><label for="s5">0.500</label><label for="s6">0.550</label><label for="s7">0.600</label></div><p class="hint">Changing charge also changes the coupling. Each bar shows the smallest value among five histories with initial drag 0.30. The numbers give their full range. Both targets are illustrative.</p><figure class="f0"><figcaption><b>Initial charge ⅓</b> · Extra radiation in neutrino units</figcaption><div class="row"><span>Field powers transfer</span><div class="track" aria-hidden="true"><span class="fill r0" style="width:27.5694%"></span></div><span class="num">0.2206–0.2248</span></div>
+<div class="row"><span>Independent heating</span><div class="track" aria-hidden="true"><span class="fill r1" style="width:63.2007%"></span></div><span class="num">0.5056–0.5110</span></div>
+<div class="row"><span>Field decays first</span><div class="track" aria-hidden="true"><span class="fill r2" style="width:67.3234%"></span></div><span class="num">0.5386–0.5443</span></div>
+<div class="row"><span>Charge conserved</span><div class="track" aria-hidden="true"><span class="fill r3" style="width:59.9982%"></span></div><span class="num">0.4800–0.4868</span></div>
+<div class="row"><span>Hidden fluid isolated</span><div class="track" aria-hidden="true"><span class="fill r4" style="width:94.3343%"></span></div><span class="num">0.7547–0.7636</span></div><div class="legend"><span>0.10 target</span><span>0.20 target</span>Bar scale 0 to 0.80</div><table><caption>Minimum resources at each target</caption><thead><tr><th scope="col">Target</th><th scope="col">Charge removed</th><th scope="col">Work needed</th><th scope="col">Work with losses</th></tr></thead><tbody><tr><td data-label="Target">0.10</td><td data-label="Charge removed">Infeasible</td><td data-label="Work needed">Infeasible</td><td data-label="Work with losses">Infeasible</td></tr>
+<tr><td data-label="Target">0.20</td><td data-label="Charge removed">Infeasible</td><td data-label="Work needed">Infeasible</td><td data-label="Work with losses">Infeasible</td></tr></tbody></table><aside>The ideal transfer already exceeds both targets.</aside></figure>
+<figure class="f1"><figcaption><b>Initial charge 0.350</b> · Extra radiation in neutrino units</figcaption><div class="row"><span>Field powers transfer</span><div class="track" aria-hidden="true"><span class="fill r0" style="width:26.0495%"></span></div><span class="num">0.2084–0.2125</span></div>
+<div class="row"><span>Independent heating</span><div class="track" aria-hidden="true"><span class="fill r1" style="width:60.8359%"></span></div><span class="num">0.4867–0.4918</span></div>
+<div class="row"><span>Field decays first</span><div class="track" aria-hidden="true"><span class="fill r2" style="width:65.0503%"></span></div><span class="num">0.5204–0.5259</span></div>
+<div class="row"><span>Charge conserved</span><div class="track" aria-hidden="true"><span class="fill r3" style="width:61.2868%"></span></div><span class="num">0.4903–0.4971</span></div>
+<div class="row"><span>Hidden fluid isolated</span><div class="track" aria-hidden="true"><span class="fill r4" style="width:93.9892%"></span></div><span class="num">0.7519–0.7608</span></div><div class="legend"><span>0.10 target</span><span>0.20 target</span>Bar scale 0 to 0.80</div><table><caption>Minimum resources at each target</caption><thead><tr><th scope="col">Target</th><th scope="col">Charge removed</th><th scope="col">Work needed</th><th scope="col">Work with losses</th></tr></thead><tbody><tr><td data-label="Target">0.10</td><td data-label="Charge removed">Infeasible</td><td data-label="Work needed">Infeasible</td><td data-label="Work with losses">Infeasible</td></tr>
+<tr><td data-label="Target">0.20</td><td data-label="Charge removed">Infeasible</td><td data-label="Work needed">Infeasible</td><td data-label="Work with losses">Infeasible</td></tr></tbody></table><aside>The ideal transfer already exceeds both targets.</aside></figure>
+<figure class="f2"><figcaption><b>Initial charge 0.375</b> · Extra radiation in neutrino units</figcaption><div class="row"><span>Field powers transfer</span><div class="track" aria-hidden="true"><span class="fill r0" style="width:23.7928%"></span></div><span class="num">0.1903–0.1942</span></div>
+<div class="row"><span>Independent heating</span><div class="track" aria-hidden="true"><span class="fill r1" style="width:57.3333%"></span></div><span class="num">0.4587–0.4634</span></div>
+<div class="row"><span>Field decays first</span><div class="track" aria-hidden="true"><span class="fill r2" style="width:61.6618%"></span></div><span class="num">0.4933–0.4985</span></div>
+<div class="row"><span>Charge conserved</span><div class="track" aria-hidden="true"><span class="fill r3" style="width:63.3774%"></span></div><span class="num">0.5070–0.5138</span></div>
+<div class="row"><span>Hidden fluid isolated</span><div class="track" aria-hidden="true"><span class="fill r4" style="width:93.4406%"></span></div><span class="num">0.7475–0.7563</span></div><div class="legend"><span>0.10 target</span><span>0.20 target</span>Bar scale 0 to 0.80</div><table><caption>Minimum resources at each target</caption><thead><tr><th scope="col">Target</th><th scope="col">Charge removed</th><th scope="col">Work needed</th><th scope="col">Work with losses</th></tr></thead><tbody><tr><td data-label="Target">0.10</td><td data-label="Charge removed">Infeasible</td><td data-label="Work needed">Infeasible</td><td data-label="Work with losses">Infeasible</td></tr>
+<tr><td data-label="Target">0.20</td><td data-label="Charge removed">82.0–86.1%</td><td data-label="Work needed">94.5–96.7%</td><td data-label="Work with losses">Infeasible</td></tr></tbody></table><aside>The ideal transfer can reach 0.20. Even full discharge cannot reach 0.10.</aside></figure>
+<figure class="f3"><figcaption><b>Initial charge 0.400</b> · Extra radiation in neutrino units</figcaption><div class="row"><span>Field powers transfer</span><div class="track" aria-hidden="true"><span class="fill r0" style="width:21.5804%"></span></div><span class="num">0.1726–0.1762</span></div>
+<div class="row"><span>Independent heating</span><div class="track" aria-hidden="true"><span class="fill r1" style="width:53.9036%"></span></div><span class="num">0.4312–0.4357</span></div>
+<div class="row"><span>Field decays first</span><div class="track" aria-hidden="true"><span class="fill r2" style="width:58.3204%"></span></div><span class="num">0.4666–0.4714</span></div>
+<div class="row"><span>Charge conserved</span><div class="track" aria-hidden="true"><span class="fill r3" style="width:65.6722%"></span></div><span class="num">0.5254–0.5321</span></div>
+<div class="row"><span>Hidden fluid isolated</span><div class="track" aria-hidden="true"><span class="fill r4" style="width:92.8548%"></span></div><span class="num">0.7428–0.7516</span></div><div class="legend"><span>0.10 target</span><span>0.20 target</span>Bar scale 0 to 0.80</div><table><caption>Minimum resources at each target</caption><thead><tr><th scope="col">Target</th><th scope="col">Charge removed</th><th scope="col">Work needed</th><th scope="col">Work with losses</th></tr></thead><tbody><tr><td data-label="Target">0.10</td><td data-label="Charge removed">Infeasible</td><td data-label="Work needed">Infeasible</td><td data-label="Work with losses">Infeasible</td></tr>
+<tr><td data-label="Target">0.20</td><td data-label="Charge removed">71.4–73.4%</td><td data-label="Work needed">84.5–86.5%</td><td data-label="Work with losses">99.9% (1 of 5)</td></tr></tbody></table><aside>The ideal transfer can reach 0.20. Even full discharge cannot reach 0.10.</aside></figure>
+<figure class="f4"><figcaption><b>Initial charge 0.450</b> · Extra radiation in neutrino units</figcaption><div class="row"><span>Field powers transfer</span><div class="track" aria-hidden="true"><span class="fill r0" style="width:17.3481%"></span></div><span class="num">0.1388–0.1418</span></div>
+<div class="row"><span>Independent heating</span><div class="track" aria-hidden="true"><span class="fill r1" style="width:47.3328%"></span></div><span class="num">0.3787–0.3825</span></div>
+<div class="row"><span>Field decays first</span><div class="track" aria-hidden="true"><span class="fill r2" style="width:51.8570%"></span></div><span class="num">0.4149–0.4190</span></div>
+<div class="row"><span>Charge conserved</span><div class="track" aria-hidden="true"><span class="fill r3" style="width:70.9413%"></span></div><span class="num">0.5675–0.5741</span></div>
+<div class="row"><span>Hidden fluid isolated</span><div class="track" aria-hidden="true"><span class="fill r4" style="width:91.5711%"></span></div><span class="num">0.7326–0.7412</span></div><div class="legend"><span>0.10 target</span><span>0.20 target</span>Bar scale 0 to 0.80</div><p class="hint">The conserved-charge bound uses a formal zero-temperature limit, outside the reliable range of the thermal approximation.</p><table><caption>Minimum resources at each target</caption><thead><tr><th scope="col">Target</th><th scope="col">Charge removed</th><th scope="col">Work needed</th><th scope="col">Work with losses</th></tr></thead><tbody><tr><td data-label="Target">0.10</td><td data-label="Charge removed">Infeasible</td><td data-label="Work needed">Infeasible</td><td data-label="Work with losses">Infeasible</td></tr>
+<tr><td data-label="Target">0.20</td><td data-label="Charge removed">61.2–62.3%</td><td data-label="Work needed">64.9–66.6%</td><td data-label="Work with losses">77.3–79.3%</td></tr></tbody></table><aside>The ideal transfer can reach 0.20. Even full discharge cannot reach 0.10.</aside></figure>
+<figure class="f5"><figcaption><b>Initial charge 0.500</b> · Extra radiation in neutrino units</figcaption><div class="row"><span>Field powers transfer</span><div class="track" aria-hidden="true"><span class="fill r0" style="width:13.4476%"></span></div><span class="num">0.1076–0.1102</span></div>
+<div class="row"><span>Independent heating</span><div class="track" aria-hidden="true"><span class="fill r1" style="width:41.2249%"></span></div><span class="num">0.3298–0.3331</span></div>
+<div class="row"><span>Field decays first</span><div class="track" aria-hidden="true"><span class="fill r2" style="width:45.7793%"></span></div><span class="num">0.3662–0.3698</span></div>
+<div class="row"><span>Charge conserved</span><div class="track" aria-hidden="true"><span class="fill r3" style="width:75.7449%"></span></div><span class="num">0.6060–0.6130</span></div>
+<div class="row"><span>Hidden fluid isolated</span><div class="track" aria-hidden="true"><span class="fill r4" style="width:90.1360%"></span></div><span class="num">0.7211–0.7296</span></div><div class="legend"><span>0.10 target</span><span>0.20 target</span>Bar scale 0 to 0.80</div><p class="hint">The conserved-charge bound uses a formal zero-temperature limit, outside the reliable range of the thermal approximation.</p><table><caption>Minimum resources at each target</caption><thead><tr><th scope="col">Target</th><th scope="col">Charge removed</th><th scope="col">Work needed</th><th scope="col">Work with losses</th></tr></thead><tbody><tr><td data-label="Target">0.10</td><td data-label="Charge removed">Infeasible</td><td data-label="Work needed">Infeasible</td><td data-label="Work with losses">Infeasible</td></tr>
+<tr><td data-label="Target">0.20</td><td data-label="Charge removed">56.4–57.1%</td><td data-label="Work needed">46.6–48.0%</td><td data-label="Work with losses">56.1–57.8%</td></tr></tbody></table><aside>The ideal transfer can reach 0.20. Even full discharge cannot reach 0.10.</aside></figure>
+<figure class="f6"><figcaption><b>Initial charge 0.550</b> · Extra radiation in neutrino units</figcaption><div class="row"><span>Field powers transfer</span><div class="track" aria-hidden="true"><span class="fill r0" style="width:9.9398%"></span></div><span class="num">0.0795–0.0817</span></div>
+<div class="row"><span>Independent heating</span><div class="track" aria-hidden="true"><span class="fill r1" style="width:35.6317%"></span></div><span class="num">0.2851–0.2878</span></div>
+<div class="row"><span>Field decays first</span><div class="track" aria-hidden="true"><span class="fill r2" style="width:40.1551%"></span></div><span class="num">0.3212–0.3244</span></div>
+<div class="row"><span>Charge conserved</span><div class="track" aria-hidden="true"><span class="fill r3" style="width:79.1615%"></span></div><span class="num">0.6333–0.6407</span></div>
+<div class="row"><span>Hidden fluid isolated</span><div class="track" aria-hidden="true"><span class="fill r4" style="width:88.5448%"></span></div><span class="num">0.7084–0.7167</span></div><div class="legend"><span>0.10 target</span><span>0.20 target</span>Bar scale 0 to 0.80</div><p class="hint">The conserved-charge bound uses a formal zero-temperature limit, outside the reliable range of the thermal approximation.</p><table><caption>Minimum resources at each target</caption><thead><tr><th scope="col">Target</th><th scope="col">Charge removed</th><th scope="col">Work needed</th><th scope="col">Work with losses</th></tr></thead><tbody><tr><td data-label="Target">0.10</td><td data-label="Charge removed">81.1–82.2%</td><td data-label="Work needed">85.0–86.6%</td><td data-label="Work with losses">Infeasible</td></tr>
+<tr><td data-label="Target">0.20</td><td data-label="Charge removed">54.4–54.8%</td><td data-label="Work needed">29.9–31.0%</td><td data-label="Work with losses">36.9–38.3%</td></tr></tbody></table><aside>All five histories can reach 0.10 in the ideal calculation. None reaches it with the trial loss law.</aside></figure>
+<figure class="f7"><figcaption><b>Initial charge 0.600</b> · Extra radiation in neutrino units</figcaption><div class="row"><span>Field powers transfer</span><div class="track" aria-hidden="true"><span class="fill r0" style="width:6.8612%"></span></div><span class="num">0.0549–0.0567</span></div>
+<div class="row"><span>Independent heating</span><div class="track" aria-hidden="true"><span class="fill r1" style="width:30.5675%"></span></div><span class="num">0.2445–0.2469</span></div>
+<div class="row"><span>Field decays first</span><div class="track" aria-hidden="true"><span class="fill r2" style="width:35.0120%"></span></div><span class="num">0.2801–0.2828</span></div>
+<div class="row"><span>Charge conserved</span><div class="track" aria-hidden="true"><span class="fill r3" style="width:81.2226%"></span></div><span class="num">0.6498–0.6574</span></div>
+<div class="row"><span>Hidden fluid isolated</span><div class="track" aria-hidden="true"><span class="fill r4" style="width:86.7891%"></span></div><span class="num">0.6943–0.7025</span></div><div class="legend"><span>0.10 target</span><span>0.20 target</span>Bar scale 0 to 0.80</div><p class="hint">The conserved-charge bound uses a formal zero-temperature limit, outside the reliable range of the thermal approximation.</p><table><caption>Minimum resources at each target</caption><thead><tr><th scope="col">Target</th><th scope="col">Charge removed</th><th scope="col">Work needed</th><th scope="col">Work with losses</th></tr></thead><tbody><tr><td data-label="Target">0.10</td><td data-label="Charge removed">74.5–75.0%</td><td data-label="Work needed">66.3–67.6%</td><td data-label="Work with losses">79.3–80.9%</td></tr>
+<tr><td data-label="Target">0.20</td><td data-label="Charge removed">54.2–54.5%</td><td data-label="Work needed">15.2–16.1%</td><td data-label="Work with losses">19.9–21.0%</td></tr></tbody></table><aside>All five histories can reach 0.10 even with the trial loss law. This takes about four fifths of the scalar energy as work.</aside></figure><p class="hint">Charge removed refers to net comoving charge. Work is a share of the energy left in the field. These are separate requirements. With trial losses, 90% of the visible entropy increase during the coordinated transfer offsets a hidden entropy decrease. An infeasible entry means the selected calculation cannot reach that target.</p></div>
+<section><h2>What the five comparisons assume</h2>
+<details open><summary>Using the field to move heat</summary>
+<p>The field supplies work to move energy from a colder fluid into a hotter one. We construct an ideal path that obeys the local second law, allowing the charge to disappear. A microscopic interaction that realizes this process remains unknown.</p></details>
+<details><summary>Independent heating or early decay</summary>
+<p>If the field decays independently, the visible particles gain entropy immediately. The hidden fluid has less room to lose entropy as it cools. The independent bound allows any order. The early decay calculation deposits all the field energy before the sectors exchange heat.</p></details>
+<details><summary>Conserved charge or an isolated fluid</summary>
+<p>With charge conservation, the hidden fluid must retain enough energy to carry its charge. That test permits the field to help with the transfer. An isolated hidden fluid instead keeps all its energy at the exit while the field heats only visible particles.</p></details></section>
+<section><h2>How to interpret these numbers</h2>
+<p>These are bounds in a short transition with two equilibrated radiation sectors, a fixed total energy budget and no outside entropy reservoir. The hidden thermal coefficient is 1,000. The visible gas has 106.75 effective relativistic degrees of freedom. A longer transition, new particles or a change of phase could alter the bounds.</p>
+<p>The study does not measure extra radiation or establish the origin of the Big Bang. The predictions of a specific interaction would require a calculation of particle production, charge transport and cosmological fluctuations.</p>
+<p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DISCHARGE_20261215/timing.md">Derivation of the work bound</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DISCHARGE_20261215/charge.md">Charge inequalities</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DISCHARGE_20261215/floors.csv">45 comparisons</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_DISCHARGE_20261215/targets.csv">90 target tests</a></p></section>
+</main><footer><span>Ricardo Maldonado · HDblast</span><a href="https://doi.org/10.5281/zenodo.25216780">Earlier thermal study on Zenodo</a></footer>
+</body>
+</html>

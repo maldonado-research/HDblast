@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-discharge="20261215" -->
+**How much work must the field do to heat visible matter?**
+
+The order of reheating changes how much hidden radiation survives. In 40 strong-drag examples, even the best timing of ordinary field decay leaves at least 0.2445 extra neutrino units when the transfer process works independently.
+
+The earlier lower estimates require the field to help move heat into a hotter gas. We calculate the minimum energy and net charge loss needed. The interaction that could do this remains an open question.
+
+[Compare the outcomes](https://maldonado-research.github.io/HDblast/discharge/) · [Heating order](research/HDBLAST_DISCHARGE_20261215/timing.md) · [Charge bounds](research/HDBLAST_DISCHARGE_20261215/charge.md) · [Study and code](research/HDBLAST_DISCHARGE_20261215/)
+
 <!-- data-hdb-thermal-bath="20261215" -->
 **Can a hidden bath heat the visible universe?**
 
