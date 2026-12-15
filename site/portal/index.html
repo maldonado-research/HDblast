@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the particle gas heat visible matter? · HDblast</title>
+<meta name="description" content="Follow energy from an oscillating field through a gas of massive particles into visible radiation. Compare decays, inverse reactions and the effect of temperature in 12 HDblast scenarios.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/portal/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f3a;--teal:#006458;--muted:#425d64;--rule:#c5d4ce;--wash:#e9f4ef;--field:#425978;--gas:#e5a355;--light:#007666;--rust:#a54017}
+body{margin:0;color:var(--ink);background:#f7f7f2;font:1rem/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1000px,92%);margin:auto}
+nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+nav,footer{padding:1.2rem 0}
+nav{border-bottom:1px solid var(--rule)}
+nav a:first-child{font-weight:750;letter-spacing:.045em;text-decoration:none}
+a{color:#005b59;text-underline-offset:.2em}
+a:hover{color:var(--rust)}
+header{padding:1.7rem 0 1.55rem}
+h1,h2{font:500 clamp(1.5rem,3.3vw,1.95rem)/1.15 Georgia,serif;margin:.5rem 0;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.25rem)}
+h2:first-child{margin-top:0}
+.tag{letter-spacing:.11em;text-transform:uppercase;font-size:.78rem;font-weight:750;color:var(--teal)}
+p{max-width:48rem}
+header p{font-size:1.07rem;margin:.8rem 0 0;max-width:51rem}
+section,article{background:white;border:1px solid var(--rule);border-radius:1rem;padding:clamp(1rem,3vw,1.8rem);margin-bottom:1.2rem}
+section{font-variant-numeric:tabular-nums;--margin:3.1rem}
+fieldset,legend{padding:0;margin:0;border:0;min-width:0}
+legend,h3{font:680 1.03rem/1.4 system-ui,sans-serif}
+legend{margin-bottom:.52rem}
+label,input,button,summary{cursor:pointer}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}
+.muted{color:var(--muted);font-size:.925rem}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.choices{display:flex;gap:.4rem}
+.choices label{position:relative;flex:1}
+.choices input{position:absolute;opacity:0;width:1px;height:1px}
+.choices span,button{display:grid;place-items:center;background:#fff;color:var(--ink);font:620 1rem/1.1 system-ui,sans-serif;min-height:2.8rem;border:1px solid #91a8a2;border-radius:.52rem}
+.choices label:hover span,button:hover{background:var(--wash)}
+.choices input:checked+span{color:white;background:var(--teal);border-color:var(--teal)}
+#explain{margin:.8rem 0 1rem;padding-bottom:.9rem;max-width:none;border-bottom:1px solid var(--rule)}
+h3{margin:0}
+.shares{display:flex;gap:.3rem 1rem}
+.key{display:flex;align-items:center;gap:.35rem;font-size:.94rem}
+.key strong{display:inline-block;min-width:4.9rem}
+.key::before{content:"";width:.85rem;height:.85rem;display:inline-block;background:var(--field);border-radius:.12rem}
+.gas::before{background:var(--gas)}
+.light::before{background:var(--light)}
+strong{font-weight:700}
+.plot{position:relative;height:11rem;margin:.92rem .85rem 1.35rem var(--margin);touch-action:pan-y;cursor:crosshair}
+#heat{height:7.3rem;margin-bottom:0}
+svg{display:block;width:100%;height:100%;overflow:visible}
+svg path,svg polyline{stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.grid{position:absolute;left:0;right:0;pointer-events:none;border-top:1px solid #466b634d}
+#shares .grid{border-color:#fff5}
+.grid span{position:absolute;right:calc(100% + .6rem);transform:translateY(-54%);font-size:.81rem;color:var(--muted);white-space:nowrap}
+#guide{position:absolute;left:0;right:0;border-top:1.5px dashed var(--rust);pointer-events:none}
+#guide span{color:var(--rust);background:#fffffff5;font-size:.81rem;font-weight:650;position:absolute;right:0;bottom:.08rem;padding-inline:.32rem}
+.cursor{position:absolute;top:0;bottom:0;left:var(--point);width:2px;transform:translateX(-50%);background:var(--ink);box-shadow:0 0 0 1px #fff;pointer-events:none}
+#dot{position:absolute;left:var(--point);width:.83rem;height:.83rem;border-radius:100%;background:var(--rust);box-shadow:0 0 0 2px white;transform:translate(-50%,-50%);pointer-events:none}
+#ratio{color:var(--rust)}
+.ticks{margin:.25rem .85rem 0 var(--margin);display:flex;justify-content:space-between}
+.ticks span{font-size:.81rem;color:var(--muted);width:0;display:flex;justify-content:center}
+#range{display:block;accent-color:var(--teal);width:calc(100% - var(--margin) - .85rem + 16px);margin:0 0 0 calc(var(--margin) - 8px);height:2.55rem;padding:0}
+#range::-webkit-slider-thumb{cursor:grab}
+.jump{display:flex;gap:.45rem}
+button{color:var(--teal);font-size:.91rem;min-height:2.5rem;padding:.5rem .85rem}
+button:disabled{opacity:.55;cursor:default}
+#position{font-size:1.02rem;font-weight:680}
+#n{color:var(--teal)}
+#hint{margin:.65rem 0 .15rem;max-width:none}
+details{border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
+summary{font-weight:650}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:.93rem}
+caption{text-align:left;color:var(--muted);padding:.7rem 0}
+tr>:first-child{text-align:left}
+td,th{border-bottom:1px solid #dde6e3;padding:.44rem .2rem}
+tr.active{background:var(--wash)}
+.scroll{max-height:24rem;overflow:auto}
+thead th{position:sticky;top:0;background:white}
+footer{margin-bottom:1rem}
+@media(max-width:780px){
+ .controls{grid-template-columns:1fr;gap:.8rem}
+ .shares{width:100%;justify-content:space-between;gap:.25rem}
+ .plot{height:9.2rem}
+ #heat{height:6.4rem}
+ .key{font-size:.89rem}
+}
+@media(max-width:610px){
+ section{--margin:2.7rem}
+ header{padding:1.25rem 0}
+ header p{font-size:1rem}
+ .choices span,legend,h3{font-size:.96rem}
+ .muted{font-size:.88rem}
+ .shares{display:grid;grid-template-columns:repeat(3,1fr)}
+ .key{flex-wrap:wrap;gap:.1rem .25rem;font-size:.86rem}
+ .key strong{min-width:0;width:100%;font-size:.96rem}
+ .key::before{width:.67rem;height:.67rem}
+ .plot{margin-right:.5rem}
+ .ticks{margin-right:.5rem}
+ .grid span{font-size:.74rem;right:calc(100% + .4rem)}
+ #guide span{font-size:.73rem}
+ #range{width:calc(100% - var(--margin) - .5rem + 16px)}
+ .jump{width:100%}
+ button{flex:1;font-size:.86rem;padding:.35rem .25rem;min-height:2.75rem}
+ table{font-size:.82rem}
+ th,td{padding:.38rem .2rem}
+}
+@media(max-width:450px){
+ section,article{padding:.85rem}
+ section{--margin:2.4rem}
+ .choices{gap:.28rem}
+ .choices input[name=model]+span{font-size:.855rem}
+ .tag{font-size:.7rem}
+ .key{font-size:.795rem}
+ .key strong{font-size:.83rem}
+ #ratio{font-size:.9rem}
+ table{font-size:.735rem}
+ th,td{padding:.35rem .06rem}
+ .grid span{right:calc(100% + .24rem)}
+ .scroll table{font-size:.7rem;letter-spacing:-.02em}
+}
+@media print{*{print-color-adjust:exact}body{font-size:10pt;background:white}.jump,#range,#hint{display:none}section,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Research"><a href="../">← HDblast</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PORTAL_20261215/README.md">Study and code →</a></nav>
+<main>
+<header>
+  <div class="tag">Visible radiation · 15 Dec 2026</div>
+  <h1>Can the particle gas heat visible matter?</h1>
+  <p>An oscillating field gives energy to massive particles. When they decay, visible matter heats up. In the thermal model, increasing the decay rate from 10⁻⁶ to 10⁻⁴ barely changes when visible radiation reaches half of the energy outside the hidden sector.</p>
+</header>
+<noscript>Enable JavaScript for the interactive charts or read the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PORTAL_20261215/history.csv">numerical results</a>.</noscript>
+<section id="panel" aria-label="Energy transfer during expansion" hidden>
+  <div class="controls">
+    <fieldset>
+      <legend>Decay rate relative to particle mass, η</legend>
+      <div class="choices">
+        <label><input type="radio" name="rate" value="1e-10" aria-label="Ten to the minus ten"><span>10⁻¹⁰</span></label>
+        <label><input type="radio" name="rate" value="1e-8" aria-label="Ten to the minus eight"><span>10⁻⁸</span></label>
+        <label><input type="radio" name="rate" value="1e-6" aria-label="Ten to the minus six" checked><span>10⁻⁶</span></label>
+        <label><input type="radio" name="rate" value="1e-4" aria-label="Ten to the minus four"><span>10⁻⁴</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>How does the bath affect decays?</legend>
+      <div class="choices">
+        <label><input type="radio" name="model" value="vacuum"><span>Vacuum</span></label>
+        <label><input type="radio" name="model" value="quantum"><span>Quantum</span></label>
+        <label><input type="radio" name="model" value="thermal" checked><span>Thermal</span></label>
+      </div>
+    </fieldset>
+  </div>
+  <p class="muted" id="explain" aria-live="polite"></p>
+  <div class="line">
+    <h3>Energy outside the hidden sector</h3>
+    <div class="shares">
+      <span class="key">Field <strong id="field"></strong></span>
+      <span class="key gas">Gas <strong id="gas"></strong></span>
+      <span class="key light">Visible <strong id="visible"></strong></span>
+    </div>
+  </div>
+  <div id="shares" class="plot" aria-hidden="true">
+    <svg viewBox="0 0 960 100" preserveAspectRatio="none">
+      <path id="area-field" fill="var(--field)"></path>
+      <path id="area-gas" fill="var(--gas)"></path>
+      <path id="area-visible" fill="var(--light)"></path>
+    </svg>
+    <div class="cursor"></div>
+  </div>
+  <div class="line">
+    <h3>Visible temperature in units of particle mass</h3>
+    <strong id="ratio"></strong>
+  </div>
+  <div id="heat" class="plot" aria-hidden="true">
+    <svg viewBox="0 0 960 100" preserveAspectRatio="none">
+      <path id="fill" fill="#fcf0e6"></path>
+      <polyline id="curve" stroke="var(--rust)" stroke-width="2.6" fill="none"></polyline>
+    </svg>
+    <div id="guide" hidden><span>Decay closes at 5/3</span></div>
+    <div class="cursor"></div>
+    <div id="dot"></div>
+  </div>
+  <div class="ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>
+  <input type="range" id="range" min="0" max="96" value="40" aria-describedby="hint">
+  <div class="line">
+    <label id="position" for="range">Expansion, ln a = <span id="n"></span></label>
+    <div class="jump">
+      <button id="half">First 50% visible</button>
+      <button id="peak">Peak temperature</button>
+    </div>
+  </div>
+  <p class="muted" id="hint">Drag the slider or select either chart. Each unit along the horizontal axis multiplies the cosmic scale factor by about 2.72. Compare models at the same expansion by switching the controls above.</p>
+  <details open>
+    <summary>Compare the three models at this decay rate</summary>
+    <table>
+      <caption>Highest sampled temperature ratio and first sampled ln a at which the visible share reaches each threshold. A dash means no sample reached it.</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Peak T/Mψ</th><th scope="col">50%</th><th scope="col">99%</th></tr></thead>
+      <tbody id="compare"></tbody>
+    </table>
+  </details>
+  <details>
+    <summary>All 97 samples for the selected model and rate</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Model values">
+      <table>
+        <caption>Energy shares outside the hidden sector and temperature ratio at each expansion step.</caption>
+        <thead><tr><th scope="col">ln a</th><th scope="col">Field</th><th scope="col">Gas</th><th scope="col">Visible</th><th scope="col">T/Mψ</th></tr></thead>
+        <tbody id="samples"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+<article>
+  <h2>What changes when matter gets hot?</h2>
+  <p>Try the two fastest rates. In vacuum the first sample with at least half the energy visible moves from ln a = 5.25 to 3.625. In both the quantum and thermal models, that first sample stays at 7.625. The actual transitions can fall at different points between samples.</p>
+  <p>In the vacuum calculation each decay sends energy into visible matter. In a hot bath, particles in the final states can slow or stimulate a decay. The reverse reaction can also recreate a massive parent. The quantum calculation includes these effects.</p>
+  <p>The thermal calculation also assigns the two decay products masses of 0.2 and 0.4 times the bath temperature in natural units. When their sum reaches the parent mass, this decay channel closes. Cooling can reopen it. Other interactions could still carry energy across that threshold.</p>
+  <p>All three calculations assume that the visible particles rapidly reach thermal equilibrium. Deriving that equilibration requires more physics. The charts show shares of the energy outside the hidden sector. They exclude the separately conserved hidden radiation.</p>
+  <details>
+    <summary>Starting conditions and how to read the samples</summary>
+    <p>These 12 cases begin with an empty particle gas and an expansion rate 20 times the field’s reference decay rate. The initial hidden share comes from case 0-16384 with stretch 1 in the <a href="../sequence/">previous study</a>. This late calculation uses its own starting point.</p>
+    <p>Each parent particle has mass Mψ equal to 1% of the field mass in the common mass approximation. The ratio η compares its vacuum decay rate at rest with Mψ. A larger η means a shorter lifetime in vacuum. The common mass approximation assumes the species can decay independently. Exact degeneracy can violate that assumption, as the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PORTAL_20261215/flavor.md">flavor calculation</a> shows. The temperature ratio T/Mψ uses units in which energy, temperature and mass have the same dimensions.</p>
+    <p>Both charts join samples separated by 0.125 in ln a. The temperature scale adjusts to the chosen decay rate and stays fixed when comparing models at that rate. The slider and tables show rounded values. Values shown as zero or 100% may include contributions below numerical precision. A peak or threshold can fall between samples.</p>
+  </details>
+  <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PORTAL_20261215/brief.pdf">Two-page brief</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PORTAL_20261215/history.csv">Numerical data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PORTAL_20261215/README.md">Equations and code</a></p>
+  <p class="muted">AI-assisted theoretical research. These simulations provide no observational evidence for a higher-dimensional origin of the Big Bang.</p>
+</article>
+</main>
+<footer><span>Ricardo Maldonado · HDblast</span><a href="https://doi.org/10.5281/zenodo.25222231">Research archive on Zenodo →</a></footer>
+<!-- history.csv in file order. Columns are eta, channel, n, field, gas, visible, temp. -->
+<script type="application/json" id="history">
+[
+[1e-10,"vacuum",0.0,1.0,0.0,0.0,0.0],
+[1e-10,"vacuum",0.125,0.999757869033,0.000242130966756,3.22370064605e-14,0.0932218921951],
+[1e-10,"vacuum",0.25,0.999433980054,0.000566019945933,1.63622041031e-13,0.127399936427],
+[1e-10,"vacuum",0.375,0.998987738978,0.00101226102155,4.76490256101e-13,0.151529300966],
+[1e-10,"vacuum",0.5,0.998360421074,0.00163957892525,1.11792315066e-12,0.170747067448],
+[1e-10,"vacuum",0.625,0.997466817205,0.00253318279294,2.34920622554e-12,0.1871705449],
+[1e-10,"vacuum",0.75,0.996183047403,0.00381695259261,4.63298570655e-12,0.201936494776],
+[1e-10,"vacuum",0.875,0.994328894189,0.0056711058027,8.78693830155e-12,0.215739807203],
+[1e-10,"vacuum",1.0,0.991642725812,0.00835727417125,1.62546702753e-11,0.229037352842],
+[1e-10,"vacuum",1.125,0.987747462667,0.0122525373038,2.95821693891e-11,0.242139721202],
+[1e-10,"vacuum",1.25,0.98210760137,0.0178923985771,5.32507257265e-11,0.255254100856],
+[1e-10,"vacuum",1.375,0.973980026545,0.0260199733598,9.51180680247e-11,0.268502003846],
+[1e-10,"vacuum",1.5,0.962364532306,0.0376354675256,1.68878264687e-10,0.28192465816],
+[1e-10,"vacuum",1.625,0.945963076474,0.0540369232278,2.98199355751e-10,0.295485255336],
+[1e-10,"vacuum",1.75,0.923160304663,0.0768396948133,5.23588229668e-10,0.309073876684],
+[1e-10,"vacuum",1.875,0.892043489772,0.107956509315,9.13650186573e-10,0.322516709868],
+[1e-10,"vacuum",2.0,0.850489620664,0.149510377753,1.58338569793e-09,0.335587721462],
+[1e-10,"vacuum",2.125,0.796361274081,0.203638723196,2.72367447847e-09,0.348019791721],
+[1e-10,"vacuum",2.25,0.727866992806,0.272133002545,4.64831727293e-09,0.359513488212],
+[1e-10,"vacuum",2.375,0.644142470002,0.35585752213,7.86796730681e-09,0.369744158806],
+[1e-10,"vacuum",2.5,0.546065862876,0.45393412392,1.32034681526e-08,0.378370775859],
+[1e-10,"vacuum",2.625,0.437187130459,0.562812847588,2.19527605907e-08,0.385052076945],
+[1e-10,"vacuum",2.75,0.324391870909,0.675608092969,3.6122138255e-08,0.389475955997],
+[1e-10,"vacuum",2.875,0.217600161178,0.7823997801,5.87211085333e-08,0.39140519712],
+[1e-10,"vacuum",3.0,0.127729971326,0.872269934567,9.41072876837e-08,0.390735009831],
+[1e-10,"vacuum",3.125,0.0628980735438,0.937101778069,1.48386939808e-07,0.387545781472],
+[1e-10,"vacuum",3.25,0.0246159924635,0.975383777557,2.29979768958e-07,0.382123119233],
+[1e-10,"vacuum",3.375,0.00714923549687,0.992850413879,3.50623990913e-07,0.374918792993],
+[1e-10,"vacuum",3.5,0.00141287191259,0.998586600937,5.27150008067e-07,0.366453528409],
+[1e-10,"vacuum",3.625,0.000170186251417,0.999829029577,7.84172076636e-07,0.357205520516],
+[1e-10,"vacuum",3.75,1.0856019846e-05,0.999987986231,1.15774943643e-06,0.347542415917],
+[1e-10,"vacuum",3.875,3.06301990225e-07,0.999997993309,1.70038912783e-06,0.337714905997],
+[1e-10,"vacuum",4.0,3.03489172435e-09,0.999997508759,2.48820576235e-06,0.327884065192],
+[1e-10,"vacuum",4.125,7.85647409995e-12,0.999996368704,3.63128797304e-06,0.318151078742],
+[1e-10,"vacuum",4.25,3.63852046468e-15,0.99999471142,5.28858019023e-06,0.308578400055],
+[1e-10,"vacuum",4.375,1.85661742613e-19,0.999992310916,7.68908363252e-06,0.299203313702],
+[1e-10,"vacuum",4.5,5.61593995382e-25,0.999988838131,1.11618694977e-05,0.290046582183],
+[1e-10,"vacuum",4.625,4.56194697928e-32,0.999983821743,1.61782566942e-05,0.28111801137],
+[1e-10,"vacuum",4.75,3.62429427183e-41,0.999976589455,2.34105447585e-05,0.272420056997],
+[1e-10,"vacuum",4.875,7.77912528189e-53,0.999966187129,3.3812871111e-05,0.263950170842],
+[1e-10,"vacuum",5.0,8.79255371601e-68,0.999951269044,4.87309555423e-05,0.255702332677],
+[1e-10,"vacuum",5.125,6.58123550486e-87,0.99992995155,7.00484500937e-05,0.247668059691],
+[1e-10,"vacuum",5.25,2.37153833079e-111,0.999899622097,0.000100377902739,0.239837089225],
+[1e-10,"vacuum",5.375,1.51284149579e-142,0.999856696644,0.000143303356386,0.232197870267],
+[1e-10,"vacuum",5.5,2.70564008587e-182,0.999796321382,0.00020367861808,0.224737960301],
+[1e-10,"vacuum",5.625,7.64070605259e-233,0.999712020348,0.000287979652432,0.217444397404],
+[1e-10,"vacuum",5.75,5.44585093279e-297,0.999595298627,0.000404701373399,0.210304096492],
+[1e-10,"vacuum",5.875,0.0,0.999435220445,0.000564779554598,0.203304298558],
+[1e-10,"vacuum",6.0,0.0,0.999217989342,0.000782010657818,0.196433079711],
+[1e-10,"vacuum",6.125,0.0,0.998926559195,0.00107344080489,0.189679902203],
+[1e-10,"vacuum",6.25,0.0,0.998540295023,0.00145970497656,0.183036164585],
+[1e-10,"vacuum",6.375,0.0,0.998034678442,0.00196532155789,0.17649568762],
+[1e-10,"vacuum",6.5,0.0,0.9973810171,0.00261898290048,0.170055063113],
+[1e-10,"vacuum",6.625,0.0,0.996546079606,0.00345392039378,0.163713799741],
+[1e-10,"vacuum",6.75,0.0,0.995491550444,0.00450844955555,0.157474224623],
+[1e-10,"vacuum",6.875,0.0,0.994173193712,0.00582680628811,0.151341137039],
+[1e-10,"vacuum",7.0,0.0,0.992539632104,0.0074603678958,0.145321251722],
+[1e-10,"vacuum",7.125,0.0,0.990530679638,0.00946932036164,0.139422502149],
+[1e-10,"vacuum",7.25,0.0,0.988075198713,0.0119248012866,0.133653290893],
+[1e-10,"vacuum",7.375,0.0,0.985088471419,0.0149115285806,0.128021771744],
+[1e-10,"vacuum",7.5,0.0,0.981469076285,0.018530923715,0.122535230564],
+[1e-10,"vacuum",7.625,0.0,0.977095248049,0.0229047519513,0.117199605614],
+[1e-10,"vacuum",7.75,0.0,0.971820678034,0.0281793219659,0.112019161117],
+[1e-10,"vacuum",7.875,0.0,0.965469696263,0.0345303037373,0.106996305621],
+[1e-10,"vacuum",8.0,0.0,0.95783177279,0.0421682272104,0.102131532018],
+[1e-10,"vacuum",8.125,0.0,0.948655293922,0.051344706078,0.0974234490646],
+[1e-10,"vacuum",8.25,0.0,0.937640620269,0.0623593797308,0.0928688734127],
+[1e-10,"vacuum",8.375,0.0,0.924432535612,0.0755674643879,0.0884629544781],
+[1e-10,"vacuum",8.5,0.0,0.908612377728,0.0913876222724,0.084199310043],
+[1e-10,"vacuum",8.625,0.0,0.889690453033,0.110309546967,0.0800701569138],
+[1e-10,"vacuum",8.75,0.0,0.867099854262,0.132900145738,0.0760664274799],
+[1e-10,"vacuum",8.875,0.0,0.840193646028,0.159806353972,0.0721778695442],
+[1e-10,"vacuum",9.0,0.0,0.808248739089,0.191751260911,0.0683931337765],
+[1e-10,"vacuum",9.125,0.0,0.770481893346,0.229518106654,0.0646998616607],
+[1e-10,"vacuum",9.25,0.0,0.726086474642,0.273913525358,0.0610847986849],
+[1e-10,"vacuum",9.375,0.0,0.67430306752,0.32569693248,0.0575339755237],
+[1e-10,"vacuum",9.5,0.0,0.614542564651,0.385457435349,0.0540330279871],
+[1e-10,"vacuum",9.625,0.0,0.546585156754,0.453414843246,0.0505677692158],
+[1e-10,"vacuum",9.75,0.0,0.470877242697,0.529122757303,0.047125188049],
+[1e-10,"vacuum",9.875,0.0,0.388927631114,0.611072368886,0.0436951191958],
+[1e-10,"vacuum",10.0,0.0,0.303740480957,0.696259519043,0.0402728770151],
+[1e-10,"vacuum",10.125,0.0,0.220087579019,0.779912420981,0.0368630551305],
+[1e-10,"vacuum",10.25,0.0,0.144231387131,0.855768612869,0.0334842278417],
+[1e-10,"vacuum",10.375,0.0,0.0826308968069,0.917369103193,0.0301731024086],
+[1e-10,"vacuum",10.5,0.0,0.0395908129189,0.960409187081,0.0269847506162],
+[1e-10,"vacuum",10.625,0.0,0.0149899453202,0.98501005468,0.0239844123325],
+[1e-10,"vacuum",10.75,0.0,0.0041754981214,0.995824501879,0.0212298022568],
+[1e-10,"vacuum",10.875,0.0,0.000782067296982,0.999217932703,0.0187524062354],
+[1e-10,"vacuum",11.0,0.0,8.78853934604e-05,0.999912114607,0.0165519858623],
+[1e-10,"vacuum",11.125,0.0,5.12334167221e-06,0.999994876658,0.0146073925688],
+[1e-10,"vacuum",11.25,0.0,1.28578116422e-07,0.999999871422,0.0128909953788],
+[1e-10,"vacuum",11.375,0.0,1.09343899472e-09,0.999999998907,0.011376263866],
+[1e-10,"vacuum",11.5,0.0,2.3171125247e-12,0.999999999998,0.0100395176275],
+[1e-10,"vacuum",11.625,0.0,8.24559770375e-16,1.0,0.00885984320971],
+[1e-10,"vacuum",11.75,0.0,2.96848174226e-20,1.0,0.00781878418995],
+[1e-10,"vacuum",11.875,0.0,5.64012703956e-26,1.0,0.00690005282961],
+[1e-10,"vacuum",12.0,0.0,2.45259928795e-33,1.0,0.0060892752498],
+[1e-10,"quantum",0.0,1.0,0.0,0.0,0.0],
+[1e-10,"quantum",0.125,0.999757869033,0.000242130966756,3.23474577239e-14,0.093301639619],
+[1e-10,"quantum",0.25,0.999433980054,0.000566019945932,1.64544775204e-13,0.127579173409],
+[1e-10,"quantum",0.375,0.998987738978,0.00101226102155,4.80092328945e-13,0.151814867694],
+[1e-10,"quantum",0.5,0.998360421074,0.00163957892524,1.12834677566e-12,0.17114369889],
+[1e-10,"quantum",0.625,0.997466817205,0.00253318279292,2.37502621991e-12,0.187682733917],
+[1e-10,"quantum",0.75,0.996183047403,0.00381695259255,4.6913303541e-12,0.202569276722],
+[1e-10,"quantum",0.875,0.994328894189,0.00567110580257,8.91131301971e-12,0.216499210416],
+[1e-10,"quantum",1.0,0.991642725812,0.008357274171,1.65097601295e-11,0.229930702052],
+[1e-10,"quantum",1.125,0.987747462667,0.0122525373033,3.00917618584e-11,0.243175846985],
+[1e-10,"quantum",1.25,0.98210760137,0.0178923985761,5.42501667205e-11,0.256443452205],
+[1e-10,"quantum",1.375,0.973980026545,0.0260199733579,9.70521696179e-11,0.269856627305],
+[1e-10,"quantum",1.5,0.962364532306,0.0376354675219,1.72582333096e-10,0.283457992492],
+[1e-10,"quantum",1.625,0.945963076474,0.0540369232208,3.05229888075e-10,0.297211701283],
+[1e-10,"quantum",1.75,0.923160304663,0.0768396948,5.36818747569e-10,0.311008135292],
+[1e-10,"quantum",1.875,0.892043489772,0.10795650929,9.38329479571e-10,0.324672925373],
+[1e-10,"quantum",2.0,0.850489620664,0.149510377707,1.62899125334e-09,0.337978497591],
+[1e-10,"quantum",2.125,0.796361274081,0.203638723112,2.8071161902e-09,0.350655164537],
+[1e-10,"quantum",2.25,0.727866992806,0.272133002394,4.79940585248e-09,0.362399940097],
+[1e-10,"quantum",2.375,0.644142470002,0.355857521859,8.13862698588e-09,0.372883761669],
+[1e-10,"quantum",2.5,0.546065862876,0.453934123441,1.36830198047e-08,0.381760568609],
+[1e-10,"quantum",2.625,0.437187130459,0.562812846748,2.27927674774e-08,0.388683808959],
+[1e-10,"quantum",2.75,0.324391870909,0.675608091515,3.75757028176e-08,0.393336335574],
+[1e-10,"quantum",2.875,0.217600161179,0.782399777618,6.12028405677e-08,0.395476718028],
+[1e-10,"quantum",3.0,0.127729971326,0.872269930393,9.82811465652e-08,0.394997243757],
+[1e-10,"quantum",3.125,0.0628980735441,0.937101771165,1.5529049979e-07,0.391976757624],
+[1e-10,"quantum",3.25,0.0246159924636,0.975383766338,2.41198298697e-07,0.386700261622],
+[1e-10,"quantum",3.375,0.00714923549691,0.992850395963,3.68540381508e-07,0.379619115792],
+[1e-10,"quantum",3.5,0.00141287191259,0.998586572771,5.55315970254e-07,0.371253361078],
+[1e-10,"quantum",3.625,0.000170186251411,0.999828985885,8.27863348302e-07,0.3620803719],
+[1e-10,"quantum",3.75,1.08560198443e-05,0.999987919199,1.22478077028e-06,0.352467242563],
+[1e-10,"quantum",3.875,3.06301990069e-07,0.999997891411,1.80228703111e-06,0.342664520088],
+[1e-10,"quantum",4.0,3.03489171993e-09,0.999997355088,2.64187678165e-06,0.332833381625],
+[1e-10,"quantum",4.125,7.85647406908e-12,0.999996138622,3.8613699992e-06,0.323075170107],
+[1e-10,"quantum",4.25,3.63852042769e-15,0.999994369282,5.63071765636e-06,0.313452463134],
+[1e-10,"quantum",4.375,1.85661737876e-19,0.999991805577,8.19442322128e-06,0.304002636437],
+[1e-10,"quantum",4.5,5.61593960302e-25,0.999988096877,1.19031230516e-05,0.294746561287],
+[1e-10,"quantum",4.625,4.56194629573e-32,0.999982742296,1.72577040601e-05,0.285694246389],
+[1e-10,"quantum",4.75,3.62429299247e-41,0.999975029679,2.49703206998e-05,0.276848533079],
+[1e-10,"quantum",4.875,7.77911891897e-53,0.999963952249,3.60477508491e-05,0.268207534125],
+[1e-10,"quantum",5.0,8.79253731278e-68,0.999948096441,5.19035593709e-05,0.25976625586],
+[1e-10,"quantum",5.125,6.58120793527e-87,0.999925493747,7.45062528707e-05,0.25151768942],
+[1e-10,"quantum",5.25,2.37151637329e-111,0.999893429412,0.000106570587695,0.243453560413],
+[1e-10,"quantum",5.375,1.51281104158e-142,0.999848202135,0.000151797864824,0.235564865103],
+[1e-10,"quantum",5.5,2.70552369417e-182,0.99978483221,0.000215167789638,0.227842281601],
+[1e-10,"quantum",5.625,7.6400164403e-233,0.999696721122,0.000303278877844,0.220276517758],
+[1e-10,"quantum",5.75,5.44483975988e-297,0.999575273307,0.000424726693306,0.212858637623],
+[1e-10,"quantum",5.875,0.0,0.999409499126,0.000590500874394,0.205580391019],
+[1e-10,"quantum",6.0,0.0,0.999185623973,0.000814376027005,0.198434553505],
+[1e-10,"quantum",6.125,0.0,0.998886727448,0.00111327255163,0.191415266014],
+[1e-10,"quantum",6.25,0.0,0.998492424395,0.0015075756045,0.184518346077],
+[1e-10,"quantum",6.375,0.0,0.997978574798,0.00202142520181,0.177741529539],
+[1e-10,"quantum",6.5,0.0,0.997316975808,0.00268302419197,0.171084597288],
+[1e-10,"quantum",6.625,0.0,0.996474956038,0.00352504396199,0.164549349407],
+[1e-10,"quantum",6.75,0.0,0.995414771589,0.00458522841055,0.158139409017],
+[1e-10,"quantum",6.875,0.0,0.994092703306,0.00590729669371,0.151859865687],
+[1e-10,"quantum",7.0,0.0,0.992457774838,0.00754222516154,0.145716795605],
+[1e-10,"quantum",7.125,0.0,0.990450041455,0.0095499585453,0.139716714775],
+[1e-10,"quantum",7.25,0.0,0.987998426442,0.0120015735583,0.133866027401],
+[1e-10,"quantum",7.375,0.0,0.985018094869,0.014981905131,0.128170524376],
+[1e-10,"quantum",7.5,0.0,0.981407350709,0.0185926492915,0.122634970547],
+[1e-10,"quantum",7.625,0.0,0.977044027406,0.0229559725942,0.117262800081],
+[1e-10,"quantum",7.75,0.0,0.971781322562,0.0282186774385,0.11205592175],
+[1e-10,"quantum",7.875,0.0,0.96544301332,0.0345569866801,0.107014623176],
+[1e-10,"quantum",8.0,0.0,0.957817988259,0.0421820117414,0.102137555578],
+[1e-10,"quantum",8.125,0.0,0.948654051927,0.051345948073,0.0974217775835],
+[1e-10,"quantum",8.25,0.0,0.93765101043,0.0623489895705,0.0928628369715],
+[1e-10,"quantum",8.375,0.0,0.92445314822,0.0755468517795,0.0884548715394],
+[1e-10,"quantum",8.5,0.0,0.908641387257,0.0913586127433,0.0841907138738],
+[1e-10,"quantum",8.625,0.0,0.889725728817,0.110274271183,0.0800619890214],
+[1e-10,"quantum",8.75,0.0,0.86713909415,0.13286090585,0.0760591987323],
+[1e-10,"quantum",8.875,0.0,0.840234524843,0.159765475157,0.0721717911432],
+[1e-10,"quantum",9.0,0.0,0.808289059667,0.191710940333,0.0683882209252],
+[1e-10,"quantum",9.125,0.0,0.770519725034,0.229480274966,0.0646960130177],
+[1e-10,"quantum",9.25,0.0,0.726120263562,0.273879736438,0.0610818547615],
+[1e-10,"quantum",9.375,0.0,0.674331705908,0.325668294092,0.0575317591919],
+[1e-10,"quantum",9.5,0.0,0.614565413624,0.385434586376,0.0540313702568],
+[1e-10,"quantum",9.625,0.0,0.546602027588,0.453397972412,0.0505665234113],
+[1e-10,"quantum",9.75,0.0,0.470888353156,0.529111646844,0.047124235425],
+[1e-10,"quantum",9.875,0.0,0.388933559879,0.611066440121,0.0436943688577],
+[1e-10,"quantum",10.0,0.0,0.303742135664,0.696257864336,0.0402722626858],
+[1e-10,"quantum",10.125,0.0,0.220086164226,0.779913835774,0.0368625308031],
+[1e-10,"quantum",10.25,0.0,0.144228314186,0.855771685814,0.0334837636542],
+[1e-10,"quantum",10.375,0.0,0.0826275594158,0.917372440584,0.0301726812167],
+[1e-10,"quantum",10.5,0.0,0.0395882334622,0.960411766538,0.0269843649101],
+[1e-10,"quantum",10.625,0.0,0.0149884861857,0.985011513814,0.0239840607598],
+[1e-10,"quantum",10.75,0.0,0.00417491758406,0.995825082416,0.0212294856378],
+[1e-10,"quantum",10.875,0.0,0.000781916497051,0.999218083503,0.0187521243437],
+[1e-10,"quantum",11.0,0.0,8.78623637304e-05,0.999912137636,0.0165517364819],
+[1e-10,"quantum",11.125,0.0,5.12154320155e-06,0.999994878457,0.014607172405],
+[1e-10,"quantum",11.25,0.0,1.28518275863e-07,0.999999871482,0.0128908010789],
+[1e-10,"quantum",11.375,0.0,1.09276942827e-09,0.999999998907,0.0113760923967],
+[1e-10,"quantum",11.5,0.0,2.31525623864e-12,0.999999999998,0.0100393663064],
+[1e-10,"quantum",11.625,0.0,8.23699277505e-16,1.0,0.0088597096693],
+[1e-10,"quantum",11.75,0.0,2.96445962328e-20,1.0,0.00781866634095],
+[1e-10,"quantum",11.875,0.0,5.63023015738e-26,1.0,0.00689994882824],
+[1e-10,"quantum",12.0,0.0,2.44703689311e-33,1.0,0.00608918346891],
+[1e-10,"thermal",0.0,1.0,0.0,0.0,0.0],
+[1e-10,"thermal",0.125,0.999757869033,0.000242130966756,3.21784920179e-14,0.0931795608455],
+[1e-10,"thermal",0.25,0.999433980054,0.000566019945933,1.62975533837e-13,0.127273903134],
+[1e-10,"thermal",0.375,0.998987738978,0.00101226102156,4.73639425689e-13,0.151302141576],
+[1e-10,"thermal",0.5,0.998360421074,0.00163957892526,1.10905907054e-12,0.170407590423],
+[1e-10,"thermal",0.625,0.997466817205,0.00253318279297,2.32614620398e-12,0.186709523612],
+[1e-10,"thermal",0.75,0.996183047403,0.00381695259267,4.57890730305e-12,0.201344623109],
+[1e-10,"thermal",0.875,0.994328894189,0.00567110580281,8.66807294827e-12,0.215006471231],
+[1e-10,"thermal",1.0,0.991642725812,0.0083572741715,1.60041759723e-11,0.228149806091],
+[1e-10,"thermal",1.125,0.987747462667,0.0122525373043,2.90689093272e-11,0.241082517237],
+[1e-10,"thermal",1.25,0.98210760137,0.0178923985781,5.22191039545e-11,0.254008762812],
+[1e-10,"thermal",1.375,0.973980026545,0.0260199733619,9.30729924417e-11,0.267046995038],
+[1e-10,"thermal",1.5,0.962364532306,0.0376354675296,1.64867762915e-10,0.280235763817],
+[1e-10,"thermal",1.625,0.945963076474,0.0540369232356,2.90410129642e-10,0.29353647831],
+[1e-10,"thermal",1.75,0.923160304663,0.0768396948283,5.08606977191e-10,0.306838894347],
+[1e-10,"thermal",1.875,0.892043489772,0.107956509343,8.85141701985e-10,0.319970864355],
+[1e-10,"thermal",2.0,0.850489620664,0.149510377806,1.5297774631e-09,0.33271045451],
+[1e-10,"thermal",2.125,0.796361274081,0.203638723295,2.62419054957e-09,0.344797401518],
+[1e-10,"thermal",2.25,0.727866992806,0.272133002727,4.46634491055e-09,0.355942062449],
+[1e-10,"thermal",2.375,0.644142470002,0.355857522458,7.54026051577e-09,0.365832489839],
+[1e-10,"thermal",2.5,0.546065862876,0.453934124501,1.26231566536e-08,0.374142955791],
+[1e-10,"thermal",2.625,0.437187130459,0.562812848597,2.09437747581e-08,0.380549297568],
+[1e-10,"thermal",2.75,0.324391870909,0.675608094688,3.44030013334e-08,0.38475686056],
+[1e-10,"thermal",2.875,0.217600161178,0.782399782964,5.58578315246e-08,0.386544096178],
+[1e-10,"thermal",3.0,0.127729971326,0.872269939216,8.94585799126e-08,0.38581757902],
+[1e-10,"thermal",3.125,0.0628980735437,0.937101785408,1.41048241374e-07,0.382662595732],
+[1e-10,"thermal",3.25,0.0246159924635,0.975383788805,2.18731079909e-07,0.377362317289],
+[1e-10,"thermal",3.375,0.00714923549686,0.992850430625,3.3387798495e-07,0.370359721592],
+[1e-10,"thermal",3.5,0.0014128719126,0.998586625196,5.02891322529e-07,0.362162841351],
+[1e-10,"thermal",3.625,0.000170186251422,0.999829063857,7.49892007491e-07,0.353236033971],
+[1e-10,"thermal",3.75,1.0856019847e-05,0.99998803357,1.11040977933e-06,0.343933905009],
+[1e-10,"thermal",3.875,3.06301990297e-07,0.999998057223,1.63647532679e-06,0.334495681717],
+[1e-10,"thermal",4.0,3.03489172608e-09,0.999997593012,2.40395308073e-06,0.325072502694],
+[1e-10,"thermal",4.125,7.85647410992e-12,0.999996476789,3.52320285048e-06,0.315756747217],
+[1e-10,"thermal",4.25,3.63852047427e-15,0.999994845563,5.15443656209e-06,0.306602752409],
+[1e-10,"thermal",4.375,1.85661743554e-19,0.999992470357,7.52964267449e-06,0.297640033457],
+[1e-10,"thermal",4.5,5.61594000347e-25,0.99998901636,1.09836403056e-05,0.288881740945],
+[1e-10,"thermal",4.625,4.56194703881e-32,0.999984002334,1.59976660414e-05,0.280330207267],
+[1e-10,"thermal",4.75,3.62429431718e-41,0.999976740117,2.32598830321e-05,0.271980696155],
+[1e-10,"thermal",4.875,7.77912519674e-53,0.999966251722,3.37482784387e-05,0.26382402432],
+[1e-10,"thermal",5.0,8.79255274321e-68,0.99995115756,4.88424404879e-05,0.255848453454],
+[1e-10,"thermal",5.125,6.58123268754e-87,0.999929528582,7.04714183284e-05,0.248041083577],
+[1e-10,"thermal",5.25,2.37153521558e-111,0.999898695149,0.000101304851192,0.240388878473],
+[1e-10,"thermal",5.375,1.51283606931e-142,0.999855006757,0.000144993243195,0.232879399792],
+[1e-10,"thermal",5.5,2.70561553436e-182,0.999793539964,0.000206460036394,0.225501303972],
+[1e-10,"thermal",5.625,7.64054057604e-233,0.999707757426,0.000292242573796,0.218244652808],
+[1e-10,"thermal",5.75,5.44558290696e-297,0.999589128633,0.000410871367082,0.211101092228],
+[1e-10,"thermal",5.875,0.0,0.999426731271,0.000573268728805,0.204063954528],
+[1e-10,"thermal",6.0,0.0,0.999206858141,0.000793141858851,0.197128330549],
+[1e-10,"thermal",6.125,0.0,0.998912653693,0.00108734630671,0.190291138998],
+[1e-10,"thermal",6.25,0.0,0.998523792327,0.00147620767282,0.1835511944],
+[1e-10,"thermal",6.375,0.0,0.998016185939,0.00198381406134,0.176909250525],
+[1e-10,"thermal",6.5,0.0,0.997361674538,0.00263832546201,0.170367980656],
+[1e-10,"thermal",6.625,0.0,0.996527620509,0.00347237949133,0.163931855347],
+[1e-10,"thermal",6.75,0.0,0.995476306143,0.00452369385666,0.157606892989],
+[1e-10,"thermal",6.875,0.0,0.994164033776,0.0058359662238,0.151400283725],
+[1e-10,"thermal",7.0,0.0,0.992539847619,0.00746015238097,0.14531991435],
+[1e-10,"thermal",7.125,0.0,0.99054382661,0.00945617339014,0.139373841844],
+[1e-10,"thermal",7.25,0.0,0.9881049245,0.0118950754998,0.133569770725],
+[1e-10,"thermal",7.375,0.0,0.985138346502,0.0148616534984,0.127914583836],
+[1e-10,"thermal",7.5,0.0,0.981542448222,0.0184575517777,0.122413961616],
+[1e-10,"thermal",7.625,0.0,0.977195126897,0.0228048731033,0.117072106921],
+[1e-10,"thermal",7.75,0.0,0.971949655556,0.028050344444,0.11189157606],
+[1e-10,"thermal",7.875,0.0,0.965629896717,0.0343701032827,0.106873204703],
+[1e-10,"thermal",8.0,0.0,0.95802483128,0.0419751687195,0.102016110371],
+[1e-10,"thermal",8.125,0.0,0.948882358509,0.0511176414911,0.097317750493],
+[1e-10,"thermal",8.25,0.0,0.937902374993,0.0620976250073,0.0927740154709],
+[1e-10,"thermal",8.375,0.0,0.924729241926,0.0752707580743,0.0883793385157],
+[1e-10,"thermal",8.5,0.0,0.908943930535,0.0910560694651,0.0841268075528],
+[1e-10,"thermal",8.625,0.0,0.890056443974,0.109943556026,0.0800082686168],
+[1e-10,"thermal",8.75,0.0,0.867499628872,0.132500371128,0.0760144147409],
+[1e-10,"thermal",8.875,0.0,0.840626333074,0.159373666926,0.0721348594403],
+[1e-10,"thermal",9.0,0.0,0.808713220242,0.191286779758,0.0683581999731],
+[1e-10,"thermal",9.125,0.0,0.770976670338,0.229023329662,0.0646720835896],
+[1e-10,"thermal",9.25,0.0,0.726609380975,0.273390619025,0.0610633016151],
+[1e-10,"thermal",9.375,0.0,0.674850766554,0.325149233446,0.057517954109],
+[1e-10,"thermal",9.5,0.0,0.615109784027,0.384890215973,0.0540217558088],
+[1e-10,"thermal",9.625,0.0,0.547163648998,0.452836351002,0.0505605967216],
+[1e-10,"thermal",9.75,0.0,0.471454568859,0.528545431141,0.0471215311498],
+[1e-10,"thermal",9.875,0.0,0.389486094614,0.610513905386,0.043694440722],
+[1e-10,"thermal",10.0,0.0,0.304256942755,0.695743057245,0.0402746635413],
+[1e-10,"thermal",10.125,0.0,0.22053538727,0.77946461273,0.0368667929419],
+[1e-10,"thermal",10.25,0.0,0.144585771183,0.855414228817,0.0334893848259],
+[1e-10,"thermal",10.375,0.0,0.0828777881788,0.917122211821,0.0301791273393],
+[1e-10,"thermal",10.5,0.0,0.0397352996672,0.960264700333,0.0269911037528],
+[1e-10,"thermal",10.625,0.0,0.0150569055998,0.9849430944,0.0239906309489],
+[1e-10,"thermal",10.75,0.0,0.00419834509392,0.995801654906,0.0212355737752],
+[1e-10,"thermal",10.875,0.0,0.000787312160347,0.99921268784,0.0187575944958],
+[1e-10,"thermal",11.0,0.0,8.86087968554e-05,0.999911391203,0.0165565852967],
+[1e-10,"thermal",11.125,0.0,5.17522722159e-06,0.999994824773,0.0146114542197],
+[1e-10,"thermal",11.25,0.0,1.3018550471e-07,0.999999869814,0.0128945799461],
+[1e-10,"thermal",11.375,0.0,1.11037806362e-09,0.99999999889,0.0113794272402],
+[1e-10,"thermal",11.5,0.0,2.36178121214e-12,0.999999999998,0.0100423092956],
+[1e-10,"thermal",11.625,0.0,8.44426134755e-16,1.0,0.00886230684812],
+[1e-10,"thermal",11.75,0.0,3.05825714492e-20,1.0,0.00782095834322],
+[1e-10,"thermal",11.875,0.0,5.85516042403e-26,1.0,0.00690197151314],
+[1e-10,"thermal",12.0,0.0,2.57098014525e-33,1.0,0.00609096848207],
+[1e-08,"vacuum",0.0,1.0,0.0,0.0,0.0],
+[1e-08,"vacuum",0.125,0.999757869033,0.000242130963565,3.22370061666e-12,0.294793506455],
+[1e-08,"vacuum",0.25,0.999433980054,0.000566019929733,1.63622037658e-11,0.402873970794],
+[1e-08,"vacuum",0.375,0.998987738978,0.00101226097438,4.76490239436e-11,0.479177719116],
+[1e-08,"vacuum",0.5,0.998360421074,0.00163957881457,1.11792309166e-10,0.539949629805],
+[1e-08,"vacuum",0.625,0.997466817205,0.00253318256035,2.34920605005e-10,0.591885221723],
+[1e-08,"vacuum",0.75,0.996183047403,0.00381695213389,4.6329852361e-10,0.638579249993],
+[1e-08,"vacuum",0.875,0.994328894189,0.00567110493267,8.78693712197e-10,0.682229149831],
+[1e-08,"vacuum",1.0,0.991642725813,0.0083572725618,1.62546674479e-09,0.724279672742],
+[1e-08,"vacuum",1.125,0.987747462667,0.0122525343746,2.95821628207e-09,0.765712988491],
+[1e-08,"vacuum",1.25,0.982107601371,0.0178923933043,5.32507108011e-09,0.807184284244],
+[1e-08,"vacuum",1.375,0.973980026547,0.0260199639413,9.51180346433e-09,0.849077813977],
+[1e-08,"vacuum",1.5,0.962364532309,0.0376354508031,1.68878190879e-08,0.89152395094],
+[1e-08,"vacuum",1.625,0.945963076481,0.0540368936996,2.98199193922e-08,0.934406295084],
+[1e-08,"vacuum",1.75,0.923160304675,0.0768396429662,5.2358787705e-08,0.977377251018],
+[1e-08,"vacuum",1.875,0.892043489793,0.107956418842,9.13649421766e-08,1.01988717321],
+[1e-08,"vacuum",2.0,0.850489620701,0.149510220961,1.58338404451e-07,1.06122127755],
+[1e-08,"vacuum",2.125,0.796361274144,0.203638453489,2.723670911e-07,1.10053485226],
+[1e-08,"vacuum",2.25,0.72786699291,0.272132542259,4.64830957965e-07,1.13688100185],
+[1e-08,"vacuum",2.375,0.644142470166,0.355856743039,7.8679506986e-07,1.16923307627],
+[1e-08,"vacuum",2.5,0.546065863122,0.453932816535,1.32034322022e-06,1.19651263714],
+[1e-08,"vacuum",2.625,0.437187130803,0.562810673929,2.19526824519e-06,1.21764049712],
+[1e-08,"vacuum",2.75,0.324391871348,0.675604516455,3.61219675881e-06,1.23162965951],
+[1e-08,"vacuum",2.875,0.217600161672,0.782393966254,5.87207340571e-06,1.23772993661],
+[1e-08,"vacuum",3.0,0.127729971792,0.872260617561,9.41064635854e-06,1.23560988569],
+[1e-08,"vacuum",3.125,0.0628980738864,0.937087087601,1.48385126017e-05,1.22552361852],
+[1e-08,"vacuum",3.25,0.0246159926336,0.975361009787,2.2997578945e-05,1.20837416955],
+[1e-08,"vacuum",3.375,0.00714923553323,0.992815702936,3.5061531008e-05,1.18558997325],
+[1e-08,"vacuum",3.5,0.00141287189951,0.99853441498,5.27131203895e-05,1.15881745042],
+[1e-08,"vacuum",3.625,0.000170186240837,0.999751400597,7.84131620068e-05,1.12956842894],
+[1e-08,"vacuum",3.75,1.08560174253e-05,0.999873377692,0.000115766290361,1.09900501044],
+[1e-08,"vacuum",3.875,3.06301785047e-07,0.999829673206,0.000170020492595,1.06791925131],
+[1e-08,"vacuum",4.0,3.03488611192e-09,0.999751215446,0.000248781519337,1.03681953419],
+[1e-08,"vacuum",4.125,7.85643591682e-12,0.999636953729,0.000363046263582,1.00602446667],
+[1e-08,"vacuum",4.25,3.63847546582e-15,0.999471315846,0.000528684153905,0.975729638275],
+[1e-08,"vacuum",4.375,1.85656031945e-19,0.99923145677,0.00076854323002,0.946050308036],
+[1e-08,"vacuum",4.5,5.6155177471e-25,0.998884577352,0.00111542264778,0.917048474566],
+[1e-08,"vacuum",4.625,4.56112037103e-32,0.998383768319,0.00161623168144,0.888750109825],
+[1e-08,"vacuum",4.75,3.6227303959e-41,0.997662255784,0.00233774421608,0.861156080467],
+[1e-08,"vacuum",4.875,7.77121866599e-53,0.996625553046,0.00337444695421,0.834248937723],
+[1e-08,"vacuum",5.0,8.77172548239e-68,0.995140954715,0.00485904528474,0.807996956998],
+[1e-08,"vacuum",5.125,6.54529866533e-87,0.99302381133,0.00697618867022,0.782356323842],
+[1e-08,"vacuum",5.25,2.34205531415e-111,0.990020164707,0.00997983529288,0.757272070303],
+[1e-08,"vacuum",5.375,1.47067592292e-142,0.985785709384,0.0142142906164,0.732678195965],
+[1e-08,"vacuum",5.5,2.54014955602e-182,0.979861796171,0.0201382038286,0.708497319372],
+[1e-08,"vacuum",5.625,6.64850722168e-233,0.971650414397,0.0283495856026,0.684640170004],
+[1e-08,"vacuum",5.75,4.02555365381e-297,0.9603917902,0.0396082097996,0.661005224169],
+[1e-08,"vacuum",5.875,0.0,0.945150234163,0.0548497658365,0.637478786092],
+[1e-08,"vacuum",6.0,0.0,0.924815711766,0.0751842882339,0.613935792788],
+[1e-08,"vacuum",6.125,0.0,0.898129658074,0.101870341926,0.590241558883],
+[1e-08,"vacuum",6.25,0.0,0.863743343375,0.136256656625,0.566254574381],
+[1e-08,"vacuum",6.375,0.0,0.820315905266,0.179684094734,0.541830359153],
+[1e-08,"vacuum",6.5,0.0,0.766658472802,0.233341527198,0.516826343352],
+[1e-08,"vacuum",6.625,0.0,0.701932794678,0.298067205322,0.491107903995],
+[1e-08,"vacuum",6.75,0.0,0.625918081804,0.374081918196,0.46455617417],
+[1e-08,"vacuum",6.875,0.0,0.539363151328,0.460636848672,0.437079131522],
+[1e-08,"vacuum",7.0,0.0,0.444425366721,0.555574633279,0.408628688626],
+[1e-08,"vacuum",7.125,0.0,0.345129770716,0.654870229284,0.379227581572],
+[1e-08,"vacuum",7.25,0.0,0.24762043504,0.75237956496,0.349009410082],
+[1e-08,"vacuum",7.375,0.0,0.159733105224,0.840266894776,0.318270130098],
+[1e-08,"vacuum",7.5,0.0,0.0893104721463,0.910689527854,0.287514876055],
+[1e-08,"vacuum",7.625,0.0,0.0412448006442,0.958755199356,0.257459128734],
+[1e-08,"vacuum",7.75,0.0,0.014786701974,0.985213298026,0.228927301866],
+[1e-08,"vacuum",7.875,0.0,0.00380508882386,0.996194911176,0.202636432978],
+[1e-08,"vacuum",8.0,0.0,0.000636763973224,0.999363236027,0.178977593568],
+[1e-08,"vacuum",8.125,0.0,6.11507490478e-05,0.999938849251,0.157971107007],
+[1e-08,"vacuum",8.25,0.0,2.87281851496e-06,0.999997127181,0.139411127597],
+[1e-08,"vacuum",8.375,0.0,5.38067838199e-08,0.999999946193,0.123029977806],
+[1e-08,"vacuum",8.5,0.0,3.08988472467e-10,0.999999999691,0.108573575828],
+[1e-08,"vacuum",8.625,0.0,3.8833847352e-13,1.0,0.0958158443784],
+[1e-08,"vacuum",8.75,0.0,6.92875920895e-17,1.0,0.0845571858824],
+[1e-08,"vacuum",8.875,0.0,1.00670447711e-21,1.0,0.0746214546325],
+[1e-08,"vacuum",9.0,0.0,5.83462339988e-28,1.0,0.0658532025796],
+[1e-08,"vacuum",9.125,0.0,5.39520826059e-36,1.0,0.0581152473017],
+[1e-08,"vacuum",9.25,0.0,2.45387736619e-46,1.0,0.0512865257367],
+[1e-08,"vacuum",9.375,0.0,1.2115449171e-59,1.0,0.045260200107],
+[1e-08,"vacuum",9.5,0.0,9.329361899e-77,1.0,0.0399419864048],
+[1e-08,"vacuum",9.625,0.0,9.27719909339e-99,1.0,0.0352486792853],
+[1e-08,"vacuum",9.75,0.0,4.86093524684e-127,1.0,0.0311068502895],
+[1e-08,"vacuum",9.875,0.0,2.20706316083e-163,1.0,0.0274516990296],
+[1e-08,"vacuum",10.0,0.0,4.44678188177e-210,1.0,0.0242260393643],
+[1e-08,"vacuum",10.125,0.0,4.55137946192e-270,1.0,0.0213794047009],
+[1e-08,"vacuum",10.25,0.0,0.0,1.0,0.0188672584276],
+[1e-08,"vacuum",10.375,0.0,0.0,1.0,0.0166502971227],
+[1e-08,"vacuum",10.5,0.0,0.0,1.0,0.0146938356379],
+[1e-08,"vacuum",10.625,0.0,0.0,1.0,0.0129672644375],
+[1e-08,"vacuum",10.75,0.0,0.0,1.0,0.0114435707011],
+[1e-08,"vacuum",10.875,0.0,0.0,1.0,0.0100989156982],
+[1e-08,"vacuum",11.0,0.0,0.0,1.0,0.00891226182314],
+[1e-08,"vacuum",11.125,0.0,0.0,1.0,0.00786504345395],
+[1e-08,"vacuum",11.25,0.0,0.0,1.0,0.0069408764868],
+[1e-08,"vacuum",11.375,0.0,0.0,1.0,0.00612530200082],
+[1e-08,"vacuum",11.5,0.0,0.0,1.0,0.00540556004312],
+[1e-08,"vacuum",11.625,0.0,0.0,1.0,0.00477038999479],
+[1e-08,"vacuum",11.75,0.0,0.0,1.0,0.00420985439452],
+[1e-08,"vacuum",11.875,0.0,0.0,1.0,0.0037151834635],
+[1e-08,"vacuum",12.0,0.0,0.0,1.0,0.00327863789907],
+[1e-08,"quantum",0.0,1.0,0.0,0.0,0.0],
+[1e-08,"quantum",0.125,0.999757869033,0.000242130963511,3.2772455621e-12,0.296010068437],
+[1e-08,"quantum",0.25,0.999433980054,0.000566019929302,1.67940221894e-11,0.405506145613],
+[1e-08,"quantum",0.375,0.998987738978,0.00101226097272,4.93089681386e-11,0.483297548644],
+[1e-08,"quantum",0.5,0.998360421074,0.0016395788098,1.16555205557e-10,0.545611084387],
+[1e-08,"quantum",0.625,0.997466817205,0.00253318254861,2.46656973377e-10,0.5991431087],
+[1e-08,"quantum",0.75,0.996183047403,0.00381695210746,4.89726147289e-10,0.647497202629],
+[1e-08,"quantum",0.875,0.994328894189,0.00567110487647,9.3488750687e-10,0.692884316429],
+[1e-08,"quantum",1.0,0.991642725813,0.00835727244676,1.74048848127e-09,0.736765977713],
+[1e-08,"quantum",1.125,0.987747462667,0.0122525341452,3.187599356e-09,0.780143448555],
+[1e-08,"quantum",1.25,0.982107601371,0.0178923928551,5.774236421e-09,0.823692261383],
+[1e-08,"quantum",1.375,0.973980026547,0.0260199630732,1.03797032242e-08,0.867816713691],
+[1e-08,"quantum",1.5,0.962364532309,0.037635449143,1.85475499243e-08,0.912664714784],
+[1e-08,"quantum",1.625,0.945963076481,0.0540368905529,3.29659158027e-08,0.958132177553],
+[1e-08,"quantum",1.75,0.923160304676,0.0768396370515,5.82720930951e-08,1.00387580051],
+[1e-08,"quantum",1.875,0.892043489796,0.10795640782,1.02384870093e-07,1.04933988323],
+[1e-08,"quantum",2.0,0.850489620706,0.149510200604,1.78690363911e-07,1.09379180772],
+[1e-08,"quantum",2.125,0.796361274153,0.203638416249,3.09598232038e-07,1.13635691848],
+[1e-08,"quantum",2.25,0.727866992927,0.272132474801,5.32272242717e-07,1.17604706589],
+[1e-08,"quantum",2.375,0.644142470195,0.355856622069,9.0773598737e-07,1.21178500315],
+[1e-08,"quantum",2.5,0.54606586317,0.453932601813,1.53501749148e-06,1.2424356719],
+[1e-08,"quantum",2.625,0.437187130875,0.562810296782,2.5723421919e-06,1.26686217691],
+[1e-08,"quantum",2.75,0.324391871449,0.675603861331,4.26722050785e-06,1.28402523941],
+[1e-08,"quantum",2.875,0.217600161797,0.782392841988,6.99621591809e-06,1.29313488305],
+[1e-08,"quantum",3.0,0.127729971921,0.872258714167,1.13139119852e-05,1.29383742655],
+[1e-08,"quantum",3.125,0.0628980739917,0.937083913126,1.80128823676e-05,1.28638182643],
+[1e-08,"quantum",3.25,0.0246159926937,0.975355798719,2.82085870504e-05,1.27167530045],
+[1e-08,"quantum",3.375,0.00714923555106,0.992807280595,4.34838542615e-05,1.25114834323],
+[1e-08,"quantum",3.5,0.00141287189783,0.998520991126,6.61369762881e-05,1.22644033836],
+[1e-08,"quantum",3.625,0.000170186237758,0.999730253303,9.95604594756e-05,1.19904924849],
+[1e-08,"quantum",3.75,1.08560166064e-05,0.999840376006,0.000148767977296,1.17012294858],
+[1e-08,"quantum",3.875,3.06301709311e-07,0.99977856764,0.000221126057873,1.14044161861],
+[1e-08,"quantum",4.0,3.0348839034e-09,0.999672593648,0.000327403317372,1.11050206418],
+[1e-08,"quantum",4.125,7.85642011064e-12,0.999516716958,0.00048328303412,1.08060845101],
+[1e-08,"quantum",4.25,3.63845605591e-15,0.999288482942,0.000711517058212,1.05093681427],
+[1e-08,"quantum",4.375,1.85653485024e-19,0.998955049286,0.00104495071386,1.02157635353],
+[1e-08,"quantum",4.5,5.61532436483e-25,0.998469294838,0.00153070516199,0.992555503401],
+[1e-08,"quantum",4.625,4.56073397151e-32,0.99776415629,0.00223584371047,0.963858273949],
+[1e-08,"quantum",4.75,3.62198880888e-41,0.996745161367,0.00325483863282,0.935434258243],
+[1e-08,"quantum",4.875,7.76743837373e-53,0.995280966437,0.00471903356326,0.90720447416],
+[1e-08,"quantum",5.0,8.76174998905e-68,0.993192039517,0.00680796048282,0.879064510008],
+[1e-08,"quantum",5.125,6.52818615839e-87,0.990238332007,0.0097616679925,0.850886078622],
+[1e-08,"quantum",5.25,2.32822932786e-111,0.986108037972,0.0138919620279,0.822517948089],
+[1e-08,"quantum",5.375,1.45146700913e-142,0.98041150389,0.0195884961104,0.79378725349],
+[1e-08,"quantum",5.5,2.46850238454e-182,0.97268697843,0.0273130215696,0.764502364614],
+[1e-08,"quantum",5.625,6.25581314174e-233,0.962427616472,0.0375723835281,0.73445874547],
+[1e-08,"quantum",5.75,3.54789194954e-297,0.949140451828,0.050859548172,0.703449519876],
+[1e-08,"quantum",5.875,0.0,0.932445119802,0.0675548801979,0.671282626892],
+[1e-08,"quantum",6.0,0.0,0.912209211741,0.0877907882592,0.637806301492],
+[1e-08,"quantum",6.125,0.0,0.888695575206,0.111304424794,0.602943820204],
+[1e-08,"quantum",6.25,0.0,0.86266711124,0.13733288876,0.566736509706],
+[1e-08,"quantum",6.375,0.0,0.835369637577,0.164630362423,0.529390245822],
+[1e-08,"quantum",6.5,0.0,0.808318655926,0.191681344074,0.491314451466],
+[1e-08,"quantum",6.625,0.0,0.782879520404,0.217120479596,0.453134465721],
+[1e-08,"quantum",6.75,0.0,0.759753976534,0.240246023466,0.415652319872],
+[1e-08,"quantum",6.875,0.0,0.738605823848,0.261394176152,0.379737795978],
+[1e-08,"quantum",7.0,0.0,0.71805199708,0.28194800292,0.346162751623],
+[1e-08,"quantum",7.125,0.0,0.696044046323,0.303955953677,0.315439374391],
+[1e-08,"quantum",7.25,0.0,0.670400782109,0.329599217891,0.287743446467],
+[1e-08,"quantum",7.375,0.0,0.639187209415,0.360812790585,0.26295576186],
+[1e-08,"quantum",7.5,0.0,0.600839034461,0.399160965539,0.24077414965],
+[1e-08,"quantum",7.625,0.0,0.554170460838,0.445829539162,0.220820398052],
+[1e-08,"quantum",7.75,0.0,0.498449344269,0.501550655731,0.202706048522],
+[1e-08,"quantum",7.875,0.0,0.433624777251,0.566375222749,0.186065051586],
+[1e-08,"quantum",8.0,0.0,0.360720126295,0.639279873705,0.170570371552],
+[1e-08,"quantum",8.125,0.0,0.282387480038,0.717612519962,0.155943369937],
+[1e-08,"quantum",8.25,0.0,0.20348514882,0.79651485118,0.141963355472],
+[1e-08,"quantum",8.375,0.0,0.131110322294,0.868889677706,0.128488712619],
+[1e-08,"quantum",8.5,0.0,0.0730281552458,0.926971844754,0.115494153104],
+[1e-08,"quantum",8.625,0.0,0.034081512579,0.965918487421,0.103098323929],
+[1e-08,"quantum",8.75,0.0,0.0130746809169,0.986925319083,0.0915223228107],
+[1e-08,"quantum",8.875,0.0,0.00409797657222,0.995902023428,0.0809665683751],
+[1e-08,"quantum",9.0,0.0,0.00104445464544,0.998955545355,0.0715114898632],
+[1e-08,"quantum",9.125,0.0,0.0002135717016,0.999786428298,0.0631226454827],
+[1e-08,"quantum",9.25,0.0,3.42233749055e-05,0.999965776625,0.0557081826213],
+[1e-08,"quantum",9.375,0.0,4.16612647763e-06,0.999995833874,0.0491626871899],
+[1e-08,"quantum",9.5,0.0,3.71347745352e-07,0.999999628652,0.0433859622265],
+[1e-08,"quantum",9.625,0.0,2.32357071544e-08,0.999999976764,0.0382879807494],
+[1e-08,"quantum",9.75,0.0,9.72766410668e-10,0.999999999027,0.0337890246125],
+[1e-08,"quantum",9.875,0.0,2.5796770508e-11,0.999999999974,0.0298187095691],
+[1e-08,"quantum",10.0,0.0,4.07133556327e-13,1.0,0.026314918834],
+[1e-08,"quantum",10.125,0.0,3.56284912009e-15,1.0,0.0232228343628],
+[1e-08,"quantum",10.25,0.0,1.58559491329e-17,1.0,0.0204940793944],
+[1e-08,"quantum",10.375,0.0,8.3867304461e-27,1.0,0.0180859615869],
+[1e-08,"quantum",10.5,0.0,2.58805501802e-134,1.0,0.0159608050807],
+[1e-08,"quantum",10.625,0.0,1.96633803449e-272,1.0,0.0140853610465],
+[1e-08,"quantum",10.75,0.0,0.0,1.0,0.0124302874953],
+[1e-08,"quantum",10.875,0.0,0.0,1.0,0.0109696902128],
+[1e-08,"quantum",11.0,0.0,0.0,1.0,0.00968071763513],
+[1e-08,"quantum",11.125,0.0,0.0,1.0,0.0085432033278],
+[1e-08,"quantum",11.25,0.0,0.0,1.0,0.00753935047493],
+[1e-08,"quantum",11.375,0.0,0.0,1.0,0.00665345344163],
+[1e-08,"quantum",11.5,0.0,0.0,1.0,0.00587165205373],
+[1e-08,"quantum",11.625,0.0,0.0,1.0,0.00518171475047],
+[1e-08,"quantum",11.75,0.0,0.0,1.0,0.00457284721736],
+[1e-08,"quantum",11.875,0.0,0.0,1.0,0.00403552350532],
+[1e-08,"quantum",12.0,0.0,0.0,1.0,0.00356133699375],
+[1e-08,"thermal",0.0,1.0,0.0,0.0,0.0],
+[1e-08,"thermal",0.125,0.999757869033,0.000242130963634,3.15437432654e-12,0.293195664891],
+[1e-08,"thermal",0.25,0.999433980054,0.000566019930398,1.5697360326e-11,0.398717609359],
+[1e-08,"thermal",0.375,0.998987738978,0.00101226097716,4.4864457344e-11,0.472018171864],
+[1e-08,"thermal",0.5,0.998360421074,0.00163957882298,1.03378298044e-10,0.529489814805],
+[1e-08,"thermal",0.625,0.997466817205,0.00253318258182,2.13456148141e-10,0.577875638068],
+[1e-08,"thermal",0.75,0.996183047403,0.00381695218347,4.13727140975e-10,0.620766220507],
+[1e-08,"thermal",0.875,0.994328894189,0.00567110504022,7.7115374257e-10,0.660322559176],
+[1e-08,"thermal",1.0,0.991642725813,0.00835727278576,1.4015319271e-09,0.697931055544],
+[1e-08,"thermal",1.125,0.987747462667,0.0122525348283,2.50457721333e-09,0.734500573815],
+[1e-08,"thermal",1.25,0.98210760137,0.0178923942061,4.42345008668e-09,0.77060465503],
+[1e-08,"thermal",1.375,0.973980026547,0.0260199657089,7.74443246034e-09,0.806546062263],
+[1e-08,"thermal",1.5,0.962364532308,0.0376354542303,1.34612353338e-08,0.842385440962],
+[1e-08,"thermal",1.625,0.945963076479,0.0540369002791,2.32417093754e-08,0.877962882906],
+[1e-08,"thermal",1.75,0.923160304672,0.076839655472,3.98555604633e-08,0.912929121663],
+[1e-08,"thermal",1.875,0.892043489788,0.107956442357,6.78553633341e-08,0.946789164431],
+[1e-08,"thermal",2.0,0.850489620692,0.14951026465,1.14658348706e-07,0.978950660317],
+[1e-08,"thermal",2.125,0.796361274127,0.203638533608,1.92265770626e-07,1.00876646352],
+[1e-08,"thermal",2.25,0.72786699288,0.272132687124,3.19995869679e-07,1.03556494626],
+[1e-08,"thermal",2.375,0.644142470116,0.355857001076,5.28807857417e-07,1.05866891163],
+[1e-08,"thermal",2.5,0.546065863043,0.45393326891,8.68047283741e-07,1.07741105036],
+[1e-08,"thermal",2.625,0.437187130686,0.56281145364,1.4156738107e-06,1.09115886252],
+[1e-08,"thermal",2.75,0.324391871191,0.675605835746,2.293062433e-06,1.09936336139],
+[1e-08,"thermal",2.875,0.217600161489,0.782396153415,3.68509562059e-06,1.10164131942],
+[1e-08,"thermal",3.0,0.127729971614,0.872264162625,5.86576093814e-06,1.09788689456],
+[1e-08,"thermal",3.125,0.0628980737521,0.937092695632,9.23061552636e-06,1.08838302333],
+[1e-08,"thermal",3.25,0.0246159925657,0.975369663952,1.43434823411e-05,1.07385230877],
+[1e-08,"thermal",3.375,0.00714923551839,0.992828749108,2.20153738316e-05,1.0553786796],
+[1e-08,"thermal",3.5,0.0014128719046,0.998553688937,3.34391586181e-05,1.03418726047],
+[1e-08,"thermal",3.625,0.000170186244985,0.999779417498,5.0396257207e-05,1.01138120894],
+[1e-08,"thermal",3.75,1.08560183602e-05,0.999913594652,7.5549329914e-05,0.987783591652],
+[1e-08,"thermal",3.875,3.06301862336e-07,0.999886834164,0.000112859534526,0.963934846256],
+[1e-08,"thermal",4.0,3.03488815701e-09,0.999831794009,0.000168202955991,0.940171497631],
+[1e-08,"thermal",4.125,7.85644927286e-12,0.999749711305,0.000250288687045,0.916702494495],
+[1e-08,"thermal",4.25,3.63849046553e-15,0.999627983807,0.000372016193457,0.893657255663],
+[1e-08,"thermal",4.375,1.85657833085e-19,0.99944753304,0.000552466960179,0.871111821488],
+[1e-08,"thermal",4.5,5.61564285146e-25,0.999180197422,0.000819802578095,0.84910235122],
+[1e-08,"thermal",4.625,4.56134881438e-32,0.998784566498,0.00121543350214,0.827631592538],
+[1e-08,"thermal",4.75,3.62313046083e-41,0.998200081294,0.00179991870565,0.806671417932],
+[1e-08,"thermal",4.875,7.77307601963e-53,0.99733887437,0.00266112563048,0.786163176684],
+[1e-08,"thermal",5.0,8.77617993562e-68,0.996074844733,0.0039251552674,0.766016909326],
+[1e-08,"thermal",5.125,6.55223001029e-87,0.994229706555,0.00577029344539,0.746110112825],
+[1e-08,"thermal",5.25,2.34712918902e-111,0.991556421275,0.0084435787246,0.72628658334],
+[1e-08,"thermal",5.375,1.47706812687e-142,0.987721817101,0.0122781828993,0.706355837124],
+[1e-08,"thermal",5.5,2.56187917439e-182,0.98229265093,0.0177073490702,0.686093704438],
+[1e-08,"thermal",5.625,6.75850438664e-233,0.974733055683,0.0252669443168,0.665244917244],
+[1e-08,"thermal",5.75,4.15267568289e-297,0.96442584474,0.0355741552602,0.643528887222],
+[1e-08,"thermal",5.875,0.0,0.950733835345,0.0492661646547,0.620650399889],
+[1e-08,"thermal",6.0,0.0,0.93311643193,0.0668835680697,0.596317585598],
+[1e-08,"thermal",6.125,0.0,0.911305101266,0.0886948987336,0.570270096364],
+[1e-08,"thermal",6.25,0.0,0.885512558216,0.114487441784,0.542320465164],
+[1e-08,"thermal",6.375,0.0,0.856603510061,0.143396489939,0.512410134739],
+[1e-08,"thermal",6.5,0.0,0.826105455102,0.173894544898,0.480676730917],
+[1e-08,"thermal",6.625,0.0,0.795930130048,0.204069869952,0.447518420703],
+[1e-08,"thermal",6.75,0.0,0.767772847958,0.232227152042,0.413624540195],
+[1e-08,"thermal",6.875,0.0,0.742377400468,0.257622599532,0.379928289525],
+[1e-08,"thermal",7.0,0.0,0.719067557009,0.280932442991,0.347451111787],
+[1e-08,"thermal",7.125,0.0,0.695885801269,0.304114198731,0.317070446767],
+[1e-08,"thermal",7.25,0.0,0.670259992443,0.329740007557,0.289320687649],
+[1e-08,"thermal",7.375,0.0,0.639722997463,0.360277002537,0.264338332963],
+[1e-08,"thermal",7.5,0.0,0.602293329491,0.397706670509,0.241954746156],
+[1e-08,"thermal",7.625,0.0,0.556543988379,0.443456011621,0.221839731368],
+[1e-08,"thermal",7.75,0.0,0.50162742391,0.49837257609,0.203610828541],
+[1e-08,"thermal",7.875,0.0,0.437441155884,0.562558844116,0.186892850982],
+[1e-08,"thermal",8.0,0.0,0.364972881149,0.635027118851,0.171347083225],
+[1e-08,"thermal",8.125,0.0,0.286816317036,0.713183682964,0.156685567602],
+[1e-08,"thermal",8.25,0.0,0.207737395243,0.792262604757,0.142680944422],
+[1e-08,"thermal",8.375,0.0,0.134757990589,0.865242009411,0.129185443036],
+[1e-08,"thermal",8.5,0.0,0.0757014430839,0.924298556916,0.116166376633],
+[1e-08,"thermal",8.625,0.0,0.0356792866988,0.964320713301,0.103735133027],
+[1e-08,"thermal",8.75,0.0,0.0138313437046,0.986168656295,0.092110472891],
+[1e-08,"thermal",8.875,0.0,0.00438137528884,0.995618624711,0.081497650369],
+[1e-08,"thermal",9.0,0.0,0.00112910812302,0.998870891877,0.0719844431157],
+[1e-08,"thermal",9.125,0.0,0.000233688146191,0.999766311854,0.0635412172194],
+[1e-08,"thermal",9.25,0.0,3.7958349116e-05,0.999962041651,0.0560778324896],
+[1e-08,"thermal",9.375,0.0,4.69242542543e-06,0.999995307575,0.0494889465214],
+[1e-08,"thermal",9.5,0.0,4.25633165744e-07,0.999999574367,0.0436738907664],
+[1e-08,"thermal",9.625,0.0,2.71665036209e-08,0.999999972833,0.0385420773231],
+[1e-08,"thermal",9.75,0.0,1.16328262064e-09,0.999999998837,0.0340132640861],
+[1e-08,"thermal",9.875,0.0,3.16505181148e-11,0.999999999968,0.0300166002115],
+[1e-08,"thermal",10.0,0.0,5.14297505644e-13,0.999999999999,0.026489556713],
+[1e-08,"thermal",10.125,0.0,4.65223027481e-15,1.0,0.02337695175],
+[1e-08,"thermal",10.25,0.0,2.15352932718e-17,1.0,0.0206300875113],
+[1e-08,"thermal",10.375,0.0,4.35253710947e-21,1.0,0.0182059883288],
+[1e-08,"thermal",10.5,0.0,3.01209809287e-127,1.0,0.0160667283086],
+[1e-08,"thermal",10.625,0.0,1.251309435e-263,1.0,0.014178837967],
+[1e-08,"thermal",10.75,0.0,0.0,1.0,0.0125127805882],
+[1e-08,"thermal",10.875,0.0,0.0,1.0,0.0110424901118],
+[1e-08,"thermal",11.0,0.0,0.0,1.0,0.00974496332045],
+[1e-08,"thermal",11.125,0.0,0.0,1.0,0.0085998999461],
+[1e-08,"thermal",11.25,0.0,0.0,1.0,0.00758938506497],
+[1e-08,"thermal",11.375,0.0,0.0,1.0,0.00669760881236],
+[1e-08,"thermal",11.5,0.0,0.0,1.0,0.00591061903163],
+[1e-08,"thermal",11.625,0.0,0.0,1.0,0.00521610298777],
+[1e-08,"thermal",11.75,0.0,0.0,1.0,0.00460319473027],
+[1e-08,"thermal",11.875,0.0,0.0,1.0,0.00406230509146],
+[1e-08,"thermal",12.0,0.0,0.0,1.0,0.00358497166056],
+[1e-06,"vacuum",0.0,1.0,0.0,0.0,0.0],
+[1e-06,"vacuum",0.125,0.999757869033,0.000242130644413,3.22369767809e-10,0.932218707385],
+[1e-06,"vacuum",0.25,0.999433980054,0.000566018309821,1.6362170037e-09,1.27399870115],
+[1e-06,"vacuum",0.375,0.998987738978,0.00101225625688,4.76488572902e-09,1.51529167147],
+[1e-06,"vacuum",0.5,0.998360421074,0.00163956774636,1.11791719132e-08,1.70746839896],
+[1e-06,"vacuum",0.625,0.997466817207,0.00253315930117,2.3491885008e-08,1.87170191848],
+[1e-06,"vacuum",0.75,0.996183047408,0.00381690626254,4.63293819213e-08,2.01935977025],
+[1e-06,"vacuum",0.875,0.9943288942,0.0056710179315,8.78681916515e-08,2.15739075929],
+[1e-06,"vacuum",1.0,0.991642725837,0.00835711161886,1.62543847129e-07,2.29036346901],
+[1e-06,"vacuum",1.125,0.987747462717,0.0122522414681,2.95815059915e-07,2.42138363656],
+[1e-06,"vacuum",1.25,0.982107601468,0.0178918660394,5.32492183038e-07,2.55252294396],
+[1e-06,"vacuum",1.375,0.973980026735,0.0260190221183,9.5114696615e-07,2.68499624574],
+[1e-06,"vacuum",1.5,0.962364532663,0.0376337786291,1.68870810401e-06,2.81921547044],
+[1e-06,"vacuum",1.625,0.945963077135,0.0540339410352,2.98183011967e-06,2.95481206444],
+[1e-06,"vacuum",1.75,0.923160305864,0.0768344586102,5.23552617737e-06,3.09068621022],
+[1e-06,"vacuum",1.875,0.892043491912,0.107947372359,9.1357294784e-06,3.22509893177],
+[1e-06,"vacuum",2.0,0.850489624398,0.149494543415,1.58321872186e-05,3.35578873379],
+[1e-06,"vacuum",2.125,0.796361280429,0.203611486428,2.72331421445e-05,3.48008282177],
+[1e-06,"vacuum",2.25,0.727867003262,0.272086521334,4.64754039064e-05,3.59498464369],
+[1e-06,"vacuum",2.375,0.644142486537,0.35577885056,7.86629026091e-05,3.69724452064],
+[1e-06,"vacuum",2.5,0.546065887686,0.453802113932,0.000131998382297,3.78344762752],
+[1e-06,"vacuum",2.625,0.437187165191,0.562593386093,0.000219448715961,3.85017469915],
+[1e-06,"vacuum",2.75,0.32439191522,0.675247035684,0.000361049095908,3.89429489953],
+[1e-06,"vacuum",2.875,0.217600211005,0.781812955876,0.000586833118926,3.91342166671],
+[1e-06,"vacuum",3.0,0.12773001835,0.871329740354,0.00094024129544,3.9064860309],
+[1e-06,"vacuum",3.125,0.0628981080588,0.935619852184,0.00148203975727,3.87426152413],
+[1e-06,"vacuum",3.25,0.0246160095738,0.973088205067,0.00229578535959,3.81956138048],
+[1e-06,"vacuum",3.375,0.00714923913167,0.98935326724,0.00349749362808,3.74684390477],
+[1e-06,"vacuum",3.5,0.00141287058097,0.993334556058,0.0052525733608,3.66123472408],
+[1e-06,"vacuum",3.625,0.000170185183478,0.992028754678,0.0078010601383,3.56740333848],
+[1e-06,"vacuum",3.75,1.08557763105e-05,0.988498436005,0.0114907082188,3.46887036077],
+[1e-06,"vacuum",3.875,3.06281418541e-07,0.983179985659,0.0168197080596,3.3679263889],
+[1e-06,"vacuum",4.0,3.03433148518e-09,0.975506784148,0.024493212818,3.26588332907],
+[1e-06,"vacuum",4.125,7.85268564762e-12,0.964503775201,0.0354962247913,3.16334362769],
+[1e-06,"vacuum",4.25,3.63409358796e-15,0.948819647488,0.0511803525116,3.06037710988],
+[1e-06,"vacuum",4.375,1.85106691184e-19,0.926647190446,0.0733528095535,2.95661590692],
+[1e-06,"vacuum",4.5,5.57561210849e-25,0.895661710791,0.104338289209,2.85129776227],
+[1e-06,"vacuum",4.625,4.48499181682e-32,0.853046598429,0.146953401571,2.74328446379],
+[1e-06,"vacuum",4.75,3.48426546664e-41,0.795711339425,0.204288660575,2.63108288022],
+[1e-06,"vacuum",4.875,7.1134245544e-53,0.720852291207,0.279147708793,2.51290297251],
+[1e-06,"vacuum",5.0,7.20761636188e-68,0.627007128175,0.372992871825,2.38679769006],
+[1e-06,"vacuum",5.125,4.27628764573e-87,0.515614101412,0.484385898588,2.25093815538],
+[1e-06,"vacuum",5.25,9.54244919153e-112,0.392682698976,0.607317301024,2.10407184093],
+[1e-06,"vacuum",5.375,2.34098854249e-143,0.269505521878,0.730494478122,1.94616855973],
+[1e-06,"vacuum",5.5,6.66564943286e-184,0.160829389576,0.839170610424,1.77914362219],
+[1e-06,"vacuum",5.625,6.26523975943e-236,0.0796667554047,0.920333244595,1.60733312033],
+[1e-06,"vacuum",5.75,1.0305025594e-302,0.0308616518099,0.96913834819,1.43716368727],
+[1e-06,"vacuum",5.875,0.0,0.00866649527134,0.991333504729,1.27557535809],
+[1e-06,"vacuum",6.0,0.0,0.00160249483356,0.998397505166,1.12770999281],
+[1e-06,"vacuum",6.125,0.0,0.000172717850188,0.99982728215,0.995559350328],
+[1e-06,"vacuum",6.25,0.0,9.29158041161e-06,0.99999070842,0.878614157071],
+[1e-06,"vacuum",6.375,0.0,2.04618452516e-07,0.999999795382,0.775376042013],
+[1e-06,"vacuum",6.5,0.0,1.43055452138e-09,0.999999998569,0.684266990305],
+[1e-06,"vacuum",6.625,0.0,2.2909377411e-12,0.999999999998,0.603863499701],
+[1e-06,"vacuum",6.75,0.0,5.52618037395e-16,1.0,0.532907668071],
+[1e-06,"vacuum",6.875,0.0,1.17232969409e-20,1.0,0.470289366436],
+[1e-06,"vacuum",7.0,0.0,1.09651425078e-26,1.0,0.415028909198],
+[1e-06,"vacuum",7.125,0.0,1.86460487097e-34,1.0,0.36626172685],
+[1e-06,"vacuum",7.25,0.0,1.85018390895e-44,1.0,0.323224839481],
+[1e-06,"vacuum",7.375,0.0,2.49356237951e-57,1.0,0.28524491968],
+[1e-06,"vacuum",7.5,0.0,7.03834331048e-74,1.0,0.251727758096],
+[1e-06,"vacuum",7.625,0.0,3.78441956045e-95,1.0,0.222148966814],
+[1e-06,"vacuum",7.75,0.0,1.79236696538e-122,1.0,0.196045775126],
+[1e-06,"vacuum",7.875,0.0,1.45233096285e-157,1.0,0.173009789313],
+[1e-06,"vacuum",8.0,0.0,1.28495301461e-202,1.0,0.152680603186],
+[1e-06,"vacuum",8.125,0.0,1.89665351929e-260,1.0,0.134740159396],
+[1e-06,"vacuum",8.25,0.0,0.0,1.0,0.118907773321],
+[1e-06,"vacuum",8.375,0.0,0.0,1.0,0.104935741649],
+[1e-06,"vacuum",8.5,0.0,0.0,1.0,0.0926054669756],
+[1e-06,"vacuum",8.625,0.0,0.0,1.0,0.0817240377684],
+[1e-06,"vacuum",8.75,0.0,0.0,1.0,0.0721212101973],
+[1e-06,"vacuum",8.875,0.0,0.0,1.0,0.0636467446098],
+[1e-06,"vacuum",9.0,0.0,0.0,1.0,0.0561680549777],
+[1e-06,"vacuum",9.125,0.0,0.0,1.0,0.049568134542],
+[1e-06,"vacuum",9.25,0.0,0.0,1.0,0.0437437252002],
+[1e-06,"vacuum",9.375,0.0,0.0,1.0,0.0386037019967],
+[1e-06,"vacuum",9.5,0.0,0.0,1.0,0.0340676474404],
+[1e-06,"vacuum",9.625,0.0,0.0,1.0,0.0300645933445],
+[1e-06,"vacuum",9.75,0.0,0.0,1.0,0.026531910504],
+[1e-06,"vacuum",9.875,0.0,0.0,1.0,0.0234143288394],
+[1e-06,"vacuum",10.0,0.0,0.0,1.0,0.0206630726769],
+[1e-06,"vacuum",10.125,0.0,0.0,1.0,0.0182350976352],
+[1e-06,"vacuum",10.25,0.0,0.0,1.0,0.0160924171814],
+[1e-06,"vacuum",10.375,0.0,0.0,1.0,0.0142015083177],
+[1e-06,"vacuum",10.5,0.0,0.0,1.0,0.0125327871024],
+[1e-06,"vacuum",10.625,0.0,0.0,1.0,0.0110601457986],
+[1e-06,"vacuum",10.75,0.0,0.0,1.0,0.00976054440942],
+[1e-06,"vacuum",10.875,0.0,0.0,1.0,0.00861365020885],
+[1e-06,"vacuum",11.0,0.0,0.0,1.0,0.00760151962926],
+[1e-06,"vacuum",11.125,0.0,0.0,1.0,0.00670831752776],
+[1e-06,"vacuum",11.25,0.0,0.0,1.0,0.0059200694398],
+[1e-06,"vacuum",11.375,0.0,0.0,1.0,0.00522444294371],
+[1e-06,"vacuum",11.5,0.0,0.0,1.0,0.00461055471555],
+[1e-06,"vacuum",11.625,0.0,0.0,1.0,0.00406880025567],
+[1e-06,"vacuum",11.75,0.0,0.0,1.0,0.00359070362287],
+[1e-06,"vacuum",11.875,0.0,0.0,1.0,0.00316878482528],
+[1e-06,"vacuum",12.0,0.0,0.0,1.0,0.00279644279327],
+[1e-06,"quantum",0.0,1.0,0.0,0.0,0.0],
+[1e-06,"quantum",0.125,0.999757869033,0.000242130621196,3.45586658147e-10,0.948568020982],
+[1e-06,"quantum",0.25,0.999433980054,0.000566018125206,1.82083019898e-09,1.30850721534],
+[1e-06,"quantum",0.375,0.998987738978,0.00101225555001,5.47174857146e-09,1.56860879979],
+[1e-06,"quantum",0.5,0.998360421075,0.00163956571905,1.32064095127e-08,1.7801084265],
+[1e-06,"quantum",0.625,0.997466817207,0.0025331543,2.84928235955e-08,1.964224353],
+[1e-06,"quantum",0.75,0.996183047409,0.00381689497931,5.76119067977e-08,2.13244400369],
+[1e-06,"quantum",0.875,0.994328894202,0.00567099388405,1.11913756213e-07,2.29187939511],
+[1e-06,"quantum",1.0,0.991642725842,0.008357062275,2.1188302087e-07,2.44729212964],
+[1e-06,"quantum",1.125,0.987747462728,0.0122521428185,3.94453562159e-07,2.60200126721],
+[1e-06,"quantum",1.25,0.982107601493,0.0178916723993,7.26107426525e-07,2.75830041661],
+[1e-06,"quantum",1.375,0.973980026789,0.0260186470808,1.32613000987e-06,2.91761714113],
+[1e-06,"quantum",1.5,0.962364532778,0.0376330598135,2.4074080284e-06,3.08054139589],
+[1e-06,"quantum",1.625,0.945963077375,0.054032575576,4.34704928823e-06,3.24681676897],
+[1e-06,"quantum",1.75,0.923160306351,0.0768318866249,7.80702442395e-06,3.41535785553],
+[1e-06,"quantum",1.875,0.892043492878,0.107942569256,1.39378657598e-05,3.58431609891],
+[1e-06,"quantum",2.0,0.850489626267,0.149485654541,2.47191922638e-05,3.75118040474],
+[1e-06,"quantum",2.125,0.796361283946,0.203595192189,4.35238650195e-05,3.91288428455],
+[1e-06,"quantum",2.25,0.727867009656,0.272056946838,7.60435054311e-05,4.06590079122],
+[1e-06,"quantum",2.375,0.644142497687,0.35572571572,0.000131786592417,4.20633141207],
+[1e-06,"quantum",2.5,0.546065906115,0.45370764042,0.000226453465159,4.33002409503],
+[1e-06,"quantum",2.625,0.437187193592,0.562427225837,0.00038558057105,4.43277769867],
+[1e-06,"quantum",2.75,0.324391955102,0.674958179477,0.000649865420526,4.51069135235],
+[1e-06,"quantum",2.875,0.217600260404,0.78131729384,0.00108244575533,4.56067886981],
+[1e-06,"quantum",3.0,0.127730069861,0.870491794748,0.00177813539071,4.58107692613],
+[1e-06,"quantum",3.125,0.0628981502138,0.934227199194,0.0028746505918,4.57214610765],
+[1e-06,"quantum",3.25,0.0246160336164,0.97081692994,0.00456703644357,4.53616683581],
+[1e-06,"quantum",3.375,0.00714924626491,0.985722147883,0.00712860585211,4.47689566738],
+[1e-06,"quantum",3.5,0.00141286993196,0.987645816968,0.0109413130996,4.39846183521],
+[1e-06,"quantum",3.625,0.00017018398305,0.98329813396,0.0165316820567,4.30418548971],
+[1e-06,"quantum",3.75,1.08554618326e-05,0.975391392673,0.0245977518655,4.19586229079],
+[1e-06,"quantum",3.875,3.06253030191e-07,0.963997225282,0.0360024684654,4.07364844335],
+[1e-06,"quantum",4.0,3.0335325468e-09,0.948305510705,0.0516944862618,3.93628502646],
+[1e-06,"quantum",4.125,7.84724799117e-12,0.927504216788,0.0724957832039,3.78141655999],
+[1e-06,"quantum",4.25,3.62786395474e-15,0.901312105017,0.098687894983,3.60597636933],
+[1e-06,"quantum",4.375,1.8436275889e-19,0.870616893166,0.129383106834,3.40674936885],
+[1e-06,"quantum",4.5,5.52584571866e-25,0.83814918794,0.16185081206,3.18126614614],
+[1e-06,"quantum",4.625,4.40110071889e-32,0.808694657781,0.191305342219,2.92916317049],
+[1e-06,"quantum",4.75,3.35638928888e-41,0.788060103979,0.211939896021,2.65399478764],
+[1e-06,"quantum",4.875,6.63941184986e-53,0.780413525861,0.219586474139,2.36502182279],
+[1e-06,"quantum",5.0,6.4139186013e-68,0.785281379537,0.214718620463,2.07754588445],
+[1e-06,"quantum",5.125,3.58515568246e-87,0.797227146452,0.202772853548,1.80951341471],
+[1e-06,"quantum",5.25,7.62594151891e-112,0.80958284473,0.19041715527,1.57418285347],
+[1e-06,"quantum",5.375,1.92347726415e-143,0.818571629134,0.181428370866,1.37478890243],
+[1e-06,"quantum",5.5,6.96268161759e-184,0.823631691839,0.176368308161,1.20706214302],
+[1e-06,"quantum",5.625,1.326698359e-235,0.825454202257,0.174545797743,1.06494281056],
+[1e-06,"quantum",5.75,1.08620757791e-301,0.824817225626,0.175182774374,0.943267109501],
+[1e-06,"quantum",5.875,0.0,0.822314690286,0.177685309714,0.838118284978],
+[1e-06,"quantum",6.0,0.0,0.818285564981,0.181714435019,0.746646570521],
+[1e-06,"quantum",6.125,0.0,0.812806684424,0.187193315576,0.666780387197],
+[1e-06,"quantum",6.25,0.0,0.805747552503,0.194252447497,0.596936380499],
+[1e-06,"quantum",6.375,0.0,0.796840891457,0.203159108543,0.535814453322],
+[1e-06,"quantum",6.5,0.0,0.785729442294,0.214270557706,0.482289950224],
+[1e-06,"quantum",6.625,0.0,0.771984479471,0.228015520529,0.435366906095],
+[1e-06,"quantum",6.75,0.0,0.755107601484,0.244892398516,0.394158107333],
+[1e-06,"quantum",6.875,0.0,0.734526198418,0.265473801582,0.357874392259],
+[1e-06,"quantum",7.0,0.0,0.709589268125,0.290410731875,0.325816499376],
+[1e-06,"quantum",7.125,0.0,0.67956931561,0.32043068439,0.297367272175],
+[1e-06,"quantum",7.25,0.0,0.643678198337,0.356321801663,0.271983558404],
+[1e-06,"quantum",7.375,0.0,0.601109555279,0.398890444721,0.249187723901],
+[1e-06,"quantum",7.5,0.0,0.551127984933,0.448872015067,0.228559025181],
+[1e-06,"quantum",7.625,0.0,0.493235302336,0.506764697664,0.209725343324],
+[1e-06,"quantum",7.75,0.0,0.427454083177,0.572545916823,0.192356109728],
+[1e-06,"quantum",7.875,0.0,0.35476603191,0.64523396809,0.176157868503],
+[1e-06,"quantum",8.0,0.0,0.277691272488,0.722308727512,0.160875154301],
+[1e-06,"quantum",8.125,0.0,0.200817695104,0.799182304896,0.14630127742],
+[1e-06,"quantum",8.25,0.0,0.130718741537,0.869281258463,0.132304176583],
+[1e-06,"quantum",8.375,0.0,0.0743800622867,0.925619937713,0.118864233484],
+[1e-06,"quantum",8.5,0.0,0.0360152121558,0.963984787844,0.106095008161],
+[1e-06,"quantum",8.625,0.0,0.0145653753622,0.985434624638,0.0941975756298],
+[1e-06,"quantum",8.75,0.0,0.00486738151802,0.995132618482,0.0833507936144],
+[1e-06,"quantum",8.875,0.0,0.0013308881336,0.998669111866,0.0736271235892],
+[1e-06,"quantum",9.0,0.0,0.000293164241888,0.999706835758,0.0649937329235],
+[1e-06,"quantum",9.125,0.0,5.08261584325e-05,0.999949173842,0.0573604540056],
+[1e-06,"quantum",9.25,0.0,6.72938955898e-06,0.99999327061,0.0506210110446],
+[1e-06,"quantum",9.375,0.0,6.5646119621e-07,0.999999343539,0.0446729565122],
+[1e-06,"quantum",9.5,0.0,4.52818412222e-08,0.999999954718,0.0394237520302],
+[1e-06,"quantum",9.625,0.0,2.10787873792e-09,0.999999997892,0.0347913394446],
+[1e-06,"quantum",9.75,0.0,6.28080058901e-11,0.999999999937,0.0307032493128],
+[1e-06,"quantum",9.875,0.0,1.12833939194e-12,0.999999999999,0.0270955224183],
+[1e-06,"quantum",10.0,0.0,1.142045899e-14,1.0,0.0239117146081],
+[1e-06,"quantum",10.125,0.0,6.02024164204e-17,1.0,0.0211020140771],
+[1e-06,"quantum",10.25,0.0,9.05480044928e-20,1.0,0.0186224620613],
+[1e-06,"quantum",10.375,0.0,0.0,1.0,0.0164342650876],
+[1e-06,"quantum",10.5,0.0,0.0,1.0,0.0145031880361],
+[1e-06,"quantum",10.625,0.0,0.0,1.0,0.0127990185195],
+[1e-06,"quantum",10.75,0.0,0.0,1.0,0.0112950941995],
+[1e-06,"quantum",10.875,0.0,0.0,1.0,0.00996788564549],
+[1e-06,"quantum",11.0,0.0,0.0,1.0,0.00879662820747],
+[1e-06,"quantum",11.125,0.0,0.0,1.0,0.00776299714628],
+[1e-06,"quantum",11.25,0.0,0.0,1.0,0.00685082093636],
+[1e-06,"quantum",11.375,0.0,0.0,1.0,0.0060458282565],
+[1e-06,"quantum",11.5,0.0,0.0,1.0,0.00533542470992],
+[1e-06,"quantum",11.625,0.0,0.0,1.0,0.00470849578048],
+[1e-06,"quantum",11.75,0.0,0.0,1.0,0.0041552329421],
+[1e-06,"quantum",11.875,0.0,0.0,1.0,0.00366698020092],
+[1e-06,"quantum",12.0,0.0,0.0,1.0,0.00323609866916],
+[1e-06,"thermal",0.0,1.0,0.0,0.0,0.0],
+[1e-06,"thermal",0.125,0.999757869033,0.000242130703934,2.62849539974e-10,0.885841541486],
+[1e-06,"thermal",0.25,0.999433980054,0.000566018841363,1.10469136712e-09,1.15483250615],
+[1e-06,"thermal",0.375,0.998987738978,0.00101225834125,2.68062083172e-09,1.31232668771],
+[1e-06,"thermal",0.5,0.998360421074,0.001639573658,5.26792788794e-09,1.41468653959],
+[1e-06,"thermal",0.625,0.997466817206,0.00253317348558,9.30868911202e-09,1.48500990519],
+[1e-06,"thermal",0.75,0.996183047405,0.00381693712355,1.5471570954e-08,1.53508764646],
+[1e-06,"thermal",0.875,0.994328894193,0.00567108106919,2.47382179002e-08,1.57149496787],
+[1e-06,"thermal",1.0,0.99164272582,0.00835723565247,3.85276195606e-08,1.59810319111],
+[1e-06,"thermal",1.125,0.98774746268,0.012252478434,5.88864325458e-08,1.61738102736],
+[1e-06,"thermal",1.25,0.982107601392,0.0178923098187,8.8789807511e-08,1.63110576981],
+[1e-06,"thermal",1.375,0.973980026581,0.0260198408097,1.32609202204e-07,1.6406849398],
+[1e-06,"thermal",1.5,0.962364532363,0.0376352708127,1.9682381105e-07,1.64724816434],
+[1e-06,"thermal",1.625,0.945963076565,0.0540366323251,2.91109703628e-07,1.65167011131],
+[1e-06,"thermal",1.75,0.923160304804,0.0768392651499,4.30046017953e-07,1.65460207027],
+[1e-06,"thermal",1.875,0.892043489985,0.107955874167,6.3584730616e-07,1.65651526689],
+[1e-06,"thermal",2.0,0.850489620982,0.149509436191,9.42826841194e-07,1.6577436285],
+[1e-06,"thermal",2.125,0.796361274543,0.203637320634,1.40482308465e-06,1.65851938181],
+[1e-06,"thermal",2.25,0.727866993461,0.27213089878,2.10775847968e-06,1.6590002796],
+[1e-06,"thermal",2.375,0.6441424709,0.355854337956,3.19114371842e-06,1.65928992375],
+[1e-06,"thermal",2.5,0.546065864056,0.4539292508,4.88514433522e-06,1.65945289707],
+[1e-06,"thermal",2.625,0.437187131922,0.562805293699,7.57437954621e-06,1.6595255777],
+[1e-06,"thermal",2.75,0.324391872587,0.675596220922,1.19064910112e-05,1.65952284669],
+[1e-06,"thermal",2.875,0.217600162905,0.78238086414,1.89729545751e-05,1.65944081266],
+[1e-06,"thermal",3.0,0.127729972851,0.872239425286,3.06018626123e-05,1.65925629728],
+[1e-06,"thermal",3.125,0.0628980746224,0.937052104517,4.9820860844e-05,1.65892555361],
+[1e-06,"thermal",3.25,0.0246159930003,0.975302420251,8.15867483175e-05,1.65838669288],
+[1e-06,"thermal",3.375,0.00714923562514,0.992716803455,0.000133960919684,1.65756786439],
+[1e-06,"thermal",3.5,0.00141287188031,0.998367082211,0.000220045908512,1.65639400072],
+[1e-06,"thermal",3.625,0.000170186218673,0.999468651071,0.00036116271047,1.65478275752],
+[1e-06,"thermal",3.75,1.0856011467e-05,0.999397185139,0.000591958849451,1.65263495165],
+[1e-06,"thermal",3.875,3.06301196392e-07,0.999031177425,0.000968516273653,1.64983168653],
+[1e-06,"thermal",4.0,3.03486731255e-09,0.99841883127,0.00158116569498,1.64623786955],
+[1e-06,"thermal",4.125,7.85628648492e-12,0.997425392223,0.00257460776881,1.64170442454],
+[1e-06,"thermal",4.25,3.63826995492e-15,0.995820867048,0.00417913295211,1.63606354385],
+[1e-06,"thermal",4.375,1.85625682885e-19,0.993241834407,0.00675816559271,1.62911056],
+[1e-06,"thermal",4.5,5.61291773058e-25,0.989121599113,0.0108784008874,1.62056227268],
+[1e-06,"thermal",4.625,4.55525435043e-32,0.982592767804,0.0174072321958,1.60997694969],
+[1e-06,"thermal",4.75,3.61003181672e-41,0.972368541648,0.0276314583519,1.59661298166],
+[1e-06,"thermal",4.875,7.69845711705e-53,0.956646150973,0.0433538490267,1.57918609682],
+[1e-06,"thermal",5.0,8.5575570556e-68,0.93318296343,0.0668170365699,1.55545466856],
+[1e-06,"thermal",5.125,6.14215229581e-87,0.899957779681,0.100042220319,1.52152953567],
+[1e-06,"thermal",5.25,1.99691308412e-111,0.857302875109,0.142697124891,1.47086433216],
+[1e-06,"thermal",5.375,9.98135957005e-143,0.812432173505,0.187567826495,1.39349841119],
+[1e-06,"thermal",5.5,1.0267913968e-182,0.783114947241,0.216885052759,1.27880853347],
+[1e-06,"thermal",5.625,8.86811400148e-234,0.784772002281,0.215227997719,1.12972456205],
+[1e-06,"thermal",5.75,5.85018077759e-299,0.802841415432,0.197158584568,0.978453827908],
+[1e-06,"thermal",5.875,0.0,0.813972209996,0.186027790004,0.853987562215],
+[1e-06,"thermal",6.0,0.0,0.81577483136,0.18422516864,0.754747824925],
+[1e-06,"thermal",6.125,0.0,0.812278727181,0.187721272819,0.672184815789],
+[1e-06,"thermal",6.25,0.0,0.805870821431,0.194129178569,0.601244031016],
+[1e-06,"thermal",6.375,0.0,0.797264967987,0.202735032013,0.53946890696],
+[1e-06,"thermal",6.5,0.0,0.786379480852,0.213620519148,0.485448057137],
+[1e-06,"thermal",6.625,0.0,0.77285392052,0.22714607948,0.438117207136],
+[1e-06,"thermal",6.75,0.0,0.756212004759,0.243787995241,0.396565863789],
+[1e-06,"thermal",6.875,0.0,0.735893083223,0.264106916777,0.359992330677],
+[1e-06,"thermal",7.0,0.0,0.71125496126,0.28874503874,0.327688750695],
+[1e-06,"thermal",7.125,0.0,0.681576980362,0.318423019638,0.299031446554],
+[1e-06,"thermal",7.25,0.0,0.646075341783,0.353924658217,0.273472074327],
+[1e-06,"thermal",7.375,0.0,0.603943733596,0.396056266404,0.250528768712],
+[1e-06,"thermal",7.5,0.0,0.554439063341,0.445560936659,0.229777304541],
+[1e-06,"thermal",7.625,0.0,0.497042018005,0.502957981995,0.210842676319],
+[1e-06,"thermal",7.75,0.0,0.431732231161,0.568267768839,0.193391859345],
+[1e-06,"thermal",7.875,0.0,0.359416606477,0.640583393523,0.177129122794],
+[1e-06,"thermal",8.0,0.0,0.282502705436,0.717497294564,0.161796457779],
+[1e-06,"thermal",8.125,0.0,0.205442754271,0.794557245729,0.147183580142],
+[1e-06,"thermal",8.25,0.0,0.134713823005,0.865286176995,0.133152773725],
+[1e-06,"thermal",8.375,0.0,0.0773573882548,0.922642611745,0.119676455626],
+[1e-06,"thermal",8.5,0.0,0.0378562377816,0.962143762218,0.106860410003],
+[1e-06,"thermal",8.625,0.0,0.0154867476836,0.984513252316,0.0949031597321],
+[1e-06,"thermal",8.75,0.0,0.00523793489799,0.994762065102,0.0839881513736],
+[1e-06,"thermal",8.875,0.0,0.00145059993335,0.998549400067,0.0741952162529],
+[1e-06,"thermal",9.0,0.0,0.000324020828829,0.999675979171,0.0654967784614],
+[1e-06,"thermal",9.125,0.0,5.70587508483e-05,0.999942941249,0.0578047979173],
+[1e-06,"thermal",9.25,0.0,7.68896032753e-06,0.99999231104,0.0510132188412],
+[1e-06,"thermal",9.375,0.0,7.65219054332e-07,0.999999234781,0.0450190892885],
+[1e-06,"thermal",9.5,0.0,5.39953328421e-08,0.999999946005,0.0397292142198],
+[1e-06,"thermal",9.625,0.0,2.57904894833e-09,0.999999997421,0.0350609089588],
+[1e-06,"thermal",9.75,0.0,7.91247597507e-11,0.999999999921,0.030941143578],
+[1e-06,"thermal",9.875,0.0,1.46933472852e-12,0.999999999999,0.0273054633705],
+[1e-06,"thermal",10.0,0.0,1.54409651788e-14,1.0,0.0240969868481],
+[1e-06,"thermal",10.125,0.0,8.49847064473e-17,1.0,0.0212655162551],
+[1e-06,"thermal",10.25,0.0,1.58680372699e-19,1.0,0.018766752227],
+[1e-06,"thermal",10.375,0.0,0.0,1.0,0.0165616007119],
+[1e-06,"thermal",10.5,0.0,0.0,1.0,0.0146155613301],
+[1e-06,"thermal",10.625,0.0,0.0,1.0,0.0128981876033],
+[1e-06,"thermal",10.75,0.0,0.0,1.0,0.0113826106089],
+[1e-06,"thermal",10.875,0.0,0.0,1.0,0.0100451186057],
+[1e-06,"thermal",11.0,0.0,0.0,1.0,0.00886478605561],
+[1e-06,"thermal",11.125,0.0,0.0,1.0,0.00782314623615],
+[1e-06,"thermal",11.25,0.0,0.0,1.0,0.00690390232187],
+[1e-06,"thermal",11.375,0.0,0.0,1.0,0.0060926724148],
+[1e-06,"thermal",11.5,0.0,0.0,1.0,0.00537676453452],
+[1e-06,"thermal",11.625,0.0,0.0,1.0,0.00474497804764],
+[1e-06,"thermal",11.75,0.0,0.0,1.0,0.00418742842987],
+[1e-06,"thermal",11.875,0.0,0.0,1.0,0.00369539261916],
+[1e-06,"thermal",12.0,0.0,0.0,1.0,0.00326117254024],
+[0.0001,"vacuum",0.0,1.0,0.0,0.0,0.0],
+[0.0001,"vacuum",0.125,0.999757869034,0.00024209873219,3.22340384189e-08,2.94786721528],
+[0.0001,"vacuum",0.25,0.99943398006,0.000565856352258,1.63587977049e-07,4.02853002951],
+[0.0001,"vacuum",0.375,0.998987739004,0.00101178467378,4.76321966066e-07,4.79135407895],
+[0.0001,"vacuum",0.5,0.998360421157,0.00163846151509,1.11732741123e-06,5.39877687967],
+[0.0001,"vacuum",0.625,0.997466817428,0.00253083513736,2.34743467139e-06,5.91773614894],
+[0.0001,"vacuum",0.75,0.996183047935,0.0038123238273,4.62823788969e-06,6.38415601507],
+[0.0001,"vacuum",0.875,0.994328895366,0.00566232959613,8.77503741321e-06,6.81998055045],
+[0.0001,"vacuum",1.0,0.991642728289,0.0083410455557,1.62261556293e-05,7.23961853914],
+[0.0001,"vacuum",1.125,0.987747467677,0.0122230163646,2.95159583645e-05,7.65284213835],
+[0.0001,"vacuum",1.25,0.982107611215,0.0178392884181,5.31003669e-05,8.06613942743],
+[0.0001,"vacuum",1.375,0.97398004544,0.0259251725221,9.47820374779e-05,8.48326988976],
+[0.0001,"vacuum",1.5,0.962364567849,0.0374672961661,0.000168135985414,8.90542780958],
+[0.0001,"vacuum",1.625,0.945963142113,0.0537402841139,0.000296573772784,9.33130354756],
+[0.0001,"vacuum",1.75,0.923160423693,0.076319524978,0.000520051329264,9.75722611233],
+[0.0001,"vacuum",1.875,0.892043701443,0.107050305649,0.000905992908445,10.1774366433],
+[0.0001,"vacuum",2.0,0.85048998877,0.147943141352,0.0015668698786,10.5844322677],
+[0.0001,"vacuum",2.125,0.796361897326,0.200949958923,0.00268814375036,10.9692813863],
+[0.0001,"vacuum",2.25,0.727868013533,0.267560003126,0.00457198334189,11.321846126],
+[0.0001,"vacuum",2.375,0.644144072356,0.348151945097,0.00770398254656,11.6309239574],
+[0.0001,"vacuum",2.5,0.546068243362,0.441080977026,0.012850779612,11.8844042898],
+[0.0001,"vacuum",2.625,0.437190417979,0.541616859902,0.0211927221186,12.0696006517],
+[0.0001,"vacuum",2.75,0.324395986161,0.641122857899,0.0344811559399,12.1739348104],
+[0.0001,"vacuum",2.875,0.217604663764,0.727218596892,0.055176739345,12.1860737904],
+[0.0001,"vacuum",3.0,0.12773404985,0.785791451215,0.0864744989345,12.0974172323],
+[0.0001,"vacuum",3.125,0.0629008737698,0.805016056237,0.132083069994,11.9035179386],
+[0.0001,"vacuum",3.25,0.0246172069444,0.779727303276,0.19565548978,11.6047342953],
+[0.0001,"vacuum",3.375,0.00714936532602,0.712987528136,0.279863106538,11.2054851143],
+[0.0001,"vacuum",3.5,0.00141269942771,0.61345832504,0.385128975533,10.7122727235],
+[0.0001,"vacuum",3.625,0.000170094222801,0.491819590134,0.508010315643,10.1319297977],
+[0.0001,"vacuum",3.75,1.08386684696e-05,0.360343144009,0.639646017323,9.47202968861],
+[0.0001,"vacuum",3.875,3.05074616988e-07,0.234233740971,0.765765953954,8.74402283394],
+[0.0001,"vacuum",4.0,3.00732812637e-09,0.129800827115,0.870199169878,7.96738750025],
+[0.0001,"vacuum",4.125,7.70636551083e-12,0.0582446783627,0.94175532163,7.17158282873],
+[0.0001,"vacuum",4.25,3.50090674837e-15,0.0198205864166,0.980179413583,6.39252895063],
+[0.0001,"vacuum",4.375,1.72477028204e-19,0.0047066125588,0.995293387441,5.66302017082],
+[0.0001,"vacuum",4.5,4.90289442117e-25,0.000701664106795,0.999298335893,5.00261966365],
+[0.0001,"vacuum",4.625,3.5766311969e-32,5.74056221411e-05,0.999942594378,4.415507983],
+[0.0001,"vacuum",4.75,2.36588772497e-41,2.17049412262e-06,0.999997829506,3.89672594249],
+[0.0001,"vacuum",4.875,3.73155338038e-53,3.04306069931e-08,0.999999969569,3.43885041469],
+[0.0001,"vacuum",5.0,2.52504261923e-68,1.19241174037e-10,0.999999999881,3.03477486242],
+[0.0001,"vacuum",5.125,8.10346989358e-88,9.08216833937e-14,1.0,2.6781794162],
+[0.0001,"vacuum",5.25,7.2941937101e-113,8.43479116012e-18,1.0,2.36348503937],
+[0.0001,"vacuum",5.375,4.87810484455e-145,5.24913904772e-23,1.0,2.08576822655],
+[0.0001,"vacuum",5.5,2.28910718806e-186,1.01506149285e-29,1.0,1.84068399944],
+[0.0001,"vacuum",5.625,1.89362386335e-239,2.27446612179e-38,1.0,1.62439792814],
+[0.0001,"vacuum",5.75,1.26695015784e-307,1.66462361587e-49,1.0,1.43352614015],
+[0.0001,"vacuum",5.875,0.0,7.83217524291e-64,1.0,1.26508237845],
+[0.0001,"vacuum",6.0,0.0,2.94070709116e-82,1.0,1.1164312805],
+[0.0001,"vacuum",6.125,0.0,6.0526681822e-106,1.0,0.98524714699],
+[0.0001,"vacuum",6.25,0.0,2.19548558448e-136,1.0,0.869477555499],
+[0.0001,"vacuum",6.375,0.0,1.70279520403e-175,1.0,0.767311249595],
+[0.0001,"vacuum",6.5,0.0,9.80840785514e-226,1.0,0.677149801086],
+[0.0001,"vacuum",6.625,0.0,2.92511483538e-290,1.0,0.597582602044],
+[0.0001,"vacuum",6.75,0.0,0.0,1.0,0.527364795342],
+[0.0001,"vacuum",6.875,0.0,0.0,1.0,0.465397798422],
+[0.0001,"vacuum",7.0,0.0,0.0,1.0,0.410712115577],
+[0.0001,"vacuum",7.125,0.0,0.0,1.0,0.362452169851],
+[0.0001,"vacuum",7.25,0.0,0.0,1.0,0.319862917228],
+[0.0001,"vacuum",7.375,0.0,0.0,1.0,0.282278033706],
+[0.0001,"vacuum",7.5,0.0,0.0,1.0,0.249109490413],
+[0.0001,"vacuum",7.625,0.0,0.0,1.0,0.219838353694],
+[0.0001,"vacuum",7.75,0.0,0.0,1.0,0.194006666204],
+[0.0001,"vacuum",7.875,0.0,0.0,1.0,0.171210282006],
+[0.0001,"vacuum",8.0,0.0,0.0,1.0,0.151092543561],
+[0.0001,"vacuum",8.125,0.0,0.0,1.0,0.133338701696],
+[0.0001,"vacuum",8.25,0.0,0.0,1.0,0.117670991241],
+[0.0001,"vacuum",8.375,0.0,0.0,1.0,0.103844285295],
+[0.0001,"vacuum",8.5,0.0,0.0,1.0,0.0916422601236],
+[0.0001,"vacuum",8.625,0.0,0.0,1.0,0.0808740107049],
+[0.0001,"vacuum",8.75,0.0,0.0,1.0,0.0713710639467],
+[0.0001,"vacuum",8.875,0.0,0.0,1.0,0.0629847428671],
+[0.0001,"vacuum",9.0,0.0,0.0,1.0,0.0555838404903],
+[0.0001,"vacuum",9.125,0.0,0.0,1.0,0.0490525670664],
+[0.0001,"vacuum",9.25,0.0,0.0,1.0,0.0432887385],
+[0.0001,"vacuum",9.375,0.0,0.0,1.0,0.038202177643],
+[0.0001,"vacuum",9.5,0.0,0.0,1.0,0.0337133034419],
+[0.0001,"vacuum",9.625,0.0,0.0,1.0,0.0297518858634],
+[0.0001,"vacuum",9.75,0.0,0.0,1.0,0.0262559471205],
+[0.0001,"vacuum",9.875,0.0,0.0,1.0,0.0231707920083],
+[0.0001,"vacuum",10.0,0.0,0.0,1.0,0.0204481521777],
+[0.0001,"vacuum",10.125,0.0,0.0,1.0,0.0180454309604],
+[0.0001,"vacuum",10.25,0.0,0.0,1.0,0.0159250369284],
+[0.0001,"vacuum",10.375,0.0,0.0,1.0,0.0140537957628],
+[0.0001,"vacuum",10.5,0.0,0.0,1.0,0.0124024312303],
+[0.0001,"vacuum",10.625,0.0,0.0,1.0,0.0109451071452],
+[0.0001,"vacuum",10.75,0.0,0.0,1.0,0.00965902315412],
+[0.0001,"vacuum",10.875,0.0,0.0,1.0,0.0085240580155],
+[0.0001,"vacuum",11.0,0.0,0.0,1.0,0.00752245479613],
+[0.0001,"vacuum",11.125,0.0,0.0,1.0,0.00663854305742],
+[0.0001,"vacuum",11.25,0.0,0.0,1.0,0.00585849368585],
+[0.0001,"vacuum",11.375,0.0,0.0,1.0,0.00517010253157],
+[0.0001,"vacuum",11.5,0.0,0.0,1.0,0.00456259947016],
+[0.0001,"vacuum",11.625,0.0,0.0,1.0,0.00402647990015],
+[0.0001,"vacuum",11.75,0.0,0.0,1.0,0.0035533560402],
+[0.0001,"vacuum",11.875,0.0,0.0,1.0,0.00313582569926],
+[0.0001,"vacuum",12.0,0.0,0.0,1.0,0.00276735646664],
+[0.0001,"quantum",0.0,1.0,0.0,0.0,0.0],
+[0.0001,"quantum",0.125,0.999757869033,0.000242089261031,4.17055816706e-08,3.14396558175],
+[0.0001,"quantum",0.25,0.999433980057,0.000565780756758,2.39186484829e-07,4.42988976198],
+[0.0001,"quantum",0.375,0.998987739002,0.0010114932927,7.67704882309e-07,5.39860670045],
+[0.0001,"quantum",0.5,0.998360421234,0.00163762028315,1.95848313937e-06,6.21198252395],
+[0.0001,"quantum",0.625,0.997466818021,0.00252874781449,4.43416483081e-06,6.9376147122],
+[0.0001,"quantum",0.75,0.996183050798,0.00380759300334,9.35619847701e-06,7.61244959279],
+[0.0001,"quantum",0.875,0.994328906353,0.0056522163271,1.88773198828e-05,8.25954218776],
+[0.0001,"quantum",1.0,0.991642764895,0.00832026845812,3.69666472609e-05,8.89435153798],
+[0.0001,"quantum",1.125,0.987747578483,0.0121815157662,7.09057511738e-05,9.5274987218],
+[0.0001,"quantum",1.25,0.982107923848,0.0177581014319,0.00013397472022,10.1659287635],
+[0.0001,"quantum",1.375,0.973980879934,0.0257689200834,0.000250199982518,10.8131842177],
+[0.0001,"quantum",1.5,0.962366692269,0.0371707446501,0.000462563080532,11.4691804543],
+[0.0001,"quantum",1.625,0.945968318894,0.053184888256,0.00084679284993,12.1297958963],
+[0.0001,"quantum",1.75,0.923172505914,0.0752937636677,0.00153373041794,12.786516359],
+[0.0001,"quantum",1.875,0.892070670034,0.105185304079,0.00274402588607,13.4262475375],
+[0.0001,"quantum",2.0,0.850547379502,0.144613698756,0.00483892174216,14.0312826666],
+[0.0001,"quantum",2.125,0.796477792192,0.195133716236,0.00838849157125,14.5793428545],
+[0.0001,"quantum",2.25,0.728088656709,0.257660923142,0.0142504201481,15.0436066578],
+[0.0001,"quantum",2.375,0.644536565623,0.331832169931,0.0236312644459,15.3927014651],
+[0.0001,"quantum",2.5,0.546712679454,0.415230099325,0.038057221221,15.5908005022],
+[0.0001,"quantum",2.625,0.438150981763,0.502742124533,0.0591068937038,15.5983894318],
+[0.0001,"quantum",2.75,0.325667093336,0.586642472807,0.0876904338565,15.3748651128],
+[0.0001,"quantum",2.875,0.219054398205,0.65819607863,0.122749523165,14.8844899738],
+[0.0001,"quantum",3.0,0.129105108382,0.711092784919,0.159802106699,14.1070705102],
+[0.0001,"quantum",3.125,0.0639242987504,0.745207763155,0.190867938094,13.0535880648],
+[0.0001,"quantum",3.25,0.0251844586137,0.767026071525,0.207789469862,11.7830495507],
+[0.0001,"quantum",3.375,0.00736640758266,0.784506310869,0.208127281548,10.4080127809],
+[0.0001,"quantum",3.5,0.00146534734564,0.800934483929,0.197600168726,9.06816110984],
+[0.0001,"quantum",3.625,0.00017741589767,0.815010647819,0.184811936283,7.87053262286],
+[0.0001,"quantum",3.75,1.13542878073e-05,0.825301541483,0.17468710423,6.84912032086],
+[0.0001,"quantum",3.875,3.2075051805e-07,0.831968224605,0.168031454644,5.98649698159],
+[0.0001,"quantum",4.0,3.17433837223e-09,0.835855352102,0.164144644724,5.25288789675],
+[0.0001,"quantum",4.125,8.18083770504e-12,0.837846746955,0.162153253037,4.62224744616],
+[0.0001,"quantum",4.25,3.75205282517e-15,0.838687236192,0.161312763808,4.07462121218],
+[0.0001,"quantum",4.375,1.87922982601e-19,0.83890890729,0.16109109271,3.59549853665],
+[0.0001,"quantum",4.5,5.49570116163e-25,0.838825201929,0.161174798071,3.17442929971],
+[0.0001,"quantum",4.625,4.20722171633e-32,0.838583224676,0.161416775324,2.80359385123],
+[0.0001,"quantum",4.75,3.01818078963e-41,0.83823051397,0.16176948603,2.47676129911],
+[0.0001,"quantum",4.875,5.44930961906e-53,0.837764433335,0.162235566665,2.18869439104],
+[0.0001,"quantum",5.0,4.61076086231e-68,0.837158715954,0.162841284046,1.93485355085],
+[0.0001,"quantum",5.125,2.13566255754e-87,0.836373484727,0.163626515273,1.71125269923],
+[0.0001,"quantum",5.25,3.49803579853e-112,0.835356493575,0.164643506425,1.51437776111],
+[0.0001,"quantum",5.375,6.17447211211e-144,0.834040999057,0.165959000943,1.34112714947],
+[0.0001,"quantum",5.5,1.38371669341e-184,0.832342536902,0.167657463098,1.18876106058],
+[0.0001,"quantum",5.625,1.39758046223e-236,0.8301551766,0.1698448234,1.05485648566],
+[0.0001,"quantum",5.75,4.98695883033e-303,0.827347432269,0.172652567731,0.937267037092],
+[0.0001,"quantum",5.875,0.0,0.823757981949,0.176242018051,0.834087147956],
+[0.0001,"quantum",6.0,0.0,0.819191302685,0.180808697315,0.743620477224],
+[0.0001,"quantum",6.125,0.0,0.813413262075,0.186586737925,0.664352490298],
+[0.0001,"quantum",6.25,0.0,0.806146658183,0.193853341817,0.59492717981],
+[0.0001,"quantum",6.375,0.0,0.797066553438,0.202933446562,0.534127882055],
+[0.0001,"quantum",6.5,0.0,0.785795020701,0.214204979299,0.480862042641],
+[0.0001,"quantum",6.625,0.0,0.771894944656,0.228105055344,0.43414942962],
+[0.0001,"quantum",6.75,0.0,0.754862967682,0.245137032318,0.393112902374],
+[0.0001,"quantum",6.875,0.0,0.734122505865,0.265877494135,0.356970684595],
+[0.0001,"quantum",7.0,0.0,0.709019093878,0.290980906122,0.325029183162],
+[0.0001,"quantum",7.125,0.0,0.678822399449,0.321177600551,0.296675668973],
+[0.0001,"quantum",7.25,0.0,0.642742495296,0.357257504704,0.271370490124],
+[0.0001,"quantum",7.375,0.0,0.599973043287,0.400026956713,0.248638821224],
+[0.0001,"quantum",7.5,0.0,0.549781692765,0.450218307235,0.228062216934],
+[0.0001,"quantum",7.625,0.0,0.491678342293,0.508321657707,0.209270469862],
+[0.0001,"quantum",7.75,0.0,0.425701956093,0.574298043907,0.191934604133],
+[0.0001,"quantum",7.875,0.0,0.352863402576,0.647136597424,0.175762501594],
+[0.0001,"quantum",8.0,0.0,0.275727765231,0.724272234769,0.160499956964],
+[0.0001,"quantum",8.125,0.0,0.198937542599,0.801062457401,0.145941846837],
+[0.0001,"quantum",8.25,0.0,0.129103657016,0.870896342984,0.131958474726],
+[0.0001,"quantum",8.375,0.0,0.0731852644591,0.926814735541,0.118533502296],
+[0.0001,"quantum",8.5,0.0,0.0352829130833,0.964717086917,0.105783614713],
+[0.0001,"quantum",8.625,0.0,0.0142023490201,0.98579765098,0.0939107984428],
+[0.0001,"quantum",8.75,0.0,0.00472277016371,0.995277229836,0.0830919386865],
+[0.0001,"quantum",8.875,0.0,0.00128461900159,0.998715380998,0.0733964946493],
+[0.0001,"quantum",9.0,0.0,0.000281359389026,0.999718640611,0.0647895464274],
+[0.0001,"quantum",9.125,0.0,4.84684771943e-05,0.999951531523,0.0571801045983],
+[0.0001,"quantum",9.25,0.0,6.37097699614e-06,0.999993629023,0.0504618247385],
+[0.0001,"quantum",9.375,0.0,6.16418681892e-07,0.999999383581,0.044532471144],
+[0.0001,"quantum",9.5,0.0,4.21256700555e-08,0.999999957874,0.0392997737297],
+[0.0001,"quantum",9.625,0.0,1.94035043992e-09,0.99999999806,0.0346819289502],
+[0.0001,"quantum",9.75,0.0,5.71275055186e-11,0.999999999943,0.0306066948891],
+[0.0001,"quantum",9.875,0.0,1.01243735615e-12,0.999999999999,0.0270103134384],
+[0.0001,"quantum",10.0,0.0,1.0090658215e-14,1.0,0.0238365179472],
+[0.0001,"quantum",10.125,0.0,5.22520934458e-17,1.0,0.0210356532568],
+[0.0001,"quantum",10.25,0.0,6.99175338813e-20,1.0,0.018563898843],
+[0.0001,"quantum",10.375,0.0,0.0,1.0,0.0163825832288],
+[0.0001,"quantum",10.5,0.0,0.0,1.0,0.0144575789558],
+[0.0001,"quantum",10.625,0.0,0.0,1.0,0.0127587686474],
+[0.0001,"quantum",10.75,0.0,0.0,1.0,0.0112595738121],
+[0.0001,"quantum",10.875,0.0,0.0,1.0,0.00993653901359],
+[0.0001,"quantum",11.0,0.0,0.0,1.0,0.0087689649019],
+[0.0001,"quantum",11.125,0.0,0.0,1.0,0.0077385843648],
+[0.0001,"quantum",11.25,0.0,0.0,1.0,0.00682927673233],
+[0.0001,"quantum",11.375,0.0,0.0,1.0,0.00602681556317],
+[0.0001,"quantum",11.5,0.0,0.0,1.0,0.00531864606695],
+[0.0001,"quantum",11.625,0.0,0.0,1.0,0.00469368868002],
+[0.0001,"quantum",11.75,0.0,0.0,1.0,0.00414216572182],
+[0.0001,"quantum",11.875,0.0,0.0,1.0,0.0036554484195],
+[0.0001,"quantum",12.0,0.0,0.0,1.0,0.00322592190776],
+[0.0001,"thermal",0.0,1.0,0.0,0.0,0.0],
+[0.0001,"thermal",0.125,0.999757869033,0.000242127725394,3.24132323074e-09,1.6600066307],
+[0.0001,"thermal",0.25,0.999433980054,0.000566015227717,4.71812772874e-09,1.66016473086],
+[0.0001,"thermal",0.375,0.998987738979,0.00101225415589,6.86556561553e-09,1.66016859544],
+[0.0001,"thermal",0.5,0.998360421075,0.00163956893424,9.99097860746e-09,1.66016889743],
+[0.0001,"thermal",0.625,0.997466817207,0.00253316825264,1.45405308055e-08,1.66016893892],
+[0.0001,"thermal",0.75,0.996183047406,0.00381693142889,2.1164638311e-08,1.66016894672],
+[0.0001,"thermal",0.875,0.994328894195,0.00567107499279,3.08124036327e-08,1.66016894849],
+[0.0001,"thermal",1.0,0.991642725823,0.00835722930649,4.48706177852e-08,1.66016894894],
+[0.0001,"thermal",1.125,0.987747462684,0.012252471947,6.53694776338e-08,1.66016894906],
+[0.0001,"thermal",1.25,0.982107601397,0.0178923033143,9.52892186238e-08,1.6601689491],
+[0.0001,"thermal",1.375,0.973980026587,0.0260198343911,1.39021523317e-07,1.66016894911],
+[0.0001,"thermal",1.5,0.962364532371,0.0376352645565,2.03072284665e-07,1.66016894912],
+[0.0001,"thermal",1.625,0.945963076575,0.0540366262776,2.97147848383e-07,1.66016894912],
+[0.0001,"thermal",1.75,0.923160304815,0.0768392593219,4.35862819893e-07,1.66016894912],
+[0.0001,"thermal",1.875,0.892043489999,0.107955868526,6.41475703399e-07,1.66016894912],
+[0.0001,"thermal",2.0,0.850489620997,0.149509430646,9.48356478933e-07,1.66016894912],
+[0.0001,"thermal",2.125,0.796361274561,0.203637315019,1.41042038989e-06,1.66016894912],
+[0.0001,"thermal",2.25,0.727866993481,0.272130892815,2.11370393299e-06,1.66016894912],
+[0.0001,"thermal",2.375,0.644142470921,0.355854331168,3.19791125463e-06,1.66016894912],
+[0.0001,"thermal",2.5,0.546065864077,0.453929242341,4.89358153147e-06,1.66016894912],
+[0.0001,"thermal",2.625,0.437187131942,0.562805281925,7.58613224028e-06,1.66016894912],
+[0.0001,"thermal",2.75,0.324391872605,0.675596202351,1.19250440717e-05,1.66016894912],
+[0.0001,"thermal",2.875,0.217600162919,0.782380830804,1.90062766339e-05,1.66016894912],
+[0.0001,"thermal",3.0,0.12772997286,0.872239357893,3.06692467763e-05,1.66016894912],
+[0.0001,"thermal",3.125,0.062898074627,0.937051954977,4.99703955111e-05,1.66016894912],
+[0.0001,"thermal",3.25,0.024615993002,0.975302068961,8.19380369003e-05,1.66016894912],
+[0.0001,"thermal",3.375,0.0071492356255,0.992715960618,0.000134803756445,1.66016894912],
+[0.0001,"thermal",3.5,0.00141287188025,0.99836506939,0.000222058729315,1.66016894912],
+[0.0001,"thermal",3.625,0.000170186218564,0.999463925833,0.0003658879484,1.66016894912],
+[0.0001,"thermal",3.75,1.08560114201e-05,0.999386316654,0.000602827334309,1.66016894912],
+[0.0001,"thermal",3.875,3.06301189164e-07,0.999006674777,0.000993018922207,1.66016894912],
+[0.0001,"thermal",4.0,3.03486696929e-09,0.998364626219,0.00163537074642,1.66016894911],
+[0.0001,"thermal",4.125,7.8562825934e-12,0.997307594442,0.00269240555009,1.66016894911],
+[0.0001,"thermal",4.25,3.63826256868e-15,0.995569068609,0.00443093139058,1.6601689491],
+[0.0001,"thermal",4.375,1.85624215059e-19,0.992711523969,0.007288476031,1.66016894908],
+[0.0001,"thermal",4.5,5.61275173556e-25,0.988018423025,0.0119815769752,1.66016894903],
+[0.0001,"thermal",4.625,4.55476690395e-32,0.980318085083,0.0196819149174,1.66016894888],
+[0.0001,"thermal",4.75,3.60867088577e-41,0.967697730563,0.0323022694374,1.6601689484],
+[0.0001,"thermal",4.875,7.68843798797e-53,0.947039459598,0.052960540402,1.66016894628],
+[0.0001,"thermal",5.0,8.51959244584e-68,0.913264921923,0.086735078077,1.66016892938],
+[0.0001,"thermal",5.125,6.04942655048e-87,0.858090091735,0.141909908265,1.66016832327],
+[0.0001,"thermal",5.25,1.89102043704e-111,0.796614237301,0.203385762699,1.60613568131],
+[0.0001,"thermal",5.375,8.02293100244e-143,0.834014071321,0.165985928679,1.34928357086],
+[0.0001,"thermal",5.5,5.51325701279e-183,0.83240772945,0.16759227055,1.19580512698],
+[0.0001,"thermal",5.625,2.3229808038e-234,0.830260958711,0.169739041289,1.06102315426],
+[0.0001,"thermal",5.75,5.10657624037e-300,0.827494701187,0.172505298813,0.942669738703],
+[0.0001,"thermal",5.875,0.0,0.823951688868,0.176048311132,0.838821184443],
+[0.0001,"thermal",6.0,0.0,0.819439640247,0.180560359753,0.747767912902],
+[0.0001,"thermal",6.125,0.0,0.813727445343,0.186272554657,0.66798503199],
+[0.0001,"thermal",6.25,0.0,0.806540822381,0.193459177619,0.59810820337],
+[0.0001,"thermal",6.375,0.0,0.797557633015,0.202442366985,0.536913929558],
+[0.0001,"thermal",6.5,0.0,0.78640277653,0.21359722347,0.483303795339],
+[0.0001,"thermal",6.625,0.0,0.772642203379,0.227357796621,0.436292301133],
+[0.0001,"thermal",6.75,0.0,0.755775961596,0.244224038404,0.394997458042],
+[0.0001,"thermal",6.875,0.0,0.735231183796,0.264768816204,0.358633000106],
+[0.0001,"thermal",7.0,0.0,0.710357239357,0.289642760643,0.326501194325],
+[0.0001,"thermal",7.125,0.0,0.680427279269,0.319572720731,0.297985538791],
+[0.0001,"thermal",7.25,0.0,0.644653568012,0.355346431988,0.272543001071],
+[0.0001,"thermal",7.375,0.0,0.602228955526,0.397771044474,0.24969578583],
+[0.0001,"thermal",7.5,0.0,0.552414349859,0.447585650141,0.229022888308],
+[0.0001,"thermal",7.625,0.0,0.494702293907,0.505297706093,0.210151921578],
+[0.0001,"thermal",7.75,0.0,0.429096983557,0.570903016443,0.192752027328],
+[0.0001,"thermal",7.875,0.0,0.356549082935,0.643450917065,0.176529322179],
+[0.0001,"thermal",8.0,0.0,0.279533617865,0.720466382135,0.161227594668],
+[0.0001,"thermal",8.125,0.0,0.202585664133,0.797414335867,0.146638847963],
+[0.0001,"thermal",8.25,0.0,0.132242208666,0.867757791334,0.132628853099],
+[0.0001,"thermal",8.375,0.0,0.0755117661599,0.92448823384,0.119174931181],
+[0.0001,"thermal",8.5,0.0,0.036712288549,0.963287711451,0.106387683979],
+[0.0001,"thermal",8.625,0.0,0.0149127820818,0.985087217918,0.0944672625144],
+[0.0001,"thermal",8.75,0.0,0.00500651156302,0.994993488437,0.0835943232271],
+[0.0001,"thermal",8.875,0.0,0.00137564418018,0.99862435582,0.0738441479196],
+[0.0001,"thermal",9.0,0.0,0.000304648347971,0.999695351652,0.0651858929937],
+[0.0001,"thermal",9.125,0.0,5.31342247852e-05,0.999946865775,0.0575301862029],
+[0.0001,"thermal",9.25,0.0,7.08274360498e-06,0.999992917256,0.0507708271567],
+[0.0001,"thermal",9.375,0.0,6.96254883492e-07,0.999999303745,0.044805172667],
+[0.0001,"thermal",9.5,0.0,4.84468932496e-08,0.999999951553,0.039540432774],
+[0.0001,"thermal",9.625,0.0,2.277609177e-09,0.999999997722,0.0348943098679],
+[0.0001,"thermal",9.75,0.0,6.86304160082e-11,0.999999999931,0.0307941203938],
+[0.0001,"thermal",9.875,0.0,1.24871101889e-12,0.999999999999,0.0271757158658],
+[0.0001,"thermal",10.0,0.0,1.28222972644e-14,1.0,0.0239824850771],
+[0.0001,"thermal",10.125,0.0,6.87156288996e-17,1.0,0.0211644687968],
+[0.0001,"thermal",10.25,0.0,1.12587523128e-19,1.0,0.0186775781581],
+[0.0001,"thermal",10.375,0.0,0.0,1.0,0.0164829048723],
+[0.0001,"thermal",10.5,0.0,0.0,1.0,0.0145461124954],
+[0.0001,"thermal",10.625,0.0,0.0,1.0,0.0128368992218],
+[0.0001,"thermal",10.75,0.0,0.0,1.0,0.011328523802],
+[0.0001,"thermal",10.875,0.0,0.0,1.0,0.00999738716615],
+[0.0001,"thermal",11.0,0.0,0.0,1.0,0.00882266320807],
+[0.0001,"thermal",11.125,0.0,0.0,1.0,0.00778597295367],
+[0.0001,"thermal",11.25,0.0,0.0,1.0,0.00687109701522],
+[0.0001,"thermal",11.375,0.0,0.0,1.0,0.00606372183329],
+[0.0001,"thermal",11.5,0.0,0.0,1.0,0.00535121573601],
+[0.0001,"thermal",11.625,0.0,0.0,1.0,0.00472243131209],
+[0.0001,"thermal",11.75,0.0,0.0,1.0,0.00416753100559],
+[0.0001,"thermal",11.875,0.0,0.0,1.0,0.00367783320386],
+[0.0001,"thermal",12.0,0.0,0.0,1.0,0.00324567641063]
+]
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("history").textContent);
+const choices={
+  vacuum:"Vacuum uses one-way decay. The visible bath receives energy and has no effect on the decay rate.",
+  quantum:"Quantum includes inverse reactions and the effect of particle occupation on decays. The decay products have zero mass.",
+  thermal:"Thermal adds temperature-dependent masses to the quantum model. Decay into these two particles closes when T/Mψ reaches 5/3."
+};
+let rows,upper;
+const pos=x=>x.toFixed(3).replace(/\.?0+$/,"");
+function num(x){
+  if(x===0)return "0";
+  if(x<.001)return x.toExponential(1).replace("e-","e−");
+  return (+x.toPrecision(4)).toString();
+}
+function share(x){
+  if(x>0&&x<.00001)return "<0.001%";
+  if(x>.9999&&x<1)return ">99.99%";
+  return num(100*x)+"%";
+}
+const ys=t=>100*(1-t/upper);
+const printRow=r=>[pos(r[2]),...r.slice(3,6).map(share),num(r[6])];
+function grid(plot,scale,ticks,unit){
+  plot.querySelectorAll(".grid").forEach(t=>t.remove());
+  for(let i=0;i<=ticks;i++){
+    const tick=document.createElement("div");
+    tick.className="grid";
+    tick.style.top=(1-i/ticks)*100+"%";
+    const label=document.createElement("span");
+    label.textContent=num(scale*i/ticks)+unit;
+    tick.append(label);
+    plot.insertBefore(tick,plot.querySelector(".cursor"));
+  }
+}
+grid(el("shares"),100,4,"%");
+function insert(id,cells){
+  const tr=el(id).insertRow();
+  const th=document.createElement("th");
+  th.scope="row";
+  th.textContent=cells[0];
+  tr.append(th);
+  cells.slice(1).forEach(x=>tr.insertCell().textContent=x);
+  return tr;
+}
+function select(index){
+  const r=rows[index];
+  const [n,field,gas,visible,temp]=printRow(r);
+  el("range").value=index;
+  el("panel").style.setProperty("--point",100*index/(rows.length-1)+"%");
+  el("dot").style.top=ys(r[6])+"%";
+  el("guide").firstChild.style.right=index>48?"auto":"0";
+  el("n").textContent=n;
+  el("field").textContent=field;
+  el("gas").textContent=gas;
+  el("visible").textContent=visible;
+  el("ratio").textContent="T/Mψ = "+temp;
+  el("range").setAttribute("aria-valuetext","Log scale factor "+n+", field "+field+", gas "+gas+", visible "+visible+", temperature ratio "+temp);
+  el("samples").querySelector(".active")?.classList.remove("active");
+  el("samples").rows[index].className="active";
+}
+function draw(reset=false){
+  const rate=Number(document.querySelector("input[name=rate]:checked").value);
+  const model=document.querySelector("input[name=model]:checked").value;
+  el("explain").textContent=choices[model];
+  const collection=data.filter(r=>r[0]===rate);
+  el("compare").replaceChildren();
+  for(const name of Object.keys(choices)){
+    const group=collection.filter(r=>r[1]===name).sort((a,b)=>a[2]-b[2]);
+    const peak=group.reduce((i,r,j)=>r[6]>group[i][6]?j:i,0);
+    const [half,full]=[.5,.99].map(v=>group.findIndex(r=>r[5]>=v));
+    const tr=insert("compare",[name[0].toUpperCase()+name.slice(1),num(group[peak][6]),...[half,full].map(i=>i<0?"—":pos(group[i][2]))]);
+    if(name!==model)continue;
+    rows=group;
+    tr.className="active";
+    el("half").disabled=half<0;
+    el("half").onclick=()=>select(half);
+    el("peak").onclick=()=>select(peak);
+    if(reset)el("range").value=half<0?peak:half;
+  }
+  const max=Math.max(...collection.map(r=>r[6]));
+  const step=10**Math.floor(Math.log10(max))/2;
+  upper=Math.ceil(max*1.1/step)*step;
+  grid(el("heat"),upper,2,"");
+  el("guide").hidden=model!=="thermal"||upper<2;
+  el("guide").style.top=ys(5/3)+"%";
+  const points=f=>rows.map((r,i)=>[10*i,f(r)]);
+  const join=ps=>ps.map(p=>p.join(",")).join(" ");
+  function band(id,top,bottom){
+    el(id).setAttribute("d","M"+join([...points(top),...points(bottom).reverse()])+"Z");
+  }
+  band("area-field",()=>0,r=>100*r[3]);
+  band("area-gas",r=>100*r[3],r=>100*(1-r[5]));
+  band("area-visible",r=>100*(1-r[5]),()=>100);
+  const height=r=>ys(r[6]);
+  band("fill",height,()=>100);
+  el("curve").setAttribute("points",join(points(height)));
+  el("samples").replaceChildren();
+  rows.forEach(r=>insert("samples",printRow(r)));
+  select(Number(el("range").value));
+}
+el("range").oninput=e=>select(Number(e.target.value));
+document.querySelector(".controls").onchange=()=>draw();
+document.querySelectorAll(".plot").forEach(plot=>{
+  function point(e){
+    const rect=plot.getBoundingClientRect();
+    const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
+    select(Math.round(x*(rows.length-1)));
+  }
+  plot.onpointerdown=e=>{
+    if(e.button!==0)return;
+    plot.setPointerCapture(e.pointerId);
+    point(e);
+  };
+  plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))point(e)};
+});
+draw(true);
+el("panel").hidden=false;
+</script>
+</body>
+</html>
