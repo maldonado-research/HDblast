@@ -8,7 +8,7 @@ Ricardo Maldonado · HDblast · 18 December 2026 · [Three-page brief](brief.pdf
 |---|---:|---|
 | Total radiation on an initially radiation-free shell | 4 | Sharp limit over the stated radial histories |
 | Total radiation with starting radiation density 1/8 | 5.384 | Same mass, potential and final size |
-| Visible component with an initially empty shell and the specified conversion law | 2.26522 | One fully absorbed pulse |
+| Visible component with an initially empty shell and the specified conversion law | 2.26522 | Perfect absorption, additive hidden arrivals |
 
 In the first experiment, a pulse arriving at radius 4 leaves **14.54% more** radiation at radius 6 than one arriving at 2. In the last experiment, an arrival at 2.265 leaves **2.47 times** the visible energy of one arriving at 4. The earlier arrival allows longer for conversion between the two states. The kinetic example uses hypothetical rates. All radii, times and densities are in model units.
 
@@ -18,7 +18,7 @@ In the first experiment, a pulse arriving at radius 4 leaves **14.54% more** rad
 * **[An independent proof and the magnetic exception](budget.md)** use a single inequality for bulk mass and stored wall energy. In four saved electromagnetic simulations, the normal pressure need not satisfy the radial hypothesis. With the inherited field equation and sheet energy included, the combined radiation-like and scalar kinetic density after one more e-fold is less than $1.517\times10^{-10}$ of the fixed potential. This is a conditional ceiling on continuations of the saved states.
 * **[An already occupied wall](warm.md)** shifts the optimum. **[The signed impulse test](audit.md)** covers 64,810 discrete histories. Ignoring normal recoil produces a spurious violation. **[The smooth pulse](vaidya.md)** checks the jump law by evolving an actual Vaidya–AdS region next to the wall in two coordinate descriptions.
 * **[The bulk momentum balance](bulk.md)** extends the [earlier prescribed-background study](../HDBLAST_RADIAL_STRESS_20261218/README.md) to a finite, moving boundary. Reflection can supply inward momentum even when it transfers zero rest-frame energy. **[Matched scalar and particle pulses](collar.md)** can give the same entire wall history in a local solution. Bulk curvature, or its first normal derivative at perfect absorption, distinguishes them in this comparison.
-* **[Conversion after arrival](visible.md)** includes coherent mixing, symmetric forward and inverse transfer, dephasing and the changing expansion rate. **[Interval bounds](visible_bound.md)** isolate the unique maximum of the single-pulse visible density for the stated rates. This proof leaves general histories of visible production open.
+* **[Conversion after arrival](visible.md)** includes coherent mixing, symmetric forward and inverse transfer, dephasing and the changing expansion rate. **[Interval bounds](visible_bound.md)** isolate the unique maximum of the single-pulse visible density for the stated rates. **[Can splitting the pulse help?](histories.md)** No, if every deposit enters the hidden state independently and nothing is exported. A [supporting line](tangent.md) and a variational argument bound all such histories. Coherent interference between deposits and selective escape remain open.
 
 ## Interpretation
 
@@ -28,7 +28,7 @@ The model would fail its own consistency tests if, under the hypotheses of the t
 
 ## Reproduce
 
-Use Python 3.12 or later with assertions enabled. The eight primary checks use only the standard library. Run them from this directory.
+Use Python 3.12 or later with assertions enabled. The ten primary checks use only the standard library. Run them from this directory.
 
 ~~~sh
 sha256sum -c SHA256SUMS
@@ -40,6 +40,8 @@ python3 -I -B vaidya.py
 python3 -I -B budget.py
 python3 -I -B visible.py
 python3 -I -B visible_bound.py
+python3 -I -B tangent.py
+python3 -I -B histories.py
 ~~~
 
 The optional [58-digit check](highprecision.py) requires mpmath 1.3.0. It integrates in radius and uses a matrix exponential, independently of the interval code. Run it with **python3 -I -B highprecision.py**. To check the provenance of the [four initial states](starts.json), run **python3 -I -B budget.py ../HDBLAST_EMITTER_INTERFERENCE_20261203/runs** from the repository. Decimal input precision does not bound errors in the simulated histories.

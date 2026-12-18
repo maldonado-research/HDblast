@@ -32,7 +32,7 @@ jobs:
             /research/HDBLAST_SHELL_TIMING_20261218/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
-      - name: Verify all eight standard-library checks
+      - name: Verify all ten standard-library checks
         working-directory: research/HDBLAST_SHELL_TIMING_20261218
         run: |
           sha256sum -c SHA256SUMS
@@ -44,3 +44,5 @@ jobs:
           python -I -B budget.py ../HDBLAST_EMITTER_INTERFERENCE_20261203/runs
           python -I -B visible.py
           python -I -B visible_bound.py
+          python -I -B tangent.py
+          python -I -B histories.py
