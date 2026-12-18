@@ -246,6 +246,56 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media(max-width:390px){#response .plot{height:9rem;margin-left:2rem}#response .xtick{font-size:.74rem}}
 @media(forced-colors:active){#response-curve{stroke:CanvasText}}
 @media print{#response-controls{display:none}#response{grid-template-columns:1fr 1fr}}
+
+#ripples{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+#ripples figure{margin:0}
+#ripples .row{display:flex;gap:.3rem .65rem}
+#ripples .limit{display:inline-flex;align-items:center;gap:.38rem;color:var(--warm);font-size:.84rem;font-weight:630}
+#ripples .limit::before{content:"";width:1.72rem;border-top:2px dashed currentColor}
+#ripple-chart{position:relative;height:11rem;margin:1.3rem 0 2.35rem 2.18rem}
+#ripple-chart .axis{position:absolute;width:100%;border-top:1px solid var(--line)}
+#ripple-chart .axis span{position:absolute;right:calc(100% + .52rem);transform:translateY(-55%);font-size:.8rem;color:var(--sub)}
+#ripple-chart svg{position:absolute;inset:0;height:100%;max-width:none;pointer-events:none}
+#ripple-chart svg path{stroke:var(--teal);stroke-width:10;vector-effect:non-scaling-stroke}
+#ripple-chart svg line{stroke:var(--warm);stroke-width:2;stroke-dasharray:6 5;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+#ripple-modes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));font-size:.84rem}
+#ripple-modes label{display:block;position:relative}
+#ripple-modes label span{display:grid;place-items:center;position:absolute;top:calc(100% + .18rem);width:100%;height:1.86rem;border-radius:.38rem;font-weight:610}
+#ripple-modes input{position:absolute;bottom:0;left:50%;margin:0;opacity:0;width:1px;height:1px}
+#ripple-modes[role] label{cursor:pointer}
+#ripple-modes[role] label:hover input:not(:checked)+span{background:var(--wash)}
+#ripple-modes input:checked+span{background:var(--teal);color:var(--panel)}
+#ripple-modes input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+#ripple-modes label:has(input:checked)::after{content:"";position:absolute;left:50%;bottom:var(--y);transform:translate(-50%,50%);width:16px;height:16px;border:2px solid var(--teal);border-radius:50%;box-shadow:inset 0 0 0 3px var(--panel)}
+#ripples figcaption{text-align:center;text-wrap:balance;margin:0 auto;max-width:none}
+#ripple-result{margin-top:.86rem;border-top:1px solid var(--line);padding-top:.68rem}
+#ripple-result dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.3rem;text-align:center;margin:0}
+#ripple-result dt{font-size:.83rem;color:var(--sub)}
+#ripple-result dd{font-size:1.06rem;color:var(--teal);font-weight:700}
+#ripples details{grid-column:1/-1;margin:0}
+#ripples summary{padding-top:.75rem}
+#ripples details p{max-width:92ch}
+#ripples table{max-width:46rem;margin-top:.95rem}
+#ripples tr.current{background:var(--wash);font-weight:650}
+@media(max-width:860px){#ripples{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){
+ #ripple-chart{margin-left:1.85rem;height:9.6rem}
+ #ripple-modes{font-size:.76rem}
+ #ripple-result dd{font-size:.9rem}
+ #ripple-result dt{font-size:.77rem}
+}
+@media(max-width:330px){
+ #ripples{padding-inline:.38rem}
+ #ripple-modes{font-size:.7rem}
+ #ripple-result dd{font-size:.81rem}
+ #ripples th,#ripples td{padding-inline:.12rem}
+}
+@media(forced-colors:active){
+ #ripple-chart svg path,#ripple-chart svg line{stroke:CanvasText}
+ #ripple-modes input:checked+span{outline:2px solid Highlight}
+ #ripple-modes input:focus-visible+span{outline:3px double CanvasText}
+}
+@media print{#ripples{grid-template-columns:1fr 1.1fr}}
 </style>
 </head>
 <body>
@@ -262,6 +312,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <h1>When should a pulse reach an expanding shell?</h1>
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+<p class="small"><a href="#ripples">New stability test</a> · Can a stable radius hide a growing distortion?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -532,6 +583,88 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </div>
 </div>
 </section>
+<section id="ripples" class="panel conversion" aria-labelledby="ripple-title">
+<div>
+<div class="kicker">Static shell · Five-dimensional vacuum</div>
+<h2 id="ripple-title">Can ripples grow even when the source is dark?</h2>
+<p>Imagine a layer at radius 1.8 with no outgoing radiation. A quadrupole ripple (<i>ℓ</i> = 2) stretches the layer in one direction and flattens it in another.</p>
+<p>An <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SHELL_RIPPLES_20261218/certificate.md">interval proof</a> establishes at least one growing quadrupole for <strong>every pressure response slope from 0 to 1</strong>, including both endpoints. The slope measures how much pressure changes as surface density changes.</p>
+<p>At slope 1, all nine sampled degrees show growth. One e-fold multiplies the amplitude by about 2.72. It takes 1.61 units of the layer’s own time at <i>ℓ</i> = 2 and 0.0148 at <i>ℓ</i> = 160.</p>
+<p>At a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SHELL_RIPPLES_20261218/radial.md">second equilibrium at radius 1.81</a>, the radius oscillates while the quadrupole grows for slopes from 0.98 to 1. A test that tracks only the radius misses this instability.</p>
+<p class="small">These linear results apply to the hypothetical static shell. Growth at finite degree on the radiating shell remains an open question.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SHELL_RIPPLES_20261218/ripples.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_RIPPLES_20261218">Ripple study and code</a></p>
+</div>
+<div>
+<figure aria-labelledby="ripple-caption">
+<div class="row">
+<strong class="measure">Growth rate <i>s</i> divided by <i>k</i></strong>
+<span class="limit">Short-wave limit 0.759335</span>
+</div>
+<div id="ripple-chart">
+<div aria-hidden="true">
+<div class="axis" style="bottom:100%"><span>0.8</span></div>
+<div class="axis" style="bottom:80%"><span>0.7</span></div>
+<div class="axis" style="bottom:60%"><span>0.6</span></div>
+<div class="axis" style="bottom:40%"><span>0.5</span></div>
+<div class="axis" style="bottom:20%"><span>0.4</span></div>
+<div class="axis" style="bottom:0"><span>0.3</span></div>
+<svg viewBox="0 0 900 500" preserveAspectRatio="none">
+<line x1="0" y1="40.6647863" x2="900" y2="40.6647863"/>
+<path d="M50 404.9662237h.001"/>
+<path d="M150 267.1096788h.001"/>
+<path d="M250 204.0993258h.001"/>
+<path d="M350 145.6240228h.001"/>
+<path d="M450 102.1503925h.001"/>
+<path d="M550 71.0347184h.001"/>
+<path d="M650 55.7812514h.001"/>
+<path d="M750 48.2076221h.001"/>
+<path d="M850 44.4324452h.001"/>
+</svg>
+</div>
+<div id="ripple-modes">
+<label style="--y:19.00675526%"><input hidden disabled type="radio" name="ripple-degree" value="2"><span>2</span></label>
+<label style="--y:46.57806423%"><input hidden disabled type="radio" name="ripple-degree" value="3"><span>3</span></label>
+<label style="--y:59.18013483%"><input hidden disabled type="radio" name="ripple-degree" value="4"><span>4</span></label>
+<label style="--y:70.87519544%"><input hidden disabled type="radio" name="ripple-degree" value="6"><span>6</span></label>
+<label style="--y:79.56992149%"><input hidden disabled type="radio" name="ripple-degree" value="10"><span>10</span></label>
+<label style="--y:85.79305632%"><input hidden disabled type="radio" name="ripple-degree" value="20"><span>20</span></label>
+<label style="--y:88.84374973%"><input hidden disabled type="radio" name="ripple-degree" value="40"><span>40</span></label>
+<label style="--y:90.35847558%"><input hidden disabled type="radio" name="ripple-degree" value="80"><span>80</span></label>
+<label style="--y:91.11351096%"><input hidden disabled type="radio" name="ripple-degree" value="160"><span>160</span></label>
+</div>
+</div>
+<figcaption id="ripple-caption">Sampled degree <i>ℓ</i> · Pressure response slope 1<span id="ripple-tip" hidden><br>Choose a column by touch, mouse or arrow key.</span></figcaption>
+</figure>
+<div id="ripple-result" role="status" aria-atomic="true" hidden>
+<dl>
+<div><dt>Growth <i>s</i></dt><dd id="ripple-growth"></dd></div>
+<div><dt>Ratio <i>s</i>/<i>k</i></dt><dd id="ripple-ratio"></dd></div>
+<div><dt>E-fold time 1/<i>s</i></dt><dd id="ripple-time"></dd></div>
+</dl>
+</div>
+</div>
+<details id="ripple-data" open>
+<summary>Model assumptions and all nine results</summary>
+<p>The comparison replaces the outer receiver with a fixed conformal metric at infinity. The exterior mass parameter is 8. At equilibrium, the ratio of total pressure to surface density is <i>w</i> = <i>p</i>/Σ ≈ 0.57659. The chart uses the pressure response slope <i>C</i> = d<i>p</i>/dΣ = 1.</p>
+<p>For each slope 0 ≤ <i>C</i> ≤ 1, the proof places a quadrupole growth rate in the interval 0.6207356933 &lt; <i>s</i> &lt; 4. At <i>C</i> = 1 the tighter bound is 0.6207356933 &lt; <i>s</i> &lt; 0.6207356935. The number of growing modes and their behavior at large amplitudes remain open. The rates for higher degrees are numerical estimates.</p>
+<p>Higher spherical harmonic degrees describe finer ripples. Divide the growth rate <i>s</i> by the wavenumber <i>k</i> = √[<i>ℓ</i>(<i>ℓ</i> + 2)] / 1.8 to compare different scales. Including the local gravitational term gives the estimate <i>s</i> ≈ 0.759335<i>k</i> − 0.334569. The sampled ratios move toward √<i>w</i> as the wavelength shrinks.</p>
+<table>
+<caption>Growth rates and e-fold times on the layer’s clock at slope 1</caption>
+<thead><tr><th scope="col">Degree <i>ℓ</i></th><th scope="col">Growth <i>s</i></th><th scope="col"><i>s</i>/<i>k</i></th><th scope="col">Time 1/<i>s</i></th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>0.620736</td><td>0.395034</td><td>1.610992</td></tr>
+<tr><th scope="row">3</th><td>1.146597</td><td>0.532890</td><td>0.872146</td></tr>
+<tr><th scope="row">4</th><td>1.621836</td><td>0.595901</td><td>0.616585</td></tr>
+<tr><th scope="row">6</th><td>2.518694</td><td>0.654376</td><td>0.397031</td></tr>
+<tr><th scope="row">10</th><td>4.246977</td><td>0.697850</td><td>0.235462</td></tr>
+<tr><th scope="row">20</th><td>8.494947</td><td>0.728965</td><td>0.117717</td></tr>
+<tr><th scope="row">40</th><td>16.946606</td><td>0.744219</td><td>0.059009</td></tr>
+<tr><th scope="row">80</th><td>33.828079</td><td>0.751792</td><td>0.029561</td></tr>
+<tr><th scope="row">160</th><td>67.580017</td><td>0.755568</td><td>0.014797</td></tr>
+</tbody>
+</table>
+</details>
+</section>
 </main>
 <footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
 <script>
@@ -738,6 +871,32 @@ el('data').open=false;
   plot.classList.add('active');
   select(peakLog);
   for(const id of ['controls','key','guide','dot'])node(id).hidden=false;
+  node('data').open=false;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const node=id=>document.getElementById('ripple-'+id);
+  const modes=node('modes'), rows=Array.from(node('data').querySelectorAll('tbody tr'));
+  const choices=Array.from(modes.querySelectorAll('input'));
+  function show(choice){
+    const selected=rows.find(row=>row.cells[0].textContent===choice.value);
+    rows.forEach(row=>row.classList.toggle('current',row===selected));
+    ['growth','ratio','time'].forEach((id,i)=>node(id).textContent=selected.cells[i+1].textContent);
+  }
+  modes.setAttribute('role','radiogroup');
+  modes.setAttribute('aria-label','Spherical harmonic degree');
+  for(const input of choices){
+    input.addEventListener('change',()=>show(input));
+    input.disabled=false;
+    input.hidden=false;
+  }
+  const first=choices.find(input=>input.value==='10');
+  first.checked=true;
+  show(first);
+  node('tip').hidden=false;
+  node('result').hidden=false;
   node('data').open=false;
 })();
 </script>
