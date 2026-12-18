@@ -1,0 +1,48 @@
+name: Gravitating shell and arrival time
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: &inputs
+      - 'research/HDBLAST_SHELL_TIMING_20261218/**'
+      - 'research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json'
+      - 'research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json'
+      - 'site/arrival/**'
+      - '.github/workflows/shell-arrival.yml'
+  push:
+    branches: [main]
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Check bulk stress, shell timing and conversion
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: python:3.12.14-trixie@sha256:6dc02694c53fde08b0e39de9273a708d2f2a612f77dc173a64835c3f7a40ee35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/HDBLAST_SHELL_TIMING_20261218/
+            /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
+            /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
+      - name: Verify all ten standard-library checks
+        working-directory: research/HDBLAST_SHELL_TIMING_20261218
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B bulk.py
+          python -I -B collar.py
+          python -I -B audit.py
+          python -I -B warm.py
+          python -I -B vaidya.py
+          python -I -B budget.py ../HDBLAST_EMITTER_INTERFERENCE_20261203/runs
+          python -I -B visible.py
+          python -I -B visible_bound.py
+          python -I -B tangent.py
+          python -I -B histories.py
