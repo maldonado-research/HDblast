@@ -9,6 +9,10 @@ With a ±1% spread in the coupling parameter across trials, the bound probabilit
 
 [Three-page brief](https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAPTURE_20261218/brief.pdf) · [Compare the outcomes](https://maldonado-research.github.io/HDblast/capture/) · [Sensitivity to tuning](https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAPTURE_20261218/variation.md) · [Study and code](https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_CAPTURE_20261218) · [Zenodo](https://doi.org/10.5281/zenodo.25395571)
 
+**[Can an outward blast leave energy at rest?](research/HDBLAST_RADIAL_STRESS_20261218/README.md)**
+
+In an expanding, spatially flat background, a purely outward pulse of massless particles cannot create a stationary bath on its own under the stated stress assumptions. A scalar wave with the same initial energy and momentum evades the restriction by developing negative tangential pressure. This GitHub supplement includes the proof, an exact series calculation and a numerical wave test. It is separate from the fixed-target Zenodo edition.
+
 <!-- data-hdb-pairs="20261218" -->
 **When can one passing particle leave two pairs behind?**
 
