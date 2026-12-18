@@ -218,6 +218,34 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media(max-width:400px){#emitter .amount{font-size:.84rem}}
 @media(forced-colors:active){#emitter .meter span{forced-color-adjust:none;background:CanvasText}}
 @media print{#emitter .meter{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+#response{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);align-items:center}
+#response figure{margin:0}
+#response .plot{height:10.8rem;margin:1.15rem 1rem 2.12rem 2.38rem}
+#response .plot:not(.active){cursor:default;touch-action:auto}
+#response .plot svg{max-width:none}
+#response .level{position:absolute;width:100%;border-top:1px solid var(--line)}
+#response .level span{position:absolute;right:calc(100% + .56rem);transform:translateY(-55%);font-size:.81rem;color:var(--sub)}
+#response-curve{fill:none;stroke:var(--teal);stroke-width:2.65;vector-effect:non-scaling-stroke}
+#response-guide{position:absolute;top:0;bottom:0;border-left:1.6px dashed var(--teal)}
+#response .pin.ring{height:1.14rem;width:1.14rem}
+#response .pin.dot{box-shadow:0 0 0 2px var(--panel)}
+#response .row{gap:.3rem .9rem}
+#response .key{font-size:.82rem;gap:.3rem .7rem;margin:0}
+#response .key i{width:.72rem;height:.72rem}
+#response .key i.ring{width:.91rem;height:.91rem}
+#response figcaption{text-wrap:pretty;text-align:left;margin:.5rem 0 0;max-width:none}
+#response-controls{margin-top:.7rem}
+#response-reading{font-size:.92rem}
+#response-reading strong{color:var(--teal)}
+#response button{margin-top:.5rem}
+#response details{margin-top:.95rem}
+#response summary{padding-top:.68rem}
+@media(max-width:860px){#response{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:690px){#response .row{display:flex}}
+@media(max-width:390px){#response .plot{height:9rem;margin-left:2rem}#response .xtick{font-size:.74rem}}
+@media(forced-colors:active){#response-curve{stroke:CanvasText}}
+@media print{#response-controls{display:none}#response{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -444,6 +472,66 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p>The <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_EMITTER_LAUNCH_20261218">launch and stability study</a> shows all three possibilities in this model. Whether a real source could stay stable remains open.</p>
 </div>
 </section>
+<section id="response" class="panel conversion" aria-labelledby="response-title">
+<div>
+<div class="kicker">Emitter response · <span>Radius 1.8 · Total gain h = 1</span></div>
+<h2 id="response-title">How fast should the emitter respond?</h2>
+<p>Imagine patches on the emitting layer switching between two levels of emissivity. Contraction favors the brighter state and expansion favors the dimmer one. The fraction of the surface in each state takes time to adjust.</p>
+<p>A small radial disturbance can excite several modes of motion. The slowest sets the long-term decay rate <i>m</i>. In this linear model, <i>m</i> peaks at <strong>0.389147</strong> for a single response time of <strong><i>T</i> ≈ 0.752174</strong>. No finite mixture of response times with positive gains totaling 1 can beat that rate.</p>
+<p class="small">The <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_EMITTER_RESPONSE_20261218">response study</a> bounds radial disturbances near radius 1.8 under the assumed switching law. The required pressure may destabilize ripples across the surface. A full gravitational test of those ripples remains open.</p>
+<details id="response-data" open>
+<summary>Compare six response times</summary>
+<table>
+<caption>Each row uses one response time. Larger rates mean faster decay.</caption>
+<thead><tr><th scope="col">Time <i>T</i></th><th scope="col">Decay rate <i>m</i></th></tr></thead>
+<tbody>
+<tr><th scope="row">0.01</th><td>0.004290</td></tr>
+<tr><th scope="row">0.1</th><td>0.043138</td></tr>
+<tr class="peak"><th scope="row">0.752174 · peak</th><td>0.389147</td></tr>
+<tr><th scope="row">1</th><td>0.322014</td></tr>
+<tr><th scope="row">10</th><td>0.026194</td></tr>
+<tr><th scope="row">100</th><td>0.002615</td></tr>
+</tbody>
+</table>
+</details>
+</div>
+<div>
+<figure aria-labelledby="response-caption">
+<div class="row">
+<strong class="measure">Decay rate <i>m</i></strong>
+<div class="key" aria-hidden="true">
+<span><i class="ring"></i>Peak</span>
+<span id="response-key" hidden><i class="dot"></i>Selected</span>
+</div>
+</div>
+<div class="plot" id="response-plot" aria-hidden="true">
+<div class="level" style="bottom:0"><span>0</span></div>
+<div class="level" style="bottom:25%"><span>0.1</span></div>
+<div class="level" style="bottom:50%"><span>0.2</span></div>
+<div class="level" style="bottom:75%"><span>0.3</span></div>
+<div class="level" style="bottom:100%"><span>0.4</span></div>
+<svg viewBox="0 0 800 300" preserveAspectRatio="none">
+<path id="response-curve" d="M0 296.7824 4 296.6308 8 296.4720 12 296.3057 16 296.1315 20 295.9492 24 295.7583 28 295.5583 32 295.3489 36 295.1297 40 294.9001 44 294.6597 48 294.4079 52 294.1442 56 293.8682 60 293.5791 64 293.2763 68 292.9593 72 292.6273 76 292.2796 80 291.9155 84 291.5342 88 291.1349 92 290.7167 96 290.2787 100 289.8201 104 289.3398 108 288.8367 112 288.3098 116 287.7580 120 287.1801 124 286.5748 128 285.9408 132 285.2767 136 284.5810 140 283.8524 144 283.0891 148 282.2895 152 281.4518 156 280.5742 160 279.6547 164 278.6913 168 277.6818 172 276.6240 176 275.5154 180 274.3535 184 273.1357 188 271.8591 192 270.5208 196 269.1176 200 267.6462 204 266.1030 208 264.4844 212 262.7862 216 261.0044 220 259.1344 224 257.1714 228 255.1102 232 252.9454 236 250.6711 240 248.2809 244 245.7680 248 243.1252 252 240.3443 256 237.4169 260 234.3334 264 231.0836 268 227.6563 272 224.0391 276 220.2184 280 216.1791 284 211.9042 288 207.3751 292 202.5706 296 197.4668 300 192.0366 304 186.2491 308 180.0689 312 173.4550 316 166.3600 320 158.7286 324 150.4966 328 141.5891 332 131.9196 336 121.3906 340 109.8977 344 97.3435 348 83.6725 352 68.9534 356 53.5435 360 38.3355 364 24.8803 368 14.9207 372 9.4248 375.26365 8.1398 376 8.1997 380 10.3896 384 15.0534 388 21.4172 392 28.9081 394.82268 34.6454 396 40.4191 400 58.4891 404 74.5204 408 88.8770 412 101.8369 416 113.6158 420 124.3841 424 134.2779 428 143.4078 432 151.8648 436 159.7241 440 167.0492 444 173.8937 448 180.3035 452 186.3181 456 191.9718 460 197.2945 464 202.3127 468 207.0497 472 211.5262 476 215.7607 480 219.7701 484 223.5693 488 227.1719 492 230.5904 496 233.8361 500 236.9195 504 239.8499 508 242.6363 512 245.2868 516 247.8089 520 250.2096 524 252.4954 528 254.6724 532 256.7464 536 258.7225 540 260.6059 544 262.4011 548 264.1127 552 265.7447 556 267.3010 560 268.7854 564 270.2014 568 271.5521 572 272.8409 576 274.0705 580 275.2439 584 276.3636 588 277.4322 592 278.4521 596 279.4255 600 280.3547 604 281.2416 608 282.0883 612 282.8965 616 283.6681 620 284.4048 624 285.1081 628 285.7795 632 286.4206 636 287.0327 640 287.6171 644 288.1751 648 288.7079 652 289.2167 656 289.7024 660 290.1663 664 290.6092 668 291.0322 672 291.4361 676 291.8217 680 292.1900 684 292.5417 688 292.8775 692 293.1982 696 293.5045 700 293.7969 704 294.0762 708 294.3429 712 294.5976 716 294.8408 720 295.0730 724 295.2948 728 295.5066 732 295.7089 736 295.9020 740 296.0865 744 296.2627 748 296.4309 752 296.5915 756 296.7450 760 296.8915 764 297.0314 768 297.1650 772 297.2926 776 297.4145 780 297.5309 784 297.6420 788 297.7481 792 297.8495 796 297.9463 800 298.0387"/>
+</svg>
+<span class="xtick" style="left:0">0.01</span>
+<span class="xtick" style="left:25%">0.1</span>
+<span class="xtick" style="left:50%">1</span>
+<span class="xtick" style="left:75%">10</span>
+<span class="xtick" style="left:100%">100</span>
+<span id="response-guide" hidden></span>
+<span class="pin ring" style="left:46.90795665%;bottom:97.28674444%"></span>
+<span id="response-dot" class="pin dot" hidden></span>
+</div>
+<figcaption id="response-caption">Each tick to the right multiplies the response time <i>T</i> by ten. Time follows the emitter’s own clock.</figcaption>
+</figure>
+<div id="response-controls" hidden>
+<div class="tag"><label for="response-log">Response time <i>T</i></label><strong class="teal" id="response-time"></strong></div>
+<input type="range" id="response-log" min="-2" max="2" value="0" step="any" aria-describedby="response-caption">
+<p id="response-reading" role="status" aria-atomic="true">At a decay rate of <strong id="response-rate"></strong>, the slowest mode’s amplitude halves in <strong id="response-half"></strong> time units.</p>
+<button id="response-jump" type="button">Go to peak</button>
+</div>
+</div>
+</section>
 </main>
 <footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
 <script>
@@ -586,6 +674,71 @@ el('data').open=false;
   node('reset').addEventListener('click',()=>{pick.value='2.265';refresh()});
   refresh();
   node('controls').hidden=false;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const node=id=>document.getElementById('response-'+id);
+  const input=node('log'),plot=node('plot');
+  const e=1.8,A=Math.sqrt(1+e*e),W=3/(e*e)+1/(A*A),L=3*A/(4*e),d=W-L;
+  const peakLog=Math.log10(2*Math.sqrt(d)/(W+d));
+  function decay(t){
+    // The real decay b uniquely solves b(b²+W)/(b²+d)=1/T on (0,1/T).
+    const u=1/t;
+    let lo=0,hi=u;
+    for(let k=0;k<60;k++){
+      const b=(lo+hi)/2;
+      if(b*(b*b+W)<u*(b*b+d))lo=b;
+      else hi=b;
+    }
+    const b=(lo+hi)/2;
+    const x=b*L/(2*(b*b+d));
+    return Math.min(b,x);
+  }
+  const atPeak=()=>Math.abs(input.valueAsNumber-peakLog)<1e-12;
+  function render(){
+    const z=input.valueAsNumber,t=10**z,m=decay(t);
+    const left=25*(z+2)+'%';
+    node('dot').style.left=left;
+    node('dot').style.bottom=250*m+'%';
+    node('guide').style.left=left;
+    const time=Number(t.toPrecision(6)).toString();
+    input.setAttribute('aria-valuetext',time+' emitter time units');
+    node('time').textContent=time;
+    node('rate').textContent=m.toFixed(6);
+    node('half').textContent=(Math.LN2/m).toFixed(3);
+    node('jump').textContent=atPeak()?'Try T = 10':'Go to peak';
+  }
+  function select(logT){
+    input.value=String(Math.max(-2,Math.min(2,logT)));
+    render();
+  }
+  input.addEventListener('input',render);
+  input.addEventListener('keydown',event=>{
+    const step={ArrowLeft:-.01,ArrowDown:-.01,ArrowRight:.01,ArrowUp:.01,PageDown:-.25,PageUp:.25};
+    if(Object.hasOwn(step,event.key)){
+      event.preventDefault();
+      select(input.valueAsNumber+step[event.key]);
+    }
+  });
+  node('jump').addEventListener('click',()=>select(atPeak()?1:peakLog));
+  function fromPoint(event){
+    const bounds=plot.getBoundingClientRect();
+    select(4*(event.clientX-bounds.left)/bounds.width-2);
+  }
+  plot.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    plot.setPointerCapture(event.pointerId);
+    fromPoint(event);
+  });
+  plot.addEventListener('pointermove',event=>{
+    if(plot.hasPointerCapture(event.pointerId))fromPoint(event);
+  });
+  plot.classList.add('active');
+  select(peakLog);
+  for(const id of ['controls','key','guide','dot'])node(id).hidden=false;
+  node('data').open=false;
 })();
 </script>
 </body>
