@@ -202,6 +202,22 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  .dim{background:repeating-linear-gradient(-50deg,CanvasText,CanvasText 2px,Canvas 2px,Canvas 5px)}
 }
 @media print{#mix-controls{display:none}.conversion{grid-template-columns:1fr 1.25fr}.parts,.split-key{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+#emitter{margin-top:2rem;padding:clamp(1rem,2.5vw,1.7rem);border-top:3px solid var(--teal);background:var(--panel);break-inside:avoid}
+#emitter .kicker{letter-spacing:.08em;margin-bottom:.56rem}
+#emitter .columns{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:1.15rem clamp(1.55rem,4vw,3.3rem);align-items:center}
+#emitter h2{font-size:clamp(1.5rem,3.2vw,1.92rem)}
+#emitter p{margin-top:.62rem}
+#emitter .amount{display:flex;align-items:baseline;justify-content:space-between;gap:.16rem .7rem;flex-wrap:wrap;font-size:.92rem;margin:.78rem 0 .32rem}
+#emitter .amount:first-child{margin-top:0}
+#emitter .meter{display:block;height:.8rem;overflow:hidden;border-radius:.15rem;background:var(--wash)}
+#emitter .meter span{display:block;height:100%;background:var(--teal)}
+#emitter .ideal span{background:repeating-linear-gradient(-50deg,var(--sub),var(--sub) 2px,transparent 2px,transparent 5px)}
+#emitter figcaption{text-align:left;max-width:none;text-wrap:pretty;margin-top:.76rem}
+@media(max-width:860px){#emitter .columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){#emitter .amount{font-size:.84rem}}
+@media(forced-colors:active){#emitter .meter span{forced-color-adjust:none;background:CanvasText}}
+@media print{#emitter .meter{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -388,6 +404,24 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </div>
 </div>
 </details>
+</section>
+<section id="emitter" aria-labelledby="emitter-title">
+<div class="kicker">Follow-up study · Separate from the archived DOI edition</div>
+<div class="columns">
+<div>
+<h2 id="emitter-title">Can a physical emitter reach the ideal limit?</h2>
+<p>On each side of the shell, a thin emitting layer at fixed radius 1.8 joins a regular core of pure anti-de Sitter space to an outgoing Vaidya–AdS region. The dominant energy condition limits the magnitude of the layer’s pressure to its energy density. This caps its power.</p>
+<p>The first signal arrives at radius 2. Running at the highest allowed power throughout maximizes the total radiation retained at radius 6. Even then, the mass parameter on each side falls <strong>from 8 to 3.94182</strong>.</p>
+</div>
+<figure aria-labelledby="emitter-caption">
+<div class="amount"><span>Ideal pulse at radius 4</span><strong>2.485826256</strong></div>
+<div class="meter ideal" aria-hidden="true"><span style="width:100%"></span></div>
+<div class="amount teal"><span>Fixed emitter at radius 1.8</span><strong>1.233532434</strong></div>
+<div class="meter" aria-hidden="true"><span style="width:49.6226327573%"></span></div>
+<figcaption id="emitter-caption">The emitter reaches <strong>49.62% of the ideal limit</strong>. The bars compare <i>Y</i> = <i>a</i>⁴<i>R</i> at <i>a</i> = 6 for the same perfectly absorbing shell expanding from radius 2.</figcaption>
+<p class="small">The <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_STATIC_EMITTER_20261218">emitter model and proof</a> apply to this layer. They establish neither a universal limit nor a thermal plasma.</p>
+</figure>
+</div>
 </section>
 </main>
 <footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
