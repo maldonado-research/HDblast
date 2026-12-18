@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-capture="20261218" -->
+**Where does the energy go after a collision?**
+
+A passing particle can excite an initially empty target. At a precisely tuned coupling, shifting two donor energies by ±1% barely changes the mean energy transferred. The probability of a bound excitation falls from 31.51% to 0.0103%.
+
+With a ±1% spread in the coupling parameter across trials, the bound probabilities are 15.88% and 15.72%. The calculation separates bound excitations from freely moving pairs. It gives no evidence of a thermal plasma or a cosmological event.
+
+[Three-page brief](https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAPTURE_20261218/brief.pdf) · [Compare the outcomes](https://maldonado-research.github.io/HDblast/capture/) · [Sensitivity to tuning](https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAPTURE_20261218/variation.md) · [Study and code](https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_CAPTURE_20261218) · [Zenodo](https://doi.org/10.5281/zenodo.25395571)
+
 <!-- data-hdb-pairs="20261218" -->
 **When can one passing particle leave two pairs behind?**
 
