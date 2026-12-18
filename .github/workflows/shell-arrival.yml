@@ -10,6 +10,7 @@ on:
       - 'research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json'
       - 'research/HDBLAST_STATIC_EMITTER_20261218/**'
       - 'research/HDBLAST_EMITTER_LAUNCH_20261218/**'
+      - 'research/HDBLAST_EMITTER_RESPONSE_20261218/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -34,6 +35,7 @@ jobs:
             /research/HDBLAST_SHELL_TIMING_20261218/
             /research/HDBLAST_STATIC_EMITTER_20261218/
             /research/HDBLAST_EMITTER_LAUNCH_20261218/
+            /research/HDBLAST_EMITTER_RESPONSE_20261218/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -63,3 +65,9 @@ jobs:
           python -I -B bounds.py
           python -I -B limit.py
           python -I -B coupled.py
+      - name: Check finite response, pressure and radial bounds
+        working-directory: research/HDBLAST_EMITTER_RESPONSE_20261218
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B bounds.py
+          python -I -B evolve.py
