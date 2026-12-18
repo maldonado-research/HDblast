@@ -11,6 +11,7 @@ on:
       - 'research/HDBLAST_STATIC_EMITTER_20261218/**'
       - 'research/HDBLAST_EMITTER_LAUNCH_20261218/**'
       - 'research/HDBLAST_EMITTER_RESPONSE_20261218/**'
+      - 'research/HDBLAST_SHELL_RIPPLES_20261218/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -36,6 +37,7 @@ jobs:
             /research/HDBLAST_STATIC_EMITTER_20261218/
             /research/HDBLAST_EMITTER_LAUNCH_20261218/
             /research/HDBLAST_EMITTER_RESPONSE_20261218/
+            /research/HDBLAST_SHELL_RIPPLES_20261218/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -71,3 +73,13 @@ jobs:
           sha256sum -c SHA256SUMS
           python -I -B bounds.py
           python -I -B evolve.py
+      - name: Verify the five-dimensional perturbations and quadrupole bounds
+        working-directory: research/HDBLAST_SHELL_RIPPLES_20261218
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B harmonic.py
+          python -I -B ricci.py
+          python -I -B enclose.py
+          python -I -B shear.py
+          python -I -B sign.py
+          python -I -B radial.py
