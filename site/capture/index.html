@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Follow the energy in a quantum collision. Compare an initially empty target with two matched donors against one with donor energies shifted by ±1%.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/capture/">
+<title>Where does the energy go after a collision? · HDblast</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --page:#f6f6ef;--card:#fff;--ink:#122e37;--sub:#455f67;--rule:#c8d6d5;--sea:#00695e;
+  --rust:#a3431b;--wash:#e6f3ef;--tint:#f9e8dc;--grey:#dce4e6;--edge:#98aeb3;--focus:#6741a5;
+}
+@media(prefers-color-scheme:dark){
+  :root{--page:#0c1e24;--card:#122b33;--ink:#eef7f3;--sub:#bbd1d1;--rule:#38565e;--sea:#7ce3cf;
+    --rust:#ffab7f;--wash:#174643;--tint:#593a2d;--grey:#3c535b;--edge:#718c92;--focus:#cbb6ff}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;width:min(92%,68rem);background:var(--page);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,fieldset,legend{margin:0;padding:0}
+h1,h2,h3{font:normal clamp(1.6rem,3.15vw,2.06rem)/1.11 Georgia,"Times New Roman",serif;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.33rem,4.85vw,3.85rem);line-height:1.04}
+h3{font-size:1.5rem}
+p{margin-top:.7rem;text-wrap:pretty;max-width:76ch}
+a,summary{color:var(--sea);text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover,summary:hover{color:var(--rust)}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip:focus{clip-path:none;width:auto;height:auto;top:.5rem;padding:.5rem;background:var(--card)}
+nav,footer,.brand,.links,.head,.choices,.switch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem 1.2rem}
+nav,footer{font-size:.91rem;color:var(--sub);padding:1.08rem 0;border-bottom:1px solid var(--rule)}
+.brand{font-weight:790;letter-spacing:.05em;font-size:1rem;color:var(--ink);gap:.52rem;text-decoration:none}
+.brand svg{stroke:var(--sea);fill:var(--page);stroke-width:2}
+header,.energy,.explain,.extras{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(18rem,1fr);align-items:center;gap:1.2rem clamp(1.8rem,4.25vw,4rem)}
+header{padding:clamp(1.6rem,3.5vw,2.65rem) 0}
+.kicker{color:var(--rust);font-size:.76rem;text-transform:uppercase;font-weight:710;letter-spacing:.108em;margin-bottom:.8rem}
+header p{font-size:clamp(1.02rem,1.46vw,1.145rem);max-width:59ch}
+header strong{color:var(--sea)}
+figure svg{display:block;width:100%;max-width:24rem;margin:auto;stroke-linecap:round;stroke-linejoin:round}
+figure text{fill:var(--ink);font:620 16px system-ui,sans-serif;text-anchor:middle}
+figure .light{font:480 15px system-ui,sans-serif;fill:var(--sub)}
+figure .wire{stroke:var(--edge);stroke-width:1.4;fill:var(--page)}
+figure .active{stroke:var(--sea);stroke-width:2.1;fill:var(--wash)}
+figure .source{stroke:var(--rust);stroke-width:2.25;fill:none}
+figcaption,.small,caption{color:var(--sub);font-size:.91rem;line-height:1.48}
+figcaption{max-width:42ch;margin:.6rem auto 0;text-align:center;text-wrap:balance}
+.panel{background:var(--card);padding:clamp(1rem,2.7vw,1.9rem);border-radius:.8rem;border:1px solid var(--rule)}
+.head{gap:1rem}
+.choices{gap:.85rem 1.5rem;justify-content:flex-start}
+fieldset{border:0;min-width:0}
+legend{font-weight:640;color:var(--sub);font-size:.86rem;margin-bottom:.26rem}
+.switch{padding:.18rem;gap:.2rem;border:1px solid var(--rule);border-radius:.55rem;flex-wrap:nowrap}
+label{position:relative;flex-grow:1}
+label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label span{display:block;text-align:center;padding:.52rem .8rem;font-size:.91rem;border-radius:.35rem;font-weight:645}
+label:hover span{background:var(--wash)}
+input:checked+span{background:var(--sea);color:var(--card)}
+#selection{margin:.78rem 0 1rem;max-width:none}
+table{border-collapse:collapse;text-align:right;width:100%;line-height:1.36}
+th,td{border-bottom:1px solid var(--rule);padding:.48rem .35rem}
+th{font-weight:610}
+th:first-child,caption{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+caption{margin:.5rem 0}
+.result{table-layout:fixed}
+.result th:first-child{width:30%}
+.result thead th{color:var(--ink);font-weight:670;font-size:1.04rem;border:0;padding-bottom:.5rem}
+.result thead th:first-child{font-size:.86rem;font-weight:560;color:var(--sub);vertical-align:bottom;padding-bottom:.6rem}
+.result td,.result th:not(:first-child){padding-left:clamp(1rem,4.4vw,3.9rem)}
+.result small{display:block;margin-top:.17rem;font-size:.86rem;color:var(--sub);font-weight:460}
+.result .chart>*{padding-block:.2rem .82rem;border:0}
+.strip{height:1.6rem;overflow:hidden;display:flex;border-radius:.2rem;background:var(--grey)}
+.strip i{display:block}
+.store{background:var(--sea)}
+.fly{background:repeating-linear-gradient(-55deg,var(--rust),var(--rust) 3px,var(--tint) 3px,var(--tint) 6px)}
+.empty{background:var(--grey)}
+.teal{color:var(--sea)}
+.rust{color:var(--rust)}
+.rowlabel{display:flex;align-items:center;gap:.7rem}
+.rowlabel i{display:inline-block;width:1.42rem;height:.76rem;flex-shrink:0;border-radius:.08rem}
+.rowlabel .empty{border:1px solid var(--edge)}
+.rowlabel .fly{border:1px solid var(--rust)}
+.result .stored td{font-weight:720;font-size:1.32rem}
+.result tbody th{font-weight:570}
+.result tr.total{font-weight:640}
+.result thead th:not(:first-child),.result td{font-variant-numeric:tabular-nums}
+.result .subset>*{border-bottom:0;padding-top:.82rem}
+.subset td,.subset th{color:var(--sub)}
+#subsetNote{margin:.52rem 0 0}
+.energy{border-top:1px solid var(--rule);margin-top:1.35rem;padding-top:1.4rem;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start;gap:1rem clamp(1.3rem,3vw,2.5rem)}
+.energy p{margin-top:.55rem}
+.energy table{font-size:.93rem}
+.energy th:first-child{width:42%}
+.energy th{font-weight:570}
+.energy thead th{font-size:.88rem;color:var(--sub)}
+.energy .highlight td{font-weight:680}
+.energy .chart>*{padding:.48rem 0 .56rem .32rem}
+.energy .chart th{padding-left:0;font-size:.81rem;color:var(--sub)}
+.energy .strip{height:.86rem;border-radius:.12rem}
+.energy tbody tr:last-child>*{border:0}
+details{border-top:1px solid var(--rule);margin-top:1.15rem}
+summary{padding:.95rem 0 .08rem;cursor:pointer;color:var(--sea);font-weight:650}
+.extras,.explain{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.extras{gap:1.2rem 2.25rem;margin-top:.75rem}
+.extras table{font-size:.87rem}
+.extras caption{font-size:1rem;font-weight:630;color:var(--ink)}
+.explain{margin:2rem 0}
+.sensitivity{background:var(--wash);padding:clamp(1rem,2.7vw,1.65rem);border-radius:.65rem;margin:1.5rem 0 2rem}
+.sensitivity p{max-width:88ch}
+footer{margin-top:1.75rem}
+.sensitivity{break-inside:avoid}
+footer{padding-bottom:2.2rem;border-top:1px solid var(--rule);border-bottom:0}
+.links{justify-content:flex-start}
+@media(max-width:1010px){
+  .head{display:block}
+  .choices{margin-top:.88rem}
+  .energy{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+}
+@media(max-width:880px){
+  .energy,.extras,.explain{grid-template-columns:minmax(0,1fr)}
+  .explain{gap:1.5rem}
+  header{grid-template-columns:1.45fr 1fr;gap:1.45rem}
+  .energy th:first-child{width:40%}
+}
+@media(max-width:740px){
+  body{width:min(93%,38rem)}
+  header{display:block}
+  h1{font-size:clamp(2.15rem,6.9vw,3rem)}
+  figure{margin-top:1.3rem}
+  figure svg{max-width:20rem}
+  .result th:first-child{width:34%}
+  .result td,.result th:not(:first-child){padding-left:.9rem}
+  .result small,.result thead th:first-child{font-size:.8rem}
+  .result .stored td{font-size:1.1rem}
+  .result{font-size:.9rem}
+  .result thead th{font-size:.96rem}
+  .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}
+  label span{font-size:.83rem;padding:.55rem .33rem}
+  .rowlabel{gap:.46rem}
+  .rowlabel i{width:1rem}
+}
+@media(max-width:575px){
+  nav,footer,.links{gap:.56rem .95rem;font-size:.86rem}
+  nav time{order:3;width:100%}
+  .panel{padding:1.02rem .8rem}
+  .choices{grid-template-columns:minmax(0,1fr)}
+  label span{font-size:.9rem}
+  .switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result th:first-child{width:35%}
+  th,td{padding:.48rem .09rem}
+  .result td,.result th:not(:first-child){padding-left:.5rem}
+  .result small{font-size:.76rem}
+  .energy table,.energy thead th,.extras table{font-size:.82rem}
+  .strip{height:1.32rem}
+  .energy th:first-child{width:37%}
+  .result .chart>*{vertical-align:bottom}
+  .explain{margin:1.6rem 0}
+}
+@media(max-width:420px){
+  .result,.result thead th,.result .stored td{font-size:.84rem}
+  .result .stored td{font-size:.93rem}
+  .result thead th:first-child,.result small{font-size:.74rem}
+  .rowlabel{gap:.33rem}
+  .rowlabel i{width:.77rem;height:.72rem}
+  .small,figcaption{font-size:.86rem}
+}
+@media(max-width:350px){
+  .panel{padding:.95rem .56rem}
+  label span,legend{font-size:.81rem}
+  .result,.result .stored td,.result thead th,.energy table,.energy thead th,.extras table{font-size:.73rem}
+  .result thead th:first-child,.result small,.energy .chart th{font-size:.69rem}
+  .result td,.result th:not(:first-child){padding-left:.28rem}
+}
+@media(forced-colors:active){
+  input:checked+span{outline:2px solid Highlight}
+  input:focus-visible+span{outline:3px dashed Highlight}
+  .strip,.rowlabel i{border:1px solid CanvasText}
+  .strip i,.rowlabel i{forced-color-adjust:none}
+  .store{background:Highlight}
+  .empty{background:Canvas}
+  .fly{background:repeating-linear-gradient(-55deg,CanvasText,CanvasText 2px,Canvas 2px,Canvas 5px)}
+  figure .source,figure .wire,figure .active{stroke:CanvasText}
+}
+@media print{
+  :root{font-size:13px}
+  body{width:100%}
+  .choices,details:not([open]),.skip{display:none}
+  header{display:grid;grid-template-columns:1.75fr 1fr;gap:1.6rem;padding:1.25rem 0}
+  .result,.energy,.explain,table{break-inside:avoid}
+  .strip,.rowlabel,figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .panel{padding:1.25rem}
+  .energy{grid-template-columns:1fr 1.4fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<nav aria-label="Study navigation">
+<a class="brand" href="../"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M6 6L17 16L28 6"/><circle cx="6" cy="6" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="28" cy="6" r="4"/></svg>HDblast</a>
+<time datetime="2026-12-18">18 December 2026</time>
+<a href="../pairs/">Previous study · Two pairs</a>
+</nav>
+<main>
+<header>
+<div>
+<div class="kicker">Quantum scattering · Model study</div>
+<h1>Where does the energy go after a collision?</h1>
+<p>A particle hits an empty, fixed target with two internal sites called donors. It can leave the target unchanged, trap an excitation there or produce a pair of particles that move apart.</p>
+<p>Raise one donor energy by 1% and lower the other by 1%. At a precisely tuned coupling, the particle loses almost exactly the same energy on average. <strong>The amount that stays bound falls by a factor of about 3,208.</strong></p>
+</div>
+<figure>
+<svg role="img" viewBox="0 0 376 204" aria-labelledby="sketch-title sketch-desc">
+<title id="sketch-title">One incoming particle and a target with two donors</title>
+<desc id="sketch-desc">A particle comes from the left along a line. At a single contact it couples to the two donors with opposite signs. The donors connect to two neighbouring sites of a common cubic lattice.</desc>
+<path d="M11 47H364m-9-6 9 6-9 6" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+<path class="source" d="M13 47q5 3 10 0t10 0q5 7 10 0t10 0q5 13 10 0t10 0q5 21 10 0t10 0q5 13 10 0t10 0q5 7 10 0t10 0q5 3 10 0t10 0"/>
+<text class="light" x="80" y="15">Incoming particle</text>
+<text class="light" x="219" y="22">Contact</text>
+<path class="source" d="M219 47V65L174 88M219 65L264 88"/>
+<circle cx="219" cy="47" r="6" fill="var(--rust)"/>
+<g class="wire">
+<path d="M68 143H338L370 179H100ZM84 161H354M158 143L190 179M248 143L280 179"/>
+<circle cx="68" cy="143" r="3.1"/><circle cx="158" cy="143" r="3.1"/><circle cx="248" cy="143" r="3.1"/><circle cx="338" cy="143" r="3.1"/><circle cx="84" cy="161" r="3.1"/><circle cx="174" cy="161" r="3.1"/><circle cx="264" cy="161" r="3.1"/><circle cx="354" cy="161" r="3.1"/><circle cx="100" cy="179" r="3.1"/><circle cx="190" cy="179" r="3.1"/><circle cx="280" cy="179" r="3.1"/><circle cx="370" cy="179" r="3.1"/>
+</g>
+<path class="active" fill="none" d="M174 113V161M264 113V161"/>
+<g class="active"><circle cx="174" cy="161" r="5"/><circle cx="264" cy="161" r="5"/>
+<rect x="135" y="86" width="78" height="30" rx="5"/><rect x="225" y="86" width="78" height="30" rx="5"/></g>
+<text x="174" y="106">Donor 1</text><text x="264" y="106">Donor 2</text>
+<text class="light" x="219" y="201">Shared lattice</text>
+</svg>
+<figcaption>Donors connect to adjacent sites of the same cubic lattice. The sketch shows a single plane.</figcaption>
+</figure>
+</header>
+<section class="panel" aria-labelledby="results">
+<div class="head">
+<h2 id="results">What the particle leaves behind</h2>
+<div class="choices" id="choices" hidden>
+<fieldset>
+<legend>Incoming energy</legend>
+<div class="switch">
+<label><input type="radio" name="beam" value="packet" checked><span>Packet</span></label>
+<label><input type="radio" name="beam" value="center"><span>Single energy</span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Show outcomes as</legend>
+<div class="switch">
+<label><input type="radio" name="unit" value="count" checked><span>Per million</span></label>
+<label><input type="radio" name="unit" value="percent"><span>Percent</span></label>
+</div>
+</fieldset>
+</div>
+</div>
+<p id="selection">The packet has uniform energy density from 2.24 to 2.26. Each outcome bar represents one million incident particles.</p>
+<table class="result" aria-describedby="subsetNote">
+<caption class="sr">Long-time outcomes per incident particle. The first three outcomes are mutually exclusive.</caption>
+<thead>
+<tr><th scope="col" id="quantity">Expected counts</th><th scope="col">Matched<small>Equal energies</small></th><th scope="col">Shifted<small>±1% in energy</small></th></tr>
+</thead>
+<tbody>
+<tr class="chart" aria-hidden="true"><th></th><td><div class="strip"><i id="barbound0" class="store" style="width:31.5110253227%"></i><i id="barfree0" class="fly" style="width:16.1947697519%"></i></div></td><td><div class="strip"><i id="barbound1" class="store" style="width:0.0103103361529%"></i><i id="barfree1" class="fly" style="width:47.6954901664%"></i></div></td></tr>
+<tr class="stored teal"><th scope="row"><span class="rowlabel"><i class="store"></i>Bound state</span></th><td id="bound0">315,110</td><td id="bound1">103</td></tr>
+<tr class="rust"><th scope="row"><span class="rowlabel"><i class="fly"></i>Free pair</span></th><td id="free0">161,948</td><td id="free1">476,955</td></tr>
+<tr><th scope="row"><span class="rowlabel"><i class="empty"></i>No excitation</span></th><td id="empty0">522,942</td><td id="empty1">522,942</td></tr>
+<tr class="total"><th scope="row">Total excited</th><td id="excited0">477,058</td><td id="excited1">477,058</td></tr>
+<tr class="subset"><th scope="row">On donors at late times</th><td id="donor0">225,903</td><td id="donor1">59</td></tr>
+</tbody>
+</table>
+<p class="small" id="subsetNote">Total excited combines bound states and freely separating pairs. A bound state includes the donors and a localized part of the pair wave. The last row counts only the donor part, already included in the bound state. Figures round independently. Very small values can be narrower than a pixel.</p>
+<div id="latest" role="status" class="sr" aria-atomic="true"></div>
+<section class="energy" aria-labelledby="transfer">
+<div>
+<h2 id="transfer">How much energy stays?</h2>
+<p>Each incoming particle carries 2.25 energy units on average and transfers about 0.556. With matched donors, <strong>56.7%</strong> of that transfer stays bound. With shifted donors, only <strong>0.018%</strong> stays bound.</p>
+<p class="small">The amounts and bars use mean energy per incident particle. Each bar spans 2.25 units. The transfer includes one unit of energy for every excitation, plus its internal energy.</p>
+</div>
+<table aria-label="Mean energy per incident particle">
+<thead><tr><th scope="col">Energy</th><th scope="col">Matched</th><th scope="col">Shifted</th></tr></thead>
+<tbody>
+<tr class="chart" aria-hidden="true"><th></th><td><div class="strip"><i id="barbound_energy0" class="store" style="width:14.0049001434%"></i><i id="barfree_energy0" class="fly" style="width:10.7150352196%"></i></div></td><td><div class="strip"><i id="barbound_energy1" class="store" style="width:0.00436588467115%"></i><i id="barfree_energy1" class="fly" style="width:24.7155883111%"></i></div></td></tr>
+<tr class="highlight teal"><th scope="row"><span class="rowlabel"><i class="store"></i>Stays bound</span></th><td id="bound_energy0">0.315110</td><td id="bound_energy1">0.000098</td></tr>
+<tr class="rust"><th scope="row"><span class="rowlabel"><i class="fly"></i>Escapes with pair</span></th><td id="free_energy0">0.241088</td><td id="free_energy1">0.556101</td></tr>
+<tr><th scope="row"><span class="rowlabel"><i class="empty"></i>Kept by particle</span></th><td id="kinetic0">1.693801</td><td id="kinetic1">1.693801</td></tr>
+<tr class="highlight"><th scope="row">Total transferred</th><td id="loss0">0.556199</td><td id="loss1">0.556199</td></tr>
+</tbody>
+</table>
+</section>
+<details id="numbers" open>
+<summary>Compare both incoming energies</summary>
+<p class="small">Each probability uses all incident particles. Reflection and transmission here count only cases with no excitation. The energy rows are averages in model units. Values use midpoints of the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAPTURE_20261218/bounds.md">calculated intervals</a> and round independently.</p>
+<div class="extras">
+<table><caption>Packet · 2.24 to 2.26</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Matched</th><th scope="col">Shifted</th></tr></thead><tbody>
+<tr><th scope="row">Reflected</th><td>15.437301%</td><td>15.437310%</td></tr>
+<tr><th scope="row">Transmitted</th><td>36.856904%</td><td>36.856889%</td></tr>
+<tr><th scope="row">Total excited</th><td>47.705795%</td><td>47.705801%</td></tr>
+<tr><th scope="row">Bound state</th><td>31.511025%</td><td>0.010310%</td></tr>
+<tr><th scope="row">Free pair</th><td>16.194770%</td><td>47.695490%</td></tr>
+<tr><th scope="row">On donors</th><td>22.590294%</td><td>0.005905%</td></tr>
+<tr><th scope="row">Energy lost</th><td>0.55619855</td><td>0.55619897</td></tr>
+<tr><th scope="row">Energy bound</th><td>0.31511025</td><td>0.00009823</td></tr>
+<tr><th scope="row">Energy escaping</th><td>0.24108829</td><td>0.55610074</td></tr>
+<tr><th scope="row">Energy kept</th><td>1.69380145</td><td>1.69380103</td></tr>
+</tbody></table>
+<table><caption>Single energy · 2.25</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Matched</th><th scope="col">Shifted</th></tr></thead><tbody>
+<tr><th scope="row">Reflected</th><td>15.436912%</td><td>15.436922%</td></tr>
+<tr><th scope="row">Transmitted</th><td>36.857241%</td><td>36.857225%</td></tr>
+<tr><th scope="row">Total excited</th><td>47.705848%</td><td>47.705853%</td></tr>
+<tr><th scope="row">Bound state</th><td>31.511270%</td><td>0.010310%</td></tr>
+<tr><th scope="row">Free pair</th><td>16.194578%</td><td>47.695543%</td></tr>
+<tr><th scope="row">On donors</th><td>22.590469%</td><td>0.005905%</td></tr>
+<tr><th scope="row">Energy lost</th><td>0.55619738</td><td>0.55619780</td></tr>
+<tr><th scope="row">Energy bound</th><td>0.31511270</td><td>0.00009823</td></tr>
+<tr><th scope="row">Energy escaping</th><td>0.24108468</td><td>0.55609957</td></tr>
+<tr><th scope="row">Energy kept</th><td>1.69380262</td><td>1.69380220</td></tr>
+</tbody></table>
+</div>
+</details>
+</section>
+<div class="explain">
+<section>
+<h2>Why the energy can stay</h2>
+<p>The two donors share a lattice that describes separation within a pair. The model tracks the relative position of the two particles and leaves the motion of their centre unspecified. The incoming particle couples to the donors with equal strength and opposite signs. At exactly matched energies, interference allows a bound state at the bottom of the band of pair energies.</p>
+<p>The small mismatch removes this state. Another bound state remains below the band, but the incoming particle has very little chance of exciting it. Most of the energy transferred to the target then leaves in an escaping pair wave.</p>
+</section>
+<section>
+<h2>What the comparison tests</h2>
+<p>The donor energies are both 0.125 before adding a common energy gap of 1. Shifting them by ±1% gives 0.12625 and 0.12375. The shift applies only to those initial levels. The coupling to the lattice stays fixed at its tuned value.</p>
+<p>The results concern the long-time limit. A narrow resonance can keep an excitation near the donors for a long time before the pair escapes. A short observation could overestimate how much energy stays bound.</p>
+</section>
+</div>
+<section class="sensitivity" aria-labelledby="tuning">
+<h2 id="tuning">How much does the tuning matter?</h2>
+<p>The large difference depends on precise tuning. In a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAPTURE_20261218/variation.md">separate packet calculation</a>, the coupling parameter <i>q</i> stays fixed during each collision but varies uniformly by ±1% around 0.125 across trials. The estimated probability of a bound state is then <strong>15.88%</strong> for matched donors and <strong>15.72%</strong> for shifted donors.</p>
+</section>
+<section aria-labelledby="scope">
+<h2 id="scope">Limits of the model</h2>
+<p>A quantum particle travels along a line from the left. It interacts with the target at a single point. The interaction can create an excitation or reverse the process. The target is fixed, so the model conserves energy without requiring conservation of total momentum.</p>
+<p>The calculation permits at most one excitation. It does not establish thermalization, plasma formation or a cosmological event. All quantities use model units.</p>
+<details><summary>Model parameters</summary>
+<p>The source has kinetic operator −∂<sub>x</sub>². At <i>x</i> = 0 the point interaction 2δ(<i>x</i>) couples the empty target to the antisymmetric donor state (D<sub>1</sub> − D<sub>2</sub>)/√2 and back. Hopping between adjacent sites of the cubic lattice has strength <i>J</i> = 0.08. With donor-to-lattice coupling <i>g</i>, the tuned value of <i>q</i> = <i>g</i>²/(6<i>J</i>) is 0.125.</p></details>
+</section>
+</main>
+<footer>
+<div class="links">
+<a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAPTURE_20261218/brief.pdf">Research brief (PDF)</a>
+<a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_CAPTURE_20261218">Study, data and code</a>
+</div>
+<a href="https://doi.org/10.5281/zenodo.25395571">DOI 10.5281/zenodo.25395571</a>
+</footer>
+<script type="application/json" id="data">{"packet":[{"L":0.9707715452900354,"Y":1.0524027140021948,"R":0.15437300509293944,"T":0.36856904416074954,"excited":0.47705795074631097,"bound":0.31511025322708763,"free":0.1619476975192233,"donor":0.2259029425866776,"loss":0.5561985456680469,"bound_energy":0.31511025322708763,"free_energy":0.24108829244095925},{"L":0.9707720610303924,"Y":1.052402539570348,"R":0.15437310467318735,"T":0.36856889030161255,"excited":0.4770580050252001,"bound":0.00010310336152895,"free":0.4769549016636712,"donor":5.90522064146e-05,"loss":0.5561989694050159,"bound_energy":9.82324051008e-05,"free_energy":0.5561007369999151}],"center":[{"L":0.9707559484225508,"Y":1.0524069033743493,"R":0.15436911757824784,"T":0.36857240702710825,"excited":0.47705847539464385,"bound":0.3151126966525097,"free":0.16194577874213414,"donor":0.2259046942814802,"loss":0.5561973755731096,"bound_energy":0.3151126966525097,"free_energy":0.2410846789205999},{"L":0.9707564640718142,"Y":1.0524067289538308,"R":0.15436921714082905,"T":0.36857225318428877,"excited":0.47705852967488216,"bound":0.00010310420201405,"free":0.4769554254728682,"donor":5.905268780045e-05,"loss":0.5561977992927242,"bound_energy":9.823320587845e-05,"free_energy":0.5560995660868457}]}</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('data').textContent);
+const get = id => document.getElementById(id);
+const put = (id,value) => {get(id).textContent=value};
+const choice = name => document.querySelector('input[name="'+name+'"]:checked').value;
+function render(){
+  const beam=choice('beam'), count=choice('unit')==='count', rows=data[beam];
+  const format = x => count ? Math.round(1e6*x).toLocaleString('en-US') : (100*x).toFixed(4)+'%';
+  const intro=beam==='packet'?'The packet has uniform energy density from 2.24 to 2.26.':'Every incident particle has energy 2.25.';
+  put('selection',intro+(count?' Each outcome bar represents one million incident particles.':' Each outcome bar represents 100% of incident particles.'));
+  put('quantity',count?'Expected counts':'Probability');
+  rows.forEach((row,i)=>{
+    const result={...row,empty:row.R+row.T,kinetic:2.25-row.loss};
+    for(const key of ['bound','free','empty','excited','donor'])put(key+i,format(result[key]));
+    for(const key of ['loss','kinetic','free_energy','bound_energy'])put(key+i,result[key].toFixed(6));
+    for(const key of ['bound','free','bound_energy','free_energy']){
+      get('bar'+key+i).style.width=100*row[key]/(key.endsWith('energy')?2.25:1)+'%';
+    }
+  });
+  put('latest',intro+' Bound states '+(count?'per million':'as a percentage of incident particles')+', matched '+format(rows[0].bound)+', shifted '+format(rows[1].bound)+'.');
+}
+document.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',render));
+render();
+get('numbers').open=false;
+get('choices').hidden=false;
+</script>
+</body>
+</html>
