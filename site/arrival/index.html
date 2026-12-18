@@ -296,6 +296,61 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #ripple-modes input:focus-visible+span{outline:3px double CanvasText}
 }
 @media print{#ripples{grid-template-columns:1fr 1.1fr}}
+
+#reply{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;scroll-margin-top:1.25rem}
+#reply .tag{font-size:1rem}
+#reply-radius{width:calc(100% + .92rem);margin-inline:-.46rem}
+#reply .ends{display:none;justify-content:space-between;font-size:.8rem;color:var(--sub)}
+#reply .ends span{line-height:1.15}
+#reply .ends{margin-top:.24rem}
+#reply-controls:not([hidden])+.ends{display:flex;margin-top:-.18rem}
+#reply-first{margin:.75rem 0 1.1rem;font-size:.94rem}
+#reply figure{margin:0}
+#reply .test{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.12rem .6rem;font-size:.92rem}
+#reply .test strong{font-size:.88rem}
+#reply .bar{display:flex;position:relative;margin:.5rem 0 2.32rem;height:1.15rem;isolation:isolate}
+#reply .bar .none{width:var(--fast);border-radius:.2rem 0 0 .2rem}
+#reply .bar .some{width:calc(var(--slow) - var(--fast))}
+#reply .bar .all{flex:1;border-radius:0 .2rem .2rem 0}
+#reply .none{background:var(--edge)}
+#reply .some{background:repeating-linear-gradient(-50deg,var(--warm),var(--warm) 2px,var(--panel) 2px,var(--panel) 5px);border:1px solid var(--warm)}
+#reply .all{background:var(--teal)}
+#reply .bar::after{position:absolute;content:"";width:3px;background:var(--ink);box-shadow:0 0 0 1.6px var(--panel);left:var(--mark);transform:translateX(-50%);top:-.18rem;bottom:-.18rem;border-radius:.08rem}
+#reply .threshold{position:absolute;top:100%;font-size:.78rem;font-weight:550;color:var(--sub);padding:.18rem .23rem 0;line-height:1.24}
+#reply .early{right:calc(100% - var(--fast));border-right:1px solid var(--edge)}
+#reply .late{left:var(--slow);border-left:1px solid var(--edge)}
+#reply .key{gap:.3rem .88rem;font-size:.82rem;margin:0}
+#reply .key i{width:1.14rem;height:.77rem;border-radius:.14rem}
+#reply figcaption{text-align:left;margin:.54rem 0 0;max-width:none;text-wrap:pretty}
+#reply .actions{margin-top:1rem}
+#reply details{grid-column:1/-1;margin:0}
+#reply summary{padding-top:.75rem}
+#reply details p{max-width:94ch}
+#reply table{max-width:42rem;margin-top:1rem}
+@media(max-width:860px){#reply{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:415px){
+ #reply .threshold{font-size:.74rem;padding-inline:.18rem}
+ #reply .test,#reply .test strong{font-size:.83rem}
+ #reply .key{font-size:.78rem;gap:.22rem .62rem}
+ #reply .actions{gap:.4rem}
+ #reply .actions button{font-size:.8rem;padding:.68rem .55rem}
+}
+@media(max-width:330px){
+ #reply .threshold{font-size:.68rem}
+ #reply .actions button{font-size:.76rem;padding:.62rem .4rem}
+}
+@media(forced-colors:active){
+ #reply .bar,#reply .key i{forced-color-adjust:none}
+ #reply .none{background:Canvas;border:1px solid CanvasText}
+ #reply .some{background:repeating-linear-gradient(-50deg,CanvasText,CanvasText 2px,Canvas 2px,Canvas 5px);border-color:CanvasText}
+ #reply .all{background:Highlight}
+ #reply .bar::after{background:CanvasText;box-shadow:0 0 0 2px Canvas}
+}
+@media print{
+ #reply{grid-template-columns:1fr 1fr}
+ #reply-controls{display:none}
+ #reply .bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -313,6 +368,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
 <p class="small"><a href="#ripples">New stability test</a> · Can a stable radius hide a growing distortion?</p>
+<p class="small"><a href="#reply">Signal timing test</a> · Can a reply catch the expanding shell?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -665,6 +721,61 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </table>
 </details>
 </section>
+<section id="reply" class="panel conversion" aria-labelledby="reply-title">
+<div>
+<div class="kicker">Radiating shell · Signal timing</div>
+<h2 id="reply-title">Can a reply catch the expanding shell?</h2>
+<p>Switch on the emitter when the expanding shell is at radius 2, with no light yet in the gap. As soon as the shell sees the first light, it sends a message inward. The emitter replies immediately. Both signals travel radially at the speed of light.</p>
+<p>At emitter radius <strong>1.8</strong>, first light reaches the shell at radius 2.466748. The shell passes radius 6 before a reply can arrive. With continuous full power, the earliest reply reaches the shell at <strong>radius 7.47206706</strong>.</p>
+<p>Maximum allowed power gives the earliest return. With arbitrarily weak emission, return takes the longest in the vacuum limit. For small enough radii the message reaches the emitter, yet <strong>the reply can never catch the shell</strong>.</p>
+<p class="small">This test asks when a reply could arrive. An actual echo would need a physical mechanism. Signals sent before first light reached the shell can still arrive.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAUSAL_REPLY_20261218/reply.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_CAUSAL_REPLY_20261218">Study files</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAUSAL_REPLY_20261218/bounds.py">Bound checks</a></p>
+</div>
+<div id="reply-comparison" style="--mark:45.17906336%">
+<div class="tag"><label for="reply-radius">Emitter radius <i>e</i></label><strong id="reply-e" class="teal">1.800</strong></div>
+<div id="reply-controls" hidden>
+<input id="reply-radius" type="range" min="1.636" max="1.999" step="0.001" value="1.800" aria-describedby="reply-caption">
+</div>
+<div class="ends" aria-hidden="true"><span>1.636</span><span>1.999</span></div>
+<figure aria-labelledby="reply-caption">
+<div role="status" aria-atomic="true">
+<p id="reply-first">First light reaches the shell at radius <strong id="reply-light">2.466748</strong>.</p>
+<div class="test"><b>Return by radius 6?</b><strong id="reply-six">No return</strong></div>
+<div class="bar" style="--fast:50.00148254%;--slow:55.15433407%" aria-hidden="true">
+<i class="none"></i><i class="some"></i><i class="all"></i>
+<span class="threshold early">1.817505</span><span class="threshold late">1.836210</span>
+</div>
+<div class="test"><b>Can it ever return?</b><strong id="reply-ever" class="teal">Even in the weak limit</strong></div>
+<div class="bar" style="--fast:28.39719772%;--slow:35.60905556%" aria-hidden="true">
+<i class="none"></i><i class="some"></i><i class="all"></i>
+<span class="threshold early">1.739082</span><span class="threshold late">1.765261</span>
+</div>
+</div>
+<div class="key" aria-hidden="true"><span><i class="none"></i>No return</span><span><i class="some"></i>Depends on power</span><span><i class="all"></i>Even in the weak limit</span></div>
+<figcaption id="reply-caption">Both bars span emitter radii 1.636 to 1.999. The markers show the selected radius. Boundaries are approximate.</figcaption>
+</figure>
+<div class="actions" id="reply-actions" hidden>
+<button type="button" id="reply-lower">Try 1.700</button>
+<button type="button" id="reply-example">Try 1.825</button>
+<button type="button" id="reply-reset">Reset to 1.8</button>
+</div>
+</div>
+<details id="reply-data" open>
+<summary>How the timing bounds work</summary>
+<p>Only the fixed emitter radius changes. The launch uses the same static time coordinate across the gap as in the <a href="#launch">first-light calculation</a>. The initial mass parameter is 8 per side. The test signals carry negligible energy.</p>
+<p>At emitter radius 1.8 and full power, the outgoing ray that reaches the shell at 6 crosses the inward message at <strong>radius 1.859785</strong>. The message still has farther to travel to reach the emitter. Any reply must leave later than that outgoing ray.</p>
+<p>As the shell expands without bound, the latest emission time it can receive approaches a finite limit. A reply must leave before this cutoff to catch the shell at any finite radius.</p>
+<p>The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAUSAL_REPLY_20261218/ceiling.md">energy bounds</a> track two different quantities. At fixed radius 1.8, an emitter running at full power still holds <strong>29.45% of its initial proper energy</strong> at the cutoff. As the emitter radius approaches 2 from below, the maximum comoving radiation on the receiver, <i>Y</i> = <i>a</i>⁴<i>R</i>, approaches 2.18185118. That is <strong>87.77% of the unrestricted timing limit</strong>.</p>
+<table>
+<caption>Approximate emitter radius thresholds. Below the first boundary a reply misses the deadline. Above the second it can arrive even in the weak limit. Between them the power history matters.</caption>
+<thead><tr><th scope="col">Return</th><th scope="col">Full power</th><th scope="col">Weak limit</th></tr></thead>
+<tbody>
+<tr><th scope="row">By radius 6</th><td>1.817505</td><td>1.836210</td></tr>
+<tr><th scope="row">Ever</th><td>1.739082</td><td>1.765261</td></tr>
+</tbody>
+</table>
+</details>
+</section>
 </main>
 <footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
 <script>
@@ -897,6 +1008,62 @@ el('data').open=false;
   show(first);
   node('tip').hidden=false;
   node('result').hidden=false;
+  node('data').open=false;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const node=id=>document.getElementById('reply-'+id);
+  const radius=node('radius');
+  const tests=[['six',1.81750538160723,1.83621023268634],
+               ['ever',1.73908182773211,1.76526087168844]];
+  // Before first light the gap is vacuum. Match light travel from e to 2
+  // to the retarded time elapsed on the receiver, in inverse radius z.
+  function integral(f,a,b,n){
+    const dx=(b-a)/n;
+    let sum=f(a)+f(b);
+    for(let j=1;j<n;j++)sum+=(j%2?4:2)*f(a+j*dx);
+    return sum*dx/3;
+  }
+  function firstLight(e){
+    const delay=integral(r=>1/(1+r*r-8/(r*r)),e,2,1024);
+    function elapsed(z){
+      const h=Math.sqrt(17/64-z*z+8*z**4);
+      return 1/(h*(9/8+h));
+    }
+    let lo=1/6,hi=1/2;
+    for(let j=0;j<42;j++){
+      const z=(lo+hi)/2;
+      if(integral(elapsed,z,1/2,256)>delay)lo=z;
+      else hi=z;
+    }
+    return 2/(lo+hi);
+  }
+  function update(){
+    const e=radius.valueAsNumber;
+    node('e').textContent=e.toFixed(3);
+    radius.setAttribute('aria-valuetext',e.toFixed(3));
+    const place=100*(e-Number(radius.min))/(Number(radius.max)-Number(radius.min));
+    node('comparison').style.setProperty('--mark',place+'%');
+    node('light').textContent=firstLight(e).toFixed(6);
+    for(const [id,fast,slow] of tests){
+      const result=node(id);
+      result.textContent=e<fast?'No return':e<slow?'Depends on power':'Even in the weak limit';
+      result.className=e<fast?'':e<slow?'warm':'teal';
+    }
+  }
+  function select(e){
+    radius.value=String(e);
+    update();
+  }
+  radius.addEventListener('input',update);
+  node('lower').addEventListener('click',()=>select(1.7));
+  node('example').addEventListener('click',()=>select(1.825));
+  node('reset').addEventListener('click',()=>select(1.8));
+  update();
+  node('controls').hidden=false;
+  node('actions').hidden=false;
   node('data').open=false;
 })();
 </script>
