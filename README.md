@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-pairs="20261218" -->
+**When can one passing particle leave two pairs behind?**
+
+In a model with two prepared donors, the estimated probability of producing both pairs at contact falls from 0.126% to 0.066% when each pair can separate on a cubic lattice instead of a half-line. This comparison holds the kinetic energy range fixed.
+
+Tripling that range raises the estimates to 32.6% and 22.0%, respectively. The moving particle supplies most of the pairs’ kinetic energy in both of these cases. The calculation leaves open how a hot plasma forms.
+
+[Three-page brief](research/HDBLAST_PAIRS_20261218/brief.pdf) · [Compare the four cases](https://maldonado-research.github.io/HDblast/pairs/) · [Escape threshold](research/HDBLAST_PAIRS_20261218/sharp.md) · [Study and code](research/HDBLAST_PAIRS_20261218/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25394712)
+
 <!-- data-hdb-independent="20261215" -->
 **Can energy cross the gap without a shared chain?**
 

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When one particle leaves two pairs behind · HDblast</title>
+<meta name="description" content="Compare how often two donors convert in a scattering model with a chain or a cubic lattice for the relative motion within each pair. Explore four gaps and two outgoing directions.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/pairs/">
+<style>
+:root {
+  color-scheme:light dark;
+  --paper:#f6f6f0;--surface:#fff;--ink:#132f37;--sub:#455e66;--rule:#c9d6d4;
+  --sea:#00665e;--wash:#e6f2ef;--rust:#a6421b;--focus:#6c48ac;--wire:#8ea5a5;
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#0d1d23;--surface:#122a32;--ink:#f0f7f2;--sub:#bdd0d2;--rule:#39575e;
+    --sea:#7be1ce;--wash:#1c4244;--rust:#ffad80;--focus:#ccbcff;--wire:#66868a}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;width:min(92%,69rem);font:1rem/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,dl,dt,dd,fieldset,legend{padding:0;margin:0}
+a,summary{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.21em}
+a:hover,summary:hover{color:var(--rust)}
+:focus-visible,input:focus-visible+span{outline:.19rem solid var(--focus);outline-offset:.16rem}
+.skip,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;padding:.6rem;background:var(--surface);top:.8rem;clip-path:none;z-index:2}
+nav,footer,.links,.brand,.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.15rem}
+nav,footer{color:var(--sub);border-bottom:1px solid var(--rule);font-size:.91rem;padding:1rem 0}
+.brand{font-weight:780;color:var(--ink);gap:.55rem;letter-spacing:.04em;font-size:1rem;text-decoration:none}
+.brand svg{stroke:var(--sea);stroke-width:2;fill:var(--paper)}
+header{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(17.75rem,1fr);gap:1rem clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(1.5rem,3.2vw,2.5rem) 0}
+h1,h2{font:normal clamp(1.65rem,3vw,2rem)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.28rem,4.85vw,3.85rem);max-width:20ch;line-height:1.03}
+p{margin-top:.7em;text-wrap:pretty}
+header p{max-width:62ch;font-size:clamp(1.03rem,1.4vw,1.15rem)}
+.kicker{color:var(--rust);letter-spacing:.105em;font-size:.74rem;font-weight:720;text-transform:uppercase;margin-bottom:.85rem}
+figure{align-self:center}
+figure svg{display:block;width:100%;max-width:24rem;margin:auto}
+figure text{fill:var(--ink);font:600 16px system-ui,sans-serif;text-anchor:middle}
+.wire{stroke:var(--wire);stroke-width:1.25;fill:var(--paper)}
+.edge{stroke:var(--sea);stroke-width:2.5;fill:var(--paper)}
+.origin{fill:var(--rust);stroke:var(--paper);stroke-width:2}
+figcaption,.note,footer{color:var(--sub);font-size:.91rem;line-height:1.48}
+figcaption{max-width:42ch;text-align:center;margin:.35rem auto 0;text-wrap:balance}
+figcaption strong{color:var(--rust);font-weight:650}
+.panel{background:var(--surface);border-radius:.8rem;border:1px solid var(--rule);padding:clamp(1rem,2.5vw,1.9rem)}
+#intro{max-width:75ch;margin:.4rem 0 1.2rem}
+.actions{justify-content:flex-start;gap:.8rem 2.2rem;margin-bottom:1.25rem}
+fieldset{border:0;min-width:0}
+legend{font-weight:640;font-size:.91rem;padding-bottom:.38rem}
+.switch{display:grid;grid-template-columns:repeat(4,minmax(3.2rem,1fr));gap:.18rem;border:1px solid var(--rule);padding:.19rem;border-radius:.52rem}
+.out{grid-template-columns:auto auto auto}
+label{position:relative;min-width:0}
+input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%;z-index:1}
+label span{background:var(--surface);display:block;padding:.54rem .75rem;text-align:center;font-weight:630;border-radius:.34rem;font-size:.91rem}
+label:hover span{background:var(--wash)}
+input:checked+span{background:var(--sea);color:var(--surface)}
+.head,.comp{display:grid;grid-template-columns:minmax(12rem,1.7fr) .76fr .76fr .88fr .88fr minmax(9rem,2.65fr) .85fr;align-items:center;column-gap:clamp(.58rem,1.32vw,1.2rem);text-align:right}
+.head,.comp dt,.axis{font-size:.84rem;color:var(--sub);font-weight:540}
+.head{padding-bottom:.55rem}
+.head span:first-child,.comp h3{text-align:left}
+.comp{border-top:1px solid var(--rule);padding:.9rem 0;line-height:1.4}
+.comp h3{font-size:1rem;font-weight:680}
+.comp small{font-size:.85rem;font-weight:450;color:var(--sub);display:block;margin-top:.16rem}
+.comp small span{padding:0 .1rem}
+.comp dl,.comp dl>div{display:contents}
+.comp dt{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.comp dd{font-size:.95rem}
+.joint dd,.ratio dd{font-weight:700}
+.ratio dd{color:var(--sea);font-size:1.02rem;grid-area:1/7}
+.less .ratio dd{color:var(--rust)}
+.plot{grid-area:1/6}
+.axis{position:relative;text-align:left;font-size:.81rem;line-height:1.4;display:flex;justify-content:space-between;margin:0 .6rem}
+.axis strong{position:absolute;left:50%;transform:translateX(-50%);color:var(--ink)}
+.plot .axis{display:none}
+.track{margin:0 .65rem;position:relative;display:block;height:1.85rem;background:linear-gradient(var(--rule),var(--rule)) center/100% 2px no-repeat}
+.track:before{content:"";position:absolute;inset:0;border-inline:1px solid var(--rule);background:linear-gradient(var(--rule),var(--rule)) 25%/1px 100% no-repeat,linear-gradient(var(--rule),var(--rule)) 75%/1px 100% no-repeat}
+.track:after{content:"";position:absolute;inset:-.18rem auto -.18rem 50%;border-left:2px solid var(--ink);transform:translateX(-50%)}
+.track b{position:absolute;left:50%;top:50%;transform:translateY(-50%);height:.28rem;background:var(--sea);color:var(--sea)}
+.track b:after{content:"";position:absolute;background:currentColor;right:0;top:50%;transform:translate(50%,-50%);width:.83rem;height:.83rem;border-radius:50%;z-index:1}
+.less b{right:50%;left:auto;background:var(--rust);color:var(--rust)}
+.less b:after{left:0;right:auto;transform:translate(-50%,-50%)}
+#readout{border-top:1px solid var(--rule);margin-top:0;padding-top:.82rem}
+#share{margin-top:.4rem}
+details{border-top:1px solid var(--rule);margin-top:1.13rem}
+summary{padding:.9rem 0 .07rem;font-weight:650;cursor:pointer}
+table{text-align:right;font-size:.93rem;width:100%;border-collapse:collapse}
+caption,th{text-align:left}
+caption{font-size:1.1rem;font-weight:660;margin:1.5rem 0 .55rem}
+caption span{font-weight:450;font-size:.9rem}
+td,th{border-bottom:1px solid var(--rule);padding:.33rem .55rem}
+th{font-weight:620}
+thead th:not(:first-child){text-align:right}
+tbody tr:first-child{background:var(--wash);color:var(--sea)}
+.entry span{display:none}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(1.5rem,5vw,4.5rem);margin:2.35rem 0 1.9rem}
+.notes p{max-width:64ch}
+.limits{margin:0 0 1.8rem}
+.limits p{max-width:85ch}
+footer{border-top:1px solid var(--rule);border-bottom:none;padding:1.3rem 0 2.2rem;gap:.75rem 1.5rem}
+.links{justify-content:flex-start}
+@media(min-width:1140px){
+  .mast{display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
+  .actions{gap:1rem;flex-shrink:0}
+  .mast h2{font-size:1.88rem}
+  #intro{font-size:.96rem}
+}
+@media(max-width:1100px){
+  .head,.comp{grid-template-columns:minmax(10.25rem,1.75fr) .8fr .8fr .9fr .9fr minmax(8rem,2.15fr) .86fr;column-gap:.6rem}
+  .comp dd,.comp h3{font-size:.91rem}
+  .comp small{font-size:.8rem}
+}
+@media(max-width:930px){
+  header{grid-template-columns:1.45fr 1fr;gap:1rem 1.5rem}
+  .head{display:none}
+  .comp dl>div{display:block}
+  .comp dt{position:static;width:auto;height:auto;clip-path:none}
+  .comp dd,.comp h3,.ratio dd{font-size:1rem}
+  .comp small{font-size:.87rem}
+  .comp dl>div.ratio{display:contents}
+  .comp .ratio dt{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+   .comp{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(9rem,2.15fr) minmax(4.5rem,1.12fr);gap:.48rem 1.05rem}
+  .comp h3{grid-area:1/1/2/5;text-align:left}
+  .comp h3 small{display:inline-block;margin-left:.6rem}
+  .comp dl>div{text-align:left;grid-row:2}
+  .ratio dd{grid-area:1/6/3/7}
+  .plot{grid-area:1/5/3/6}
+  .plot .axis{display:flex}
+  .notes{grid-template-columns:minmax(0,1fr);gap:1.6rem;margin:1.75rem 0}
+  .notes p{max-width:75ch}
+}
+@media(max-width:760px){
+  body{width:min(92%,38rem)}
+  header{display:block}
+  h1{max-width:23ch;font-size:clamp(2.18rem,7vw,3rem)}
+  figure{margin-top:1rem}
+  figure svg{max-width:20rem}
+  .actions{display:grid;grid-template-columns:1fr}
+  .switch{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .out{grid-template-columns:.75fr 1.12fr 1.45fr}
+  label span{padding:.58rem .2rem}
+  .comp{grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem .55rem;align-items:start}
+  .comp h3{grid-area:1/1/2/4}
+  .comp h3 small{display:block;margin-left:0}
+  .comp dl>div{text-align:left;grid-row:3}
+  .ratio dd{grid-area:1/4/2/5;align-self:start;justify-self:end;color:var(--sea);font-size:1.1rem}
+  .plot{grid-area:2/1/3/5;margin-top:.24rem}
+  .axis,.track{margin:0 .35rem}
+  .track{height:1.28rem}
+  .track:after{inset:-.12rem auto -.12rem 50%}
+  .axis{margin-top:.2rem}
+  table{font-size:.85rem}
+  th,td{padding:.36rem .14rem}
+}
+.energy{border-block:1px solid var(--rule);margin:2rem 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1rem clamp(1.5rem,4vw,3.5rem);padding:1.9rem 0;align-items:start}
+.energy table{font-size:.91rem}
+.energy caption{font-size:.94rem;margin:.1rem 0 .4rem}
+.energy td,.energy th{padding:.48rem .36rem}
+.energy td:last-child{font-weight:670}
+.energy th:first-child{padding-left:0}
+.energy tbody tr:first-child{background:transparent;color:var(--ink)}
+.energy tbody th{font-weight:500}
+.energy tr:last-child>*{border:0}
+.energy thead th{border-bottom:1px solid var(--rule)!important;font-size:.85rem;color:var(--sub)}
+.energy .block + .block{margin-top:.8rem}
+@media(max-width:1020px){
+  .energy{grid-template-columns:1fr}
+  .energy p{max-width:74ch}
+}
+@media(max-width:620px){
+  .note,figcaption{font-size:.88rem}
+  nav,.links,footer{font-size:.85rem;gap:.58rem 1rem}
+  #table table,#table tbody,#table tr,#table th,#table td,#table caption{display:block}
+  #table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #table tbody th{padding:.27rem .35rem}
+  #table tr.entry{display:grid;grid-template-columns:2.25rem repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule);padding:.2rem 0}
+  #table .entry th{grid-row:1/3;align-self:center;padding:0}
+  #table .entry>*{border:0}
+  #table .entry span{display:block;font-size:.79rem;color:var(--sub)}
+  #table caption span{display:block}
+  #table caption i{margin-left:-.18rem}
+  .energy table,.energy thead th{font-size:.84rem}
+  .energy th,.energy td{padding:.42rem .19rem}
+}
+@media(max-width:490px){
+  nav time{order:3;width:100%}
+  .comp dd,.comp dt{font-size:.86rem}
+  .comp .ratio dd{font-size:.95rem}
+  .comp h3{font-size:.94rem}
+  .comp small{font-size:.81rem}
+  .panel{padding:.95rem .75rem}
+  .energy,.notes{margin:1.5rem 0}
+  .energy{padding:1.45rem 0}
+}
+@media(max-width:399px){
+  body{width:93%}
+  .comp{grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem 0}
+  .comp h3{grid-area:1/1/2/3}
+  .comp h3 small{font-size:.83rem}
+  .comp .ratio dd{grid-area:1/2/2/3}
+  .plot{grid-area:2/1/3/3}
+  .comp dl>div{grid-row:auto}
+  .comp dd{font-size:.93rem}
+  label span{font-size:.85rem}
+  .energy table,.energy thead th{font-size:.79rem}
+}
+@media(max-width:340px){
+  .out{grid-template-columns:.55fr 1fr 1.27fr}
+  label span{font-size:.77rem}
+  .comp h3{font-size:.88rem}
+  .comp .ratio dd{font-size:.85rem}
+  #table td,#table th{padding:.28rem 0;font-size:.74rem}
+  #table tr.entry{grid-template-columns:1.85rem repeat(3,minmax(0,1fr))}
+  #table .entry span{font-size:.72rem}
+  .energy table,.energy tbody,.energy tr,.energy td,.energy th,.energy caption{display:block}
+  .energy thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .energy tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:left;padding:.4rem 0}
+  .energy tbody th{grid-column:1/-1;font-size:.9rem;font-weight:620}
+  .energy th,.energy td{border:none;padding:.12rem 0}
+  .energy .entry span{display:block;color:var(--sub)}
+}
+@media(forced-colors:active){
+  input:checked+span{outline:2px solid Highlight}
+  input:focus-visible+span{outline:3px dashed Highlight}
+  .track:after{border-color:CanvasText}
+  .track b{forced-color-adjust:none;background:Highlight;color:Highlight}
+  .wire,.edge,.brand svg{stroke:CanvasText;fill:Canvas}
+  .origin{fill:Highlight;stroke:Canvas}
+}
+@media print{
+  :root{font-size:13.5px;--paper:#fff;--surface:#fff;--ink:#112c33;--sub:#355159;--sea:#005751;--rust:#8b3010;--rule:#a8b7b6;--wire:#708383;--wash:#e5efed}
+  body{width:100%;font-size:10pt}
+  nav>a:not(.brand),.actions,.skip{display:none}
+  header{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem;padding:1.3rem 0}
+  header p{font-size:10pt}
+  h1{font-size:28pt}
+  .panel{padding:1rem}
+  .head,.comp{display:grid;grid-template-columns:10.5rem repeat(4,minmax(0,1fr)) 8rem 4.6rem;gap:.38rem;align-items:center}
+  .comp{padding:.72rem 0}
+  .comp h3{grid-area:auto;font-size:.91rem}
+  .comp small,.comp h3 small{display:block;margin-left:0;font-size:.78rem}
+  .comp dl>div{display:contents}
+  .comp dt{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+  .comp dd,.comp .ratio dd{font-size:.89rem;text-align:right}
+  .comp .ratio dd{grid-area:1/7;align-self:center}
+  .plot{grid-area:1/6;margin-top:0}
+  .plot .axis,details:not([open]){display:none}
+  .energy{grid-template-columns:1fr 1.4fr;gap:1.2rem;break-before:page;border-top:none;margin-top:0}
+  .energy table{font-size:.88rem}
+  .energy th,.energy td{padding:.4rem .2rem}
+  .energy p,.notes p,.limits p{line-height:1.43;font-size:9.5pt}
+  .notes{column-gap:1.6rem}
+  .notes section,.limits,.energy{orphans:3;widows:3}
+  .notes section:first-child{break-after:column}
+  #limits,.notes h2,.energy h2{font-size:1.75rem}
+  .comp,.notes section,.energy table,tbody{break-inside:avoid}
+  .track,figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .notes,.energy{gap:1rem;margin:1.3rem 0;padding:1rem 0}
+  .notes{display:block;columns:2}
+  footer{padding:.65rem 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#comparison">Skip to the comparison</a>
+<nav aria-label="Study navigation">
+<a class="brand" href="https://maldonado-research.github.io/HDblast/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M6 6L17 16L28 6"/><circle cx="6" cy="6" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="28" cy="6" r="4"/></svg>HDblast</a>
+<time datetime="2026-12-18">18 December 2026</time>
+<a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIRS_20261218/brief.pdf">Research brief (PDF)</a>
+</nav>
+<main>
+<header>
+<div>
+<div class="kicker">Preliminary scattering study</div>
+<h1>When one particle leaves two pairs behind</h1>
+<p>A source particle approaches regions A and B from the left. In each region it can turn a donor into a pair of particles. It can also return and reverse the reaction. How often do both pairs remain?</p>
+<p>When the regions touch, changing from a chain to a cubic lattice at the same hopping strength raises the estimate from <strong>0.126% to 22.0%</strong>. It also triples the range of kinetic energies available to each pair. <strong>At equal ranges, both pairs appear less often on the lattice.</strong></p>
+</div>
+<figure>
+<svg viewBox="0 0 375 201" role="img" aria-labelledby="geometry description">
+<title id="geometry">Two ways to model separation within a pair</title>
+<desc id="description">The first site of the one-sided chain has one neighbour. The origin of the three-dimensional cubic lattice has six neighbours. The drawings show a portion of each infinite lattice.</desc>
+<g class="wire">
+<path d="M59 87H131"/><path d="M131 87H159" stroke-dasharray="4 4"/>
+<circle cx="89" cy="87" r="3"/><circle cx="119" cy="87" r="3"/>
+</g>
+<g class="edge"><path d="M29 87H59"/><circle cx="59" cy="87" r="4.5"/></g>
+<circle class="origin" cx="29" cy="87" r="6"/>
+<g class="wire"><path d="M275 93L305 105"/><path d="M275 93L251 111"/><path d="M275 93L275 57"/><path d="M275 57L305 69"/><path d="M275 57L251 75"/><path d="M275 57L275 21"/><path d="M275 21L305 33"/><path d="M275 21L251 39"/><path d="M251 111L281 123"/><path d="M251 111L227 129"/><path d="M251 111L251 75"/><path d="M251 75L281 87"/><path d="M251 75L227 93"/><path d="M251 75L251 39"/><path d="M251 39L281 51"/><path d="M251 39L227 57"/><path d="M227 129L257 141"/><path d="M227 129L227 93"/><path d="M227 93L257 105"/><path d="M227 93L227 57"/><path d="M227 57L257 69"/><path d="M305 105L335 117"/><path d="M305 105L281 123"/><path d="M305 105L305 69"/><path d="M305 69L335 81"/><path d="M305 69L281 87"/><path d="M305 69L305 33"/><path d="M305 33L335 45"/><path d="M305 33L281 51"/><path d="M281 123L311 135"/><path d="M281 123L257 141"/><path d="M281 123L281 87"/><path d="M281 87L311 99"/><path d="M281 87L257 105"/><path d="M281 87L281 51"/><path d="M281 51L311 63"/><path d="M281 51L257 69"/><path d="M257 141L287 153"/><path d="M257 141L257 105"/><path d="M257 105L287 117"/><path d="M257 105L257 69"/><path d="M257 69L287 81"/><path d="M335 117L311 135"/><path d="M335 117L335 81"/><path d="M335 81L311 99"/><path d="M335 81L335 45"/><path d="M335 45L311 63"/><path d="M311 135L287 153"/><path d="M311 135L311 99"/><path d="M311 99L287 117"/><path d="M311 99L311 63"/><path d="M311 63L287 81"/><path d="M287 153L287 117"/><path d="M287 117L287 81"/><circle cx="275" cy="93" r="3"/><circle cx="275" cy="57" r="3"/><circle cx="275" cy="21" r="3"/><circle cx="251" cy="111" r="3"/><circle cx="251" cy="39" r="3"/><circle cx="227" cy="129" r="3"/><circle cx="227" cy="93" r="3"/><circle cx="227" cy="57" r="3"/><circle cx="305" cy="105" r="3"/><circle cx="305" cy="33" r="3"/><circle cx="257" cy="141" r="3"/><circle cx="257" cy="69" r="3"/><circle cx="335" cy="117" r="3"/><circle cx="335" cy="81" r="3"/><circle cx="335" cy="45" r="3"/><circle cx="311" cy="135" r="3"/><circle cx="311" cy="63" r="3"/><circle cx="287" cy="153" r="3"/><circle cx="287" cy="117" r="3"/><circle cx="287" cy="81" r="3"/></g><g class="edge"><path d="M281 87L251 75"/><circle cx="251" cy="75" r="4.5"/><path d="M281 87L305 69"/><circle cx="305" cy="69" r="4.5"/><path d="M281 87L281 123"/><circle cx="281" cy="123" r="4.5"/><path d="M281 87L281 51"/><circle cx="281" cy="51" r="4.5"/><path d="M281 87L257 105"/><circle cx="257" cy="105" r="4.5"/><path d="M281 87L311 99"/><circle cx="311" cy="99" r="4.5"/></g><circle class="origin" cx="281" cy="87" r="6"/>
+<text x="94" y="192">1D chain</text><text x="281" y="192">3D cubic lattice</text>
+</svg>
+<figcaption>Each pair starts at the <strong>marked site</strong>. Its first step has one possible direction on the chain and six on the lattice.</figcaption>
+</figure>
+</header>
+<section class="panel" aria-labelledby="comparison">
+<div class="mast">
+<div>
+<h2 id="comparison">Are the two conversions independent?</h2>
+<p id="intro">If the conversions were independent, the chance of both would equal the product of their individual probabilities. The ratio divides <strong>Both</strong> by <strong>Product</strong>. At 1× the prediction matches the estimate.</p>
+</div>
+<div class="actions" id="selection" hidden>
+<fieldset>
+<legend>Outgoing particle</legend>
+<div class="switch out">
+<label><input type="radio" name="direction" value="0" checked><span>All</span></label>
+<label><input type="radio" name="direction" value="1"><span>Reflected</span></label>
+<label><input type="radio" name="direction" value="2"><span>Transmitted</span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Gap between regions <i>d</i></legend>
+<div class="switch">
+<label><input type="radio" name="gap" value="0" checked><span>0</span></label>
+<label><input type="radio" name="gap" value="0.25"><span>0.25</span></label>
+<label><input type="radio" name="gap" value="1"><span>1</span></label>
+<label><input type="radio" name="gap" value="5"><span>5</span></label>
+</div>
+</fieldset>
+</div>
+</div>
+<div id="interactive" hidden>
+<div class="head" aria-hidden="true"><span>Pair motion</span><span>Pair A</span><span>Pair B</span><span>Both</span><span>Product</span><div class="axis"><span>0</span><strong>1×</strong><span>2×</span></div><span>Ratio</span></div>
+<section class="comp" id="case0" aria-labelledby="label0">
+  <h3 id="label0">1D chain · narrow<small><i>J</i> = 0.08 <span>·</span> width 0.32</small></h3>
+  <dl><div class="a"><dt>Pair A</dt><dd id="a0"></dd></div><div class="b"><dt>Pair B</dt><dd id="b0"></dd></div><div class="joint"><dt>Both</dt><dd id="joint0"></dd></div><div class="prod"><dt>Product</dt><dd id="prod0"></dd></div><div class="ratio"><dt>Ratio</dt><dd id="ratio0"></dd></div></dl>
+  <div class="plot" aria-hidden="true"><div class="track"><b id="bar0"></b></div><div class="axis"><span>0</span><strong>1×</strong><span>2×</span></div></div>
+</section>
+<section class="comp" id="case1" aria-labelledby="label1">
+  <h3 id="label1">3D lattice · narrow<small><i>J</i> = 0.08 / 3 <span>·</span> width 0.32</small></h3>
+  <dl><div class="a"><dt>Pair A</dt><dd id="a1"></dd></div><div class="b"><dt>Pair B</dt><dd id="b1"></dd></div><div class="joint"><dt>Both</dt><dd id="joint1"></dd></div><div class="prod"><dt>Product</dt><dd id="prod1"></dd></div><div class="ratio"><dt>Ratio</dt><dd id="ratio1"></dd></div></dl>
+  <div class="plot" aria-hidden="true"><div class="track"><b id="bar1"></b></div><div class="axis"><span>0</span><strong>1×</strong><span>2×</span></div></div>
+</section>
+<section class="comp" id="case2" aria-labelledby="label2">
+  <h3 id="label2">1D chain · wide<small><i>J</i> = 0.24 <span>·</span> width 0.96</small></h3>
+  <dl><div class="a"><dt>Pair A</dt><dd id="a2"></dd></div><div class="b"><dt>Pair B</dt><dd id="b2"></dd></div><div class="joint"><dt>Both</dt><dd id="joint2"></dd></div><div class="prod"><dt>Product</dt><dd id="prod2"></dd></div><div class="ratio"><dt>Ratio</dt><dd id="ratio2"></dd></div></dl>
+  <div class="plot" aria-hidden="true"><div class="track"><b id="bar2"></b></div><div class="axis"><span>0</span><strong>1×</strong><span>2×</span></div></div>
+</section>
+<section class="comp" id="case3" aria-labelledby="label3">
+  <h3 id="label3">3D lattice · wide<small><i>J</i> = 0.08 <span>·</span> width 0.96</small></h3>
+  <dl><div class="a"><dt>Pair A</dt><dd id="a3"></dd></div><div class="b"><dt>Pair B</dt><dd id="b3"></dd></div><div class="joint"><dt>Both</dt><dd id="joint3"></dd></div><div class="prod"><dt>Product</dt><dd id="prod3"></dd></div><div class="ratio"><dt>Ratio</dt><dd id="ratio3"></dd></div></dl>
+  <div class="plot" aria-hidden="true"><div class="track"><b id="bar3"></b></div><div class="axis"><span>0</span><strong>1×</strong><span>2×</span></div></div>
+</section>
+<div role="status" aria-atomic="true">
+<p id="readout"></p>
+<p class="note" id="share"></p>
+</div>
+</div>
+<details open id="table">
+<summary>All 48 estimates and group sizes</summary>
+<p id="table-note" class="note">Share gives each group’s fraction of all outgoing particles. The other percentages use that group alone. Pair A and Pair B each include outcomes with both pairs. The ratio uses unrounded probabilities.</p>
+<table role="table" aria-describedby="table-note"><caption>1D chain · narrow <span>· <i>J</i> = 0.08 · width 0.32</span></caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Gap</th><th role="columnheader" scope="col">Share</th><th role="columnheader" scope="col">Pair A</th><th role="columnheader" scope="col">Pair B</th><th role="columnheader" scope="col">Both</th><th role="columnheader" scope="col">Product</th><th role="columnheader" scope="col">Ratio</th></tr></thead>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">All</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>3.124%</td><td role="cell"><span aria-hidden="true">Pair B </span>3.114%</td><td role="cell"><span aria-hidden="true">Both </span>0.1255%</td><td role="cell"><span aria-hidden="true">Product </span>0.0973%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2904×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>3.139%</td><td role="cell"><span aria-hidden="true">Pair B </span>3.126%</td><td role="cell"><span aria-hidden="true">Both </span>0.1363%</td><td role="cell"><span aria-hidden="true">Product </span>0.0981%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.3890×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>3.121%</td><td role="cell"><span aria-hidden="true">Pair B </span>3.102%</td><td role="cell"><span aria-hidden="true">Both </span>0.1281%</td><td role="cell"><span aria-hidden="true">Product </span>0.0968%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.3229×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>3.132%</td><td role="cell"><span aria-hidden="true">Pair B </span>3.116%</td><td role="cell"><span aria-hidden="true">Both </span>0.1377%</td><td role="cell"><span aria-hidden="true">Product </span>0.0976%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4111×</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">Reflected</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>1.235%</td><td role="cell"><span aria-hidden="true">Pair A </span>52.714%</td><td role="cell"><span aria-hidden="true">Pair B </span>48.858%</td><td role="cell"><span aria-hidden="true">Both </span>2.456%</td><td role="cell"><span aria-hidden="true">Product </span>25.755%</td><td role="cell"><span aria-hidden="true">Ratio </span>0.0954×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>1.233%</td><td role="cell"><span aria-hidden="true">Pair A </span>53.534%</td><td role="cell"><span aria-hidden="true">Pair B </span>48.995%</td><td role="cell"><span aria-hidden="true">Both </span>2.531%</td><td role="cell"><span aria-hidden="true">Product </span>26.229%</td><td role="cell"><span aria-hidden="true">Ratio </span>0.0965×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>1.248%</td><td role="cell"><span aria-hidden="true">Pair A </span>51.993%</td><td role="cell"><span aria-hidden="true">Pair B </span>48.409%</td><td role="cell"><span aria-hidden="true">Both </span>2.644%</td><td role="cell"><span aria-hidden="true">Product </span>25.169%</td><td role="cell"><span aria-hidden="true">Ratio </span>0.1050×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>1.229%</td><td role="cell"><span aria-hidden="true">Pair A </span>53.478%</td><td role="cell"><span aria-hidden="true">Pair B </span>49.144%</td><td role="cell"><span aria-hidden="true">Both </span>2.951%</td><td role="cell"><span aria-hidden="true">Product </span>26.282%</td><td role="cell"><span aria-hidden="true">Ratio </span>0.1123×</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">Transmitted</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>98.765%</td><td role="cell"><span aria-hidden="true">Pair A </span>2.504%</td><td role="cell"><span aria-hidden="true">Pair B </span>2.542%</td><td role="cell"><span aria-hidden="true">Both </span>0.0964%</td><td role="cell"><span aria-hidden="true">Product </span>0.0637%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.5144×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>98.767%</td><td role="cell"><span aria-hidden="true">Pair A </span>2.510%</td><td role="cell"><span aria-hidden="true">Pair B </span>2.553%</td><td role="cell"><span aria-hidden="true">Both </span>0.1064%</td><td role="cell"><span aria-hidden="true">Product </span>0.0641%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.6603×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>98.752%</td><td role="cell"><span aria-hidden="true">Pair A </span>2.503%</td><td role="cell"><span aria-hidden="true">Pair B </span>2.529%</td><td role="cell"><span aria-hidden="true">Both </span>0.0963%</td><td role="cell"><span aria-hidden="true">Product </span>0.0633%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.5205×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>98.771%</td><td role="cell"><span aria-hidden="true">Pair A </span>2.506%</td><td role="cell"><span aria-hidden="true">Pair B </span>2.543%</td><td role="cell"><span aria-hidden="true">Both </span>0.1027%</td><td role="cell"><span aria-hidden="true">Product </span>0.0637%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.6119×</td></tr>
+</tbody>
+</table>
+<table role="table" aria-describedby="table-note"><caption>3D lattice · narrow <span>· <i>J</i> = 0.08 / 3 · width 0.32</span></caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Gap</th><th role="columnheader" scope="col">Share</th><th role="columnheader" scope="col">Pair A</th><th role="columnheader" scope="col">Pair B</th><th role="columnheader" scope="col">Both</th><th role="columnheader" scope="col">Product</th><th role="columnheader" scope="col">Ratio</th></tr></thead>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">All</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>2.273%</td><td role="cell"><span aria-hidden="true">Pair B </span>2.260%</td><td role="cell"><span aria-hidden="true">Both </span>0.0661%</td><td role="cell"><span aria-hidden="true">Product </span>0.0514%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2863×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>2.286%</td><td role="cell"><span aria-hidden="true">Pair B </span>2.274%</td><td role="cell"><span aria-hidden="true">Both </span>0.0748%</td><td role="cell"><span aria-hidden="true">Product </span>0.0520%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4384×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>2.274%</td><td role="cell"><span aria-hidden="true">Pair B </span>2.251%</td><td role="cell"><span aria-hidden="true">Both </span>0.0683%</td><td role="cell"><span aria-hidden="true">Product </span>0.0512%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.3345×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>2.283%</td><td role="cell"><span aria-hidden="true">Pair B </span>2.269%</td><td role="cell"><span aria-hidden="true">Both </span>0.0765%</td><td role="cell"><span aria-hidden="true">Product </span>0.0518%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4771×</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">Reflected</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>1.234%</td><td role="cell"><span aria-hidden="true">Pair A </span>51.746%</td><td role="cell"><span aria-hidden="true">Pair B </span>49.215%</td><td role="cell"><span aria-hidden="true">Both </span>1.697%</td><td role="cell"><span aria-hidden="true">Product </span>25.467%</td><td role="cell"><span aria-hidden="true">Ratio </span>0.0667×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>1.233%</td><td role="cell"><span aria-hidden="true">Pair A </span>52.465%</td><td role="cell"><span aria-hidden="true">Pair B </span>49.289%</td><td role="cell"><span aria-hidden="true">Both </span>1.755%</td><td role="cell"><span aria-hidden="true">Product </span>25.859%</td><td role="cell"><span aria-hidden="true">Ratio </span>0.0679×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>1.248%</td><td role="cell"><span aria-hidden="true">Pair A </span>51.231%</td><td role="cell"><span aria-hidden="true">Pair B </span>48.740%</td><td role="cell"><span aria-hidden="true">Both </span>1.835%</td><td role="cell"><span aria-hidden="true">Product </span>24.970%</td><td role="cell"><span aria-hidden="true">Ratio </span>0.0735×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>1.233%</td><td role="cell"><span aria-hidden="true">Pair A </span>52.528%</td><td role="cell"><span aria-hidden="true">Pair B </span>49.338%</td><td role="cell"><span aria-hidden="true">Both </span>2.135%</td><td role="cell"><span aria-hidden="true">Product </span>25.916%</td><td role="cell"><span aria-hidden="true">Ratio </span>0.0824×</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">Transmitted</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>98.766%</td><td role="cell"><span aria-hidden="true">Pair A </span>1.655%</td><td role="cell"><span aria-hidden="true">Pair B </span>1.674%</td><td role="cell"><span aria-hidden="true">Both </span>0.0457%</td><td role="cell"><span aria-hidden="true">Product </span>0.0277%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.6502×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>98.767%</td><td role="cell"><span aria-hidden="true">Pair A </span>1.659%</td><td role="cell"><span aria-hidden="true">Pair B </span>1.687%</td><td role="cell"><span aria-hidden="true">Both </span>0.0538%</td><td role="cell"><span aria-hidden="true">Product </span>0.0280%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.9218×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>98.752%</td><td role="cell"><span aria-hidden="true">Pair A </span>1.655%</td><td role="cell"><span aria-hidden="true">Pair B </span>1.664%</td><td role="cell"><span aria-hidden="true">Both </span>0.0460%</td><td role="cell"><span aria-hidden="true">Product </span>0.0275%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.6697×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>98.767%</td><td role="cell"><span aria-hidden="true">Pair A </span>1.656%</td><td role="cell"><span aria-hidden="true">Pair B </span>1.682%</td><td role="cell"><span aria-hidden="true">Both </span>0.0508%</td><td role="cell"><span aria-hidden="true">Product </span>0.0279%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.8250×</td></tr>
+</tbody>
+</table>
+<table role="table" aria-describedby="table-note"><caption>1D chain · wide <span>· <i>J</i> = 0.24 · width 0.96</span></caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Gap</th><th role="columnheader" scope="col">Share</th><th role="columnheader" scope="col">Pair A</th><th role="columnheader" scope="col">Pair B</th><th role="columnheader" scope="col">Both</th><th role="columnheader" scope="col">Product</th><th role="columnheader" scope="col">Ratio</th></tr></thead>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">All</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>44.728%</td><td role="cell"><span aria-hidden="true">Pair B </span>57.332%</td><td role="cell"><span aria-hidden="true">Both </span>32.606%</td><td role="cell"><span aria-hidden="true">Product </span>25.644%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2715×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>44.807%</td><td role="cell"><span aria-hidden="true">Pair B </span>57.110%</td><td role="cell"><span aria-hidden="true">Both </span>32.631%</td><td role="cell"><span aria-hidden="true">Product </span>25.589%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2752×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>44.765%</td><td role="cell"><span aria-hidden="true">Pair B </span>57.454%</td><td role="cell"><span aria-hidden="true">Both </span>32.670%</td><td role="cell"><span aria-hidden="true">Product </span>25.719%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2703×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>44.747%</td><td role="cell"><span aria-hidden="true">Pair B </span>57.208%</td><td role="cell"><span aria-hidden="true">Both </span>32.638%</td><td role="cell"><span aria-hidden="true">Product </span>25.599%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2750×</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">Reflected</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>0.7772%</td><td role="cell"><span aria-hidden="true">Pair A </span>60.898%</td><td role="cell"><span aria-hidden="true">Pair B </span>35.227%</td><td role="cell"><span aria-hidden="true">Both </span>30.117%</td><td role="cell"><span aria-hidden="true">Product </span>21.453%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4039×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>1.053%</td><td role="cell"><span aria-hidden="true">Pair A </span>58.931%</td><td role="cell"><span aria-hidden="true">Pair B </span>26.012%</td><td role="cell"><span aria-hidden="true">Both </span>21.455%</td><td role="cell"><span aria-hidden="true">Product </span>15.329%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.3996×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>0.5194%</td><td role="cell"><span aria-hidden="true">Pair A </span>69.069%</td><td role="cell"><span aria-hidden="true">Pair B </span>53.015%</td><td role="cell"><span aria-hidden="true">Both </span>38.153%</td><td role="cell"><span aria-hidden="true">Product </span>36.617%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.0419×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>0.9109%</td><td role="cell"><span aria-hidden="true">Pair A </span>59.568%</td><td role="cell"><span aria-hidden="true">Pair B </span>30.126%</td><td role="cell"><span aria-hidden="true">Both </span>26.920%</td><td role="cell"><span aria-hidden="true">Product </span>17.945%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.5001×</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">Transmitted</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>99.223%</td><td role="cell"><span aria-hidden="true">Pair A </span>44.602%</td><td role="cell"><span aria-hidden="true">Pair B </span>57.505%</td><td role="cell"><span aria-hidden="true">Both </span>32.625%</td><td role="cell"><span aria-hidden="true">Product </span>25.648%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2720×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>98.947%</td><td role="cell"><span aria-hidden="true">Pair A </span>44.656%</td><td role="cell"><span aria-hidden="true">Pair B </span>57.441%</td><td role="cell"><span aria-hidden="true">Both </span>32.750%</td><td role="cell"><span aria-hidden="true">Product </span>25.651%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2767×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>99.481%</td><td role="cell"><span aria-hidden="true">Pair A </span>44.638%</td><td role="cell"><span aria-hidden="true">Pair B </span>57.477%</td><td role="cell"><span aria-hidden="true">Both </span>32.642%</td><td role="cell"><span aria-hidden="true">Product </span>25.657%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2723×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>99.089%</td><td role="cell"><span aria-hidden="true">Pair A </span>44.611%</td><td role="cell"><span aria-hidden="true">Pair B </span>57.457%</td><td role="cell"><span aria-hidden="true">Both </span>32.691%</td><td role="cell"><span aria-hidden="true">Product </span>25.632%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.2754×</td></tr>
+</tbody>
+</table>
+<table role="table" aria-describedby="table-note"><caption>3D lattice · wide <span>· <i>J</i> = 0.08 · width 0.96</span></caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Gap</th><th role="columnheader" scope="col">Share</th><th role="columnheader" scope="col">Pair A</th><th role="columnheader" scope="col">Pair B</th><th role="columnheader" scope="col">Both</th><th role="columnheader" scope="col">Product</th><th role="columnheader" scope="col">Ratio</th></tr></thead>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">All</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>33.408%</td><td role="cell"><span aria-hidden="true">Pair B </span>44.222%</td><td role="cell"><span aria-hidden="true">Both </span>21.970%</td><td role="cell"><span aria-hidden="true">Product </span>14.774%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4871×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>33.491%</td><td role="cell"><span aria-hidden="true">Pair B </span>44.087%</td><td role="cell"><span aria-hidden="true">Both </span>22.048%</td><td role="cell"><span aria-hidden="true">Product </span>14.765%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4932×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>33.500%</td><td role="cell"><span aria-hidden="true">Pair B </span>44.295%</td><td role="cell"><span aria-hidden="true">Both </span>22.010%</td><td role="cell"><span aria-hidden="true">Product </span>14.839%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4833×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>100%</td><td role="cell"><span aria-hidden="true">Pair A </span>33.373%</td><td role="cell"><span aria-hidden="true">Pair B </span>44.120%</td><td role="cell"><span aria-hidden="true">Both </span>21.967%</td><td role="cell"><span aria-hidden="true">Product </span>14.724%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4919×</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">Reflected</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>0.6703%</td><td role="cell"><span aria-hidden="true">Pair A </span>57.654%</td><td role="cell"><span aria-hidden="true">Pair B </span>32.792%</td><td role="cell"><span aria-hidden="true">Both </span>30.056%</td><td role="cell"><span aria-hidden="true">Product </span>18.906%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.5897×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>0.9068%</td><td role="cell"><span aria-hidden="true">Pair A </span>54.637%</td><td role="cell"><span aria-hidden="true">Pair B </span>24.294%</td><td role="cell"><span aria-hidden="true">Both </span>22.071%</td><td role="cell"><span aria-hidden="true">Product </span>13.274%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.6627×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>0.4722%</td><td role="cell"><span aria-hidden="true">Pair A </span>76.279%</td><td role="cell"><span aria-hidden="true">Pair B </span>46.823%</td><td role="cell"><span aria-hidden="true">Both </span>38.210%</td><td role="cell"><span aria-hidden="true">Product </span>35.716%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.0698×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>0.7777%</td><td role="cell"><span aria-hidden="true">Pair A </span>50.413%</td><td role="cell"><span aria-hidden="true">Pair B </span>28.336%</td><td role="cell"><span aria-hidden="true">Both </span>21.451%</td><td role="cell"><span aria-hidden="true">Product </span>14.285%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.5016×</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="7">Transmitted</th></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0</th><td role="cell"><span aria-hidden="true">Share </span>99.330%</td><td role="cell"><span aria-hidden="true">Pair A </span>33.244%</td><td role="cell"><span aria-hidden="true">Pair B </span>44.300%</td><td role="cell"><span aria-hidden="true">Both </span>21.915%</td><td role="cell"><span aria-hidden="true">Product </span>14.727%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4881×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>0.25</th><td role="cell"><span aria-hidden="true">Share </span>99.093%</td><td role="cell"><span aria-hidden="true">Pair A </span>33.298%</td><td role="cell"><span aria-hidden="true">Pair B </span>44.269%</td><td role="cell"><span aria-hidden="true">Both </span>22.048%</td><td role="cell"><span aria-hidden="true">Product </span>14.740%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4957×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>1</th><td role="cell"><span aria-hidden="true">Share </span>99.528%</td><td role="cell"><span aria-hidden="true">Pair A </span>33.297%</td><td role="cell"><span aria-hidden="true">Pair B </span>44.283%</td><td role="cell"><span aria-hidden="true">Both </span>21.933%</td><td role="cell"><span aria-hidden="true">Product </span>14.745%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4875×</td></tr>
+<tr role="row" class="entry"><th scope="row" role="rowheader"><span aria-hidden="true">Gap </span>5</th><td role="cell"><span aria-hidden="true">Share </span>99.222%</td><td role="cell"><span aria-hidden="true">Pair A </span>33.239%</td><td role="cell"><span aria-hidden="true">Pair B </span>44.244%</td><td role="cell"><span aria-hidden="true">Both </span>21.971%</td><td role="cell"><span aria-hidden="true">Product </span>14.706%</td><td role="cell"><span aria-hidden="true">Ratio </span>1.4940×</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+<section class="energy" aria-labelledby="budget">
+<div>
+<h2 id="budget">Who supplies the energy?</h2>
+<p>Each converted donor releases ⅛ of an energy unit. In all sixteen cases, the pairs carry more relative kinetic energy on average than the donors release. <strong>The incoming particle supplies the difference.</strong> At contact its share is about 23% for either narrow band and 74% for either wide band.</p>
+<p class="note">These averages include every incident particle, even when neither donor converts. The table combines both directions. The source can gain energy in individual outcomes. Values use model units and round separately.</p>
+</div>
+<div id="budgets">
+<div class="block" data-gap="0"><table role="table"><caption>Mean energy · gap 0 · both directions</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Model</th><th scope="col" role="columnheader">Donors</th><th scope="col" role="columnheader">Source loss</th><th scope="col" role="columnheader">Pair motion</th></tr></thead>
+<tbody role="rowgroup">
+<tr class="entry" role="row"><th role="rowheader" scope="row">1D · narrow</th><td role="cell"><span aria-hidden="true">Donors </span>0.00780</td><td role="cell"><span aria-hidden="true">Source loss </span>0.00233</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.01012</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">3D · narrow</th><td role="cell"><span aria-hidden="true">Donors </span>0.00567</td><td role="cell"><span aria-hidden="true">Source loss </span>0.00172</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.00739</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">1D · wide</th><td role="cell"><span aria-hidden="true">Donors </span>0.12758</td><td role="cell"><span aria-hidden="true">Source loss </span>0.35799</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.48557</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">3D · wide</th><td role="cell"><span aria-hidden="true">Donors </span>0.09704</td><td role="cell"><span aria-hidden="true">Source loss </span>0.27697</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.37401</td></tr>
+</tbody></table></div>
+<div class="block" data-gap="0.25"><table role="table"><caption>Mean energy · gap 0.25 · both directions</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Model</th><th scope="col" role="columnheader">Donors</th><th scope="col" role="columnheader">Source loss</th><th scope="col" role="columnheader">Pair motion</th></tr></thead>
+<tbody role="rowgroup">
+<tr class="entry" role="row"><th role="rowheader" scope="row">1D · narrow</th><td role="cell"><span aria-hidden="true">Donors </span>0.00783</td><td role="cell"><span aria-hidden="true">Source loss </span>0.00232</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.01015</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">3D · narrow</th><td role="cell"><span aria-hidden="true">Donors </span>0.00570</td><td role="cell"><span aria-hidden="true">Source loss </span>0.00172</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.00742</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">1D · wide</th><td role="cell"><span aria-hidden="true">Donors </span>0.12740</td><td role="cell"><span aria-hidden="true">Source loss </span>0.35740</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.48479</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">3D · wide</th><td role="cell"><span aria-hidden="true">Donors </span>0.09697</td><td role="cell"><span aria-hidden="true">Source loss </span>0.27670</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.37367</td></tr>
+</tbody></table></div>
+<div class="block" data-gap="1"><table role="table"><caption>Mean energy · gap 1 · both directions</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Model</th><th scope="col" role="columnheader">Donors</th><th scope="col" role="columnheader">Source loss</th><th scope="col" role="columnheader">Pair motion</th></tr></thead>
+<tbody role="rowgroup">
+<tr class="entry" role="row"><th role="rowheader" scope="row">1D · narrow</th><td role="cell"><span aria-hidden="true">Donors </span>0.00778</td><td role="cell"><span aria-hidden="true">Source loss </span>0.00231</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.01009</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">3D · narrow</th><td role="cell"><span aria-hidden="true">Donors </span>0.00566</td><td role="cell"><span aria-hidden="true">Source loss </span>0.00171</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.00737</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">1D · wide</th><td role="cell"><span aria-hidden="true">Donors </span>0.12777</td><td role="cell"><span aria-hidden="true">Source loss </span>0.35829</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.48607</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">3D · wide</th><td role="cell"><span aria-hidden="true">Donors </span>0.09724</td><td role="cell"><span aria-hidden="true">Source loss </span>0.27741</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.37465</td></tr>
+</tbody></table></div>
+<div class="block" data-gap="5"><table role="table"><caption>Mean energy · gap 5 · both directions</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Model</th><th scope="col" role="columnheader">Donors</th><th scope="col" role="columnheader">Source loss</th><th scope="col" role="columnheader">Pair motion</th></tr></thead>
+<tbody role="rowgroup">
+<tr class="entry" role="row"><th role="rowheader" scope="row">1D · narrow</th><td role="cell"><span aria-hidden="true">Donors </span>0.00781</td><td role="cell"><span aria-hidden="true">Source loss </span>0.00231</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.01012</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">3D · narrow</th><td role="cell"><span aria-hidden="true">Donors </span>0.00569</td><td role="cell"><span aria-hidden="true">Source loss </span>0.00171</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.00740</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">1D · wide</th><td role="cell"><span aria-hidden="true">Donors </span>0.12744</td><td role="cell"><span aria-hidden="true">Source loss </span>0.35753</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.48497</td></tr>
+<tr class="entry" role="row"><th role="rowheader" scope="row">3D · wide</th><td role="cell"><span aria-hidden="true">Donors </span>0.09687</td><td role="cell"><span aria-hidden="true">Source loss </span>0.27634</td><td role="cell"><span aria-hidden="true">Pair motion </span>0.37321</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<div class="notes">
+<section>
+<h2>What changes in 3D?</h2>
+<p>Hopping strength <i>J</i> controls motion between neighbouring sites. The range of possible kinetic energies spans 4<i>J</i> on the one-sided chain and 12<i>J</i> on the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIRS_20261218/cubic.md">simple cubic lattice</a>. Going from the chain to the lattice at fixed bandwidth requires dividing <i>J</i> by three. Holding <i>J</i> at 0.08 compares the narrow chain with the wide lattice. For a comparison at equal width, try the wide band at contact. The joint probability is 32.6% on the chain and 22.0% on the lattice.</p>
+<p>Only the relative motion <em>within</em> each pair changes dimension. The incident particle still travels on a line. Each region is 9.7 units long. A gap of zero means their edges touch. Both donors start unconverted. Each has a separate chain of internal states, initially in its ground state. For all four cases, motion stays confined along these internal chains even when a pair separates freely.</p>
+</section>
+<section>
+<h2>Why direction matters</h2>
+<p>With both directions combined, the two pairs occur together more often than independence predicts at all four gaps. Among reflected particles, the pattern depends on bandwidth. Both narrow bands give a deficit. Both wide bands give an excess.</p>
+<p>Reflection selects a small fraction of outcomes. Both donors interact with the same moving particle, so selecting its final direction changes the two individual probabilities. To pool directions, add the outgoing currents before taking the ratio.</p>
+</section>
+</div>
+<section class="limits" aria-labelledby="limits">
+<h2 id="limits">How to read the estimates</h2>
+<p>The calculation averages outgoing currents over a packet with uniform incident energy density from 4.999 to 5.001. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIRS_20261218/convergence.md">convergence argument</a> explains what happens as the numerical grids are refined. It gives no certified error bars for these finite estimates. Four gaps cannot establish a trend with distance.</p>
+<p>One contact per pair leaves a basic ambiguity. A chain with suitably chosen bonds can reproduce the cubic result exactly. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIRS_20261218/context.md">two-contact test</a> shows what extra information a second probe could reveal and how coarse energy measurements can hide it.</p>
+<p>This nonrelativistic model tracks which donor produced each pair. The results do not establish direct interactions between pairs, entanglement, thermalization or a cosmological event. No experimental measurements enter the calculation.</p>
+</section>
+</main>
+<footer>
+<div class="links"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIRS_20261218/README.md">Study guide</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIRS_20261218/mobile_bounds.md">Chain model</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIRS_20261218/multiple.md">Two-pair argument</a><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIRS_20261218/numerics.md">Numerical methods</a></div>
+<a href="https://doi.org/10.5281/zenodo.25394712">DOI 10.5281/zenodo.25394712</a>
+</footer>
+<script type="application/json" id="flux">[[[0.0,0.00010914031018966061,0.006207713287156348,0.005731462177847333,0.00030337488085291467,0.9387627100802749,0.023777820360996692,0.024155716119979163,0.0009520627827048849],[0.25,1.8504372167426662e-07,0.006286538637004776,0.005727156779001455,0.0003119328605531897,0.9387198649455791,0.02373768833499492,0.024165879680131768,0.0010507537190147837],[1.0,0.0002798041864407944,0.006159262878232634,0.0057118804858606875,0.0003299481217731896,0.9387726962312776,0.02376853241751131,0.02402718923233726,0.000950686446565377],[5.0,4.033345917626726e-05,0.00621153856207718,0.005678732791771558,0.000362737085497127,0.9388510516022995,0.023733542390339632,0.024107445633282654,0.001014618475556481]],[[0.0,9.08652556104774e-05,0.006177759458656514,0.005865424140228778,0.00020952110441758932,0.9552311133206796,0.015895426431876105,0.01607840139229794,0.00045148889623550757],[0.25,1.3083853113627314e-07,0.006254628106755918,0.005862842544312508,0.00021643193267644465,0.9551471645479264,0.015854325905566582,0.016133152464839727,0.0005313236593843422],[1.0,0.0002326294546927926,0.006163283146945962,0.005852364425676002,0.00022899752098093473,0.9552007130212815,0.01588917447101363,0.01597875556209163,0.0004540823973153633],[5.0,3.323331562855109e-05,0.006211006820338335,0.0058178916613904055,0.00026319890142404307,0.9552093992772708,0.015856403669030676,0.016106845107565937,0.0005020212473510891]],[[0.0,0.002641901740587158,0.0023922854262791527,0.0003971323259177907,0.002340732048837354,0.3028128034890949,0.11883130098474398,0.24686566061898532,0.32371818336555586],[0.25,0.003844577493420682,0.00394612087031655,0.00047984902041638,0.0022591506699787575,0.303295727928111,0.11780866518078906,0.24431330915191354,0.32405259968505895],[1.0,0.0008345529539869448,0.0016057804078257896,0.0007719596791780538,0.001981600279140021,0.30368281530744007,0.11933947629113016,0.2470621947436771,0.32472162033761515],[5.0,0.0033908767665048615,0.0029737864777642543,0.00029198956992753365,0.0024520702457937176,0.30344054922973435,0.11811555218445446,0.2454057204343431,0.3239294550914786]],[[0.0,0.0026548252465581432,0.0018498400637933152,0.00018343718804614642,0.0020145171690511736,0.4407429102550092,0.11252772773415642,0.2223437469599228,0.2176829953834606],[0.25,0.003911668255654405,0.002952950585885124,0.0002016295865115048,0.0020012561814894197,0.4407789932395595,0.111481665141051,0.22019431049849583,0.21847752651135535],[1.0,0.0007133405971985045,0.0017974456474513906,0.0004066457810265372,0.001804088012692376,0.4414369721806386,0.11310516822180328,0.2224412110287797,0.21829512853040606],[5.0,0.0033207092041338355,0.00225231277876568,0.0005354545352283938,0.0016681541065571939,0.44141643864501034,0.11180799020467623,0.22099773033400147,0.2180012101915916]]]</script>
+<script>
+'use strict';
+const item = id => document.getElementById(id);
+const setText = (id, text) => { item(id).textContent = text };
+const models = JSON.parse(item('flux').textContent);
+const sum = xs => xs.reduce((n,x) => n+x,0);
+const percent = p => p===1 ? '100%' : (p*100).toFixed(p<.01 ? 4 : 3)+'%';
+const chosen = key => Number(document.querySelector('input[name="'+key+'"]:checked').value);
+function probabilities(row, direction){
+  const r = row.slice(1,5), t = row.slice(5,9);
+  const all = r.map((x,i) => x+t[i]);
+  const group = [all,r,t][direction], weight = sum(group);
+  const a = (group[1]+group[3])/weight, b = (group[2]+group[3])/weight;
+  const joint = group[3]/weight, prod = a*b;
+  return {a,b,joint,prod,ratio:joint/prod,share:weight/sum(all)};
+}
+function render(){
+  const d = chosen('gap'), direction = chosen('direction');
+  const results = models.map(rows => probabilities(rows.find(row => row[0]===d),direction));
+  results.forEach((g,i) => {
+    for (const stat of ['a','b','joint','prod']) setText(stat+i,percent(g[stat]));
+    setText('ratio'+i,g.ratio.toFixed(4)+'×');
+    item('case'+i).classList.toggle('less',g.ratio<1);
+    item('bar'+i).style.width = 50*Math.abs(g.ratio-1)+'%';
+  });
+  const selected = ['All outcomes','Reflected particles','Transmitted particles'][direction];
+  const distance = d===0 ? 'regions touching' : 'gap '+d;
+  const note = direction===1 ?
+    'Both narrow bands fall below the product. Both wide bands exceed it.' :
+    'Both pairs appear together more often than the product predicts in all four cases.';
+  setText('readout',selected+' · '+distance+'. '+note);
+  const shares = results.map(g => percent(g.share));
+  setText('share',direction===0 ?
+    'Pair A and Pair B each include outcomes with both pairs. The calculation combines both directions before forming the ratio.' :
+    'From top to bottom, this group accounts for '+shares.slice(0,3).join(', ')+' and '+shares[3]+' of all outcomes. The probabilities above use only this group.');
+  document.querySelectorAll('#budgets .block').forEach(block => { block.hidden = Number(block.dataset.gap)!==d });
+}
+document.querySelectorAll('input[type="radio"]').forEach(input => input.addEventListener('change',render));
+render();
+item('interactive').hidden = false;
+item('selection').hidden = false;
+item('table').open = false;
+</script>
+</body>
+</html>
