@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When should a pulse reach an expanding shell? · HDblast</title>
+<meta name="description" content="Move a radial pulse along an expanding shell’s history and measure the radiation density at a fixed final size. A five-dimensional gravity model gives an exact optimum.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/arrival/">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#f6f6f0;--panel:#fff;--ink:#142f37;--sub:#435e65;--teal:#00675e;--wash:#dff1ed;
+  --line:#c9d6d3;--edge:#829b9d;--warm:#a84017;--focus:#6948ad;
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#0c1d24;--panel:#122b31;--ink:#f4f8f4;--sub:#bcd2d1;--teal:#7ae0cf;
+    --wash:#1b4243;--line:#3a565b;--edge:#749299;--warm:#ffae7e;--focus:#cebbff}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{width:min(92%,68rem);margin:auto;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,h3{font:normal clamp(1.6rem,3.15vw,2.03rem)/1.11 Georgia,"Times New Roman",serif;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.24rem,4.7vw,3.75rem);line-height:1.04}
+h3{font-size:1.43rem}
+p{margin-top:.72rem;max-width:76ch;text-wrap:pretty}
+a,summary{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover,summary:hover{color:var(--warm)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:.17rem}
+.skip{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip:focus{position:absolute;clip-path:none;width:auto;height:auto;top:.5rem;background:var(--panel);padding:.6rem}
+nav,footer,.brand,.row,.key,.actions,.tag,.stat{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem 1.1rem}
+nav,footer{font-size:.92rem;color:var(--sub);border-bottom:1px solid var(--line);padding:1.05rem 0}
+.brand{font-weight:780;font-size:1rem;letter-spacing:.05em;gap:.5rem;color:var(--ink);text-decoration:none}
+.brand svg{stroke:var(--teal);fill:var(--paper);stroke-width:2}
+header,.work,.notes,.derivation{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(18rem,1fr);align-items:center;gap:1.4rem clamp(1.5rem,4.2vw,3.3rem)}
+header{padding:clamp(1.45rem,3.5vw,2.55rem) 0}
+header p{font-size:clamp(1.04rem,1.5vw,1.16rem);max-width:60ch}
+.kicker{font-size:.75rem;font-weight:720;text-transform:uppercase;letter-spacing:.12em;color:var(--warm);margin-bottom:.85rem}
+header strong,.teal{color:var(--teal)}
+.warm{color:var(--warm)}
+figure svg{display:block;width:100%;max-width:24rem;margin:auto;stroke-linejoin:round;stroke-linecap:round}
+figure text{fill:var(--ink);font:620 17px system-ui,sans-serif}
+figure .muted{fill:var(--sub);font-weight:530}
+figure .primary{fill:var(--teal)}
+figure .beam{stroke:var(--warm);fill:none;stroke-width:2.6}
+figure .leader{stroke:var(--edge);stroke-width:1.5;fill:none}
+figcaption,.small,caption{color:var(--sub);font-size:.9rem;line-height:1.47}
+figcaption{text-align:center;max-width:42ch;margin:.5rem auto 0;text-wrap:balance}
+.panel{background:var(--panel);padding:clamp(1rem,2.6vw,1.85rem);border:1px solid var(--line);border-radius:.78rem}
+.key{font-size:.91rem;justify-content:flex-start;gap:.5rem 1.25rem;font-weight:630}
+.key span{display:inline-flex;align-items:center;gap:.5rem}
+.key i,.pin{display:inline-block;border-radius:50%;height:.76rem;width:.76rem}
+.dot{background:var(--teal)}
+.ring{border:2px solid var(--warm);background:var(--panel)}
+.key .ring,.pin.ring{height:1.3rem;width:1.3rem}
+.work{align-items:start;margin-top:1.12rem;gap:1.5rem clamp(1.4rem,3.5vw,2.55rem)}
+.measure{font-size:.91rem;font-weight:630}
+.plot{position:relative;height:14.8rem;margin:1.1rem .9rem 2.05rem 5.38rem;cursor:crosshair;touch-action:pan-y;user-select:none}
+.plot svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible;pointer-events:none}
+#curve{fill:none;stroke:var(--teal);stroke-width:2.65;vector-effect:non-scaling-stroke}
+#area{fill:var(--wash)}
+.grid,.xtick,.pin,#guide{position:absolute;pointer-events:none}
+.grid{left:0;width:100%;border-top:1px solid var(--line)}
+.grid span,.xtick{font-size:.82rem;color:var(--sub);line-height:1.3}
+.grid span{position:absolute;right:calc(100% + .7rem);transform:translateY(-55%)}
+.xtick{top:calc(100% + .52rem);transform:translateX(-50%)}
+.xtick:before{content:"";position:absolute;bottom:calc(100% + .2rem);height:.32rem;left:50%;border-left:1px solid var(--edge)}
+#guide{top:0;height:100%;border-left:1.6px dashed var(--teal)}
+.pin{transform:translate(-50%,50%)}
+.pin.dot{box-shadow:0 0 0 2px var(--panel)}
+.controls{margin-top:.88rem;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.65rem}
+.tag{font-size:.92rem;gap:.3rem .65rem;font-weight:620}
+output{color:var(--teal);font-weight:710}
+input[type=range]{display:block;accent-color:var(--teal);width:100%;height:2rem;margin:.06rem 0;cursor:pointer}
+.controls small{display:block;color:var(--sub);font-size:.82rem}
+.reading{padding-left:clamp(1.2rem,2.85vw,2rem);border-left:1px solid var(--line)}
+.large{font:normal clamp(2.05rem,3.9vw,2.75rem)/1.1 Georgia,serif;letter-spacing:-.02em;color:var(--teal);margin:.3rem 0 .45rem;font-variant-numeric:tabular-nums}
+#comparison{margin:0}
+dl{margin:.7rem 0 .78rem}
+.stat{align-items:baseline;gap:.2rem .55rem;padding:.44rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.stat dd{font-weight:650}
+.actions{justify-content:flex-start;gap:.6rem;margin-top:1.1rem}
+button{font:630 .9rem/1.3 system-ui,sans-serif;background:var(--teal);color:var(--panel);border-radius:.42rem;padding:.69rem .9rem;border:1px solid var(--teal);cursor:pointer}
+button+button{background:var(--panel);color:var(--teal);border-color:var(--edge)}
+button:hover{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#how{margin-top:.67rem}
+details{border-top:1px solid var(--line);margin-top:1.3rem}
+summary{cursor:pointer;font-weight:640;padding:.95rem 0 .07rem}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:.55rem;font-size:.92rem}
+caption{text-align:left;margin-bottom:.5rem}
+th,td{border-bottom:1px solid var(--line);padding:.5rem .65rem}
+th:first-child{text-align:left}
+th{font-weight:610}
+.peak{background:var(--wash);font-weight:650}
+.notes,.derivation{grid-template-columns:1fr 1fr;align-items:start;gap:1.5rem clamp(1.6rem,5vw,4rem);margin:2rem 0}
+.derivation{margin:1.2rem 0 0}
+.equation{display:block;text-align:center;background:var(--wash);padding:1rem .6rem;border-radius:.55rem;font:1.19rem/1.45 Georgia,serif}
+.fraction{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.4}
+.fraction span{padding:.1rem .45rem}
+.fraction span+span{border-top:1px solid currentColor}
+#scope p{max-width:82ch}
+footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;margin-top:2rem;padding-bottom:2.2rem}
+@media(max-width:990px){
+  .work{grid-template-columns:minmax(0,1.5fr) minmax(17rem,1fr)}
+  .controls{grid-template-columns:minmax(0,1fr)}
+  .controls small{display:none}
+  .plot{height:13.3rem}
+  button{font-size:.86rem;padding:.68rem .65rem}
+}
+@media(max-width:860px){
+  header{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  .work,.notes,.derivation{grid-template-columns:minmax(0,1fr)}
+  .controls{grid-template-columns:1fr 1fr}
+  .reading{border-left:none;border-top:1px solid var(--line);padding:1.15rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.45rem}
+  dl{margin:0}
+  .stat:first-child{padding-top:0}
+  .actions{margin-top:.5rem}
+  .notes{margin:1.55rem 0}
+}
+@media(max-width:690px){
+  body{width:min(93%,36rem)}
+  header{display:block}
+  figure{margin-top:1rem}
+  figure svg{max-width:19.5rem}
+  .row{display:block}
+  .key{margin-top:.82rem}
+  .work{gap:1.1rem}
+  h1{font-size:clamp(2.1rem,7.8vw,2.9rem)}
+  .reading{display:block}
+  dl{margin:.92rem 0}
+  .plot{height:12.5rem}
+  .controls{grid-template-columns:1fr}
+  nav,footer{font-size:.86rem;gap:.5rem .9rem}
+  th,td{padding:.45rem .22rem}
+  table{font-size:.85rem}
+}
+@media(max-width:510px){
+  nav time{order:3;width:100%}
+  .panel{padding:.95rem .77rem}
+  .key,.measure,.tag,.stat,.small,figcaption,caption{font-size:.86rem}
+  .plot{margin-left:4.65rem;height:11rem}
+  .grid span,.xtick{font-size:.74rem}
+  .grid span{right:calc(100% + .5rem)}
+  table{font-size:.8rem}
+  .equation{font-size:1.04rem}
+}
+@media(max-width:350px){
+  .panel{padding:.9rem .58rem}
+  .key,.tag{font-size:.79rem;gap:.3rem .8rem}
+  .key span{gap:.32rem}
+  .actions{gap:.4rem}
+  .grid span{font-size:.7rem}
+  .plot{margin-left:4.15rem;margin-right:.75rem}
+  button{font-size:.8rem;padding:.6rem .53rem}
+  table{font-size:.73rem}
+  .equation{font-size:.96rem}
+}
+@media(forced-colors:active){
+  #area{fill:Canvas}
+  #curve,.beam,.leader{stroke:CanvasText}
+  .pin,.key i{forced-color-adjust:none}
+  .ring{border-color:CanvasText;background:Canvas}
+  .dot{background:Highlight}
+  button{border:1px solid ButtonText}
+}
+@media print{
+  :root{font-size:13px}
+  body{width:100%}
+  header{display:grid;grid-template-columns:1.55fr 1fr;gap:1.3rem;padding:1.2rem 0}
+  .actions,.skip,.controls,#how,details:not([open]){display:none}
+  .panel,.plot,table,.notes section{break-inside:avoid}
+  .plot,.key,figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .work{grid-template-columns:1.45fr 1fr}
+  .reading{display:block;padding:0 0 0 1rem;border-top:0;border-left:1px solid var(--line)}
+  .notes{grid-template-columns:1fr 1fr}
+}
+
+.conversion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start;gap:1.2rem clamp(1.45rem,3.7vw,3rem);margin:1.85rem 0 2.15rem;break-inside:avoid}
+.conversion .kicker{margin-bottom:.55rem}
+.conversion .kicker span{text-transform:none;letter-spacing:.03em}
+.split-key{display:flex;align-items:center;gap:.6rem 1.2rem;flex-wrap:wrap;font-size:.89rem;font-weight:630}
+.split-key span{display:inline-flex;align-items:center;gap:.42rem}
+.split-key i{display:inline-block;width:1.28rem;height:.72rem}
+.lit{background:var(--teal)}
+.dim{background:repeating-linear-gradient(-50deg,var(--warm),var(--warm) 2px,transparent 2px,transparent 5px)}
+.split-key .dim{border:1px solid var(--warm)}
+.parts{display:flex;height:1.1rem;margin:.34rem 0 .38rem;border-inline:1px solid var(--edge);background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.parts i{display:block}
+.conversion .bar-title{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.25rem .5rem;font-size:.91rem;margin-top:.86rem}
+.conversion .figures{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.06rem .65rem;font-size:.85rem}
+.figures strong{color:var(--teal);font-weight:670}
+.conversion figcaption{max-width:none;margin:.74rem 0 0;text-align:left;text-wrap:pretty}
+#mix-controls{border-top:1px solid var(--line);margin-top:.9rem;padding-top:.76rem}
+#mix-controls button{margin-top:.6rem}
+#mix-controls p{margin-top:.2rem}
+@media(max-width:860px){.conversion{grid-template-columns:minmax(0,1fr);margin:1.55rem 0}}
+@media(max-width:415px){.conversion .figures,.conversion .bar-title{font-size:.81rem}}
+@media(forced-colors:active){
+ .lit,.dim{forced-color-adjust:none}
+ .lit{background:Highlight}
+ .dim{background:repeating-linear-gradient(-50deg,CanvasText,CanvasText 2px,Canvas 2px,Canvas 5px)}
+}
+@media print{#mix-controls{display:none}.conversion{grid-template-columns:1fr 1.25fr}.parts,.split-key{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a href="#timing" class="skip">Skip to the timing comparison</a>
+<nav aria-label="Study navigation">
+<a class="brand" href="https://maldonado-research.github.io/HDblast/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M6 6L17 16L28 6"/><circle cx="6" cy="6" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="28" cy="6" r="4"/></svg>HDblast</a>
+<time datetime="2026-12-18">18 December 2026</time>
+<a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Study and calculations</a>
+</nav>
+<main>
+<header>
+<div>
+<div class="kicker">Gravity · Model calculation</div>
+<h1>When should a pulse reach an expanding shell?</h1>
+<p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
+<p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+</div>
+<figure>
+<svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
+<title id="ringsTitle">Three sizes of one expanding shell</title>
+<desc id="ringsDesc">A cross section shows the same shell at radii 2, 4 and 6. The pulse moves radially outwards from the interior and reaches the shell at radius 4 in this example.</desc>
+<circle cx="112" cy="112" r="102" fill="none" stroke="var(--ink)" stroke-width="1.7"/>
+<circle cx="112" cy="112" r="68" fill="var(--wash)" stroke="var(--teal)" stroke-width="2.6"/>
+<circle cx="112" cy="112" r="34" fill="var(--paper)" stroke="var(--sub)" stroke-dasharray="4 4" stroke-width="1.65"/>
+
+<g class="beam">
+<path d="M73 112H47l8-6m-8 6 8 6"/>
+<path d="M84 84L66 66l1 10m-1-10 10 1"/>
+<path d="M84 140L66 158l1-10m-1 10 10-1"/>
+</g>
+<g class="leader">
+<path d="M167 26H233"/>
+<path d="M180 112H233"/>
+<path d="M136 136L198 198H233"/>
+</g>
+<circle cx="167" cy="26" r="3.6" fill="var(--ink)"/>
+<circle cx="180" cy="112" r="4.2" fill="var(--teal)"/>
+<circle cx="136" cy="136" r="3.6" fill="var(--sub)"/>
+<text x="245" y="32">Measure at 6</text>
+<text x="245" y="118" class="primary">Absorb at 4</text>
+<text x="245" y="204" class="muted">Start at 2</text>
+</svg>
+<figcaption>Three sizes of the same shell in the reference case. Arrows show radiation reaching the shell from inside.</figcaption>
+</figure>
+</header>
+<section class="panel" aria-labelledby="timing">
+<div class="row">
+<h2 id="timing">Radiation left at radius 6</h2>
+<div class="key" hidden id="key" aria-hidden="true">
+<span class="teal"><i class="dot"></i>Selected arrival</span>
+<span class="warm"><i class="ring"></i>Best arrival</span>
+</div>
+</div>
+<div id="interactive" hidden>
+<div class="work">
+<div>
+<div class="measure">Final radiation density <i>R</i>(6)</div>
+<div class="plot" id="plot" aria-hidden="true">
+<svg viewBox="0 0 800 300" preserveAspectRatio="none"><path id="area"/></svg>
+<div class="grid" style="bottom:0"><span></span></div>
+<div class="grid" style="bottom:25%"><span></span></div>
+<div class="grid" style="bottom:50%"><span></span></div>
+<div class="grid" style="bottom:75%"><span></span></div>
+<div class="grid" style="bottom:100%"><span></span></div>
+<div class="xtick" style="left:0%">2</div>
+<div class="xtick" style="left:25%">3</div>
+<div class="xtick" style="left:50%">4</div>
+<div class="xtick" style="left:75%">5</div>
+<div class="xtick" style="left:100%">6</div>
+<svg viewBox="0 0 800 300" preserveAspectRatio="none"><path id="curve"/></svg>
+<div id="guide"></div>
+<i id="maximum" class="pin ring"></i><i id="selected" class="pin dot"></i>
+</div>
+<div class="controls">
+<div>
+<label for="arrival" class="tag"><span>Arrival radius <i>b</i></span><output id="radius" for="arrival"></output></label>
+<input type="range" id="arrival" min="2" max="6" step="any" value="4" aria-describedby="how">
+<small>From 2 to 6</small>
+</div>
+<div>
+<label for="mass" class="tag"><span>Mass parameter <i>μ</i>₀</span><output id="mu" for="mass"></output></label>
+<input type="range" id="mass" min="1" max="16" step="0.5" value="8" aria-describedby="how">
+<small>From 1 to 16 per side</small>
+</div>
+</div>
+<p class="small" id="how">Choose an arrival radius on the chart or use the sliders. Each point represents a separate trial. The vertical scale changes with the mass parameter.</p>
+</div>
+<div class="reading">
+<div role="status" aria-atomic="true">
+<h3 id="at"></h3>
+<p class="large" id="density"></p>
+<p id="comparison"></p>
+</div>
+<div>
+<dl>
+<div class="stat"><dt>Density at absorption</dt><dd id="instant"></dd></div>
+<div class="stat warm"><dt>Best arrival radius</dt><dd id="optimum"></dd></div>
+<div class="stat"><dt>Highest final density</dt><dd id="highest"></dd></div>
+<div class="stat"><dt>Final for arrival at 2</dt><dd id="first"></dd></div>
+<div class="stat"><dt>Final for arrival at 6</dt><dd id="last"></dd></div>
+</dl>
+<div class="actions">
+<button id="jump" type="button">Go to peak</button>
+<button id="reset" type="button">Reset example</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<details id="data" open>
+<summary>Reference values for mass parameter 8</summary>
+<table>
+<caption>Each trial starts with mass parameter 8 on each side and uses it all in one pulse. Compare the density just after absorption with the density at radius 6. The final row measures immediately after absorption.</caption>
+<thead><tr><th scope="col">Arrival radius</th><th scope="col">At absorption</th><th scope="col">At radius 6</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>0.135643223</td><td>0.001674608</td></tr>
+<tr><th scope="row">3</th><td>0.030328359</td><td>0.001895522</td></tr>
+<tr class="peak"><th scope="row">4 · peak</th><td>0.009710259</td><td>0.001918076</td></tr>
+<tr><th scope="row">5</th><td>0.003967054</td><td>0.001913124</td></tr>
+<tr><th scope="row">6</th><td>0.001906393</td><td>0.001906393</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+<div class="notes">
+<section>
+<h2>Why waiting can help</h2>
+<p>Radiation thins as the shell grows. Once the pulse has passed, doubling the radius divides the density by 16. A pulse absorbed at radius 2 leaves just 1/81 of its initial density by radius 6.</p>
+<p>In the reference case, a pulse arriving at 4 gives a smaller density at absorption. Less expansion follows, so more radiation density remains at 6. A pulse arriving exactly at 6 avoids dilution, but the density it adds is already below the best final value.</p>
+</section>
+<section>
+<h2>Why radius 4 appears</h2>
+<p>The best arrival radius in the reference case equals the radius of an unstable circular orbit of light in the initial static geometry, extended to that radius. At that radius the shell has its lowest expansion rate before absorption. A lower rate leaves more radiation at the final size for a given initial mass parameter.</p>
+<p>The pulse travels radially, so this coincidence gives no evidence of photon trapping. Try a mass parameter of 2 or less. The orbit radius then falls at or below 2, and the earliest possible arrival wins.</p>
+</section>
+</div>
+<section class="panel conversion" id="visible" aria-labelledby="visible-title">
+<div>
+<div class="kicker">Fixed case · <span>μ₀ = 8 per side · V = 1/8</span></div>
+<h2 id="visible-title">What if the radiation starts hidden?</h2>
+<p>Suppose the pulse deposits all its energy in a hidden state. In this <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SHELL_TIMING_20261218/visible.md">two-state model</a>, radiation can convert between hidden and visible states at equal rates in either direction. The states also mix coherently and gradually lose phase coherence.</p>
+<p>Earlier arrival gives conversion more time. At radius 6, a pulse that arrived at <strong>2.265</strong> leaves less total radiation than one that arrived at 4, yet <strong>2.47 times as much visible radiation</strong>.</p>
+<p class="small">The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SHELL_TIMING_20261218/visible_bound.md">best single arrival</a> for this example is near 2.26522. The controls above do not affect this comparison. It uses equal exchange and dephasing rates γ = δ = 1 and mixing frequency ω = 4. Conversion alone does not establish thermalization.</p>
+</div>
+<div>
+<figure aria-labelledby="mix-caption">
+<div class="split-key"><span class="teal"><i class="lit"></i>Visible</span><span class="warm"><i class="dim"></i>Hidden</span></div>
+<div class="bar-title"><strong id="mix-selected">Arrival at 2.265</strong><span id="mix-share">60.48% visible</span></div>
+<div class="parts" aria-hidden="true"><i class="lit" id="mix-lit" style="width:53.73182833%"></i><i class="dim" id="mix-dim" style="width:35.10663066%"></i></div>
+<div class="figures"><strong id="mix-density">Visible 0.001074637</strong><span id="mix-total">Total 0.001776769</span></div>
+<div class="bar-title"><strong>Arrival at 4</strong><span>22.71% visible</span></div>
+<div class="parts" aria-hidden="true"><i class="lit" style="width:21.78064354%"></i><i class="dim" style="width:74.12314722%"></i></div>
+<div class="figures"><strong>Visible 0.000435613</strong><span>Total 0.001918076</span></div>
+<figcaption id="mix-caption">Both bars show radiation density at radius 6 on the same scale from 0 to 0.002.</figcaption>
+</figure>
+<div id="mix-controls" hidden>
+<label for="mix-b" class="tag"><span>Arrival radius in first trial</span><output id="mix-radius" for="mix-b">2.265</output></label>
+<input type="range" min="2" max="6" value="2.265" step="0.005" id="mix-b" aria-describedby="mix-caption">
+<p class="small" role="status" aria-atomic="true" id="mix-status"></p>
+<button id="mix-reset" type="button">Restore 2.265</button>
+</div>
+</div>
+</section>
+<section id="scope" aria-labelledby="scope-title">
+<h2 id="scope-title">What the model assumes</h2>
+<p>The closed shell expands between two identical interiors of five-dimensional anti-de Sitter spacetime. The shell has unit tension, fixed vacuum density <i>V</i> = 1/8 and initially no radiation. All quantities use model units. Arrival refers to the shell’s radius when the pulse hits.</p>
+<p>On each side, the pulse travels radially at the speed of light and uses the full initial mass parameter <i>μ</i>₀. The shell absorbs it perfectly in the limit of vanishing pulse duration. At the reference peak, the radiation density at radius 6 is only 1.53% of the fixed vacuum density. The calculation tracks radiation density. It establishes neither thermalization nor a general rule for the observed universe.</p>
+<details>
+<summary>Formula, optimum and scope of the bound</summary>
+<div class="derivation">
+<div>
+<h3>Density at the fixed final size</h3>
+<p>Write <i>B</i> = 1 + <i>V</i> = 9/8 and let <i>b</i> be the arrival radius. The expansion rate just before the pulse is</p>
+<p class="equation"><i>H</i>(<i>b</i>) = √(<i>B</i>² − 1 − <i>b</i><sup>−2</sup> + <i>μ</i>₀ <i>b</i><sup>−4</sup>).</p>
+<p>The final radiation density in the instantaneous limit is</p>
+<p class="equation"><i>R</i>(6) = <span class="fraction"><span><i>μ</i>₀ / 2</span><span>6⁴ [<i>B</i> + <i>H</i>(<i>b</i>)]</span></span>.</p>
+<p>The density immediately after absorption equals this value times (6/<i>b</i>)⁴. For <i>μ</i>₀ = 8 the final density is approximately 0.00167460769211007 at <i>b</i> = 2 and 0.00191807581511133 at <i>b</i> = 4.</p>
+</div>
+<div>
+<h3>The largest possible value</h3>
+<p>Maximizing the final density means minimizing the expansion rate. The derivative of <i>H</i>² with respect to <i>b</i> is 2(<i>b</i>² − 2<i>μ</i>₀)/<i>b</i>⁵. The minimum is at √(2<i>μ</i>₀) if it lies from 2 to 6, or at the nearer endpoint otherwise.</p>
+<p>For the specified shell and initial conditions, the peak is a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SHELL_TIMING_20261218/timing.md">sharp upper bound over radial histories</a>. The shell must keep expanding, the mass parameter and radiation density must stay nonnegative and the normal pressure must satisfy <i>P</i><sub>n</sub> ≥ |<i>J</i>|, where <i>J</i> is the signed energy flux.</p>
+<p>Perfectly absorbed radial pulses can approach the bound as their duration shrinks. A pulse of finite duration need not reach it. This comparison fixes the initial mass parameter and final size. Fixing the energy received in the shell’s own frame would pose another problem.</p>
+</div>
+</div>
+</details>
+</section>
+</main>
+<footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const put=(id,text)=>{el(id).textContent=text};
+const arrival=el('arrival'),mass=el('mass'),plot=el('plot');
+const value=x=>x.toFixed(9);
+const radius=x=>Number(x.toFixed(5)).toString();
+const peak=m=>Math.max(2,Math.min(6,Math.sqrt(2*m)));
+function retained(b,m){
+  const B=9/8;
+  const H=Math.sqrt(B*B-1-1/(b*b)+m/(b**4));
+  return (m/2)/(6**4*(B+H));
+}
+let previous,low,high;
+function ypos(y){return 100*(y-low)/(high-low)}
+function pin(id,b,y){
+  el(id).style.left=25*(b-2)+'%';
+  el(id).style.bottom=ypos(y)+'%';
+}
+function draw(m,best,top,early,late){
+  const floor=Math.min(early,late);
+  const spread=top-floor;
+  low=Math.floor((floor-.09*spread)*1e6)/1e6;
+  high=low+Math.ceil((top+.1*spread-low)*250000)/250000;
+  document.querySelectorAll('.grid span').forEach((e,i)=>{
+    e.textContent=(low+(high-low)*i/4).toFixed(6);
+  });
+  const pts=[];
+  for(let k=0;k<=800;k++){
+    const b=2+k/200;
+    const v=retained(b,m);
+    pts.push(k+' '+(300-3*ypos(v)).toFixed(4));
+  }
+  const path='M'+pts.join(' L');
+  el('curve').setAttribute('d',path);
+  el('area').setAttribute('d',path+' L800 300 L0 300 Z');
+  pin('maximum',best,top);
+  previous=m;
+}
+function render(){
+  const m=mass.valueAsNumber,b=arrival.valueAsNumber,best=peak(m);
+  const y=retained(b,m),early=retained(2,m),late=retained(6,m),top=retained(best,m);
+  if(previous!==m)draw(m,best,top,early,late);
+  pin('selected',b,y);
+  el('guide').style.left=25*(b-2)+'%';
+  put('radius',radius(b));
+  put('mu',m);
+  arrival.setAttribute('aria-valuetext','Radius '+radius(b));
+  put('at','Arrival at '+radius(b)+' · μ₀ = '+m);
+  put('density',value(y));
+  const delta=100*(y/early-1);
+  const relative=Math.abs(delta)<.005?'within 0.005% of the value for arrival at 2.':Math.abs(delta).toFixed(2)+'% '+(delta>0?'higher':'lower')+' than for arrival at 2.';
+  const atPeak=Math.abs(b-best)<1e-12;
+  put('comparison',b===2?(atPeak?'The earliest arrival gives the peak.':'This is the earliest arrival in the comparison.'):(atPeak?'The peak is ':'The final density is ')+relative);
+  put('instant',value(y*(6/b)**4));
+  put('optimum',radius(best));
+  put('jump',atPeak?(best===2?'Try radius 6':'Try radius 2'):'Go to peak');
+  put('highest',value(top));
+  put('first',value(early));
+  put('last',value(late));
+}
+function choose(b){
+  arrival.value=String(Math.max(2,Math.min(6,b)));
+  render();
+}
+arrival.addEventListener('input',render);
+mass.addEventListener('input',render);
+arrival.addEventListener('keydown',event=>{
+  const moves={ArrowLeft:-.01,ArrowDown:-.01,ArrowRight:.01,ArrowUp:.01,PageDown:-.25,PageUp:.25};
+  if(Object.hasOwn(moves,event.key)){
+    event.preventDefault();
+    choose(Math.round(100*(arrival.valueAsNumber+moves[event.key]))/100);
+  }
+});
+el('jump').addEventListener('click',()=>{
+  const best=peak(mass.valueAsNumber);
+  const atPeak=Math.abs(arrival.valueAsNumber-best)<1e-12;
+  choose(atPeak?(best===2?6:2):best);
+});
+el('reset').addEventListener('click',()=>{
+  mass.value='8';
+  choose(4);
+});
+function fromPoint(e){
+  const rect=plot.getBoundingClientRect();
+  choose(Math.round(100*(2+4*(e.clientX-rect.left)/rect.width))/100);
+}
+plot.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  plot.setPointerCapture(e.pointerId);
+  fromPoint(e);
+});
+plot.addEventListener('pointermove',e=>{
+  if(plot.hasPointerCapture(e.pointerId))fromPoint(e);
+});
+render();
+el('key').hidden=false;
+el('interactive').hidden=false;
+el('data').open=false;
+</script>
+<script>
+(() => {
+  'use strict';
+  const node=id=>document.getElementById('mix-'+id);
+  const pick=node('b');
+  // This illustration has fixed μ₀ = 8, V = 1/8 and γ = δ = 1, ω = 4.
+  function result(b){
+    const B=9/8;
+    const Y=4/(B+Math.sqrt(B**2-1-1/b**2+8/b**4));
+    const n=512,dx=(1/b-1/6)/n;
+    // Composite Simpson rule in inverse radius, independent of the main chart.
+    let integral=0;
+    for(let i=0;i<=n;i++){
+      const t=1/6+i*dx;
+      const weight=i===0||i===n?1:(i%2?4:2);
+      integral+=weight/Math.sqrt((B+Y*t**4)**2-1-t**2);
+    }
+    const eta=dx*integral/3;
+    const fraction=(1-Math.exp(-2*eta)*Math.cos(4*eta))/2;
+    const total=Y/6**4;
+    return {total,fraction,visible:total*fraction};
+  }
+  const reference=result(4).visible;
+  function refresh(){
+    const b=pick.valueAsNumber;
+    const {total,fraction,visible}=result(b);
+    node('radius').textContent=b.toFixed(3);
+    node('selected').textContent='Arrival at '+b.toFixed(3);
+    node('share').textContent=(fraction*100).toFixed(2)+'% visible';
+    node('lit').style.width=visible*50000+'%';
+    node('dim').style.width=(total-visible)*50000+'%';
+    node('density').textContent='Visible '+visible.toFixed(9);
+    node('total').textContent='Total '+total.toFixed(9);
+    node('status').textContent=b===6?'At 6, no time remains for conversion. The visible density is zero.':
+      'For arrival at '+b.toFixed(3)+', the visible density is '+(visible/reference).toFixed(5)+' times the value for arrival at 4.';
+  }
+  pick.addEventListener('input',refresh);
+  node('reset').addEventListener('click',()=>{pick.value='2.265';refresh()});
+  refresh();
+  node('controls').hidden=false;
+})();
+</script>
+</body>
+</html>

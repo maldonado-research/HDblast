@@ -1,5 +1,14 @@
 # HDBLAST — Could a higher-dimensional "blast" have sparked our Big Bang?
 
+<!-- data-hdb-shell-arrival="20261218" -->
+**When should a pulse reach an expanding shell?**
+
+In a five-dimensional model, a pulse absorbed at radius 4 leaves 14.54% more radiation at radius 6 than the same bulk mass delivered at radius 2. The proof includes the shell’s gravity and the pressure of reflected waves.
+
+When all the energy first enters a hidden state, the best time can change. In one model with mixing and reverse reactions, a pulse at radius 2.265 leaves 2.47 times as much visible energy as one at 4. These calculations leave open whether a thermal plasma forms.
+
+[Three-page brief](https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SHELL_TIMING_20261218/brief.pdf) · [Compare arrival times](https://maldonado-research.github.io/HDblast/arrival/) · [Scalar waves and particles](https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SHELL_TIMING_20261218/collar.md) · [Study and code](https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218) · [Zenodo](https://doi.org/10.5281/zenodo.25398462)
+
 <!-- data-hdb-capture="20261218" -->
 **Where does the energy go after a collision?**
 

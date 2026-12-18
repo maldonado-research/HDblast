@@ -1,0 +1,19 @@
+# Sources, comparisons and open tests
+
+[Study guide](README.md) · 18 December 2026
+
+## Which gravitational problem is being solved?
+
+The [prior shell calculation](https://github.com/maldonado-research/HDblast/blob/fd352f8cd7a4654dcac07f0f0f927424738a8162/research/HDBLAST_INCIDENT_WAVE_WALL_JUNCTION_20261120/junction/NORMAL_PRESSURE.md) derives the normal force in the closed geometry. [Earlier Maxwell work](https://github.com/maldonado-research/HDblast/blob/fd352f8cd7a4654dcac07f0f0f927424738a8162/research/HDBLAST_BULK_CAUSAL_REACH_20261204/flux/README.md) derives a useful energy bound from the mass law and Faraday’s law. Here the choice of the coefficient of stored energy in the [mass inequality](budget.md) makes arrival time optimizable. No additional cosmological fluid is counted for a second copy of the same mass parameter.
+
+Bulk radiation and its gravitational pressure have a substantial literature. [Jennings et al.](https://arxiv.org/abs/hep-th/0412281) derive a local mass and energy exchange for an asymmetric cosmological brane. [Gergely and Keresztes](https://arxiv.org/abs/hep-th/0601217) study irradiation by a black hole on one side. [Keresztes, Képíró and Gergely](https://arxiv.org/abs/hep-th/0603223) allow partial transmission. Their pressure and recollapse results involve different boundary conditions. This study retains two identical interiors and fixes the objective at a specified radius. A mass increase in advanced Vaidya time describes a different direction of flow from a mass decrease in retarded time. The sign in [the metric test](vaidya.md) follows by evaluating the current in the moving wall frame.
+
+[Faraoni, Giusti and Fahim](https://pmc.ncbi.nlm.nih.gov/articles/PMC7976656/) show why a scalar with null gradient cannot source Vaidya geometry in the expanding null congruence of their example. [Luk and Rodnianski](https://arxiv.org/abs/2009.08968) study limits involving null dust in a different gravitational system. An exact scalar identity and a high-frequency approximation have different requirements. [Mittal, Gundlach and Martel](https://arxiv.org/abs/2609.17207) study numerical spherical **charged** scalar collapse in 4+1 dimensions. It is an example of dynamical matter and gravity in the same dimension. Their black-hole thresholds are not inputs to this uncharged expanding-wall study.
+
+## Which measurements would be informative?
+
+The [separate HDblast scalar-junction study](https://doi.org/10.5281/zenodo.23111008) illustrates why a metric match alone is insufficient. The [shared-trigger study](https://doi.org/10.5281/zenodo.25396995) also separates a wave at a shell from the stress needed to prepare it. The present [curvature comparison](collar.md) holds the received stress components fixed on purpose. The next test should instead specify a finite-radius emitter with a common preparation budget, keep the scalar boundary source explicit, and calculate the difference in returned flux. A zero-return wall law cannot be inferred from an initially outward scalar wave.
+
+[De Salas and Pastor](https://arxiv.org/abs/1606.06986) include momentum-dependent density matrices and collisions in their neutrino calculation. The [DMDE numerical audit](https://doi.org/10.5281/zenodo.22399940) checks reaction channels separately. Here the [visible test](visible.md) reports forward, inverse and coherent contributions separately, while the two labels have identical kinematic energy. There is no imported neutrino fit. A next kinetic calculation would specify daughter momenta and conserved charges, restore momentum-changing collisions with their inverse reactions, and compare distribution relaxation with the available conformal time.
+
+These are targeted comparisons with primary literature and related model calculations. None of these references verifies the numerical optimum or supplies observational support for the HDblast hypothesis.
