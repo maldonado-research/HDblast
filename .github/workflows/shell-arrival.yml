@@ -12,6 +12,7 @@ on:
       - 'research/HDBLAST_EMITTER_LAUNCH_20261218/**'
       - 'research/HDBLAST_EMITTER_RESPONSE_20261218/**'
       - 'research/HDBLAST_SHELL_RIPPLES_20261218/**'
+      - 'research/HDBLAST_CAUSAL_REPLY_20261218/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -38,6 +39,7 @@ jobs:
             /research/HDBLAST_EMITTER_LAUNCH_20261218/
             /research/HDBLAST_EMITTER_RESPONSE_20261218/
             /research/HDBLAST_SHELL_RIPPLES_20261218/
+            /research/HDBLAST_CAUSAL_REPLY_20261218/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -83,3 +85,10 @@ jobs:
           python -I -B shear.py
           python -I -B sign.py
           python -I -B radial.py
+      - name: Verify reply thresholds, lifetime yield, moving layer and tensor energy
+        working-directory: research/HDBLAST_CAUSAL_REPLY_20261218
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B bounds.py
+          python -I -B motion.py
+          python -I -B tensor.py
