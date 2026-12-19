@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00675D}
+\definecolor{ember}{HTML}{984016}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={Can the emitter turn down its light?},
+pdfauthor={Ricardo Maldonado},pdfsubject={Pressure evolution and radiation from a spherical shell},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#pressure}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SOURCE_PRESSURE_20261219}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} RESEARCH BRIEF}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}19 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace5}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\begin{document}
+\renewcommand{\running}{THE MATERIAL QUESTION}
+\pdfbookmark[1]{Can the emitter turn down its light?}{summary}
+{\raggedright\fontsize{29}{34}\selectfont\color{marine}Can the emitter turn down its light?\par}
+\vspace{4pt}
+{\sffamily\large\bfseries\color{tide}Ricardo Maldonado}
+\hspace{9pt}{\sffamily\color{grey}19 December 2026}
+\par\vspace{6pt}
+
+In this five-dimensional model, two identical shells radiate toward opposite faces of an expanding wall. If each shell saves some mass early, the wall can receive a brighter pulse later. \textbf{Can its material actually do this?}
+
+If pressure depends only on density and its slope is between zero and one, a shell already radiating at its limit must keep doing so in this model. A schedule that lowers the power calls for an additional way to change the pressure.
+
+\subhead{An example with adjustable pressure}
+\vspace{5pt}
+\input{work/start.tex}
+
+{\small\sffamily\color{grey}The solid line tracks the pressure of the emitting layer, evaluated on the rays arriving at each wall age. Its upper and lower limits change as the layer loses mass. In this trial, the pressure can change by at most one model unit per unit of emitter time.\par}
+
+\callout{\textbf{A brighter interval can end with less stored radiation.} During the shaded exposure, this schedule delivers 5.18\% more energy per unit area than uninterrupted full power. At the end the radiation density on the wall is still 10.97\% lower. The stronger late signal only partly makes up for the earlier shortfall.}
+
+The source and detector have different clocks. A modest change per unit of wall time can require a much faster adjustment on the emitting layer. Pages 2 and 3 derive the material restriction and the timing cost. Pages 4 and 5 compare five candidate histories.
+
+\vfill
+{\small\sffamily\color{grey}AI-assisted theoretical research. These calculations test a conditional shell model. They provide no observational evidence for a higher-dimensional origin of the Big Bang.\par}
+
+\pagetop{THE PRESSURE LAW}{A restriction on one-variable materials}{When density alone fixes pressure}
+
+The emitting layer stays at radius $e=1.8$. Its surface energy density is $\Sigma$, its tangential pressure is $p_e$ and its proper time from launch is $u$. Set the speed of light and the anti-de Sitter length to one. All rates and times below use these model units.
+
+\subhead{The two allowed extremes}
+The gravitational junction conditions relate pressure to the fraction $\alpha$ of the maximum power allowed at the current mass. For this stationary family and $0\le\alpha\le1$,
+\[
+ \frac{d\Sigma}{du}=-\alpha f,\qquad
+ p_e=\Sigma-(1-\alpha)w,\qquad
+ w=\frac{ef}{3b},
+\]
+where $A=\sqrt{1+e^2}$, $b=A-2e\Sigma$ and $f=\Sigma(3A/e-e/A-8\Sigma)>0$ on the histories studied here. With no emission, the pressure is $\Sigma-w$. At full power the pressure equals the surface density, the stiff limit.
+
+\subhead{Why a single material variable fails}
+Suppose $p_e=p_e(\Sigma)$ is differentiable with $0\le dp_e/d\Sigma\le1$, the usual range for the squared sound speed in an ideal barotropic fluid. The gap $D=\Sigma-p_e$ is nonnegative by the dominant energy condition. During emission,
+\[
+ \frac{dD}{du}=\left(1-\frac{dp_e}{d\Sigma}\right)\frac{d\Sigma}{du}\le0 .
+\]
+\callout{\textbf{A nonnegative gap that starts at zero cannot grow.} Once the source reaches full power, $D=0$ and therefore $\alpha=1$ for as long as the assumptions hold. Reducing the power requires a change in the material description or another assumption.}
+
+\subhead{How much additional response is needed?}
+Allow additional internal variables. Let $p_\Sigma$ be the slope at fixed internal state, still between zero and one, and write $q=dp_e/du-p_\Sigma\,d\Sigma/du$. Since $dD/du=(1-p_\Sigma)d\Sigma/du-q\le-q$, the cumulative downward pressure change due to this extra response from saturation satisfies
+\[
+ \int_{u_*}^{u}\max(0,-q)\,du'\ \ge\ D(u).
+\]
+At the first return $u_*\simeq0.50491$ we have $\Sigma_*\simeq0.10278$. An immediate shutoff would require a pressure gap of $0.06336$. With a finite rate limit, the pressure must move gradually and the available range changes along the way.
+
+The \href{\docs/material.md}{comparison of pressure gaps} gives a quantitative test. Even with arbitrarily fast changes, matching the 5.6824\% gain on the next page requires a peak gap of at least about $0.03958$ before the exposure opens. That is \textbf{38.5\% of the density at first return}. This comparison holds the gap fixed before opening and allows an immediate return to full power.
+
+\vfill
+{\small\sffamily\color{grey}\href{\docs/material.md}{Material response and bounds} \enspace·\enspace \href{\docs/cost.md}{Stationary pressure law}\par}
+
+\pagetop{TWO CLOCKS}{What the earlier schedule requires}{How fast must the pressure change?}
+
+An outward stream of massless particles crosses each gap between a shell and the wall. The wall absorbs both streams. The wall clock $t$ starts at first light. The first returning gravitational signal reaches the emitter at $u_*$. The ray emitted there reaches the wall at $t\simeq2.23774$. All histories use full power up to that ray.
+
+\subhead{The cost of an earlier schedule}
+An \href{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/exposure.md}{earlier calculation} limited $|d\alpha/dt|$ to two per unit wall time. Its selected schedule gave 5.6824\% more mean flux than uninterrupted emission over the same one-unit window. To test it on the emitter, differentiate the pressure law along the rays,
+\[
+ \frac{dp_e}{du}
+ = w\,\frac{dt}{du}\,\frac{d\alpha}{dt}
+   -\alpha f\,[h+(1-h)\alpha],
+ \qquad h=\frac{A(2A-1/A)/b^2-1}{3} .
+\]
+Here $h$ is the slope of the lower pressure limit with respect to $\Sigma$. The first term measures how quickly the chosen fraction changes on the source clock. The second includes the drift of the pressure limits as the mass changes.
+
+\vspace{4pt}
+\input{work/signed.tex}
+
+{\small\sffamily\color{grey}The pressure stays continuous. Its derivative jumps where the schedule changes slope. The colored segments show the one-sided rates before and after each change.\par}
+
+\callout{Just before full power resumes at wall age $3.67717$, the two terms give $1.74408-0.16970\simeq1.57438$. This is about \textbf{8.8 times} the minimum pressure rate limit needed to maintain full power from the first return onward.}
+
+\subhead{A feasibility check}
+Let $P$ bound $|dp_e/du|$. At first return the upper limit $p_e=\Sigma$ falls at rate $f_*\simeq0.17837$. For $P<f_*$ the pressure cannot fall fast enough to stay below that limit. The full-power continuation attains this threshold since $f$ then decreases. If the rate limit also applies during the common early history, its minimum rises to $0.20444$.
+
+After first return, the wall sees \href{\docs/cost.md}{less than $0.28420$ more units of emitter time}. For $P\le0.271$, the wall receives positive power at every finite age. For $P\le0.407$, it cannot see both a shutoff and a subsequent return to full power.
+
+\pagetop{FIVE TRIALS}{Five feasible pressure histories}{Some sources never switch off}
+
+In each trial the pressure falls at rate $P$ until the chosen turn or the lower pressure limit, whichever comes first. If the lower limit is reached, emission stops until the turn. The pressure then rises at rate $P$ until it reaches the upper limit and follows it. Both rates use emitter time. The turn is selected numerically to increase the mean flux during the exposure.
+
+\vspace{7pt}
+\input{work/fractions.tex}
+
+{\small\sffamily\color{grey}The dashed curve stays above zero. The solid and dotted curves reach zero for different lengths of time. All three are still rising when the detector opens and regain full power shortly afterward.\par}
+
+\subhead{What changes during the exposure?}
+The detector measures the mean incident flux per unit area over wall ages $3.671418$ to $4.671418$. The uninterrupted reference gives $8.39789\times10^{-7}$. The last column compares stored radiation density at closing. Turn and return to full power are labeled by the ages at which the corresponding rays reach the wall.
+
+\begin{center}
+\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Limit $P$ & Turn & Full again & $\alpha$ at opening & Flux change & Density change \\
+\midrule
+0.25 & 3.30351 & 3.67823 & 99.63\% & $+0.99\%$ & $-1.72\%$\\
+0.50 & 3.01063 & 3.68215 & 99.11\% & $+2.86\%$ & $-5.34\%$\\
+1.00 & 2.99029 & 3.67959 & 98.89\% & $+5.18\%$ & $-10.97\%$\\
+2.00 & 3.27630 & 3.67485 & 99.17\% & $+6.46\%$ & $-15.15\%$\\
+4.00 & 3.45652 & 3.67293 & 99.32\% & $+6.97\%$ & $-17.31\%$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\callout{For $P=0.25$ and $0.50$ the source keeps emitting throughout. At $P=1$ it stops on rays arriving from age $2.78101$ to $2.99029$. The difference between those two wall ages corresponds to only $0.02120$ of emitter time.}
+
+These schedules demonstrate attainable values under the imposed rate constraint. The numerical comparison alone cannot establish a global maximum or select the pressure response of a physical material.
+
+\vfill
+{\small\sffamily\color{grey}\href{\docs/cases.csv}{Numerical table} \enspace·\enspace \href{\web}{Interactive comparison}\par}
+
+\pagetop{ENERGY ACCOUNTING}{Energy balance, checks and limits}{Where did the extra light come from?}
+
+A temporary reduction leaves more mass at the source. That raises its subsequent power limit in the range studied here. A detector switched on late can then record more incoming energy, even though the wall has accumulated less radiation over the full history.
+
+\vspace{7pt}
+\input{work/comparison.tex}
+
+{\small\sffamily\color{grey}Both lengths use the same percentage scale. Each compares with uninterrupted full power for a different quantity. A density loss of 10.97\% means a closing density ratio of 0.8903.\par}
+
+\subhead{Radiation also does work}
+Let $a$ be the wall radius, $H=\dot a/a$ its expansion rate, $\mathscr R$ the stored radiation density and $Q$ the incoming flux from both sides. A dot denotes a derivative in wall proper time. Radiation with pressure $\mathscr R/3$ satisfies
+\[
+ \frac{d}{dt}(a^3\mathscr R)=a^3Q-Ha^3\mathscr R .
+\]
+The first term adds energy per unit solid angle. The second subtracts work during expansion. Thus the closing density depends on the earlier state, the entire input history and the motion of the wall.
+
+\subhead{Can two different sources give the same reading?}
+The earlier schedule needed a peak pressure rate of $1.57438$. A \href{\docs/match.md}{different pressure history} turning at wall age $3.08403$ reproduces its mean flux to numerical precision with a peak of $1.22039$. That is a \textbf{22.48\% lower rate}. This second history only constrains the pressure rate. A single measurement of mean flux cannot tell these histories apart.
+
+\subhead{What was checked}
+The \href{\docs/README.md}{study} follows both clocks, the changing mass and the wall motion with initial gap mass parameter 8 and wall tension $9/8$. The \href{\docs/independent.py}{independent integration} checks the pressure limits and the balance of incoming energy and work. A separate Runge--Kutta calculation for these figures reproduces the tabulated flux and density ratios using the rounded turn times.
+
+\callout{\textbf{The open question is the material itself.} The pressure histories are imposed. A physical realization would need internal variables with explicit evolution equations and checks of energy conservation, causal propagation and stability as the layer radiates.}
+
+The model assumes stationary spherical emitters and complete absorption. It does not demonstrate thermalization or identify a cosmological signal unique to this mechanism.
+
+\vfill
+{\small\sffamily\color{grey}© 2026 Ricardo Maldonado. Text and figures under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. \enspace\href{\repo}{Study and code}\par}
+\end{document}
