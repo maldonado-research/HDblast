@@ -19,6 +19,7 @@ on:
       - 'research/HDBLAST_FIRST_ECHO_20261219/**'
       - 'research/HDBLAST_LATE_RECEPTION_20261219/**'
       - 'research/HDBLAST_SOURCE_PRESSURE_20261219/**'
+      - 'research/HDBLAST_JOINT_EMISSION_20261219/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -52,6 +53,7 @@ jobs:
             /research/HDBLAST_FIRST_ECHO_20261219/
             /research/HDBLAST_LATE_RECEPTION_20261219/
             /research/HDBLAST_SOURCE_PRESSURE_20261219/
+            /research/HDBLAST_JOINT_EMISSION_20261219/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -152,3 +154,13 @@ jobs:
           python -I -B material.py
           python -I -B entropy.py
           python -I -B verify.py
+      - name: Check thermal channels, joint limits and normal force
+        working-directory: research/HDBLAST_JOINT_EMISSION_20261219
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B modes.py
+          python -I -B comparison.py
+          python -I -B radial.py
+          python -I -B dual.py
+          python -I -B verify.py
+          python -I -B certificate.py
