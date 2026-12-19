@@ -351,6 +351,47 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #reply-controls{display:none}
  #reply .bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+#bend{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;scroll-margin-top:1.25rem}
+#bend figure{margin:0}
+#bend .readout{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.1rem .65rem;font-size:.92rem;font-weight:630}
+#bend .readout strong{font-size:1.1rem}
+#bend .chart{position:relative;height:6.25rem;margin:.94rem .8rem 1rem 2.8rem}
+#bend .chart.active{touch-action:pan-y;cursor:crosshair;user-select:none}
+#bend .chart:last-child{margin-bottom:2rem}
+#bend .chart svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+#bend .chart path{fill:none;stroke:currentColor;stroke-width:2.5;vector-effect:non-scaling-stroke}
+#bend .axis{position:absolute;width:100%;border-top:1px solid var(--line)}
+#bend .axis span{position:absolute;right:calc(100% + .5rem);transform:translateY(-54%);color:var(--sub);font-size:.78rem}
+#bend .chart::before,#bend .chart::after{content:"";position:absolute;inset-block:0;border-left:1px dashed var(--edge);left:55.3756708%}
+#bend .chart::after{left:var(--pos);border-left:1.5px solid currentColor}
+#bend .pin{left:var(--pos);bottom:var(--level);background:currentColor;box-shadow:0 0 0 2px var(--panel);z-index:1}
+#bend .xtick{font-size:.76rem;top:calc(100% + .28rem)}
+#bend .xtick:last-child{transform:translateX(-72%)}
+#bend .xtick:last-child::before{left:72%}
+#bend figcaption{text-align:left;max-width:none;margin-top:.7rem;text-wrap:pretty}
+#bend input{margin-left:calc(2.8rem - 7.5px);width:calc(100% - 3.6rem + 15px)}
+#bend .actions{margin-top:.4rem}
+#bend-time{font-weight:700;color:var(--teal)}
+#bend details{grid-column:1/-1;margin:0}
+#bend summary{padding-top:.75rem}
+#bend details p{max-width:94ch}
+#bend table{margin-top:.93rem;max-width:49rem}
+@media(max-width:860px){#bend{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){
+ #bend .readout{font-size:.83rem}
+ #bend .readout strong{font-size:.94rem}
+ #bend .actions{gap:.4rem}
+ #bend .actions button{padding:.61rem .54rem;font-size:.8rem}
+ #bend table{font-size:.77rem}
+ #bend th,#bend td{padding-inline:.14rem}
+}
+@media(max-width:350px){
+ #bend .actions button{font-size:.75rem;padding:.55rem .42rem}
+ #bend table{font-size:.7rem}
+}
+@media(forced-colors:active){#bend .chart path{stroke:CanvasText}#bend .pin{background:Highlight}}
+@media print{#bend{grid-template-columns:1fr 1fr}#bend-buttons,#bend-slider{display:none}}
 </style>
 </head>
 <body>
@@ -369,6 +410,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
 <p class="small"><a href="#ripples">New stability test</a> · Can a stable radius hide a growing distortion?</p>
 <p class="small"><a href="#reply">Signal timing test</a> · Can a reply catch the expanding shell?</p>
+<p class="small"><a href="#bend">Tidal response test</a> · What would it take to stop a growing bend?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -776,6 +818,66 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </table>
 </details>
 </section>
+<section id="bend" class="panel conversion" aria-labelledby="bend-title">
+<div>
+<div class="kicker">Radiating layer · Tidal response</div>
+<h2 id="bend-title">What would it take to stop a growing bend?</h2>
+<p>Take an already emitting patch at radius 1.8 with a tiny quadrupole bend at rest. Call the signed bend <i>X</i> and set its initial value to 1.</p>
+<p>Light received at radius 6 leaves the undisturbed emitter at about 0.437 on its clock. Over that interval, with no core tide, the bend grows by <strong>at least 12.74%</strong>. Instantaneous material response sets the upper bound near 13.00%.</p>
+<p>To bring <i>X</i> back to 1 or less at that instant, the accumulated tidal forcing from the core must reach a threshold of about <strong>0.7214 per unit initial bend</strong>.</p>
+<p class="small"><strong>These starting conditions require compatible tides in the gap.</strong> An exactly anti-de Sitter core is incompatible with this starting bend at a smooth outgoing light front entering an undisturbed spherical gap. This restriction assumes a continuously differentiable gap metric, a finite jump in the flux of a single radiation stream and regular matching at the source.</p>
+<p class="small">The linear surface equations give necessary conditions. The actual tide requires a full gravitational solution. Suppressing this bend alone would establish neither overall stability nor an observed wave.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TIDAL_BENDING_20261219/bend.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TIDAL_BENDING_20261219/README.md">Study overview</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TIDAL_BENDING_20261219/bounds.py">Bound checks</a></p>
+</div>
+<div id="bend-panel" style="--pos:55.3756708%">
+<figure aria-labelledby="bend-caption">
+<div role="status" aria-atomic="true">
+<div class="readout"><span>No core tide · Bound for <i>X</i></span><strong id="bend-value" class="teal">1.1274</strong></div>
+<div class="chart teal" aria-hidden="true">
+<div class="axis" style="bottom:100%"><span>1.50</span></div>
+<div class="axis" style="bottom:50%"><span>1.25</span></div>
+<div class="axis" style="bottom:0"><span>1.00</span></div>
+<svg viewBox="0 0 800 200" preserveAspectRatio="none"><path id="bend-curve" d="M0.0000 200.0000 0.0313 200.0000 0.1250 200.0000 0.2812 200.0000 0.5000 199.9999 0.7812 199.9998 1.1250 199.9997 1.5312 199.9994 2.0000 199.9990 2.5312 199.9984 3.1250 199.9975 3.7813 199.9964 4.5000 199.9948 5.2812 199.9929 6.1250 199.9905 7.0313 199.9874 8.0000 199.9837 9.0312 199.9793 10.1250 199.9739 11.2812 199.9676 12.5000 199.9603 13.7812 199.9517 15.1250 199.9418 16.5312 199.9305 18.0000 199.9176 19.5312 199.9030 21.1250 199.8865 22.7813 199.8680 24.5000 199.8473 26.2812 199.8243 28.1250 199.7988 30.0313 199.7705 32.0000 199.7395 34.0312 199.7053 36.1250 199.6680 38.2812 199.6271 40.5000 199.5827 42.7813 199.5343 45.1250 199.4819 47.5312 199.4251 50.0000 199.3638 52.5312 199.2978 55.1250 199.2267 57.7812 199.1504 60.5000 199.0685 63.2812 198.9808 66.1250 198.8871 69.0313 198.7871 72.0000 198.6805 75.0313 198.5670 78.1250 198.4463 81.2812 198.3181 84.5000 198.1822 87.7812 198.0381 91.1250 197.8857 94.5312 197.7245 98.0000 197.5543 101.5313 197.3747 105.1250 197.1853 108.7813 196.9859 112.5000 196.7760 116.2812 196.5553 120.1250 196.3234 124.0312 196.0801 128.0000 195.8247 132.0312 195.5571 136.1250 195.2768 140.2812 194.9833 144.5000 194.6764 148.7812 194.3555 153.1250 194.0203 157.5312 193.6703 162.0000 193.3050 166.5312 192.9242 171.1250 192.5272 175.7812 192.1136 180.5000 191.6831 185.2813 191.2350 190.1250 190.7689 195.0312 190.2844 200.0000 189.7810 205.0312 189.2580 210.1250 188.7151 215.2813 188.1517 220.5000 187.5673 225.7812 186.9614 231.1250 186.3334 236.5312 185.6827 242.0000 185.0089 247.5313 184.3112 253.1250 183.5893 258.7812 182.8424 264.5000 182.0700 270.2812 181.2716 276.1250 180.4463 282.0312 179.5938 288.0000 178.7132 294.0312 177.8041 300.1250 176.8657 306.2812 175.8974 312.5000 174.8984 318.7812 173.8683 325.1250 172.8061 331.5313 171.7113 338.0000 170.5832 344.5312 169.4209 351.1250 168.2239 357.7812 166.9912 364.5000 165.7223 371.2812 164.4162 378.1250 163.0723 385.0312 161.6897 392.0000 160.2677 399.0312 158.8053 406.1250 157.3019 413.2812 155.7565 420.5000 154.1683 427.7812 152.5364 435.1250 150.8599 442.5312 149.1379 443.0054 149.0266 450.0000 147.3696 457.5312 145.5539 465.1250 143.6900 472.7813 141.7769 480.5000 139.8135 488.2812 137.7990 496.1250 135.7322 504.0312 133.6122 512.0000 131.4379 520.0313 129.2083 528.1250 126.9223 536.2812 124.5787 544.5000 122.1765 552.7813 119.7144 561.1250 117.1914 569.5312 114.6063 578.0000 111.9579 586.5312 109.2449 595.1250 106.4660 603.7812 103.6201 612.5000 100.7058 621.2812 97.7219 630.1250 94.6669 639.0312 91.5395 648.0000 88.3383 657.0312 85.0619 666.1250 81.7088 675.2812 78.2776 684.5000 74.7668 693.7813 71.1749 703.1250 67.5002 712.5312 63.7412 722.0000 59.8962 731.5312 55.9637 741.1250 51.9419 750.7812 47.8291 760.5000 43.6236 770.2812 39.3235 780.1250 34.9271 790.0312 30.4324 800.0000 25.8376"/></svg>
+<i id="bend-pin" class="pin" style="--level:25.48668162%"></i>
+</div>
+<div class="readout"><span>Tidal norm needed for <i>X</i> ≤ 1</span><strong id="bend-tide" class="warm">0.7214</strong></div>
+<div class="chart warm" aria-hidden="true">
+<div class="axis" style="bottom:100%"><span>1.0</span></div>
+<div class="axis" style="bottom:50%"><span>0.5</span></div>
+<div class="axis" style="bottom:0"><span>0</span></div>
+<svg viewBox="0 0 800 200" preserveAspectRatio="none"><path id="bend-threshold" d="M0.0000 200.0000 0.0313 198.7831 0.1250 197.5663 0.2812 196.3494 0.5000 195.1325 0.7812 193.9156 1.1250 192.6988 1.5312 191.4819 2.0000 190.2650 2.5312 189.0481 3.1250 187.8313 3.7813 186.6144 4.5000 185.3975 5.2812 184.1807 6.1250 182.9638 7.0313 181.7469 8.0000 180.5300 9.0312 179.3132 10.1250 178.0963 11.2812 176.8795 12.5000 175.6626 13.7812 174.4458 15.1250 173.2289 16.5312 172.0121 18.0000 170.7952 19.5312 169.5784 21.1250 168.3616 22.7813 167.1448 24.5000 165.9280 26.2812 164.7112 28.1250 163.4944 30.0313 162.2776 32.0000 161.0609 34.0312 159.8442 36.1250 158.6274 38.2812 157.4107 40.5000 156.1941 42.7813 154.9774 45.1250 153.7608 47.5312 152.5442 50.0000 151.3276 52.5312 150.1111 55.1250 148.8946 57.7812 147.6781 60.5000 146.4617 63.2812 145.2453 66.1250 144.0290 69.0313 142.8127 72.0000 141.5965 75.0313 140.3803 78.1250 139.1642 81.2812 137.9481 84.5000 136.7322 87.7812 135.5162 91.1250 134.3004 94.5312 133.0846 98.0000 131.8690 101.5313 130.6534 105.1250 129.4379 108.7813 128.2225 112.5000 127.0072 116.2812 125.7920 120.1250 124.5769 124.0312 123.3620 128.0000 122.1471 132.0312 120.9325 136.1250 119.7179 140.2812 118.5035 144.5000 117.2892 148.7812 116.0751 153.1250 114.8612 157.5312 113.6474 162.0000 112.4339 166.5312 111.2205 171.1250 110.0073 175.7812 108.7943 180.5000 107.5815 185.2813 106.3689 190.1250 105.1566 195.0312 103.9445 200.0000 102.7327 205.0312 101.5211 210.1250 100.3098 215.2813 99.0988 220.5000 97.8880 225.7812 96.6776 231.1250 95.4674 236.5312 94.2576 242.0000 93.0481 247.5313 91.8390 253.1250 90.6302 258.7812 89.4218 264.5000 88.2137 270.2812 87.0061 276.1250 85.7989 282.0312 84.5920 288.0000 83.3856 294.0312 82.1797 300.1250 80.9742 306.2812 79.7692 312.5000 78.5647 318.7812 77.3607 325.1250 76.1572 331.5313 74.9543 338.0000 73.7518 344.5312 72.5500 351.1250 71.3488 357.7812 70.1481 364.5000 68.9481 371.2812 67.7487 378.1250 66.5499 385.0312 65.3519 392.0000 64.1545 399.0312 62.9578 406.1250 61.7619 413.2812 60.5667 420.5000 59.3723 427.7812 58.1786 435.1250 56.9858 442.5312 55.7938 443.0054 55.7179 450.0000 54.6027 457.5312 53.4124 465.1250 52.2230 472.7813 51.0346 480.5000 49.8471 488.2812 48.6605 496.1250 47.4749 504.0312 46.2904 512.0000 45.1069 520.0313 43.9244 528.1250 42.7430 536.2812 41.5628 544.5000 40.3836 552.7813 39.2057 561.1250 38.0289 569.5312 36.8533 578.0000 35.6790 586.5312 34.5059 595.1250 33.3342 603.7812 32.1638 612.5000 30.9947 621.2812 29.8270 630.1250 28.6608 639.0312 27.4959 648.0000 26.3326 657.0312 25.1708 666.1250 24.0105 675.2812 22.8518 684.5000 21.6946 693.7813 20.5392 703.1250 19.3853 712.5312 18.2332 722.0000 17.0829 731.5312 15.9343 741.1250 14.7875 750.7812 13.6425 760.5000 12.4994 770.2812 11.3583 780.1250 10.2190 790.0312 9.0818 800.0000 7.9466"/></svg>
+<i id="bend-spot" class="pin" style="--level:72.14105664%"></i>
+<span class="xtick" style="left:0">0</span>
+<span class="xtick" style="left:55.3756708%">0.437</span>
+<span class="xtick" style="left:100%">0.789</span>
+</div>
+</div>
+<div class="tag"><label for="bend-time">Emitter proper time <i>t</i></label><strong id="bend-reading" class="teal">0.43697</strong></div>
+<div id="bend-slider" hidden>
+<input id="bend-time" type="range" min="0" max="0.7891000301491464" step="any" value="0.4369694349869418" aria-describedby="bend-caption">
+</div>
+<div class="actions" id="bend-buttons" hidden>
+<button type="button" id="bend-six">Reception at 6</button>
+<button type="button" id="bend-limit">Reception limit</button>
+</div>
+<figcaption id="bend-caption">Both curves use the emitter’s clock. The two marked times correspond to light received at radius 6 and the limiting emission time as the receiver expands without bound.</figcaption>
+</figure>
+</div>
+<details id="bend-details" open>
+<summary>What the two bounds measure</summary>
+<p>The model uses a stiff layer with pressure <i>p</i> = Σ and emission normal to its surface. The first curve is a lower bound conditional on zero core tides and compatible exterior fields. The matter density, tangential flow, expansion and response fractions start unperturbed. The bend <i>X</i> measures the signed quadrupole (<i>ℓ</i> = 2) of the spatial trace of the core-side extrinsic curvature, normalized by its initial amplitude. In a pure anti-de Sitter core it equals the proper displacement normal to the layer in units of the initial bend.</p>
+<p>With no core tide throughout the interval, <i>X</i>(<i>t</i>) ≥ cosh(<i>s</i><i>t</i>), with <i>s</i> ≈ 1.1434. The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_TIDAL_BENDING_20261219/response.md">response bounds</a> cover any finite number of channels with positive gains totaling 1. The lower bound is attained with no material response. Instantaneous adjustment gives the upper bound.</p>
+<p>The second curve bounds the accumulated tidal norm <span role="math" aria-label="square root of the integral from zero to t of E squared plus lambda times M squared, with respect to time">√[∫<sub>0</sub><sup><i>t</i></sup> (<i>E</i>² + λ<i>M</i>²) d<i>u</i>]</span> from below. Here <i>E</i> and <i>M</i> describe two components of the core’s tidal curvature and λ = 8 / 1.8². Reaching that value alone cannot guarantee <i>X</i>(<i>t</i>) ≤ 1. The full-power clock uses the undisturbed <a href="#reply">signal timing model</a> throughout.</p>
+<table>
+<caption>Approximate bounds per unit initial bend at two emission times</caption>
+<thead><tr><th scope="col">Receiver</th><th scope="col">Time <i>t</i></th><th scope="col">Lower <i>X</i></th><th scope="col">Upper <i>X</i></th><th scope="col">Tidal norm</th></tr></thead>
+<tbody>
+<tr><th scope="row">Radius 6</th><td>0.43697</td><td>1.1274</td><td>1.1300</td><td>0.7214</td></tr>
+<tr><th scope="row">Limit</th><td>0.78910</td><td>1.4354</td><td>1.4625</td><td>0.9603</td></tr>
+</tbody>
+</table>
+</details>
+</section>
 </main>
 <footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
 <script>
@@ -1065,6 +1167,71 @@ el('data').open=false;
   node('controls').hidden=false;
   node('actions').hidden=false;
   node('data').open=false;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const node=id=>document.getElementById('bend-'+id);
+  const slider=node('time'),six=0.43696943498694177,limit=Number(slider.max);
+  const e=1.8,A=Math.sqrt(1+e*e),lambda=8/(e*e),D=5/(e*e),d=1/(e*A);
+  const s=Math.sqrt(D-1/(A*A));
+  function values(t){
+    if(t===0)return {x:1,w:0};
+    const z=s*t,v=z*z;
+    // Avoid loss of significance in cosh(z)-1 and the squared kernel integral.
+    const excess=2*Math.sinh(z/2)**2;
+    const integral=z<.03
+      ? t**3*(1/3+v*(1/15+v*(2/315+v/2835)))
+      : (Math.sinh(2*z)-2*z)/(4*s**3);
+    return {x:1+excess,w:excess*D/Math.sqrt((lambda+d*d)*integral)};
+  }
+  function render(){
+    const t=slider.valueAsNumber,{x,w}=values(t);
+    const label=t.toFixed(5);
+    const event=Math.abs(t-six)<1e-12?', reception at radius 6':
+                Math.abs(t-limit)<1e-12?', limiting emission time':'';
+    slider.setAttribute('aria-valuetext',label+' emitter time units'+event);
+    node('reading').textContent=label;
+    node('value').textContent=x.toFixed(4);
+    node('tide').textContent=w.toFixed(4);
+    node('panel').style.setProperty('--pos',100*t/limit+'%');
+    node('pin').style.setProperty('--level',200*(x-1)+'%');
+    node('spot').style.setProperty('--level',100*w+'%');
+  }
+  function choose(t){
+    slider.value=String(Math.max(0,Math.min(limit,t)));
+    render();
+  }
+  slider.addEventListener('input',render);
+  slider.addEventListener('keydown',event=>{
+    const step={ArrowLeft:-.001,ArrowDown:-.001,ArrowRight:.001,ArrowUp:.001,PageDown:-.05,PageUp:.05};
+    if(Object.hasOwn(step,event.key)){
+      event.preventDefault();
+      choose(slider.valueAsNumber+step[event.key]);
+    }
+  });
+  node('six').addEventListener('click',()=>choose(six));
+  node('limit').addEventListener('click',()=>choose(limit));
+  for(const chart of node('panel').querySelectorAll('.chart')){
+    chart.classList.add('active');
+    const track=event=>{
+      const box=chart.getBoundingClientRect();
+      choose((event.clientX-box.left)*limit/box.width);
+    };
+    chart.addEventListener('pointerdown',event=>{
+      if(event.button!==0)return;
+      chart.setPointerCapture(event.pointerId);
+      track(event);
+    });
+    chart.addEventListener('pointermove',event=>{
+      if(chart.hasPointerCapture(event.pointerId))track(event);
+    });
+  }
+  choose(six);
+  node('buttons').hidden=false;
+  node('slider').hidden=false;
+  node('details').open=false;
 })();
 </script>
 </body>
