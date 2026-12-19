@@ -2,13 +2,13 @@
 
 [Overview](README.md) · [Metric](evolution.md) · [Curvature](curvature.md) · [Data](cases.csv) · [Events](events.csv)
 
-Use Python 3.12 with assertions enabled. Keep the sibling studies together as in the repository or the cumulative Zenodo archive. The angular calculations use the [first return](../HDBLAST_FIRST_ECHO_20261219/), [receiver](../HDBLAST_RECEIVER_TIDES_20261219/) and [launch](../HDBLAST_UNEVEN_LAUNCH_20261219/) implementations. The spherical programs and the default front calculation use only the standard library. The remaining runs use NumPy (tested with 2.3.5) and the independent spherical check uses SciPy (1.17.0). In this folder run
+Use Python 3.12 with assertions enabled. Keep the sibling studies together as in the repository or the cumulative Zenodo archive. The angular calculations use the [first return](../HDBLAST_FIRST_ECHO_20261219/), [receiver](../HDBLAST_RECEIVER_TIDES_20261219/) and [launch](../HDBLAST_UNEVEN_LAUNCH_20261219/) implementations. The radial, bounds, exposure, concavity and default front calculations use only the standard library. The remaining runs use NumPy (tested with 2.3.5) and the two independent spherical checks use SciPy (1.17.0). In this folder run
 
 ~~~sh
 set -e
 export OPENBLAS_NUM_THREADS=1
 sha256sum --quiet -c SHA256SUMS
-for job in radial bounds front receive curvature compare flux independent
+for job in radial bounds front receive curvature compare flux independent exposure exposure_check concavity
 do
   python3 -I -B "$job.py"
 done
@@ -37,6 +37,8 @@ The metric code uses the affine shear and the earlier metric solver at the emitt
 At each late tide crossing the two pure null contributions are negative in both methods and the mixed projection is positive in the curvature calculation. The difference flux and deposited density remain positive there. This conclusion depends on the choice of power compensation. The integrated clock correction puts the flux contrast on the same age slices. [flux.py](flux.py) independently reconstructs it and checks energy balance. For the small difference the maximum energy residual divided by the peak absolute flux difference was about $1.29\times10^{-6}$ at 49 points and $1.46\times10^{-7}$ at 53 points. The polynomial sign tests concern the interpolants. They do not prove a sign theorem for the continuum solution.
 
 [front.py](front.py) runs 72 rational checks of the radial identities. Its optional comparison tests eleven leading terms at short elapsed times, where absolute tolerances on the unscaled small signal would be misleading. [radial.py](radial.py) checks pressure work and step refinement. [bounds.py](bounds.py) checks rational margins in the comparison argument and estimates the limiting ratio. [independent.py](independent.py) reconstructs the first return, integrates in proper time and checks the limiting ratios by a separate quadrature. The analytic comparison requires the inequalities and common early history in [radial.md](radial.md) and [bounds.md](bounds.md).
+
+The [finite exposure test](exposure.md) adds an interval search with step refinement, checks the pressure work on each window, and locates the best opening fraction independently with complex-step derivatives. Run [concavity.py](concavity.py) for the rational estimates in the [proof](concavity.md). The timing and angular tables require no pressure control. The exposure example uses the adjustable spherical family only.
 
 ## Literature and scope
 

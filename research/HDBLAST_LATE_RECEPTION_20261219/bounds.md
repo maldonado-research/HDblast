@@ -25,7 +25,7 @@ $$
 $$
 Compare an arbitrary history to the one that has been off since $\tau_*$. The latter therefore attains the largest **right-hand flux** if it switches fully on at $\tau_f$. Its state is still that of the off history by continuity. It simultaneously minimizes both yield and density. Full power throughout maximizes stored density. A different switch is needed for every target age.
 
-For piecewise controls take the flux immediately to the right of a jump. With continuous control and no fixed slew bound the same value is a supremum, approached by narrowing the turn-on and turn-off ramps. Continuous dependence follows from the bounded, locally Lipschitz state equations over any fixed finite interval and the vanishing integrated control error. The result says nothing about the largest time-averaged flux over a fixed exposure, or a source subject to a minimum ramp time.
+For piecewise controls take the flux immediately to the right of a jump. With continuous control and no fixed slew bound the same value is a supremum, approached by narrowing the turn-on and turn-off ramps. Continuous dependence follows from the bounded, locally Lipschitz state equations over any fixed finite interval and the vanishing integrated control error. The [finite exposure calculation](exposure.md) treats a separate integral objective with free switches or a limited ramp rate in receiver time.
 
 ## The envelope increases relative to uninterrupted emission
 

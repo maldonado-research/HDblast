@@ -45,8 +45,12 @@ A [separate spherical test](radial.md) allows the stationary layer to vary its p
 
 The [sharp upper bound](bounds.md) at that age is a 6.31% increase in instantaneous flux. Leave the source off after the common early history and restart at full power on the selected ray. That history leaves 21.59% less stored density. The limiting relative increase approaches 20.61% as both absolute fluxes decay to zero. Each target age requires its own restart time. The pressure freedom is essential. A strictly stiff spherical source at fixed radius cannot implement this switch.
 
+## A finite exposure
+
+If the detector integrates from wall age 3.671418 to 4.671418, the [best single emission history](exposure.md) gives a 7.40% increase in mean flux with freely adjustable power. Impose a maximum rate of change of two per unit wall time on the arriving fraction of the power cap. The best opening fraction is then about **98.85%**, reaching full power about 0.00575 after opening. This gives **5.68% more mean flux** and **12.46% less radiation density** at closing. The [concavity proof](concavity.md) establishes that the optimal opening fraction is unique. These comparisons are separate from the instantaneous bounds in the six-page brief.
+
 ## What this tests
 
-The mechanism tests how much of an angular emission pattern survives propagation. The equality between measured flux, two clocks and beam area, and the delayed relation of density to flux, provide independent ways to reject an inconsistent realization of this model. The next useful test is to replace an instantaneous reading by a finite observation window and bound the rate at which the pressure can change.
+The mechanism tests how much of an angular emission pattern survives propagation. The equality between measured flux, two clocks and beam area, and the delayed relation of density to flux, provide independent ways to reject an inconsistent realization of this model. A further test is to limit the rate of change of the actual pressure in source proper time. The finite exposure example instead limits the arriving fraction per unit receiver time.
 
 The calculation presumes a launch, two identical gaps, complete absorption and a chosen radiation stress law. It supplies no origin for the blast, microscopic conversion into a thermal plasma, map to the cosmic microwave background or observational evidence for extra dimensions. Other emission histories or matter laws can give different contrasts.
