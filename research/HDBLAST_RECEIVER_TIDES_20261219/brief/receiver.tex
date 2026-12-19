@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00675D}
+\definecolor{ember}{HTML}{984016}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={Does a reversal in the source tide reach the wall?},
+pdfauthor={Ricardo Maldonado},pdfsubject={Tides and spatial curvature at an expanding wall in five dimensions},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#receiver}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_RECEIVER_TIDES_20261219}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_TIDES_20261219}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} RESEARCH BRIEF}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}19 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace6}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\begin{document}
+\renewcommand{\running}{THE ARRIVING SIGNAL}
+\pdfbookmark[1]{Does a reversal in the source tide reach the wall?}{summary}
+{\raggedright\fontsize{32}{36}\selectfont\color{marine}Does a reversal in the source\\tide reach the wall?\par}
+\vspace{3pt}
+{\sffamily\large\bfseries\color{tide}Ricardo Maldonado}
+\hspace{9pt}{\sffamily\color{grey}19 December 2026}
+\par\vspace{6pt}
+{\large\raggedright
+A round shell shines a little more brightly in some directions. Just outside it, a component of tidal curvature grows, falls and changes sign. Can an observer on a larger, expanding wall recognize that reversal?\par}
+
+\textbf{The wall has a reversal of its own.} In the example below, a component of curvature intrinsic to the wall crosses zero when the wall reaches radius $4.396$. A light ray leaving the source at the instant of its reversal reaches the wall later, at radius $4.591$. The wall responds to the earlier radiation and the changing geometry.
+
+\vspace{8pt}
+\input{signals.tex}
+\par
+{\small\sffamily\color{grey}Each vertical pair of values connects emission to reception along one outgoing ray. The horizontal axis labels that ray by the time it left the source. The curves show different curvature components for a quadrupole, an angular pattern of degree two, at source rate one.\par}
+
+\callout{\sffamily\bfseries A second test\\[3pt]
+\normalfont With a finer angular pattern, degree four at the same source rate, the wall’s electric Weyl curvature again crosses zero. This time the source component stays positive throughout the interval after launch. Neither reversal implies that energy flows backward.}
+
+\vspace{5pt}
+\textbf{What would nearby observers feel?} The curvature that governs their relative acceleration also depends on the matter deposited on the wall. In the case plotted above it keeps the same sign. On page 6, changing how the particles move can even change that sign for a fixed source.
+
+\vfill
+{\small\sffamily\color{grey}AI-assisted theoretical research with internal checks. These are linear perturbations of a five-dimensional model. They provide no observational evidence for a higher-dimensional origin of the Big Bang.\par}
+
+\pagetop{THE EXPERIMENT}{How the signal travels}{How the signal reaches the wall}
+The emitter is a thin three-sphere of radius $e=1.8$ in four spatial dimensions. Its pressure equals its surface density $\Sigma$. The vacuum core starts quiet and can develop gravitational waves. The anti-de Sitter length and the speed of light are one.
+
+\subhead{One change at launch}
+At launch, the fraction of surface markers in a bright state changes by a small amount $\varepsilon Y$. All other initial data stay fixed. Here $Y$ is a scalar harmonic of degree $\ell\ge2$. The fraction starts close to $1/2$. Its departure from $1/2$ is $\varepsilon F_1 Y$, where $F_1(0)=1$. The \href{https://doi.org/10.5281/zenodo.25402287}{earlier source model} assumes the following emitted power per unit area and response law,
+\[
+ J_{\rm emit}=\Sigma\!\left(\frac{3+2e^2}{e\sqrt{1+e^2}}-8\Sigma+\varepsilon F_1Y\right),
+ \qquad \frac{dF_1}{du}=\gamma(\nu/4-F_1).
+\]
+The coefficient $\nu$ measures the fractional perturbation in marker number density. Increasing the source rate $\gamma$ speeds up the adjustment. Time $u$ is the background emitter’s proper time. Every reported perturbation factors out $\varepsilon$ and its angular pattern.
+
+\subhead{A moving boundary}
+Two identical copies of the source and gap face opposite sides of a wall of tension $9/8$. Its radius starts at $2$, with mass parameter $8$ in each gap. Each emitter sends a normal stream of massless particles. The wall absorbs both streams, so it gains energy while it expands. On pages 1--5 the deposited radiation immediately has isotropic pressure equal to one third of its density.
+
+\vspace{7pt}
+\input{rays.tex}
+\par
+{\small\sffamily\color{grey}Outgoing rays run vertically. The shaded region can feel the wall’s gravitational response. The first returning ray could reach the emitter only at $u\simeq0.505$, beyond the cutoff at $u\simeq0.437$ when the wall reaches radius $6$. The returning signal is gravitational. The particles remain on the wall.\par}
+
+\subhead{Why the wall sends a signal back}
+Gravity couples to the stress on the moving wall. The Israel junction condition relates the change in the wall’s extrinsic curvature across its two faces to the matter there. Together with conservation of energy and momentum it determines the wall’s motion and the wave that travels back through the gap.
+\pagetop{TIDAL CURVATURE}{Electric Weyl and geodesic deviation}{Which tide changes sign?}
+Take observers who fall freely within the wall and start orthogonal to the surface of first reception. Their clocks read $\tau=0$ there. Write $U$ for their unit time direction and $n$ for the normal pointing from the gap to the wall. A dot denotes a derivative with respect to $\tau$.
+
+\subhead{Two directions through the gap}
+Measure how curvature differs between angular directions by removing the trace. Below, $[\,\cdot\,]$ takes the coefficient of the trace-free Hessian $(D_iD_jY)^{\rm TF}$ on the sphere. The two null projections of five-dimensional curvature at the wall are
+\[
+ W_\pm=\big[R^{(5)}_{(U\pm n)i(U\pm n)j}\big].
+\]
+The top curve on page 1 uses the outward projection at the source with unit emitted energy. Its counterpart at the wall is $W_+$. \textbf{In all six fluid simulations on page 5, $W_+$ stays negative after first light} through the cutoff.
+
+At first reception, transport through the gap and the matching of gravity to matter at the wall give
+\[
+ W_\pm=\mathcal A\tau+O(\tau^2),\qquad \mathcal A\simeq-0.02734937 .
+\]
+The slope depends on the wall radius at first light $r_1\simeq2.46675$, the ratio of received to emitted frequency $\chi\simeq0.31953$ and the initial source density $\Sigma_0\simeq0.20233$. For $p_0=\sqrt{1+e^2}/e-2\Sigma_0$, the \href{\docs/reflection.md}{calculation at first light} gives
+\[
+ \mathcal A=-\frac{24\Sigma_0 \chi^3}{5p_0}\sqrt{\frac{r_1}{e}}
+ \left[1-\left(\frac{e}{r_1}\right)^{5/2}\right].
+\]
+At first reception the outward projection has zero gradient on the side still unaffected by the wall. The required nonzero slope means that a derivative of curvature changes across the returning ray, even with complete absorption of the incident particles.
+
+\subhead{Two measurements within the wall}
+The lower curve on page 1 is the electric Weyl coefficient $\mathcal E_4=[C^{(4)}_{UiUj}]$. For relative acceleration between freely falling observers the corresponding coefficient is $-\mathcal D_4$, where $\mathcal D_4=[R^{(4)}_{UiUj}]$ uses the full intrinsic Riemann tensor. For the perfect radiation fluid the Gauss equation gives
+\[
+ \mathcal D_4=\frac{4\mathcal E_4+W_++W_-}{6},\qquad
+ \mathcal E_4=\frac{\mathcal A}{4}\tau+O(\tau^2),\qquad
+ \mathcal D_4=\frac{\mathcal A}{2}\tau+O(\tau^2).
+\]
+
+\callout{\textbf{A zero in one measurement can be absent in the other.}
+For the unit-rate quadrupole, $\mathcal D_4$ stays negative after first light. At radius $6$, the coefficients are $\mathcal E_4\simeq+0.001298$ and $\mathcal D_4\simeq-0.000795$.}
+
+\subhead{An independent calculation inside the wall}
+Let the spatial metric perturbation in these observers’ coordinates be $2r^2(P_{\rm geo}Y\Omega_{ij}+h_{\rm geo}D_iD_jY)$, with $\Omega$ the unit sphere metric. Put $S_{\rm geo}=r^2\dot h_{\rm geo}$ and $J=\dot r/r$. Direct differentiation gives the check
+\[
+ \mathcal D_4=-\dot S_{\rm geo},\qquad
+ 2\mathcal E_4=-\dot S_{\rm geo}-P_{\rm geo}+J S_{\rm geo}.
+\]
+
+\pagetop{THE WALL CLOCK}{Comparing patches on the same clock}{Which clock compares the patches?}
+A patch on the wall receives radiation from a brighter patch on the emitter. Does it end up with more energy per unit area? The answer depends on when we compare the patches and how fast the bright fraction adjusts.
+
+\subhead{Two ways to choose the comparison events}
+One choice groups all arrivals with the same emission label $u$. Another groups observers whose clocks show the same elapsed proper time since first light. A disturbance in the geometry means the two choices can select different events.
+
+Let $\mathcal R$ be the background surface density of radiation and $\delta$ its perturbation at fixed $u$. The background clocks advance at $d\tau/du=N$. If the fractional lapse perturbation is $\alpha$, the clock offset $T$ and the density perturbation at equal proper time are
+\[
+ T(u)=\int_0^u N(u')\alpha(u')\,du',\qquad
+ \delta_{\rm geo}=\delta-\dot{\mathcal R}T .
+\]
+For the unit-rate quadrupole, the final comparison at background radius $6$ gives $\delta\simeq-801.05\times10^{-6}$. The offset $T\simeq0.74978$ changes this to $\delta_{\rm geo}\simeq+43.03\times10^{-6}$. The signs describe a small excess or deficit around the positive background $\mathcal R\simeq718.40\times10^{-6}$. The physical disturbance also carries the small factor $\varepsilon Y$.
+
+\vspace{9pt}
+\input{contrast.tex}
+\par
+{\small\sffamily\color{grey}Both curves compare the degree-two pattern at equal wall proper time. At source rate $4$ the coefficient crosses zero at radius $5.671$. At rate $1$ it stays positive after first light through the cutoff.\par}
+
+\subhead{A second check on the time choice}
+The same offset changes the angular scale perturbation from $P$ to $P_{\rm geo}=P-JT$. The scalar curvature of a spatial slice at equal proper time then changes by
+\[
+ \delta R^{(3)}_{\rm geo}=\frac{4[\ell(\ell+2)-3]}{r^2}\,P_{\rm geo}.
+\]
+At radius $6$ and source rate $1$ this coefficient is $-5.91\times10^{-4}$ for degree two and $+3.06\times10^{-4}$ for degree four.
+\pagetop{COMPARISON}{Six perfect fluid calculations}{A reversal without a source crossing}
+For each angular degree $\ell$ and source rate $\gamma$, follow the same two coefficients as on page 1. In the first pair of columns $u_{\rm src}$ is the source zero and $r_{\rm src}$ is the radius at which the wall receives the ray emitted then. In the next pair $u_E$ labels the ray arriving at the wall’s electric Weyl zero and $r_E$ is the wall radius there.
+
+\begin{center}\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\multicolumn{2}{c}{\sffamily\bfseries Input} & \multicolumn{2}{c}{\sffamily\bfseries Source zero} & \multicolumn{2}{c}{\sffamily\bfseries Wall zero} & \sffamily\bfseries At radius $6$\\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+$\ell$ & $\gamma$ & $u_{\rm src}$ & $r_{\rm src}$ & $u_E$ & $r_E$ & $10^6\,\delta_{\rm geo}$\\
+\midrule
+\input{comparison.tex}
+\end{tabular*}
+\end{center}
+\vspace{-11pt}
+{\small\sffamily\color{grey}Rounded values in model units. Dashes mean no source crossing detected by $u\simeq0.43697$. The last column compares observers at the same elapsed proper time.\par}
+
+\callout{\textbf{Read across the degree-four rows.}
+At rates $0.25$ and $1$ the exterior source projection stays positive. At rate $4$ it crosses zero very late. In all three cases the intrinsic electric Weyl coefficient at the wall changes from negative to positive before radius $5$.}
+
+\subhead{Varying the source rate at degree two}
+The final value of $\delta_{\rm geo}$ is positive at $\gamma=2.76578$ and negative at $2.76579$. The final value of $\mathcal D_4$ changes sign in a different interval, from negative at $3.99481$ to positive at $3.99483$. These numerical brackets describe the specified model, time and fluid assumption. They establish no uniqueness of a crossing.
+
+\subhead{How the calculations were checked}
+One solver evolves the metric in two regions separated by the first returning ray. A second solves directly for the curvature of light rays. They use different variables and integration grids. Comparing their results tests whether both the outward pulse and the wall’s gravitational response were included consistently.
+
+As a separate resolution check, increasing the metric grid from $25$ to $37$ points per coordinate leaves the listed crossing times and radii unchanged to the displayed precision. Across these six cases, the largest absolute difference in the 19 variables compared between the $35$-point metric solver and the $57$-point curvature solver is below $3\times10^{-12}$. Shared assumptions can still be wrong. Agreement between these calculations gives no observational test.
+
+\vfill
+{\small\sffamily\color{grey}The \href{\docs/wall.md}{receiver equations}, \href{\docs/reflection.md}{first returning ray} and \href{\docs/weyl.md}{curvature calculation} give the derivations. The comparison on the next page changes only the matter model at the wall.\par}
+
+\pagetop{PARTICLE TRANSPORT}{A gas on the wall}{What if the particles spread out?}
+Keep the same source and absorption. Now inject massless particles isotropically along the wall and let them travel. Directions of motion can develop unequal pressures, even if each newly deposited population starts isotropic. For degree two on a three-sphere the angular equations close exactly at the quadrupole in this linear model.
+
+A constant rate $\Gamma$ damps that directional stress in wall proper time. At $\Gamma=0$ the particles stream freely. The source still has its own, separate response rate $\gamma$.
+
+\vspace{8pt}
+\input{kinetic.tex}
+\par
+{\small\sffamily\color{grey}Vertical position gives the emission label $u$ at reception of the crossing. The solid line joins 41 gas calculations spaced by $0.25$ in $\Gamma$. The dashed line shows the perfect fluid result. Across all 41 rates, the crossing labels from the metric and curvature solvers differ by less than $2\times10^{-12}$.\par}
+
+\textbf{The timing is nonmonotonic.} At $\Gamma=3$ the crossing occurs at $u\simeq0.31051$, earlier than both free streaming ($0.31224$) and the perfect fluid ($0.31327$). The first-light slopes agree. The difference between the two null projections distinguishes the models at the next order in elapsed time. With $s_1=\dot\delta_{\rm geo}(0^+)$,
+\[
+ W_+-W_-=
+ \begin{cases}
+ \frac65\,s_1\tau^2+O(\tau^3) & \text{for each fixed finite $\Gamma$},\\
+ 2s_1\tau^2+O(\tau^3) & \text{for the perfect fluid}.
+ \end{cases}
+\]
+
+The \href{\docs/gaswall.md}{gas calculation} gives $\mathcal E_{4,\rm gas}-\mathcal E_{4,\rm fluid}=-s_1\tau^2/10+O(\tau^3)$. The models first differ in spatial scalar curvature at order $\tau^4$ and in radiation density at order $\tau^5$. All differences are linear in the original perturbation.
+
+\subhead{The sign can depend on the matter model}
+After a scan of source rates, we chose $\gamma=3.6$ as an illustration. At radius $6$ all three calculations give positive $\mathcal E_4$. The coefficient $\mathcal D_4$ governing geodesic deviation has opposite signs in the free and perfect fluid cases.
+\begin{center}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Wall matter & Free streaming & Gas, $\Gamma=3$ & Perfect fluid\\
+\midrule
+$10^6\,\mathcal D_4$ & $+45.13$ & $-11.61$ & $-60.45$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\textbf{What remains open.} This calculation leaves the formation of a thermal plasma unexplained. A microscopic calculation would have to predict the stress and its relaxation. Later feedback on the source and stability across angular scales remain open.
+
+\vfill
+{\small\sffamily\color{grey}© 2026 Ricardo Maldonado. Text and figures under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Study code under the MIT license.\par}
+\end{document}
