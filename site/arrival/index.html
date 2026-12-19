@@ -392,6 +392,56 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 }
 @media(forced-colors:active){#bend .chart path{stroke:CanvasText}#bend .pin{background:Highlight}}
 @media print{#bend{grid-template-columns:1fr 1fr}#bend-buttons,#bend-slider{display:none}}
+#onset{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:center;scroll-margin-top:1.25rem}
+#onset figure{margin:0}
+#onset .choose{display:flex;gap:.6rem .85rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#onset fieldset{display:flex;margin:0;padding:0;border:0;gap:.35rem}
+#onset fieldset label{cursor:pointer}
+#onset fieldset input{position:absolute;clip-path:inset(50%);height:1px;width:1px}
+#onset fieldset span{display:block;min-width:2.9rem;padding:.53rem .45rem;text-align:center;color:var(--teal);border:1px solid var(--edge);border-radius:.4rem;font-weight:670}
+#onset input:checked+span,#onset fieldset span:hover{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+#onset input:focus-visible+span{outline:3px solid var(--focus);outline-offset:.16rem}
+#onset .key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .8rem;margin:.6rem 0 .7rem}
+#onset .key span{display:flex;align-items:center;gap:.4rem;font-size:.88rem}
+#onset .key span:before{content:"";width:1.5rem;border-top:3px solid currentColor}
+#onset .key .warm:before{border-top-style:dashed}
+#onset .key strong{display:block;font-size:1.25rem;line-height:1.3}
+#onset .chart{position:relative;height:10rem;margin:1.25rem 1.25rem 2.1rem 2.6rem}
+#onset .chart.active{cursor:crosshair;touch-action:pan-y;user-select:none}
+#onset svg{position:absolute;inset:0;height:100%;width:100%;max-width:none;overflow:visible}
+#onset path{fill:none;stroke:currentColor;stroke-width:2.5;vector-effect:non-scaling-stroke}
+#onset path.warm{stroke-dasharray:6 5}
+#onset .axis{position:absolute;width:100%;border-top:1px solid var(--line)}
+#onset .axis.zero{border-color:var(--ink)}
+#onset .axis span{position:absolute;right:calc(100% + .55rem);transform:translateY(-54%);color:var(--sub);font-size:.78rem}
+#onset .xtick{font-size:.76rem;top:calc(100% + .36rem)}
+#onset .pin{left:var(--pos);z-index:1}
+#onset .pin.dot{height:.64rem;width:.64rem;box-shadow:0 0 0 1px var(--panel)}
+#onset .pin.ring{height:1.12rem;width:1.12rem;background:transparent}
+#onset .chart::after{content:"";position:absolute;inset-block:0;border-left:1px dashed currentColor;left:var(--pos)}
+#onset-time{margin-left:calc(2.6rem - 7.5px);width:calc(100% - 3.85rem + 15px)}
+#onset .actions{margin-top:.4rem;gap:.45rem}
+#onset button{padding-inline:.74rem}
+#onset button:disabled{background:var(--panel);color:var(--sub);border:1px dashed var(--edge);cursor:default}
+#onset details{grid-column:1/-1;margin:0}
+#onset summary{padding-top:.75rem}
+#onset details p{max-width:94ch}
+#onset table{margin-top:.93rem;max-width:38rem}
+@media(max-width:860px){#onset{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){
+ #onset .actions{gap:.4rem}
+ #onset .actions button{font-size:.8rem;padding:.62rem .55rem}
+ #onset table{font-size:.78rem}
+ #onset th,#onset td{padding-inline:.16rem}
+ #onset .key span{font-size:.8rem}
+ #onset .key strong{font-size:1.1rem}
+}
+@media(max-width:350px){#onset .actions button{font-size:.74rem;padding:.57rem .34rem}}
+@media(forced-colors:active){
+ #onset path{stroke:CanvasText}
+ #onset fieldset input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
+}
+@media print{#onset{grid-template-columns:1fr 1fr}#onset-controls,#onset fieldset{display:none}}
 </style>
 </head>
 <body>
@@ -411,6 +461,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#ripples">New stability test</a> · Can a stable radius hide a growing distortion?</p>
 <p class="small"><a href="#reply">Signal timing test</a> · Can a reply catch the expanding shell?</p>
 <p class="small"><a href="#bend">Tidal response test</a> · What would it take to stop a growing bend?</p>
+<p class="small"><a href="#onset">Uneven emission</a> · Can a round source begin to shine unevenly?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -878,6 +929,73 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </table>
 </details>
 </section>
+<section id="onset" class="panel conversion" aria-labelledby="onset-title">
+<div>
+<div class="kicker">First light · Gravitational response</div>
+<h2 id="onset-title">Can a round source begin to shine unevenly?</h2>
+<p>Start with a round layer at rest, with no gravitational waves inside. Give it a tiny variation in how readily it emits light. Some regions now shine more brightly than others.</p>
+<p><strong>In this model, the interior must respond.</strong> Holding it exactly anti-de Sitter makes this launch inconsistent with a smooth light front entering an undisturbed spherical gap. Letting waves develop inside gives a different result.</p>
+<p>In the calculation, the tidal distortion just outside the layer can reverse sign. For a quadrupole (<i>ℓ</i> = 2) with response rate 1, this happens around <strong>0.33274</strong> on the emitter’s clock. With the finer pattern <i>ℓ</i> = 4, the two rates give <strong>opposite signs</strong> at the end.</p>
+<p class="small">Each curve tracks a local tidal effect per unit of the initial variation. A sign change reverses this contribution to the distortion. Detecting it in the sky would require a separate prediction.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNEVEN_LAUNCH_20261219/onset.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNEVEN_LAUNCH_20261219/README.md">Study overview</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNEVEN_LAUNCH_20261219/evolve.py">Evolution code</a></p>
+</div>
+<figure aria-labelledby="onset-caption">
+<div class="choose">
+<strong class="tag">Angular degree <i id="onset-degree">ℓ = 2</i></strong>
+<fieldset hidden id="onset-options" aria-label="Angular degree">
+<label><input type="radio" name="onset-ell" value="2" checked><span>2</span></label>
+<label><input type="radio" name="onset-ell" value="3"><span>3</span></label>
+<label><input type="radio" name="onset-ell" value="4"><span>4</span></label>
+</fieldset>
+</div>
+<p class="measure">Tidal coefficient × 1,000</p>
+<div role="status" aria-atomic="true">
+<div class="key">
+<div class="teal"><span>Rate 1</span><strong id="onset-first">−1.55071</strong></div>
+<div class="warm"><span>Rate 3</span><strong id="onset-second">−1.41682</strong></div>
+</div>
+</div>
+<div id="onset-chart" class="chart" style="--pos:100%" aria-hidden="true">
+<div id="onset-axis"><div class="axis" style="bottom:9.09090909%"><span>−1.5</span></div><div class="axis" style="bottom:31.81818182%"><span>−1</span></div><div class="axis" style="bottom:54.54545455%"><span>−0.5</span></div><div class="axis zero" style="bottom:77.27272727%"><span>0</span></div><div class="axis" style="bottom:100.00000000%"><span>0.5</span></div></div>
+<svg viewBox="0 0 800 300" preserveAspectRatio="none">
+<path id="onset-a" class="teal" d="M0.000 68.182 4.167 68.182 8.333 68.181 12.500 68.180 16.667 68.178 20.833 68.174 25.000 68.169 29.167 68.162 33.333 68.152 37.500 68.139 41.667 68.123 45.833 68.104 50.000 68.081 54.167 68.054 58.333 68.023 62.500 67.987 66.667 67.947 70.833 67.901 75.000 67.849 79.167 67.792 83.333 67.729 87.500 67.660 91.667 67.584 95.833 67.501 100.000 67.412 104.167 67.315 108.333 67.211 112.500 67.099 116.667 66.980 120.833 66.853 125.000 66.717 129.167 66.573 133.333 66.421 137.500 66.260 141.667 66.091 145.833 65.913 150.000 65.725 154.167 65.529 158.333 65.324 162.500 65.109 166.667 64.886 170.833 64.653 175.000 64.410 179.167 64.159 183.333 63.898 187.500 63.628 191.667 63.348 195.833 63.059 200.000 62.761 204.167 62.454 208.333 62.138 212.500 61.813 216.667 61.478 220.833 61.136 225.000 60.784 229.167 60.424 233.333 60.056 237.500 59.680 241.667 59.296 245.833 58.904 250.000 58.504 254.167 58.098 258.333 57.685 262.500 57.264 266.667 56.838 270.833 56.406 275.000 55.968 279.167 55.524 283.333 55.076 287.500 54.623 291.667 54.166 295.833 53.706 300.000 53.242 304.167 52.775 308.333 52.306 312.500 51.835 316.667 51.363 320.833 50.890 325.000 50.417 329.167 49.944 333.333 49.472 337.500 49.002 341.667 48.535 345.833 48.070 350.000 47.609 354.167 47.152 358.333 46.700 362.500 46.253 366.667 45.814 370.833 45.381 375.000 44.957 379.167 44.541 383.333 44.136 387.500 43.740 391.667 43.357 395.833 42.985 400.000 42.627 404.167 42.284 408.333 41.955 412.500 41.643 416.667 41.347 420.833 41.070 425.000 40.813 429.167 40.575 433.333 40.359 437.500 40.165 441.667 39.995 445.833 39.850 450.000 39.730 454.167 39.638 458.333 39.574 462.500 39.539 466.667 39.536 470.833 39.564 475.000 39.625 479.167 39.721 483.333 39.853 487.500 40.022 491.667 40.230 495.833 40.478 500.000 40.767 504.167 41.099 508.333 41.475 512.500 41.896 516.667 42.365 520.833 42.882 525.000 43.450 529.167 44.069 533.333 44.741 537.500 45.468 541.667 46.252 545.833 47.093 550.000 47.993 554.167 48.955 558.333 49.979 562.500 51.068 566.667 52.223 570.833 53.446 575.000 54.738 579.167 56.101 583.333 57.538 587.500 59.049 591.667 60.636 595.833 62.301 600.000 64.047 604.167 65.874 608.333 67.785 612.500 69.781 616.667 71.865 620.833 74.037 625.000 76.301 629.167 78.657 633.333 81.109 637.500 83.657 641.667 86.303 645.833 89.050 650.000 91.899 654.167 94.853 658.333 97.913 662.500 101.082 666.667 104.360 670.833 107.751 675.000 111.256 679.167 114.878 683.333 118.617 687.500 122.477 691.667 126.459 695.833 130.566 700.000 134.798 704.167 139.159 708.333 143.651 712.500 148.275 716.667 153.033 720.833 157.928 725.000 162.962 729.167 168.136 733.333 173.453 737.500 178.915 741.667 184.524 745.833 190.282 750.000 196.191 754.167 202.253 758.333 208.471 762.500 214.845 766.667 221.380 770.833 228.075 775.000 234.935 779.167 241.960 783.333 249.152 787.500 256.515 791.667 264.050 795.833 271.758 800.000 279.643"/>
+<path id="onset-b" class="warm" d="M0.000 68.182 4.167 68.182 8.333 68.181 12.500 68.180 16.667 68.178 20.833 68.174 25.000 68.169 29.167 68.162 33.333 68.152 37.500 68.139 41.667 68.124 45.833 68.105 50.000 68.083 54.167 68.056 58.333 68.026 62.500 67.991 66.667 67.951 70.833 67.906 75.000 67.856 79.167 67.800 83.333 67.739 87.500 67.672 91.667 67.598 95.833 67.519 100.000 67.432 104.167 67.339 108.333 67.239 112.500 67.132 116.667 67.017 120.833 66.895 125.000 66.766 129.167 66.629 133.333 66.483 137.500 66.331 141.667 66.170 145.833 66.000 150.000 65.823 154.167 65.638 158.333 65.444 162.500 65.242 166.667 65.031 170.833 64.812 175.000 64.585 179.167 64.350 183.333 64.106 187.500 63.853 191.667 63.593 195.833 63.325 200.000 63.048 204.167 62.763 208.333 62.471 212.500 62.170 216.667 61.862 220.833 61.547 225.000 61.224 229.167 60.894 233.333 60.558 237.500 60.214 241.667 59.864 245.833 59.507 250.000 59.145 254.167 58.777 258.333 58.403 262.500 58.024 266.667 57.641 270.833 57.252 275.000 56.860 279.167 56.464 283.333 56.064 287.500 55.661 291.667 55.256 295.833 54.848 300.000 54.438 304.167 54.027 308.333 53.616 312.500 53.204 316.667 52.792 320.833 52.380 325.000 51.970 329.167 51.562 333.333 51.156 337.500 50.752 341.667 50.353 345.833 49.957 350.000 49.567 354.167 49.181 358.333 48.802 362.500 48.429 366.667 48.064 370.833 47.708 375.000 47.360 379.167 47.022 383.333 46.694 387.500 46.377 391.667 46.073 395.833 45.781 400.000 45.504 404.167 45.240 408.333 44.992 412.500 44.761 416.667 44.546 420.833 44.350 425.000 44.173 429.167 44.016 433.333 43.880 437.500 43.765 441.667 43.674 445.833 43.607 450.000 43.564 454.167 43.548 458.333 43.559 462.500 43.597 466.667 43.665 470.833 43.764 475.000 43.893 479.167 44.056 483.333 44.252 487.500 44.483 491.667 44.750 495.833 45.054 500.000 45.397 504.167 45.779 508.333 46.202 512.500 46.667 516.667 47.176 520.833 47.729 525.000 48.328 529.167 48.974 533.333 49.669 537.500 50.414 541.667 51.209 545.833 52.057 550.000 52.959 554.167 53.916 558.333 54.930 562.500 56.002 566.667 57.132 570.833 58.324 575.000 59.578 579.167 60.895 583.333 62.277 587.500 63.726 591.667 65.242 595.833 66.828 600.000 68.485 604.167 70.214 608.333 72.016 612.500 73.894 616.667 75.849 620.833 77.882 625.000 79.994 629.167 82.188 633.333 84.465 637.500 86.826 641.667 89.272 645.833 91.807 650.000 94.430 654.167 97.144 658.333 99.949 662.500 102.849 666.667 105.843 670.833 108.934 675.000 112.124 679.167 115.413 683.333 118.804 687.500 122.298 691.667 125.897 695.833 129.602 700.000 133.415 704.167 137.337 708.333 141.370 712.500 145.516 716.667 149.775 720.833 154.151 725.000 158.644 729.167 163.256 733.333 167.988 737.500 172.843 741.667 177.821 745.833 182.924 750.000 188.154 754.167 193.513 758.333 199.002 762.500 204.622 766.667 210.376 770.833 216.264 775.000 222.289 779.167 228.451 783.333 234.753 787.500 241.195 791.667 247.781 795.833 254.510 800.000 261.385"/>
+</svg>
+<i id="onset-dot" class="pin dot" style="bottom:6.78570844%"></i>
+<i id="onset-ring" class="pin ring" style="bottom:12.87181155%"></i>
+<span class="xtick" style="left:0">0</span>
+<span class="xtick" style="left:45.77%">0.2</span>
+<span class="xtick" style="left:100%">0.437</span>
+</div>
+<div class="tag"><span id="onset-label">Emitter proper time <i>t</i></span><strong id="onset-reading" class="teal">0.43697</strong></div>
+<div id="onset-controls" hidden>
+<input type="range" id="onset-time" aria-labelledby="onset-label" aria-describedby="onset-caption" min="0" max="0.43696943498694177" value="0.43696943498694177" step="any">
+<div class="actions">
+<button type="button" id="onset-slow">Rate 1 zero</button>
+<button type="button" id="onset-cross">Rate 3 zero</button>
+<button type="button" id="onset-end">End time</button>
+</div>
+</div>
+<figcaption id="onset-caption">Higher degrees give finer angular patterns. The vertical scale adjusts for each degree. The internal fraction relaxes three times faster at rate 3 (dashed) than at rate 1 (solid). A zero marks a sign change after launch. The <a href="#reply">unperturbed timing model</a> sets the end time for reception at radius 6.</figcaption>
+</figure>
+<details id="onset-details" open>
+<summary>How to read the signs and compare all six cases</summary>
+<p>The radius-1.8 source emits one stream perpendicular to its surface. The initial variation in an internal fraction changes its emission rate. The model uses a gain of 1 and tracks changes to first order only. Each curve shows the same tidal coefficient on the gap side of the emitter, divided by the small initial amplitude and multiplied by 1,000 for readability. Its sign follows the chosen orientation of the angular pattern.</p>
+<p>The coefficient measures the trace-free part of the tidal curvature along the outward light direction. The calculations use the emitter’s proper time in units set by the anti-de Sitter length, before any reply from the receiving shell can reach the source. They do not determine the later motion of the receiver.</p>
+<table>
+<caption>Numerical sign changes after launch and scaled values at <i>t</i> ≈ 0.43697</caption>
+<thead><tr><th scope="col">Degree</th><th scope="col">Rate</th><th scope="col">Zero time</th><th scope="col">End value</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>1</td><td>0.33274</td><td>−1.55071</td></tr>
+<tr><th scope="row">2</th><td>3</td><td>0.32732</td><td>−1.41682</td></tr>
+<tr><th scope="row">3</th><td>1</td><td>0.37850</td><td>−0.83741</td></tr>
+<tr><th scope="row">3</th><td>3</td><td>0.37250</td><td>−0.80163</td></tr>
+<tr><th scope="row">4</th><td>1</td><td>None by end</td><td>+0.04250</td></tr>
+<tr><th scope="row">4</th><td>3</td><td>0.43335</td><td>−0.04417</td></tr>
+</tbody>
+</table>
+</details>
+</section>
 </main>
 <footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
 <script>
@@ -1231,6 +1349,263 @@ el('data').open=false;
   choose(six);
   node('buttons').hidden=false;
   node('slider').hidden=false;
+  node('details').open=false;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  // Chebyshev coefficients of 1,000 Wgap on [0,T6] from evolve.py, n=25.
+  // The two series for each angular degree use rates 1 and 3 in that order.
+  const curves = {
+  "2": {
+    "bounds": [
+      -1.7,
+      0.5
+    ],
+    "ticks": [
+      -1.5,
+      -1,
+      -0.5,
+      0,
+      0.5
+    ],
+    "series": [
+      [
+        -0.23638537601,
+        -0.520477580844,
+        -0.482669276976,
+        -0.255309044959,
+        -0.0575735963035,
+        0.000391904752354,
+        0.00129112978507,
+        3.83534643919e-05,
+        -2.03708632523e-05,
+        -8.52141941335e-07,
+        2.87074599157e-07,
+        1.27857972643e-08,
+        -3.86026020546e-09,
+        -1.67162907064e-10,
+        4.25040824892e-11,
+        -5.45214928242e-12,
+        -8.52130933645e-12
+      ],
+      [
+        -0.225413552896,
+        -0.487460072416,
+        -0.438444846214,
+        -0.2228462272,
+        -0.0456199467822,
+        0.00189825785205,
+        0.00108588044261,
+        -1.85519068094e-06,
+        -1.78621210075e-05,
+        -1.79292045715e-07,
+        2.58067942057e-07,
+        3.31765741968e-09,
+        -3.51063486148e-09,
+        -4.0775254294e-11,
+        4.36052970509e-11,
+        -1.32485000218e-12,
+        -2.85410533594e-12
+      ]
+    ],
+    "slow": 0.33273931037119553,
+    "cross": 0.327318086513
+  },
+  "3": {
+    "bounds": [
+      -1,
+      0.5
+    ],
+    "ticks": [
+      -1,
+      -0.5,
+      0,
+      0.5
+    ],
+    "series": [
+      [
+        -0.0290710975482,
+        -0.195711645197,
+        -0.33308230341,
+        -0.222329705797,
+        -0.0578433431978,
+        -0.000723607755243,
+        0.00131119733624,
+        6.01966402023e-05,
+        -2.06981462921e-05,
+        -1.21188190063e-06,
+        2.92754338418e-07,
+        1.80982278503e-08,
+        -3.9674555001e-09,
+        -2.40909703551e-10,
+        4.5137858053e-11,
+        -3.74907588626e-12,
+        -7.80655374129e-12
+      ],
+      [
+        -0.0440053517719,
+        -0.204947694655,
+        -0.311217583062,
+        -0.196801312564,
+        -0.0467121720806,
+        0.000918153328119,
+        0.00113822164076,
+        1.60163800971e-05,
+        -1.86905097912e-05,
+        -4.7817138259e-07,
+        2.71416339433e-07,
+        7.74193573991e-09,
+        -3.72132992498e-09,
+        -1.03716641013e-10,
+        4.41828518356e-11,
+        -3.55882554405e-12,
+        -5.99060014336e-12
+      ]
+    ],
+    "slow": 0.3785034807715952,
+    "cross": 0.372495137082
+  },
+  "4": {
+    "bounds": [
+      -0.1,
+      0.7
+    ],
+    "ticks": [
+      0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "series": [
+      [
+        0.229020275874,
+        0.207365864152,
+        -0.149761572019,
+        -0.183871917677,
+        -0.0593212833457,
+        -0.00233134486751,
+        0.00133579344767,
+        9.15986335889e-05,
+        -2.10160866591e-05,
+        -1.73363440979e-06,
+        2.98307683793e-07,
+        2.5892790698e-08,
+        -4.07322244397e-09,
+        -3.4805357733e-10,
+        4.87831721787e-11,
+        -1.5696262527e-12,
+        -7.91332516844e-12
+      ],
+      [
+        0.181565509881,
+        0.145175947389,
+        -0.155742855189,
+        -0.166821151031,
+        -0.0490976577218,
+        -0.000482968102289,
+        0.0012073948804,
+        4.20212295284e-05,
+        -1.9730097608e-05,
+        -9.17605738264e-07,
+        2.88191177939e-07,
+        1.43266788222e-08,
+        -3.98063889734e-09,
+        -1.92389717069e-10,
+        5.24755579203e-11,
+        1.4971949944e-12,
+        -2.42715975176e-12
+      ]
+    ],
+    "slow": null,
+    "cross": 0.433348800878
+  }
+};
+  const node=id=>document.getElementById('onset-'+id);
+  const chart=node('chart'), slider=node('time'), end=Number(slider.max);
+  const label=x=>x.toFixed(5).replace('-', '−');
+  const scaled=(x,low,high)=>100*(x-low)/(high-low);
+  let active;
+  function value(series,t) {
+    if (t===0) return 0;
+    const x=2*t/end-1;
+    let p=0,q=0;
+    for(let i=series.length-1;i>0;i--){
+      const next=2*x*p-q+series[i];
+      q=p;p=next;
+    }
+    return series[0]+x*p-q;
+  }
+  function read(){
+    const t=slider.valueAsNumber;
+    const [lower,upper]=active.bounds;
+    slider.setAttribute('aria-valuetext',label(t)+' emitter time units');
+    node('reading').textContent=label(t);
+    chart.style.setProperty('--pos',100*t/end+'%');
+    ['first','second'].forEach((id,i)=>{
+      const y=value(active.series[i],t);
+      node(id).textContent=Math.abs(y)<.000005?'0.00000':(y>0?'+':'')+label(y);
+      node(i===0?'dot':'ring').style.bottom=scaled(y,lower,upper)+'%';
+    });
+  }
+  function choose(t){
+    slider.value=String(Math.min(end,Math.max(0,t)));
+    read();
+  }
+  function draw(){
+    const degree=node('options').querySelector('input:checked').value;
+    active=curves[degree];
+    node('slow').disabled=active.slow===null;
+    node('slow').textContent=active.slow===null?'No rate 1 zero':'Rate 1 zero';
+    node('degree').textContent='ℓ = '+degree;
+    const [lower,upper]=active.bounds;
+    node('axis').replaceChildren(...active.ticks.map(y=>{
+      const line=document.createElement('div'), mark=document.createElement('span');
+      line.className=y===0?'axis zero':'axis';
+      line.style.bottom=scaled(y,lower,upper)+'%';
+      mark.textContent=String(y).replace('-','−');
+      line.append(mark);
+      return line;
+    }));
+    ['a','b'].forEach((id,i)=>{
+      const steps=192, coords=[];
+      for(let k=0;k<=steps;k++){
+        const y=value(active.series[i],end*k/steps);
+        coords.push((800*k/steps).toFixed(3)+' '+(300-3*scaled(y,lower,upper)).toFixed(3));
+      }
+      node(id).setAttribute('d','M'+coords.join(' '));
+    });
+    read();
+  }
+  node('options').addEventListener('change',draw);
+  slider.addEventListener('input',read);
+  slider.addEventListener('keydown',event=>{
+    const step={ArrowLeft:-.001,ArrowDown:-.001,ArrowRight:.001,ArrowUp:.001,PageDown:-.025,PageUp:.025};
+    if(Object.hasOwn(step,event.key)){
+      event.preventDefault();
+      choose(slider.valueAsNumber+step[event.key]);
+    }
+  });
+  node('slow').addEventListener('click',()=>choose(active.slow));
+  node('cross').addEventListener('click',()=>choose(active.cross));
+  node('end').addEventListener('click',()=>choose(end));
+  const track=event=>{
+    const box=chart.getBoundingClientRect();
+    choose((event.clientX-box.left)*end/box.width);
+  };
+  chart.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    chart.setPointerCapture(event.pointerId);
+    track(event);
+  });
+  chart.addEventListener('pointermove',event=>{
+    if(chart.hasPointerCapture(event.pointerId))track(event);
+  });
+  draw();
+  chart.classList.add('active');
+  node('controls').hidden=false;
+  node('options').hidden=false;
   node('details').open=false;
 })();
 </script>

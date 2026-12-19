@@ -14,6 +14,7 @@ on:
       - 'research/HDBLAST_SHELL_RIPPLES_20261218/**'
       - 'research/HDBLAST_CAUSAL_REPLY_20261218/**'
       - 'research/HDBLAST_TIDAL_BENDING_20261219/**'
+      - 'research/HDBLAST_UNEVEN_LAUNCH_20261219/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -42,6 +43,7 @@ jobs:
             /research/HDBLAST_SHELL_RIPPLES_20261218/
             /research/HDBLAST_CAUSAL_REPLY_20261218/
             /research/HDBLAST_TIDAL_BENDING_20261219/
+            /research/HDBLAST_UNEVEN_LAUNCH_20261219/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -102,3 +104,10 @@ jobs:
           python -I -B corner.py
           python -I -B bounds.py
           python -I -B tides.py
+      - name: Verify the affine metric, curvature jumps and first-light transfer
+        working-directory: research/HDBLAST_UNEVEN_LAUNCH_20261219
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B jets.py
+          python -I -B metric.py
+          python -I -B first_light.py
