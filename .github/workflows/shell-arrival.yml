@@ -16,6 +16,7 @@ on:
       - 'research/HDBLAST_TIDAL_BENDING_20261219/**'
       - 'research/HDBLAST_UNEVEN_LAUNCH_20261219/**'
       - 'research/HDBLAST_RECEIVER_TIDES_20261219/**'
+      - 'research/HDBLAST_FIRST_ECHO_20261219/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -46,6 +47,7 @@ jobs:
             /research/HDBLAST_TIDAL_BENDING_20261219/
             /research/HDBLAST_UNEVEN_LAUNCH_20261219/
             /research/HDBLAST_RECEIVER_TIDES_20261219/
+            /research/HDBLAST_FIRST_ECHO_20261219/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -119,3 +121,11 @@ jobs:
           sha256sum -c SHA256SUMS
           python -I -B junction.py
           python -I -B angles.py
+      - name: Check the return window and the leading source responses
+        working-directory: research/HDBLAST_FIRST_ECHO_20261219
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B clock.py
+          python -I -B clock_bounds.py
+          python -I -B transmission.py
+          python -I -B leading.py

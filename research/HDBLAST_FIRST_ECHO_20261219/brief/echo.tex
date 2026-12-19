@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00675D}
+\definecolor{ember}{HTML}{984016}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={When the tide returns},
+pdfauthor={Ricardo Maldonado},pdfsubject={The first gravitational reply to an emitting shell in five dimensions},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#echo}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_FIRST_ECHO_20261219}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_ECHO_20261219}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} RESEARCH BRIEF}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}19 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace5}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\begin{document}
+\renewcommand{\running}{THE FIRST ECHO}
+\pdfbookmark[1]{When the tide returns}{summary}
+{\raggedright\fontsize{34}{39}\selectfont\color{marine}When the tide returns\par}
+\vspace{4pt}
+{\sffamily\large\bfseries\color{tide}Ricardo Maldonado}
+\hspace{9pt}{\sffamily\color{grey}19 December 2026}
+\par\vspace{9pt}
+{\large\raggedright
+A thin shell shines a little more brightly in some directions. An expanding outer wall absorbs the radiation and sends a gravitational signal back. How much does the returning tide change the light the shell emits?\par}
+
+\textbf{The reply changes the tide well before it has much effect on brightness.} In this five-dimensional model, the change in one tidal component grows in proportion to the time since the signal returned. The change in local emitted power starts at the \textbf{fifth power} of that time. Both effects start at the same event. There is no added waiting period.
+
+\vspace{11pt}
+\input{work/traces.tex}
+\par
+{\small\sffamily\color{grey}Each curve shows the effect of the wall at the emitter, relative to a continuation with no returning signal. The top curve tracks a component of curvature just outside the shell. The lower curves compare power per current area with power from a fixed set of material markers per initial area. The vertical scales differ.\par}
+
+\callout{\sffamily\bfseries What changes at source time $0.65$?\\[3pt]
+\normalfont The tidal coefficient is \textbf{24\% larger in magnitude} than in the reference calculation. The local power coefficient increases by about \textbf{12 parts per billion} of its reference value. These ratios compare angular variations. The total luminosity is unchanged to first order.}
+
+\vspace{7pt}
+The same power curve can also come from a carefully chosen change at the source itself. Page 5 tests a way to distinguish the two explanations by combining the light output with a second measurement of curvature.
+
+\vfill
+{\small\sffamily\color{grey}AI-assisted theoretical research. The figures show a model calculation for one angular pattern. This study provides no observational evidence for a higher-dimensional origin of the Big Bang.\par}
+
+\pagetop{LIGHT TRAVEL}{Which events can influence the wall again?}{How early must the wall respond?}
+Label each outgoing light ray by the time $u$ it leaves the emitter. We use the emitter’s proper time on the spherical background. At the wall, $u$ labels the arrival of that ray. The wall’s own clock $\tau$ starts at first light and runs at a different rate.
+
+The emitter has radius $1.8$. Two identical sources face opposite sides of a moving wall. Its radius is $2.46675$ at first reception. The wall expands forever in its own time, but the labels it can receive approach a finite limit $U\simeq0.78910003$. An outward ray sent at $U$ never meets the wall at finite proper time.
+
+\vspace{9pt}
+\input{work/rays.tex}
+\par
+{\small\sffamily\color{grey}Outgoing rays run vertically from the emitter to the wall. Three inward rays travel down and to the right. They reach the emitter at $0.50491$, $0.65$ and $U$. Only the first two leave time for an answer to reach the wall. The upper edge represents infinite radius.\par}
+
+\subhead{A short interval for a round trip}
+The first gravitational reply reaches the emitter at $u_*\simeq0.50490941$. At $u=0.65$ the latest signal available to the emitter comes from wall age $0.15777$, when the wall had radius $2.68789$. Light sent out at $0.65$ meets the wall much later, at age $3.67142$ and radius $15.45262$.
+
+\callout{\textbf{The wall can receive answers to signals sent during only its first $0.32153$ units of proper time.} The limiting departure has label $0.09858$ and radius $2.92471$. Several early signals can make the trip. Once the first answer arrives, a second complete circuit is already impossible.}
+
+\vspace{4pt}
+At that limiting departure, the wall has received about $11.4\%$ of its final comoving radiation yield, measured by radius to the fourth power times radiation density. By the time the first answer can reach it, the fraction is $66.5\%$. These figures describe timing. They do not measure the energy carried by the echo.
+
+\vfill
+{\small\sffamily\color{grey}The \href{\docs/clock.md}{clock calculation} applies to the specified spherical background. The \href{https://maldonado-research.github.io/HDblast/arrival/\#receiver}{earlier wall study} found a reversal of intrinsic tidal curvature at label $0.31327$ in the main case. That event occurs too late to change any subsequent emission the wall can receive.\par}
+
+\pagetop{THE TRANSMITTED TIDE}{How time enters the response}{Why the power starts at fifth order}
+The shell is a three-sphere with pressure equal to surface energy density $\Sigma$. The initially quiet vacuum inside can carry gravitational waves. Each shell emits massless particles normal to its surface. The wall absorbs them. The main calculation assumes that the deposited matter immediately behaves as a radiation fluid with isotropic pressure.
+
+We use unit anti-de Sitter length and light speed, wall tension $9/8$ and initial gap mass parameter $8$. Only the fraction of markers in a bright state varies at launch. Its variation is $\varepsilon Y$, with $\varepsilon$ small and $Y$ a degree-two harmonic. All results factor out $\varepsilon$ and the angular pattern. The marker response rate and gain are one.
+
+\subhead{Curvature enters the core}
+Write $\Delta$ for the change relative to a smooth continuation of the same earlier fields without the wall signal. The continuation isolates the effect of the reply. Let $t=u-u_*$ denote elapsed time since first return. At the shell, $w_g$ and $w_c$ describe the trace-free tidal curvature on the gap and core sides. Both use the same outward null direction, normalized to unit energy in the emitter frame.
+
+The junction condition gives $\Delta w_g-\Delta w_c=\Sigma(18\Delta K+24\Delta Z)$, with $K$ measuring the trace-free spatial bending and $Z$ the material shear. The \href{\docs/transmission.md}{transmission calculation} gives
+\[
+ \Delta w_g=\mathcal I t+O(t^2),\qquad
+ \Delta w_c=\mathcal I t+O(t^2),\qquad \mathcal I\simeq-0.02588739 .
+\]
+Both $\Delta K$ and $\Delta Z$ start with $-\mathcal I t^2/8$. Thus the tide has the same initial slope on the two sides even as the shell begins to deform.
+
+\subhead{The surface responds in stages}
+Put $\lambda=\ell(\ell+2)/e^2$, $D=\lambda-3/e^2$, $C=\lambda D\mathcal I/6$, with $e=1.8$ and $\ell=2$. Successive integrations of the surface equations give the leading terms
+\[
+ \Delta R^{(3)}\sim -2C\frac{t^3}{3!},\qquad
+ \Delta\theta\sim C\frac{t^4}{4!},\qquad
+ \Delta\Sigma\sim -2\Sigma_*C\frac{t^5}{5!}.
+\]
+Here $R^{(3)}$ is intrinsic spatial scalar curvature, $\theta$ the material expansion and $\Sigma_*$ the background density at first return. The last comparison uses equal material ages. The bright fraction’s response to the return begins one order later.
+
+\subhead{Compare at the same material age}
+The perturbation changes how fast each patch’s clock runs. Let $q$ denote the change in fractional density at fixed source label. The corresponding clock offset is $T=-\tfrac12\int_0^t q(s)\,ds$. At equal ages the fractional change is $q+(g-8\Sigma)T$. This correction enters at sixth order and is included in the numerical curves.
+
+\callout{With local power per area $J=\Sigma(g-8\Sigma+F)$, marker offset $F$ and $g=3\sqrt{1+e^2}/e-e/\sqrt{1+e^2}$, the leading change is
+\[
+ \Delta J=-2\Sigma_*(g-16\Sigma_*)C\,\frac{t^5}{5!}+O(t^6)
+ \simeq 2.572\times10^{-5}t^5 .
+\]
+The factorial converts the fifth derivative into the coefficient of $t^5$. Every term shown is linear in the initial angular perturbation.}
+\pagetop{POWER AND AREA}{Local power and the full sphere}{What changes for a fixed patch?}
+Follow a fixed set of markers on the shell. Let $N$ denote their number per proper area, normalized so the unperturbed value is one. The emitted power per initial area is $J/N$. A patch can shrink while its power per current area grows. The two effects partly cancel.
+
+\subhead{The size of the change}
+The table compares the degree-two coefficients at a finite time and at the limiting source time $U$. The calculations evolve the difference directly, preserving small signals that could be lost by subtracting two nearly identical solutions.
+
+\begin{center}\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Time & Field & Reference & Change $\Delta$ & $|\Delta/\text{reference}|$\\
+\midrule
+\input{work/table.tex}
+\end{tabular*}
+\end{center}
+\vspace{-11pt}
+{\small\sffamily\color{grey}Model units, rounded. The reference already contains a directional variation. A negative change in $w_g$ makes that negative coefficient larger in magnitude. The final row for each time includes the area adjustment.\par}
+
+Immediately after first return the leading terms give
+\[
+ \frac{\Delta(J/N)}{\Delta J}
+   \longrightarrow\frac{g-24\Sigma_*}{2(g-16\Sigma_*)}\simeq0.0498 .
+\]
+Thus the patch retains about $5\%$ of the leading power change. At $U$ the numerical ratio has risen to $37\%$. At the special density $\Sigma_*=g/24$ the fifth-order patch term would cancel exactly. The benchmark has $\Sigma_*\simeq0.10278$, below $g/24\simeq0.10657$.
+
+\subhead{A zero change across the full sphere}
+For one quadrupole choose $Y(\chi)=4\cos^2\chi-1$, with $\chi$ the polar angle. The three-sphere area measure contributes a factor $\sin^2\chi$.
+
+\vspace{4pt}
+\input{work/angular.tex}
+\par
+{\small\sffamily\color{grey}The signed areas cancel. In fact $\int_0^\pi (4\cos^2\chi-1)\sin^2\chi\,d\chi=0$. Every nonconstant scalar harmonic has zero mean, so the net first-order luminosity change vanishes even when local power changes. Higher orders remain open.\par}
+
+\pagetop{MODEL TESTS}{Which changes could distinguish a return?}{Could the source do this on its own?}
+The power curve alone has an alternative explanation. Give the emitter an extra, freely adjustable local change in brightness after $u_*$ and omit the returning disturbance. In this model one can tune that change to reproduce the local power history.
+
+\subhead{A second measurement separates the examples}
+Test the curvature felt within the emitter using its intrinsic electric Weyl coefficient. This is a different projection from the gap tide $w_g$ on page 1. The \href{\docs/inverse.py}{numerical test} gives the following differences from the same reference at $U$ for the unit-rate quadrupole.
+
+\begin{center}\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Cause & Local power $\Delta J$ & Intrinsic electric Weyl change\\
+\midrule
+Returning tide & $+3.759\times10^{-8}$ & $-1.022\times10^{-3}$\\
+Tuned local drive & $+3.759\times10^{-8}$ & $-1.156\times10^{-10}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-11pt}
+{\small\sffamily\color{grey}The power agrees across the computed history to within $2\times10^{-18}$ in absolute model units. This test uses ideal model inputs. It gives no mechanism for producing the tuned local drive.\par}
+
+\subhead{Which properties of the wall matter?}
+Replace the perfect radiation fluid with massless particles injected isotropically along the wall. A rate $\Gamma$ damps their directional stress. For the same source, the \href{\docs/leading.md}{first nonzero powers} of elapsed time $t$ change with the comparison.
+
+\begin{center}\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Comparison & Tide $w_g$ & Shear $Z$ & Local power $J$\\
+\midrule
+Wall signal vs. smooth continuation & $t$ & $t^2$ & $t^5$\\
+Gas at fixed finite $\Gamma$ vs. perfect fluid & $t^2$ & $t^3$ & $t^6$\\
+Two gases with distinct finite rates & $t^3$ & $t^4$ & $t^7$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At $U$, free streaming ($\Gamma=0$) gives $\Delta J\simeq3.897\times10^{-8}$. At $\Gamma=3$ it is $3.880\times10^{-8}$. The wall’s matter model affects the returned signal even though both cases share the same initial tidal slope.
+
+\subhead{Checks and limits}
+A \href{\docs/curvature.md}{curvature calculation} independently checks the metric calculation. For the 31-point quadrupole runs with a perfect fluid, their power corrections agree to within $10^{-18}$ in absolute model units.
+
+The two histories can also be used together to reconstruct the returning disturbance. In a \href{\docs/noise.py}{37-point sensitivity test}, simultaneous input errors of up to about $0.11\%$ of each channel’s peak reference amplitude allowed a worst-case reconstruction error of $10\%$ of the peak wall signal. This assumes an exact model and known initial values. It sets no observational precision requirement.
+
+ The calculation assumes a fixed angular mode and regular fields on each side of the first return. It leaves nonlinear feedback, stability across modes and formation of a thermal plasma unresolved.
+
+\vfill
+{\small\sffamily\color{grey}© 2026 Ricardo Maldonado. Text and figures under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Study code under the MIT license.\par}
+\end{document}
