@@ -15,6 +15,7 @@ on:
       - 'research/HDBLAST_CAUSAL_REPLY_20261218/**'
       - 'research/HDBLAST_TIDAL_BENDING_20261219/**'
       - 'research/HDBLAST_UNEVEN_LAUNCH_20261219/**'
+      - 'research/HDBLAST_RECEIVER_TIDES_20261219/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -44,6 +45,7 @@ jobs:
             /research/HDBLAST_CAUSAL_REPLY_20261218/
             /research/HDBLAST_TIDAL_BENDING_20261219/
             /research/HDBLAST_UNEVEN_LAUNCH_20261219/
+            /research/HDBLAST_RECEIVER_TIDES_20261219/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -111,3 +113,9 @@ jobs:
           python -I -B jets.py
           python -I -B metric.py
           python -I -B first_light.py
+      - name: Check the moving receiver junction and exact angular moments
+        working-directory: research/HDBLAST_RECEIVER_TIDES_20261219
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B junction.py
+          python -I -B angles.py

@@ -442,6 +442,73 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #onset fieldset input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
 }
 @media print{#onset{grid-template-columns:1fr 1fr}#onset-controls,#onset fieldset{display:none}}
+
+#receiver{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;scroll-margin-top:1.25rem}
+#receiver figure{margin:0}
+#receiver .choose{display:flex;justify-content:space-between;align-items:center;gap:.35rem .7rem;flex-wrap:wrap;margin-bottom:.7rem}
+#receiver fieldset{border:0;padding:0;margin:0;min-width:0;display:flex;align-items:center;gap:.3rem}
+#receiver fieldset label{cursor:pointer}
+#receiver .group-label{font-size:.86rem;font-weight:620;margin-right:.2rem}
+#receiver fieldset input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+#receiver fieldset label span{display:block;min-width:2.4rem;line-height:1.2;font-size:.89rem;font-weight:670;padding:.68rem .46rem;text-align:center;border:1px solid var(--edge);border-radius:.4rem;color:var(--teal)}
+#receiver fieldset label:hover span,#receiver input:checked+span{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+#receiver fieldset input:focus-visible+span{outline:3px solid var(--focus);outline-offset:.16rem}
+#receiver .trace{position:relative;height:4.8rem;margin:.55rem 1.3rem 1.1rem 3.15rem}
+#receiver .trace:last-child{margin-bottom:2.12rem}
+#receiver .trace.active{cursor:crosshair;touch-action:pan-y;user-select:none}
+#receiver svg{position:absolute;inset:0;overflow:visible;width:100%;max-width:none;height:100%}
+#receiver path{fill:none;stroke:currentColor;stroke-width:2.45;vector-effect:non-scaling-stroke}
+#receiver .axis{position:absolute;left:0;width:100%;border-top:1px solid var(--line)}
+#receiver .axis.zero{border-color:var(--edge)}
+#receiver .axis span{font-size:.76rem;color:var(--sub);position:absolute;right:calc(100% + .5rem);transform:translateY(-54%)}
+#receiver .xtick{font-size:.76rem;top:calc(100% + .36rem)}
+#receiver .trace::after{content:"";position:absolute;inset-block:0;left:var(--cursor);border-left:1px dashed currentColor}
+#receiver .pin{left:var(--cursor);z-index:1;width:.7rem;height:.7rem;background:currentColor;box-shadow:0 0 0 1.5px var(--panel)}
+#receiver .wall{color:var(--focus)}
+#receiver .tag{font-size:.91rem;gap:.05rem .4rem}
+#receiver .tag strong{font-size:1rem}
+#receiver .name{color:var(--ink)}
+#receiver .clock{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.25rem .7rem;font-size:.9rem}
+#receiver .clock strong{margin-left:.25rem}
+#receiver-time{margin-left:calc(3.15rem - 7.5px);width:calc(100% - 4.45rem + 15px)}
+#receiver .actions{margin:.36rem 0 0;gap:.45rem}
+#receiver button{padding-inline:.75rem}
+#receiver button:disabled{color:var(--sub);background:var(--panel);border:1px dashed var(--edge);cursor:default}
+#receiver details{grid-column:1/-1;margin:0}
+#receiver summary{padding-top:.75rem}
+#receiver details p{max-width:96ch}
+#receiver table{margin-top:.95rem;max-width:52rem}
+#receiver .snapshot{font-size:.94rem;font-weight:640;margin-bottom:.92rem}
+@media(max-width:1010px) and (min-width:861px),(max-width:485px){
+ #receiver fieldset{flex:1 0 100%;justify-content:flex-end}
+ #receiver .group-label{margin-right:auto}
+ #receiver fieldset label span{min-width:3.1rem}
+}
+@media(max-width:860px){#receiver{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){
+ #receiver table{font-size:.78rem}
+ #receiver th,#receiver td{padding-inline:.18rem}
+}
+@media(max-width:430px){
+ #receiver .tag,#receiver .clock{font-size:.8rem}
+ #receiver .tag strong{font-size:.89rem}
+ #receiver .actions{gap:.37rem}
+ #receiver .actions button{font-size:.79rem;padding:.62rem .52rem}
+ #receiver table{font-size:.72rem}
+ #receiver th,#receiver td{padding-inline:.11rem}
+}
+@media(max-width:350px){
+ #receiver .actions button{font-size:.72rem;padding:.58rem .32rem}
+ #receiver .tag{font-size:.76rem}
+ #receiver table{font-size:.67rem}
+ #receiver th,#receiver td{padding-inline:.08rem}
+}
+@media(forced-colors:active){
+ #receiver path{stroke:CanvasText}
+ #receiver .pin{background:CanvasText}
+ #receiver fieldset input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
+}
+@media print{#receiver{grid-template-columns:1fr 1fr}#receiver-options,#receiver-controls{display:none}#receiver .snapshot{display:block!important}}
 </style>
 </head>
 <body>
@@ -462,6 +529,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#reply">Signal timing test</a> · Can a reply catch the expanding shell?</p>
 <p class="small"><a href="#bend">Tidal response test</a> · What would it take to stop a growing bend?</p>
 <p class="small"><a href="#onset">Uneven emission</a> · Can a round source begin to shine unevenly?</p>
+<p class="small"><a href="#receiver">Receiver response</a> · Does the tidal reversal travel with the light?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -992,6 +1060,83 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <tr><th scope="row">3</th><td>3</td><td>0.37250</td><td>−0.80163</td></tr>
 <tr><th scope="row">4</th><td>1</td><td>None by end</td><td>+0.04250</td></tr>
 <tr><th scope="row">4</th><td>3</td><td>0.43335</td><td>−0.04417</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="receiver" class="panel conversion" aria-labelledby="receiver-title">
+<div>
+<div class="kicker">Expanding receiver · Tidal curvature</div>
+<h2 id="receiver-title">Does the tidal reversal travel with the light?</h2>
+<p>Follow a ray from the <a href="#onset">unevenly glowing layer</a> to an expanding wall that absorbs it. If a tidal effect at the source switches sign, will the wall register the same switch?</p>
+<p><strong>The wall has its own response.</strong> In the quadrupole example (<i>ℓ</i> = 2, rate 1), the wall’s intrinsic tide reverses at radius <strong>4.3956</strong>. The ray emitted when the source tide reverses arrives later, at radius <strong>4.5914</strong>.</p>
+<p>The wall has already received radiation from earlier times. In the finer pattern (<i>ℓ</i> = 4, rate 1), its intrinsic tide still changes sign, even though we find no sign change at the source by the cutoff.</p>
+<p><strong>Scattering also matters.</strong> In a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_TIDES_20261219/kinetic.md">particle model</a> with the same quadrupole and source rate, a scattering rate of Γ = 3 moves the wall reversal to emission label 0.31051. That is earlier than both free streaming (0.31224) and perfect fluid behavior (0.31327).</p>
+<p class="small">These curves assume perfect fluid behavior on the wall. They describe local gravity in a linear model. Predicting a pattern on the sky would require additional physics.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_TIDES_20261219/receiver.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_TIDES_20261219/README.md">Study overview</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_TIDES_20261219/wall.py">Evolution code</a></p>
+</div>
+<figure id="receiver-plots" aria-labelledby="receiver-caption" style="--cursor:100%">
+<div class="choose" id="receiver-options" hidden>
+<fieldset aria-labelledby="receiver-ell">
+<span class="group-label" id="receiver-ell">Degree <i>ℓ</i></span>
+<label><input type="radio" name="receiver-ell" value="2" checked><span>2</span></label>
+<label><input type="radio" name="receiver-ell" value="4"><span>4</span></label>
+</fieldset>
+<fieldset aria-labelledby="receiver-rate">
+<span class="group-label" id="receiver-rate">Response rate</span>
+<label><input type="radio" name="receiver-rate" value="0.25"><span>0.25</span></label>
+<label><input type="radio" name="receiver-rate" value="1" checked><span>1</span></label>
+<label><input type="radio" name="receiver-rate" value="4"><span>4</span></label>
+</fieldset>
+</div>
+<div class="snapshot" id="receiver-snapshot">Degree 2 · Response rate 1</div>
+<div role="status" aria-atomic="true">
+<div class="tag teal"><span class="name">Source · <i>W</i><sub>gap</sub></span><strong id="receiver-source">−1.55071</strong></div>
+<div class="trace teal" aria-hidden="true">
+<div id="receiver-source-axis"><div class="axis" style="bottom:13.39285714%"><span>−1.5</span></div><div class="axis" style="bottom:46.87500000%"><span>−0.75</span></div><div class="axis zero" style="bottom:80.35714286%"><span>0</span></div></div>
+<svg viewBox="0 0 800 200" preserveAspectRatio="none"><path id="receiver-source-curve" d="M0.000 39.286 3.333 39.286 6.667 39.286 10.000 39.285 13.333 39.284 16.667 39.283 20.000 39.281 23.333 39.279 26.667 39.276 30.000 39.271 33.333 39.266 36.667 39.259 40.000 39.252 43.333 39.243 46.667 39.232 50.000 39.220 53.333 39.206 56.667 39.190 60.000 39.173 63.333 39.153 66.667 39.132 70.000 39.108 73.333 39.082 76.667 39.053 80.000 39.023 83.333 38.989 86.667 38.953 90.000 38.915 93.333 38.873 96.667 38.829 100.000 38.781 103.333 38.731 106.667 38.678 110.000 38.621 113.333 38.562 116.667 38.499 120.000 38.432 123.333 38.363 126.667 38.290 130.000 38.213 133.333 38.133 136.667 38.049 140.000 37.962 143.333 37.871 146.667 37.776 150.000 37.677 153.333 37.575 156.667 37.469 160.000 37.359 163.333 37.245 166.667 37.128 170.000 37.006 173.333 36.881 176.667 36.751 180.000 36.618 183.333 36.481 186.667 36.340 190.000 36.195 193.333 36.046 196.667 35.893 200.000 35.737 203.333 35.576 206.667 35.412 210.000 35.244 213.333 35.072 216.667 34.897 220.000 34.717 223.333 34.535 226.667 34.348 230.000 34.159 233.333 33.965 236.667 33.769 240.000 33.569 243.333 33.365 246.667 33.159 250.000 32.949 253.333 32.737 256.667 32.521 260.000 32.303 263.333 32.082 266.667 31.858 270.000 31.632 273.333 31.404 276.667 31.173 280.000 30.940 283.333 30.705 286.667 30.468 290.000 30.229 293.333 29.988 296.667 29.747 300.000 29.503 303.333 29.259 306.667 29.014 310.000 28.767 313.333 28.521 316.667 28.273 320.000 28.026 323.333 27.778 326.667 27.530 330.000 27.283 333.333 27.036 336.667 26.789 340.000 26.544 343.333 26.299 346.667 26.057 350.000 25.815 353.333 25.575 356.667 25.338 360.000 25.103 363.333 24.870 366.667 24.640 370.000 24.413 373.333 24.189 376.667 23.969 380.000 23.753 383.333 23.541 386.667 23.334 390.000 23.131 393.333 22.933 396.667 22.741 400.000 22.554 403.333 22.373 406.667 22.198 410.000 22.030 413.333 21.869 416.667 21.716 420.000 21.570 423.333 21.431 426.667 21.302 430.000 21.180 433.333 21.068 436.667 20.966 440.000 20.873 443.333 20.790 446.667 20.718 450.000 20.657 453.333 20.607 456.667 20.569 460.000 20.543 463.333 20.530 466.667 20.529 470.000 20.542 473.333 20.569 476.667 20.610 480.000 20.666 483.333 20.737 486.667 20.824 490.000 20.926 493.333 21.046 496.667 21.182 500.000 21.335 503.333 21.507 506.667 21.697 510.000 21.906 513.333 22.134 516.667 22.382 520.000 22.650 523.333 22.940 526.667 23.250 530.000 23.583 533.333 23.938 536.667 24.316 540.000 24.717 543.333 25.142 546.667 25.592 550.000 26.067 553.333 26.568 556.667 27.094 560.000 27.648 563.333 28.228 566.667 28.837 570.000 29.474 573.333 30.139 576.667 30.835 580.000 31.560 583.333 32.316 586.667 33.104 590.000 33.923 593.333 34.775 596.667 35.660 600.000 36.578 603.333 37.531 606.667 38.519 610.000 39.542 613.333 40.601 616.667 41.697 620.000 42.830 623.333 44.002 626.667 45.212 630.000 46.461 633.333 47.750 636.667 49.079 640.000 50.450 643.333 51.862 646.667 53.317 650.000 54.815 653.333 56.357 656.667 57.943 660.000 59.574 663.333 61.251 666.667 62.974 670.000 64.744 673.333 66.562 676.667 68.429 680.000 70.344 683.333 72.309 686.667 74.324 690.000 76.391 693.333 78.509 696.667 80.680 700.000 82.904 703.333 85.181 706.667 87.513 710.000 89.900 713.333 92.343 716.667 94.843 720.000 97.400 723.333 100.015 726.667 102.688 730.000 105.421 733.333 108.213 736.667 111.067 740.000 113.982 743.333 116.958 746.667 119.998 750.000 123.101 753.333 126.269 756.667 129.501 760.000 132.799 763.333 136.163 766.667 139.594 770.000 143.092 773.333 146.660 776.667 150.296 780.000 154.002 783.333 157.778 786.667 161.626 790.000 165.546 793.333 169.538 796.667 173.603 800.000 177.742"/></svg>
+<i class="pin" id="receiver-source-point" style="bottom:11.128820784%"></i>
+</div>
+<div class="tag warm"><span class="name">Arrival · <i>W</i><sub>+</sub></span><strong id="receiver-arrival">−5.55196</strong></div>
+<div class="trace warm" aria-hidden="true">
+<div id="receiver-arrival-axis"><div class="axis" style="bottom:8.26446281%"><span>−10</span></div><div class="axis" style="bottom:49.58677686%"><span>−5</span></div><div class="axis zero" style="bottom:90.90909091%"><span>0</span></div></div>
+<svg viewBox="0 0 800 200" preserveAspectRatio="none"><path id="receiver-arrival-curve" d="M0.000 18.182 3.333 20.741 6.667 23.266 10.000 25.758 13.333 28.217 16.667 30.644 20.000 33.039 23.333 35.404 26.667 37.737 30.000 40.041 33.333 42.314 36.667 44.559 40.000 46.774 43.333 48.961 46.667 51.120 50.000 53.252 53.333 55.356 56.667 57.433 60.000 59.483 63.333 61.508 66.667 63.507 70.000 65.480 73.333 67.428 76.667 69.351 80.000 71.249 83.333 73.123 86.667 74.974 90.000 76.801 93.333 78.604 96.667 80.384 100.000 82.142 103.333 83.877 106.667 85.590 110.000 87.280 113.333 88.949 116.667 90.597 120.000 92.223 123.333 93.827 126.667 95.411 130.000 96.975 133.333 98.518 136.667 100.040 140.000 101.543 143.333 103.026 146.667 104.489 150.000 105.933 153.333 107.357 156.667 108.762 160.000 110.148 163.333 111.516 166.667 112.865 170.000 114.195 173.333 115.507 176.667 116.801 180.000 118.077 183.333 119.335 186.667 120.576 190.000 121.799 193.333 123.004 196.667 124.192 200.000 125.363 203.333 126.517 206.667 127.653 210.000 128.773 213.333 129.876 216.667 130.963 220.000 132.033 223.333 133.087 226.667 134.124 230.000 135.145 233.333 136.150 236.667 137.139 240.000 138.112 243.333 139.069 246.667 140.010 250.000 140.936 253.333 141.846 256.667 142.741 260.000 143.620 263.333 144.483 266.667 145.332 270.000 146.165 273.333 146.982 276.667 147.785 280.000 148.573 283.333 149.345 286.667 150.103 290.000 150.846 293.333 151.574 296.667 152.287 300.000 152.985 303.333 153.669 306.667 154.338 310.000 154.992 313.333 155.632 316.667 156.257 320.000 156.868 323.333 157.465 326.667 158.046 330.000 158.614 333.333 159.167 336.667 159.706 340.000 160.231 343.333 160.741 346.667 161.237 350.000 161.719 353.333 162.187 356.667 162.641 360.000 163.080 363.333 163.506 366.667 163.917 370.000 164.314 373.333 164.698 376.667 165.067 380.000 165.422 383.333 165.764 386.667 166.091 390.000 166.405 393.333 166.704 396.667 166.990 400.000 167.262 403.333 167.520 406.667 167.764 410.000 167.995 413.333 168.212 416.667 168.414 420.000 168.604 423.333 168.779 426.667 168.941 430.000 169.088 433.333 169.223 436.667 169.343 440.000 169.450 443.333 169.543 446.667 169.623 450.000 169.689 453.333 169.742 456.667 169.781 460.000 169.806 463.333 169.818 466.667 169.816 470.000 169.801 473.333 169.772 476.667 169.730 480.000 169.675 483.333 169.606 486.667 169.524 490.000 169.428 493.333 169.319 496.667 169.197 500.000 169.061 503.333 168.912 506.667 168.750 510.000 168.575 513.333 168.387 516.667 168.186 520.000 167.971 523.333 167.743 526.667 167.503 530.000 167.249 533.333 166.983 536.667 166.703 540.000 166.411 543.333 166.106 546.667 165.788 550.000 165.457 553.333 165.114 556.667 164.758 560.000 164.389 563.333 164.008 566.667 163.614 570.000 163.208 573.333 162.790 576.667 162.359 580.000 161.916 583.333 161.461 586.667 160.993 590.000 160.513 593.333 160.022 596.667 159.518 600.000 159.003 603.333 158.476 606.667 157.937 610.000 157.386 613.333 156.823 616.667 156.250 620.000 155.664 623.333 155.068 626.667 154.460 630.000 153.840 633.333 153.210 636.667 152.569 640.000 151.916 643.333 151.253 646.667 150.579 650.000 149.895 653.333 149.199 656.667 148.494 660.000 147.778 663.333 147.051 666.667 146.315 670.000 145.568 673.333 144.812 676.667 144.046 680.000 143.270 683.333 142.484 686.667 141.689 690.000 140.884 693.333 140.070 696.667 139.247 700.000 138.415 703.333 137.575 706.667 136.725 710.000 135.867 713.333 135.000 716.667 134.125 720.000 133.241 723.333 132.350 726.667 131.450 730.000 130.543 733.333 129.628 736.667 128.706 740.000 127.776 743.333 126.839 746.667 125.895 750.000 124.943 753.333 123.985 756.667 123.021 760.000 122.050 763.333 121.072 766.667 120.089 770.000 119.099 773.333 118.104 776.667 117.103 780.000 116.096 783.333 115.084 786.667 114.067 790.000 113.045 793.333 112.018 796.667 110.986 800.000 109.950"/></svg>
+<i class="pin" id="receiver-arrival-point" style="bottom:45.025160365%"></i>
+</div>
+<div class="tag wall"><span class="name">Wall · <i>E</i><sub>4</sub></span><strong id="receiver-wall">+1.29778</strong></div>
+<div class="trace wall" aria-hidden="true">
+<div id="receiver-wall-axis"><div class="axis" style="bottom:9.67741935%"><span>−1.25</span></div><div class="axis zero" style="bottom:50.00000000%"><span>0</span></div><div class="axis" style="bottom:90.32258065%"><span>1.25</span></div></div>
+<svg viewBox="0 0 800 200" preserveAspectRatio="none"><path id="receiver-wall-curve" d="M0.000 100.000 3.333 102.487 6.667 104.920 10.000 107.301 13.333 109.630 16.667 111.908 20.000 114.136 23.333 116.313 26.667 118.442 30.000 120.522 33.333 122.555 36.667 124.540 40.000 126.478 43.333 128.371 46.667 130.218 50.000 132.021 53.333 133.779 56.667 135.493 60.000 137.165 63.333 138.793 66.667 140.380 70.000 141.926 73.333 143.430 76.667 144.894 80.000 146.318 83.333 147.702 86.667 149.048 90.000 150.355 93.333 151.624 96.667 152.856 100.000 154.051 103.333 155.209 106.667 156.331 110.000 157.417 113.333 158.468 116.667 159.484 120.000 160.466 123.333 161.414 126.667 162.329 130.000 163.210 133.333 164.058 136.667 164.875 140.000 165.659 143.333 166.412 146.667 167.134 150.000 167.825 153.333 168.485 156.667 169.116 160.000 169.717 163.333 170.288 166.667 170.831 170.000 171.345 173.333 171.831 176.667 172.289 180.000 172.720 183.333 173.123 186.667 173.500 190.000 173.850 193.333 174.174 196.667 174.472 200.000 174.744 203.333 174.991 206.667 175.213 210.000 175.411 213.333 175.584 216.667 175.733 220.000 175.859 223.333 175.961 226.667 176.039 230.000 176.095 233.333 176.128 236.667 176.139 240.000 176.128 243.333 176.095 246.667 176.041 250.000 175.965 253.333 175.868 256.667 175.751 260.000 175.613 263.333 175.455 266.667 175.277 270.000 175.079 273.333 174.862 276.667 174.625 280.000 174.369 283.333 174.095 286.667 173.802 290.000 173.491 293.333 173.162 296.667 172.815 300.000 172.450 303.333 172.068 306.667 171.668 310.000 171.252 313.333 170.819 316.667 170.369 320.000 169.903 323.333 169.421 326.667 168.922 330.000 168.409 333.333 167.879 336.667 167.334 340.000 166.775 343.333 166.200 346.667 165.610 350.000 165.006 353.333 164.387 356.667 163.755 360.000 163.108 363.333 162.447 366.667 161.773 370.000 161.086 373.333 160.385 376.667 159.671 380.000 158.944 383.333 158.204 386.667 157.451 390.000 156.687 393.333 155.910 396.667 155.121 400.000 154.320 403.333 153.507 406.667 152.683 410.000 151.847 413.333 151.000 416.667 150.142 420.000 149.273 423.333 148.393 426.667 147.502 430.000 146.601 433.333 145.690 436.667 144.769 440.000 143.837 443.333 142.896 446.667 141.945 450.000 140.985 453.333 140.015 456.667 139.036 460.000 138.047 463.333 137.050 466.667 136.044 470.000 135.029 473.333 134.006 476.667 132.975 480.000 131.935 483.333 130.887 486.667 129.831 490.000 128.768 493.333 127.697 496.667 126.618 500.000 125.532 503.333 124.439 506.667 123.338 510.000 122.231 513.333 121.117 516.667 119.997 520.000 118.869 523.333 117.736 526.667 116.596 530.000 115.451 533.333 114.299 536.667 113.141 540.000 111.978 543.333 110.810 546.667 109.636 550.000 108.457 553.333 107.273 556.667 106.083 560.000 104.890 563.333 103.691 566.667 102.488 570.000 101.281 573.333 100.069 576.667 98.854 580.000 97.634 583.333 96.411 586.667 95.184 590.000 93.954 593.333 92.720 596.667 91.483 600.000 90.243 603.333 89.000 606.667 87.755 610.000 86.507 613.333 85.256 616.667 84.004 620.000 82.749 623.333 81.492 626.667 80.233 630.000 78.973 633.333 77.711 636.667 76.448 640.000 75.184 643.333 73.918 646.667 72.652 650.000 71.385 653.333 70.117 656.667 68.849 660.000 67.580 663.333 66.312 666.667 65.044 670.000 63.775 673.333 62.508 676.667 61.240 680.000 59.974 683.333 58.708 686.667 57.443 690.000 56.180 693.333 54.918 696.667 53.657 700.000 52.398 703.333 51.141 706.667 49.886 710.000 48.633 713.333 47.383 716.667 46.135 720.000 44.890 723.333 43.648 726.667 42.408 730.000 41.172 733.333 39.940 736.667 38.711 740.000 37.485 743.333 36.264 746.667 35.047 750.000 33.834 753.333 32.625 756.667 31.421 760.000 30.222 763.333 29.028 766.667 27.839 770.000 26.655 773.333 25.477 776.667 24.305 780.000 23.138 783.333 21.978 786.667 20.823 790.000 19.675 793.333 18.534 796.667 17.400 800.000 16.272"/></svg>
+<i class="pin" id="receiver-wall-point" style="bottom:91.863812241%"></i>
+<span class="xtick" style="left:0">0</span><span class="xtick" style="left:45.77%">0.2</span><span class="xtick" style="left:100%">0.437</span></div>
+</div>
+<div class="clock"><span>Emission time <strong class="teal" id="receiver-reading">0.43697</strong></span><span>Arrival radius <strong id="receiver-radius">6.0000</strong></span></div>
+<div id="receiver-controls" hidden>
+<input id="receiver-time" type="range" aria-label="Emission time" min="0" max="0.43696943498694174" step="any" value="0.43696943498694174" aria-describedby="receiver-caption">
+<div class="actions">
+<button type="button" id="receiver-switch">Wall zero</button>
+<button type="button" id="receiver-cross">Source zero</button>
+<button type="button" id="receiver-end">Radius 6</button>
+</div>
+</div>
+<figcaption id="receiver-caption">Read down the three plots to follow one ray. Each vertical scale differs. All coefficients are multiplied by 1,000. A zero marks a sign change after launch. Times and radii use the spherical background.</figcaption>
+</figure>
+<details id="receiver-details" open>
+<summary>What each curve measures and how all six cases compare</summary>
+<p>The launch is round and initially at rest. The three coefficients refer to a unit initial variation in the internal fraction controlling the emission, at gain 1. The degree sets how fine the angular pattern is. The response rate sets how quickly a fraction controlling the brightness relaxes. The model assumes identical patterns on both faces of a perfectly absorbing wall. The newly deposited radiation immediately has isotropic pressure equal to a third of its density.</p>
+<p><strong>Source</strong> and <strong>arrival</strong> measure a directional part of the five-dimensional tidal field just outside the emitter and just inside the receiver. Both use the outward light direction, normalized in the respective local frames. <strong>Wall</strong> measures the trace-free tidal field intrinsic to the four-dimensional spacetime of the receiver. The plots show coefficients of a shared angular pattern with both angular indices down on the unit sphere.</p>
+<p>For the separate scattering test, massless particles enter the wall equally in all directions in the local injection frame. The rate Γ describes relaxation of the quadrupole in their directions of motion on the wall. The six cases here use the perfect fluid model.</p>
+<p>The times below label rays by emission. The calculation found no reversal in the arrival coefficient for these six cases. “None” means no numerical crossing detected after launch through reception at radius 6. This test covers the stated interval and a small variation around the spherical model.</p>
+<table>
+<caption>Emission times for the modeled sign changes</caption>
+<thead><tr><th scope="col">Degree</th><th scope="col">Rate</th><th scope="col">Source</th><th scope="col">Arrival</th><th scope="col">Wall</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>0.25</td><td>0.33506</td><td>None</td><td>0.32552</td></tr>
+<tr><th scope="row">2</th><td>1</td><td>0.33274</td><td>None</td><td>0.31327</td></tr>
+<tr><th scope="row">2</th><td>4</td><td>0.32496</td><td>None</td><td>0.27483</td></tr>
+<tr><th scope="row">4</th><td>0.25</td><td>None</td><td>None</td><td>0.35606</td></tr>
+<tr><th scope="row">4</th><td>1</td><td>None</td><td>None</td><td>0.34103</td></tr>
+<tr><th scope="row">4</th><td>4</td><td>0.43056</td><td>None</td><td>0.29388</td></tr>
 </tbody>
 </table>
 </details>
@@ -1606,6 +1751,1074 @@ el('data').open=false;
   chart.classList.add('active');
   node('controls').hidden=false;
   node('options').hidden=false;
+  node('details').open=false;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  // Precomputed traces at the same Chebyshev–Lobatto labels from wall.py.
+  // The launch label selects one ray and its reception event on the background.
+  const data = {
+  "cases": {
+    "2-0.25": {
+      "series": [
+        [
+          4.709935786983e-16,
+          3.025232742574e-08,
+          1.919242382591e-06,
+          2.153959157104e-05,
+          0.0001184844768106,
+          0.0004394930889788,
+          0.001266663083229,
+          0.003058091303179,
+          0.006465999049525,
+          0.01231644910696,
+          0.02153649096377,
+          0.03501993596326,
+          0.05343243459578,
+          0.07696963634762,
+          0.1050972199631,
+          0.1363154602056,
+          0.1679998793269,
+          0.1963696547954,
+          0.2166243933796,
+          0.2232676682328,
+          0.2106053811683,
+          0.1733742041955,
+          0.1074270348456,
+          0.01038498423545,
+          -0.117836989505,
+          -0.2747103864597,
+          -0.4550327183514,
+          -0.6511456210325,
+          -0.8534153705519,
+          -1.050928422942,
+          -1.232331663028,
+          -1.38673431955,
+          -1.504585900915,
+          -1.57845056176,
+          -1.603610844375
+        ],
+        [
+          -5.034157020861e-15,
+          -0.07953101805635,
+          -0.314574345029,
+          -0.6948501777545,
+          -1.204375016725,
+          -1.822928206279,
+          -2.527678960779,
+          -3.294712839586,
+          -4.10027423502,
+          -4.921640242146,
+          -5.737629334252,
+          -6.528810199593,
+          -7.277511536907,
+          -7.967748545176,
+          -8.585180367498,
+          -9.117194437617,
+          -9.553176447119,
+          -9.884970083892,
+          -10.10746763888,
+          -10.21921663753,
+          -10.22289617139,
+          -10.12552185003,
+          -9.938281789656,
+          -9.675977101427,
+          -9.356119583129,
+          -8.997805223264,
+          -8.62051851173,
+          -8.243022799884,
+          -7.882460242609,
+          -7.553732726392,
+          -7.269177362573,
+          -7.038499482249,
+          -6.868891166828,
+          -6.765247232079,
+          -6.730392191243
+        ],
+        [
+          -6.782883320396e-11,
+          -0.01984115847303,
+          -0.07798347522293,
+          -0.1704163281374,
+          -0.29087616211,
+          -0.4314070418538,
+          -0.5830242510261,
+          -0.7363977579246,
+          -0.8824851617756,
+          -1.013064056276,
+          -1.121134953706,
+          -1.201184438851,
+          -1.249313316087,
+          -1.263246541753,
+          -1.242250620832,
+          -1.186988919036,
+          -1.09934479702,
+          -0.9822363215288,
+          -0.8394359783939,
+          -0.6753973685019,
+          -0.4950820483113,
+          -0.3037764368903,
+          -0.1068920114758,
+          0.09024959281063,
+          0.2826347630689,
+          0.4657593646173,
+          0.635790247403,
+          0.7896664548711,
+          0.9251279089535,
+          1.040670422377,
+          1.135437134165,
+          1.209065478883,
+          1.261514137898,
+          1.292895703621,
+          1.303338464881
+        ]
+      ],
+      "zero": 0.335058133682,
+      "wall": 0.325517423803,
+      "ticks": [
+        [
+          -1.5,
+          -0.75,
+          0
+        ],
+        [
+          -10,
+          -5,
+          0
+        ],
+        [
+          -1.25,
+          0,
+          1.25
+        ]
+      ],
+      "bounds": [
+        [
+          -1.8,
+          0.44
+        ],
+        [
+          -11,
+          1.1
+        ],
+        [
+          -1.55,
+          1.55
+        ]
+      ]
+    },
+    "2-1": {
+      "series": [
+        [
+          4.409793163442e-16,
+          3.024704185916e-08,
+          1.917904254062e-06,
+          2.15059381622e-05,
+          0.0001181572054869,
+          0.0004376095495958,
+          0.001258910664781,
+          0.00303285549233,
+          0.006397026014684,
+          0.01215199870334,
+          0.02118550661294,
+          0.0343371463235,
+          0.05220589805173,
+          0.07491563414072,
+          0.1018680686611,
+          0.1315252294071,
+          0.1612708327475,
+          0.1873985130329,
+          0.2052627471513,
+          0.2096060005151,
+          0.1950463956399,
+          0.1566796680862,
+          0.09072389522258,
+          -0.004878782301874,
+          -0.1299891195637,
+          -0.2819975241659,
+          -0.4557957868672,
+          -0.6440068357516,
+          -0.8374531210174,
+          -1.025816589592,
+          -1.198423748244,
+          -1.345079394974,
+          -1.456871765384,
+          -1.526878456925,
+          -1.550714414439
+        ],
+        [
+          -5.171530930488e-15,
+          -0.07950318814199,
+          -0.3141334232716,
+          -0.6926543396794,
+          -1.197592954819,
+          -1.806854364803,
+          -2.495539197151,
+          -3.237687609761,
+          -4.007748474649,
+          -4.781669110713,
+          -5.537588207037,
+          -6.256177864726,
+          -6.92072008061,
+          -7.517024182171,
+          -8.033297821661,
+          -8.460073564498,
+          -8.790262872058,
+          -9.01936049023,
+          -9.145763555819,
+          -9.171116380114,
+          -9.10056064494,
+          -8.942773176458,
+          -8.709710711429,
+          -8.416042830542,
+          -8.078322539524,
+          -7.713999405705,
+          -7.340408667113,
+          -6.9738663363,
+          -6.62896957954,
+          -6.318154492243,
+          -6.051512948429,
+          -5.836827489372,
+          -5.679755176636,
+          -5.58407982445,
+          -5.551955595789
+        ],
+        [
+          -6.101749893958e-11,
+          -0.01983421065929,
+          -0.07787385782802,
+          -0.1698742193335,
+          -0.2892181184726,
+          -0.4275266487585,
+          -0.5753843628001,
+          -0.7230884175748,
+          -0.8613434456972,
+          -0.981844580543,
+          -1.077713474974,
+          -1.143772693235,
+          -1.176661562723,
+          -1.174811442472,
+          -1.138309873112,
+          -1.068689852853,
+          -0.9686811120715,
+          -0.8419544191793,
+          -0.6928791887436,
+          -0.5263021962859,
+          -0.3473448894105,
+          -0.1612116495909,
+          0.02699754511797,
+          0.2124705493697,
+          0.3908550318638,
+          0.5584049131294,
+          0.7120847039586,
+          0.8496177837643,
+          0.9694715063445,
+          1.07078110888,
+          1.153223354688,
+          1.216857707544,
+          1.261956527576,
+          1.288846141255,
+          1.297778179479
+        ]
+      ],
+      "zero": 0.33273931037,
+      "wall": 0.313265230305,
+      "ticks": [
+        [
+          -1.5,
+          -0.75,
+          0
+        ],
+        [
+          -10,
+          -5,
+          0
+        ],
+        [
+          -1.25,
+          0,
+          1.25
+        ]
+      ],
+      "bounds": [
+        [
+          -1.8,
+          0.44
+        ],
+        [
+          -11,
+          1.1
+        ],
+        [
+          -1.55,
+          1.55
+        ]
+      ]
+    },
+    "2-4": {
+      "series": [
+        [
+          3.446611817026e-16,
+          3.02259115563e-08,
+          1.912566630743e-06,
+          2.137216247611e-05,
+          0.0001168624850002,
+          0.0004302031734869,
+          0.001228648531246,
+          0.002935174923761,
+          0.006132585999993,
+          0.01152812082722,
+          0.01986919325602,
+          0.03180795255991,
+          0.04772219872675,
+          0.06751164925542,
+          0.09039959760097,
+          0.1147779454254,
+          0.1381356760488,
+          0.1571050478833,
+          0.1676456678972,
+          0.1653657730687,
+          0.1459561212253,
+          0.1056897390867,
+          0.04192526649884,
+          -0.04645370272004,
+          -0.158724831778,
+          -0.2921842678737,
+          -0.4421976594344,
+          -0.6024428984844,
+          -0.7653198474178,
+          -0.9224850044383,
+          -1.065458752336,
+          -1.186249583823,
+          -1.277942386078,
+          -1.335204792615,
+          -1.354674990316
+        ],
+        [
+          -5.353405041853e-15,
+          -0.07939199810492,
+          -0.3123779341118,
+          -0.6839624555609,
+          -1.170963830799,
+          -1.744391903127,
+          -2.372200933742,
+          -3.022027045318,
+          -3.663586312062,
+          -4.270512836093,
+          -4.821526314033,
+          -5.300919500607,
+          -5.698441945963,
+          -6.008723904799,
+          -6.230426969004,
+          -6.365317834595,
+          -6.417434676094,
+          -6.392456762514,
+          -6.297311899101,
+          -6.139983544318,
+          -5.929429438579,
+          -5.675507818962,
+          -5.388825916776,
+          -5.080467936366,
+          -4.761609753182,
+          -4.443068951239,
+          -4.134860809645,
+          -3.845830360116,
+          -3.583411812696,
+          -3.353537688431,
+          -3.160689988691,
+          -3.008061672777,
+          -2.897782374866,
+          -2.831158082532,
+          -2.80887877653
+        ],
+        [
+          -4.303132111971e-11,
+          -0.01980645179669,
+          -0.07743742917406,
+          -0.1677284383763,
+          -0.2827086768248,
+          -0.4124516653489,
+          -0.546082812621,
+          -0.6728099782026,
+          -0.7828555495011,
+          -0.8681961787822,
+          -0.9230515971402,
+          -0.9441011326078,
+          -0.9304416856234,
+          -0.8833305426286,
+          -0.8057772101274,
+          -0.7020577140234,
+          -0.577221542846,
+          -0.4366471804542,
+          -0.2856810300646,
+          -0.1293719517357,
+          0.02770510385187,
+          0.1815542670017,
+          0.3288137501431,
+          0.4667781571631,
+          0.5933985254638,
+          0.7072633736065,
+          0.8075593024496,
+          0.8940084413044,
+          0.9667818508187,
+          1.026391586105,
+          1.07356794889,
+          1.10913130337,
+          1.133869090377,
+          1.148428335038,
+          1.153232383121
+        ]
+      ],
+      "zero": 0.324962326184,
+      "wall": 0.274827281707,
+      "ticks": [
+        [
+          -1.5,
+          -0.75,
+          0
+        ],
+        [
+          -10,
+          -5,
+          0
+        ],
+        [
+          -1.25,
+          0,
+          1.25
+        ]
+      ],
+      "bounds": [
+        [
+          -1.8,
+          0.44
+        ],
+        [
+          -11,
+          1.1
+        ],
+        [
+          -1.55,
+          1.55
+        ]
+      ]
+    },
+    "4-0.25": {
+      "series": [
+        [
+          4.714411383203e-16,
+          3.029945534836e-08,
+          1.931209684885e-06,
+          2.184216277486e-05,
+          0.0001214494074261,
+          0.0004567309980715,
+          0.001338535036091,
+          0.003295831542417,
+          0.007128596955062,
+          0.01393384602874,
+          0.02508663320823,
+          0.04215944001277,
+          0.0667695633987,
+          0.1003554403301,
+          0.1438984391609,
+          0.1976239985204,
+          0.2607310950504,
+          0.3312072030775,
+          0.4057831783456,
+          0.4800670083472,
+          0.5488684846173,
+          0.6066932571416,
+          0.6483514582407,
+          0.669600629169,
+          0.6677309192832,
+          0.6420050872554,
+          0.5938855573639,
+          0.5270112991803,
+          0.4469224292158,
+          0.3605638849295,
+          0.275626281276,
+          0.1997991648906,
+          0.1400185198515,
+          0.1017874219886,
+          0.08863808832869
+        ],
+        [
+          -4.846454561602e-15,
+          -0.07951284469442,
+          -0.3142807343504,
+          -0.693341686863,
+          -1.199521373134,
+          -1.81085373051,
+          -2.502202707458,
+          -3.246861332045,
+          -4.017968541416,
+          -4.789661480742,
+          -5.537944483765,
+          -6.241296036661,
+          -6.881056315028,
+          -7.441649487615,
+          -7.91070170243,
+          -8.279115466614,
+          -8.541148468604,
+          -8.694516994914,
+          -8.74050536703,
+          -8.68402497301,
+          -8.533544102949,
+          -8.300813829497,
+          -8.000347472337,
+          -7.648663069899,
+          -7.263353848069,
+          -6.862093689979,
+          -6.46170106109,
+          -6.077372404324,
+          -5.722160317376,
+          -5.406724040767,
+          -5.139332507851,
+          -4.926063273969,
+          -4.771119296077,
+          -4.677180186736,
+          -4.645712465132
+        ],
+        [
+          -7.187284704211e-11,
+          -0.01983665595789,
+          -0.07791265483506,
+          -0.1700680495236,
+          -0.2898204302023,
+          -0.4289690205903,
+          -0.5783153000876,
+          -0.728411398721,
+          -0.8702576447604,
+          -0.9958890403199,
+          -1.098811329321,
+          -1.174267641143,
+          -1.2193356065,
+          -1.232872048979,
+          -1.215336728873,
+          -1.168536060698,
+          -1.0953301516,
+          -0.999341161136,
+          -0.8846893010953,
+          -0.7557682255962,
+          -0.6170584514109,
+          -0.4729694273387,
+          -0.3276995400626,
+          -0.1851078082109,
+          -0.04859843440111,
+          0.07897375512902,
+          0.1953654615372,
+          0.2989642071832,
+          0.3887593889109,
+          0.4642669476372,
+          0.5254167295182,
+          0.5724170135401,
+          0.605613337269,
+          0.6253586280461,
+          0.6319093384964
+        ]
+      ],
+      "zero": null,
+      "wall": 0.356060897269,
+      "ticks": [
+        [
+          0,
+          0.35,
+          0.7
+        ],
+        [
+          -10,
+          -5,
+          0
+        ],
+        [
+          -1.25,
+          0,
+          1.25
+        ]
+      ],
+      "bounds": [
+        [
+          -0.16,
+          0.8
+        ],
+        [
+          -11,
+          1.1
+        ],
+        [
+          -1.55,
+          1.55
+        ]
+      ]
+    },
+    "4-1": {
+      "series": [
+        [
+          4.41407054327e-16,
+          3.029416377397e-08,
+          1.929864891158e-06,
+          2.180813191933e-05,
+          0.0001211156081018,
+          0.0004547887009233,
+          0.001330433769429,
+          0.00326904560721,
+          0.007054065278746,
+          0.01375251024571,
+          0.02469073830343,
+          0.04136957336694,
+          0.0653101757335,
+          0.09783349080882,
+          0.1397913183162,
+          0.1912833921492,
+          0.2514084230228,
+          0.3181034525801,
+          0.3881215690775,
+          0.4571817200047,
+          0.5202977978416,
+          0.5722621970435,
+          0.6082284425491,
+          0.6243152043534,
+          0.6181451599137,
+          0.5892386638116,
+          0.5392023934027,
+          0.4716825738912,
+          0.3920851222044,
+          0.3070953165047,
+          0.2240530275894,
+          0.1502537700944,
+          0.0922504851064,
+          0.05522715214541,
+          0.04250498417457
+        ],
+        [
+          -4.996022199536e-15,
+          -0.07948501901578,
+          -0.3138400856738,
+          -0.6911489946585,
+          -1.192757219482,
+          -1.794849071176,
+          -2.470271556447,
+          -3.190364644196,
+          -3.926617717319,
+          -4.652045951821,
+          -5.342242679646,
+          -5.976106091082,
+          -6.536266061293,
+          -7.009257843667,
+          -7.385506942542,
+          -7.659199516142,
+          -7.828108002502,
+          -7.893418663247,
+          -7.859570708835,
+          -7.73407758864,
+          -7.527274743246,
+          -7.251935785641,
+          -6.922722922901,
+          -6.555479572745,
+          -6.166419051565,
+          -5.771297325842,
+          -5.384669685507,
+          -5.019318267405,
+          -4.685905153825,
+          -4.392864402183,
+          -4.146506812523,
+          -3.951281639384,
+          -3.810123811271,
+          -3.724813147996,
+          -3.696280745967
+        ],
+        [
+          -6.49905702585e-11,
+          -0.01982970919587,
+          -0.07780310390708,
+          -0.1695266820105,
+          -0.2881664262998,
+          -0.4251034203181,
+          -0.5707173305368,
+          -0.7152011077801,
+          -0.8493198547941,
+          -0.9650456790148,
+          -1.056022769232,
+          -1.117839733629,
+          -1.148108261955,
+          -1.146367610066,
+          -1.113851541651,
+          -1.05316563591,
+          -0.9679259793254,
+          -0.8624045227439,
+          -0.7412135110682,
+          -0.6090451561266,
+          -0.4704677311164,
+          -0.3297693034228,
+          -0.1908370874536,
+          -0.05706310307295,
+          0.06872719917549,
+          0.1843207313878,
+          0.2881310488233,
+          0.379175632862,
+          0.4570144208234,
+          0.5216532855117,
+          0.5734214977385,
+          0.6128359586938,
+          0.6404664847222,
+          0.6568157560244,
+          0.6622252944874
+        ]
+      ],
+      "zero": null,
+      "wall": 0.34103474341,
+      "ticks": [
+        [
+          0,
+          0.35,
+          0.7
+        ],
+        [
+          -10,
+          -5,
+          0
+        ],
+        [
+          -1.25,
+          0,
+          1.25
+        ]
+      ],
+      "bounds": [
+        [
+          -0.16,
+          0.8
+        ],
+        [
+          -11,
+          1.1
+        ],
+        [
+          -1.55,
+          1.55
+        ]
+      ]
+    },
+    "4-4": {
+      "series": [
+        [
+          3.450275460211e-16,
+          3.027300674936e-08,
+          1.924500642767e-06,
+          2.167285433991e-05,
+          0.0001197950139869,
+          0.0004471506072279,
+          0.0012988041633,
+          0.003165330597121,
+          0.006768153683709,
+          0.01306396201362,
+          0.02320399077416,
+          0.03843796345043,
+          0.05996025515355,
+          0.08870699162604,
+          0.1251258059703,
+          0.1689521902282,
+          0.2190344805809,
+          0.2732503632862,
+          0.3285494720651,
+          0.3811393705762,
+          0.4268086371752,
+          0.4613555657131,
+          0.481069682302,
+          0.4832006799585,
+          0.466348282312,
+          0.4307170091805,
+          0.3781992945599,
+          0.3122746719922,
+          0.2377371100131,
+          0.1602830821403,
+          0.08600707506585,
+          0.02085811454195,
+          -0.02988892729155,
+          -0.06209857555703,
+          -0.07313652523738
+        ],
+        [
+          -5.216545726425e-15,
+          -0.07937384590048,
+          -0.3120856850321,
+          -0.6824695961156,
+          -1.166198746148,
+          -1.732657474598,
+          -2.347742625572,
+          -2.976732993404,
+          -3.586912237387,
+          -4.149707872939,
+          -4.642194935126,
+          -5.04789874786,
+          -5.356915427974,
+          -5.565447892072,
+          -5.674919228708,
+          -5.690860737338,
+          -5.621768858183,
+          -5.478084041103,
+          -5.271377747078,
+          -5.01376152974,
+          -4.717475213158,
+          -4.394583166442,
+          -4.056710987571,
+          -3.71478136606,
+          -3.378743269628,
+          -3.057318539455,
+          -2.757805137111,
+          -2.485974197521,
+          -2.246082591714,
+          -2.041000992372,
+          -1.872436818969,
+          -1.741216972261,
+          -1.647589035091,
+          -1.591500799939,
+          -1.572824445983
+        ],
+        [
+          -4.349242093708e-11,
+          -0.01980195453565,
+          -0.07736694019264,
+          -0.1673838428611,
+          -0.2816729172697,
+          -0.410086312767,
+          -0.5415781670503,
+          -0.6653018526008,
+          -0.771601887814,
+          -0.8527947764054,
+          -0.9036699256586,
+          -0.9216832333528,
+          -0.9068571370256,
+          -0.8614370529659,
+          -0.7893802716833,
+          -0.6957655640756,
+          -0.5862084652372,
+          -0.4663502639409,
+          -0.3414630529633,
+          -0.216185389453,
+          -0.09437949244857,
+          0.02091428713037,
+          0.1274555000523,
+          0.2237413167644,
+          0.3089237564519,
+          0.3827178238361,
+          0.4453052547478,
+          0.4972349234955,
+          0.5393202339583,
+          0.5725349511529,
+          0.5979106336078,
+          0.6164400865747,
+          0.6289916036559,
+          0.6362382407868,
+          0.6386053233155
+        ]
+      ],
+      "zero": 0.430563966206,
+      "wall": 0.293884923233,
+      "ticks": [
+        [
+          0,
+          0.35,
+          0.7
+        ],
+        [
+          -10,
+          -5,
+          0
+        ],
+        [
+          -1.25,
+          0,
+          1.25
+        ]
+      ],
+      "bounds": [
+        [
+          -0.16,
+          0.8
+        ],
+        [
+          -11,
+          1.1
+        ],
+        [
+          -1.55,
+          1.55
+        ]
+      ]
+    }
+  },
+  "u": [
+    0.0,
+    0.0009320172870563455,
+    0.003720117505352208,
+    0.008340513566881582,
+    0.01475378588155323,
+    0.02290521867123452,
+    0.03272526678547813,
+    0.04413014903622479,
+    0.05702256298935937,
+    0.07129251511477079,
+    0.08681825921236849,
+    0.10346733510773488,
+    0.12109769875562969,
+    0.13955893410970005,
+    0.1586935364191533,
+    0.17833825600375597,
+    0.1983254910425453,
+    0.21848471749347084,
+    0.2386439439443964,
+    0.2586311789831857,
+    0.2782758985677884,
+    0.2974105008772417,
+    0.31587173623131193,
+    0.3335020998792067,
+    0.3501511757745732,
+    0.365676919872171,
+    0.3799468719975824,
+    0.39283928595071693,
+    0.4042441682014636,
+    0.4140642163157072,
+    0.4222156491053885,
+    0.4286289214200602,
+    0.43324931748158957,
+    0.43603741769988547,
+    0.43696943498694174
+  ],
+  "r": [
+    2.466748130148,
+    2.470803233797,
+    2.482955699164,
+    2.503169058527,
+    2.531389154588,
+    2.567553161942,
+    2.611600553491,
+    2.663484673437,
+    2.723183555879,
+    2.790708736731,
+    2.866110986578,
+    2.949482083886,
+    3.040951906892,
+    3.140680224584,
+    3.248842609359,
+    3.365609891418,
+    3.491120558587,
+    3.625445520776,
+    3.768544767523,
+    3.92021572885,
+    4.0800336998,
+    4.247285612566,
+    4.420899833904,
+    4.599376582198,
+    4.780725950234,
+    4.962423162151,
+    5.141393106361,
+    5.314037590159,
+    5.476318123854,
+    5.623903290141,
+    5.752382186383,
+    5.857534262018,
+    5.935632727686,
+    5.983746672176,
+    6.0
+  ]
+};
+  const node=id=>document.getElementById('receiver-'+id);
+  const slider=node('time'), end=Number(slider.max);
+  const u=data.u, labels=['source','arrival','wall'];
+  const weights=u.map((_,i)=>(i%2?-1:1)*(i===0||i===u.length-1 ? .5 : 1));
+  const position=(x,bounds)=>100*(x-bounds[0])/(bounds[1]-bounds[0]);
+  let active;
+
+  function sample(values,t){
+    let v=0,w=0;
+    for(let j=0;j<u.length;j++){
+      if(Math.abs(t-u[j])<1e-14)return values[j];
+      const term=weights[j]/(t-u[j]);
+      v+=term*values[j];
+      w+=term;
+    }
+    return v/w;
+  }
+  function signed(y){
+    if(Math.abs(y)<.000005)return '0.00000';
+    return (y>0?'+':'−')+Math.abs(y).toFixed(5);
+  }
+  function read(){
+    const t=slider.valueAsNumber, radius=sample(data.r,t).toFixed(4);
+    node('reading').textContent=t.toFixed(5);
+    node('radius').textContent=radius;
+    slider.setAttribute('aria-valuetext',t.toFixed(5)+' emitter time units, arrival radius '+radius);
+    node('plots').style.setProperty('--cursor',100*t/end+'%');
+    labels.forEach((id,i)=>{
+      const y=sample(active.series[i],t);
+      node(id).textContent=signed(y);
+      node(id+'-point').style.bottom=position(y,active.bounds[i])+'%';
+    });
+  }
+  function choose(t){
+    slider.value=String(Math.max(0,Math.min(end,t)));
+    read();
+  }
+  function draw(){
+    const choice=name=>node('options').querySelector('input[name="receiver-'+name+'"]:checked').value;
+    const ell=choice('ell'),rate=choice('rate');
+    active=data.cases[ell+'-'+rate];
+    node('snapshot').textContent='Degree '+ell+' · Response rate '+rate;
+    node('cross').disabled=active.zero===null;
+    node('cross').textContent=active.zero===null?'No source zero':'Source zero';
+    labels.forEach((id,i)=>{
+      const bounds=active.bounds[i];
+      node(id+'-axis').replaceChildren(...active.ticks[i].map(y=>{
+        const line=document.createElement('div'),mark=document.createElement('span');
+        line.className=y===0?'axis zero':'axis';
+        line.style.bottom=position(y,bounds)+'%';
+        mark.textContent=String(y).replace('-','−');
+        line.append(mark);
+        return line;
+      }));
+      const coords=[];
+      for(let j=0;j<=240;j++){
+        const y=sample(active.series[i],end*j/240);
+        coords.push((800*j/240).toFixed(3)+' '+(200-2*position(y,bounds)).toFixed(3));
+      }
+      node(id+'-curve').setAttribute('d','M'+coords.join(' '));
+    });
+    read();
+  }
+  node('options').addEventListener('change',draw);
+  slider.addEventListener('input',read);
+  slider.addEventListener('keydown',event=>{
+    const step={ArrowLeft:-.001,ArrowDown:-.001,ArrowRight:.001,ArrowUp:.001,PageDown:-.025,PageUp:.025};
+    if(Object.hasOwn(step,event.key)){
+      event.preventDefault();
+      choose(slider.valueAsNumber+step[event.key]);
+    }
+  });
+  node('switch').addEventListener('click',()=>choose(active.wall));
+  node('cross').addEventListener('click',()=>choose(active.zero));
+  node('end').addEventListener('click',()=>choose(end));
+  for(const trace of node('plots').querySelectorAll('.trace')){
+    trace.classList.add('active');
+    const track=event=>{
+      const box=trace.getBoundingClientRect();
+      choose((event.clientX-box.left)*end/box.width);
+    };
+    trace.addEventListener('pointerdown',event=>{
+      if(event.button!==0)return;
+      trace.setPointerCapture(event.pointerId);
+      track(event);
+    });
+    trace.addEventListener('pointermove',event=>{
+      if(trace.hasPointerCapture(event.pointerId))track(event);
+    });
+  }
+  draw();
+  node('snapshot').hidden=true;
+  node('options').hidden=false;
+  node('controls').hidden=false;
   node('details').open=false;
 })();
 </script>
