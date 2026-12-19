@@ -704,6 +704,61 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #pressure-options input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
 }
 @media print{#pressure{grid-template-columns:1fr 1.1fr}#pressure-options{display:none}}
+#joint{scroll-margin-top:1.25rem;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+#joint figure{margin:0}
+#joint-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:.4rem 0 0;padding:0;border:0;min-width:0;gap:.42rem}
+#joint-options label{cursor:pointer}
+#joint-options input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+#joint-options label span{display:block;text-align:center;font-size:.92rem;font-weight:650;padding:.61rem 0;color:var(--teal);border:1px solid var(--edge);border-radius:.4rem}
+#joint-options label:hover span,#joint-options input:checked+span{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+#joint-options input:focus-visible+span{outline:3px solid var(--focus);outline-offset:.16rem}
+#joint .label{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.05rem .32rem;margin-top:1.05rem;font-size:.92rem}
+#joint .reference{font-size:.88rem;font-weight:620}
+#joint .reference::before{display:inline-block;content:"";width:1.14rem;border-top:2px dashed var(--warm);vertical-align:middle;margin-right:.33rem}
+#joint .bars{margin:.62rem 0 1rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 1rem;font-size:.92rem;line-height:2.05}
+#joint .bars dt,#joint .bars dd:not(.ticks){display:flex;align-items:center}
+#joint .bars dt{justify-content:flex-end;font-weight:550;color:var(--sub)}
+#joint .bars dd:not(.ticks){grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) 4.3rem;gap:1rem;text-align:right}
+#joint .bar{position:relative;height:100%;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid var(--line)}
+#joint .bar::after{content:"";position:absolute;inset:0 auto 0 var(--joint-target);border-left:2px dashed var(--warm)}
+#joint .bar i{position:absolute;left:0;top:28%;height:44%;width:var(--length);background:var(--wash);border:1px solid var(--teal);border-radius:2px}
+#joint dd.met .bar i{background:var(--teal)}
+#joint dd.met strong{color:var(--teal)}
+#joint .ticks{display:flex;justify-content:space-between;line-height:1.35;font-size:.78rem;color:var(--sub);margin:.28rem 5.3rem 0 0;grid-column:2/-1}
+#joint .ticks span{display:flex;width:0;justify-content:center}
+#joint-result{background:var(--wash);padding:.58rem .76rem;border-radius:.42rem;font-size:.91rem;line-height:1.44;max-width:none;margin-top:0}
+#joint details{margin:0;grid-column:1/-1}
+#joint summary{padding-top:.76rem}
+#joint details p{max-width:96ch}
+#joint table{max-width:44rem;margin-top:.9rem}
+#joint .met-cell{background:var(--wash);font-weight:720;color:var(--teal)}
+@media(max-width:860px){#joint{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){
+ #joint table{font-size:.84rem}
+ #joint td,#joint th{padding-inline:.24rem}
+}
+@media(max-width:472px),(min-width:861px) and (max-width:960px){
+ #joint .label,#joint .reference,#joint-result{font-size:.85rem}
+ #joint .bars{column-gap:.78rem;font-size:.85rem}
+ #joint .bars dd:not(.ticks){column-gap:.76rem;grid-template-columns:minmax(0,1fr) 3.9rem}
+ #joint .ticks{margin-right:4.66rem}
+ #joint table{font-size:.78rem}
+ #joint td,#joint th{padding-inline:.1rem}
+}
+@media(max-width:390px){
+ #joint .bars{font-size:.81rem;column-gap:.67rem}
+ #joint .bars dd:not(.ticks){column-gap:.55rem;grid-template-columns:minmax(0,1fr) 3.68rem}
+ #joint .ticks{margin-right:4.23rem;font-size:.71rem}
+ #joint-options{gap:.31rem}
+ #joint td,#joint th{font-size:.72rem}
+}
+@media(forced-colors:active){
+ #joint .bar::after{border-color:CanvasText}
+ #joint .bar i{border-color:CanvasText}
+ #joint dd.met .bar i{background:CanvasText;forced-color-adjust:none}
+ #joint-options input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
+}
+@media print{#joint{grid-template-columns:1fr 1.1fr}#joint-options{display:none}}
 </style>
 </head>
 <body>
@@ -728,6 +783,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#echo">First return</a> · When the tide returns</p>
 <p class="small"><a href="#reception">Absorbed light</a> · What reaches the expanding wall?</p>
 <p class="small"><a href="#pressure">Source pressure</a> · How fast must the pressure change?</p>
+<p class="small"><a href="#joint">Thermal radiation</a> · Can the source carry away enough entropy?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -1545,6 +1601,61 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p><strong>What could change the pressure?</strong> Suppose the surface pressure depends only on the source density and the slope of that relation lies between zero and one. If they start equal and pressure cannot exceed density, they must stay equal as the density falls. That <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/material.md">restriction on the material</a> rules out each of the five reductions. They require another influence on pressure, such as a changing internal state of the source.</p>
 <p><strong>How big a change?</strong> To match the earlier 5.68% gain, the gap between source density and pressure must reach at least about <strong>38.5%</strong> of the source density at first return. This bound applies before the detector opens, even if pressure can change arbitrarily fast.</p>
 <p><strong>Can an ordinary thermal current do it?</strong> In a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/channels.md">specific two-component model</a>, ideal one-way bosonic channels at the emitting material’s temperature allow at most about <strong>3.29%</strong> extra mean flux. This calculation assumes those channels carry all outgoing entropy. A different source needs its own test.</p>
+</details>
+</section>
+<section id="joint" class="panel conversion" aria-labelledby="joint-title">
+<div>
+<div class="kicker">Pressure and entropy · Thermal emission</div>
+<h2 id="joint-title">Can the source carry away enough entropy?</h2>
+<p><strong>A delayed pulse has a cost.</strong> The source can save energy for later by moving it from hot matter into a store with negligible entropy. The escaping light must carry away enough entropy during that transfer.</p>
+<p><strong>Which frequencies escape?</strong> In this calculation the source sends out low frequencies and keeps the higher ones. Low frequencies can carry more entropy per unit of energy. An ideal filter adjusts its cutoff as the source’s temperature changes.</p>
+<p><strong>Two limits shape the pulse.</strong> The <a href="#pressure">pressure rate <i>P</i></a> limits how quickly pressure can change on the source clock. Capacity <i>K</i> is the power available across the whole thermal spectrum divided by the source’s maximum allowed power, both at the earliest possible return of a signal from the wall. At <i>K</i> = 2 the full spectrum could supply twice that power.</p>
+<p class="small">The target is the <a href="#reception-radial">earlier model gain</a> over continuous maximum emission during wall ages 3.67142 to 4.67142. Each bar shows a numerical upper limit under ideal operation. Whether a physical source can attain it remains open.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/joint.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/README.md">Study overview</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/cases.csv">Numerical cases (CSV)</a></p>
+</div>
+<figure aria-labelledby="joint-caption">
+<div class="tag"><span id="joint-label">Pressure rate limit <i>P</i></span><strong class="teal" id="joint-reading">2</strong></div>
+<fieldset id="joint-options" aria-labelledby="joint-label" hidden>
+<label><input type="radio" name="joint-limit" value="1"><span>1</span></label>
+<label><input type="radio" name="joint-limit" value="1.5"><span>1.5</span></label>
+<label><input type="radio" name="joint-limit" value="2" checked><span>2</span></label>
+<label><input type="radio" name="joint-limit" value="4"><span>4</span></label>
+<label><input type="radio" name="joint-limit" value="10"><span>10</span></label>
+</fieldset>
+<div class="label"><strong>Mean flux gain</strong><span class="warm reference">Target 5.6824%</span></div>
+<dl class="bars" style="--joint-target:71.03032843%" aria-label="Mean flux gain by capacity K">
+<dt><i>K</i> = 2</dt><dd><span class="bar" aria-hidden="true"><i style="--length:51.237743%"></i></span><strong>4.099%</strong></dd>
+<dt><i>K</i> = 4</dt><dd><span class="bar" aria-hidden="true"><i style="--length:58.6911258%"></i></span><strong>4.695%</strong></dd>
+<dt><i>K</i> = 8</dt><dd><span class="bar" aria-hidden="true"><i style="--length:64.1221193%"></i></span><strong>5.130%</strong></dd>
+<dt><i>K</i> = 16</dt><dd><span class="bar" aria-hidden="true"><i style="--length:68.1213419%"></i></span><strong>5.450%</strong></dd>
+<dt><i>K</i> = 32</dt><dd class="met"><span class="bar" aria-hidden="true"><i style="--length:71.1075292%"></i></span><strong>5.689%</strong></dd>
+<dt><i>K</i> = 64</dt><dd class="met"><span class="bar" aria-hidden="true"><i style="--length:73.3768726%"></i></span><strong>5.870%</strong></dd>
+<dt><i>K</i> = 128</dt><dd class="met"><span class="bar" aria-hidden="true"><i style="--length:75.1147118%"></i></span><strong>6.009%</strong></dd>
+
+<dd class="ticks" aria-hidden="true"><span>0%</span><span>2%</span><span>4%</span><span>6%</span><span>8%</span></dd></dl>
+<p id="joint-result" aria-live="polite" aria-atomic="true">At P = 2, the estimated capacity required is K ≈ 31.35. The first tested capacity to reach the target is 32.</p>
+<figcaption id="joint-caption">Solid bars reach the target. Outlined bars fall short. The dashed line marks the same target for every pressure setting.</figcaption>
+</figure>
+<details id="joint-details" open>
+<summary>Compare all 35 limits and check where the entropy goes</summary>
+<table>
+<caption>Mean flux gain in percent by capacity <i>K</i> and pressure rate <i>P</i>. Bold entries reach the target of 5.6824%.</caption>
+<thead><tr><th scope="col"><i>K</i></th><th scope="col"><i>P</i> 1</th><th scope="col"><i>P</i> 1.5</th><th scope="col"><i>P</i> 2</th><th scope="col"><i>P</i> 4</th><th scope="col"><i>P</i> 10</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>3.738</td><td>3.969</td><td>4.099</td><td>4.314</td><td>4.455</td></tr>
+<tr><th scope="row">4</th><td>4.258</td><td>4.539</td><td>4.695</td><td>4.949</td><td>5.113</td></tr>
+<tr><th scope="row">8</th><td>4.608</td><td>4.958</td><td>5.130</td><td>5.403</td><td>5.575</td></tr>
+<tr><th scope="row">16</th><td>4.789</td><td>5.271</td><td>5.450</td><td class="met-cell">5.729</td><td class="met-cell">5.901</td></tr>
+<tr><th scope="row">32</th><td>4.892</td><td>5.501</td><td class="met-cell">5.689</td><td class="met-cell">5.967</td><td class="met-cell">6.137</td></tr>
+<tr><th scope="row">64</th><td>4.957</td><td>5.647</td><td class="met-cell">5.870</td><td class="met-cell">6.145</td><td class="met-cell">6.311</td></tr>
+<tr><th scope="row">128</th><td>5.002</td><td class="met-cell">5.742</td><td class="met-cell">6.009</td><td class="met-cell">6.281</td><td class="met-cell">6.443</td></tr>
+</tbody>
+</table>
+<p><strong>Does dimming all frequencies equally work?</strong> Suppose a lossless splitter sends 10% of the power at every frequency into vacuum. Multiply the outgoing entropy by the source temperature and divide by the outgoing energy. The result is <strong>5.5004</strong>. The departing and retained beams share information. If the source can use only the retained beam, the same calculation with the entropy the source can shed locally gives at most <strong>1.03202</strong>.</p>
+<p>The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/modes.md">channel calculation</a> assumes independent thermal inputs, a controller that returns to its initial state and no other way to export entropy. Selecting whole frequency bands avoids splitting each incoming thermal mode between the two outputs.</p>
+<p><strong>Can the source supply even the starting power?</strong> Suppose each free massless scalar field in the bulk supplies <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/radial.md">one radial thermal channel per sphere</a>. At first return, weak collective gravity at the thermal scale and a thermal wavelength much shorter than the curvature radius imply <i>K</i> ≪ 1. This falls short even before filtering. Adding angular modes could raise the power, but they change the force on the shell. Its motion would need a new calculation.</p>
+<p><strong>How much does cooling matter?</strong> Suppose the energy-weighted average shortfall in normal force is at most 1%. For passive thermal channels, a local calculation puts the lower limit on <i>εX</i>² near <strong>4,237</strong> at fixed temperature and nearly twice as high at <strong>8,023</strong> <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/cooling.md">with cooling</a>. Here <i>ε</i> = <i>NG</i>₅<i>T</i><sub>∗</sub>³ and <i>X</i> = <i>RT</i><sub>∗</sub> combine the number of fields, the five-dimensional gravitational constant, the curvature radius and the temperature at first return. Both calculations use duration, energy and storage targets from the radial model. They leave the force required by gravity free.</p>
+<p><strong>Can that schedule hold the emitter at its fixed radius?</strong> At the end it pushes with about 4.6 times the force the layer requires. Enforcing <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/junction.md">the gravitational force balance</a> rules out <strong>every value of <i>εX</i>² up to 16,000</strong> for this thermal source and these targets. The expanding receiver’s motion with angled rays remains open. <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/force.pdf">Force supplement (PDF)</a></p>
 </details>
 </section>
 </main>
@@ -3580,6 +3691,231 @@ el('data').open=false;
       id(k).textContent=item[k].label;
       id(k+'-bar').style.setProperty('--width',item[k].width+'%');
     }
+  }
+  group.addEventListener('change',select);
+  select();
+  group.hidden=false;
+  id('details').open=false;
+})();
+</script>
+<script>
+(()=>{
+  const id=name=>document.getElementById('joint-'+name);
+  const settings={
+  "1": {
+    "gains": [
+      [
+        "3.738%",
+        46.7299105,
+        false
+      ],
+      [
+        "4.258%",
+        53.2217774,
+        false
+      ],
+      [
+        "4.608%",
+        57.5965725,
+        false
+      ],
+      [
+        "4.789%",
+        59.8572461,
+        false
+      ],
+      [
+        "4.892%",
+        61.1521518,
+        false
+      ],
+      [
+        "4.957%",
+        61.9680945,
+        false
+      ],
+      [
+        "5.002%",
+        62.5196207,
+        false
+      ]
+    ],
+    "message": "At P = 1, no tested capacity reaches the target. Even without the entropy limit, the pressure constraint caps the gain near 5.18%."
+  },
+  "1.5": {
+    "gains": [
+      [
+        "3.969%",
+        49.6140667,
+        false
+      ],
+      [
+        "4.539%",
+        56.7391151,
+        false
+      ],
+      [
+        "4.958%",
+        61.9808751,
+        false
+      ],
+      [
+        "5.271%",
+        65.8887561,
+        false
+      ],
+      [
+        "5.501%",
+        68.7686762,
+        false
+      ],
+      [
+        "5.647%",
+        70.5912261,
+        false
+      ],
+      [
+        "5.742%",
+        71.7804917,
+        true
+      ]
+    ],
+    "message": "At P = 1.5, the estimated capacity required is K ≈ 80.16. The first tested capacity to reach the target is 128."
+  },
+  "2": {
+    "gains": [
+      [
+        "4.099%",
+        51.237743,
+        false
+      ],
+      [
+        "4.695%",
+        58.6911258,
+        false
+      ],
+      [
+        "5.130%",
+        64.1221193,
+        false
+      ],
+      [
+        "5.450%",
+        68.1213419,
+        false
+      ],
+      [
+        "5.689%",
+        71.1075292,
+        true
+      ],
+      [
+        "5.870%",
+        73.3768726,
+        true
+      ],
+      [
+        "6.009%",
+        75.1147118,
+        true
+      ]
+    ],
+    "message": "At P = 2, the estimated capacity required is K ≈ 31.35. The first tested capacity to reach the target is 32."
+  },
+  "4": {
+    "gains": [
+      [
+        "4.314%",
+        53.9255141,
+        false
+      ],
+      [
+        "4.949%",
+        61.8656338,
+        false
+      ],
+      [
+        "5.403%",
+        67.5338967,
+        false
+      ],
+      [
+        "5.729%",
+        71.6115814,
+        true
+      ],
+      [
+        "5.967%",
+        74.590991,
+        true
+      ],
+      [
+        "6.145%",
+        76.8148125,
+        true
+      ],
+      [
+        "6.281%",
+        78.5142304,
+        true
+      ]
+    ],
+    "message": "At P = 4, the estimated capacity required is K ≈ 14.28. The first tested capacity to reach the target is 16."
+  },
+  "10": {
+    "gains": [
+      [
+        "4.455%",
+        55.6929981,
+        false
+      ],
+      [
+        "5.113%",
+        63.9091438,
+        false
+      ],
+      [
+        "5.575%",
+        69.681321,
+        false
+      ],
+      [
+        "5.901%",
+        73.7666735,
+        true
+      ],
+      [
+        "6.137%",
+        76.71102,
+        true
+      ],
+      [
+        "6.311%",
+        78.8859208,
+        true
+      ],
+      [
+        "6.443%",
+        80.5355811,
+        true
+      ]
+    ],
+    "message": "At P = 10, the estimated capacity required is K ≈ 9.81. The first tested capacity to reach the target is 16."
+  }
+};
+  const group=id('options');
+  const rows=document.querySelectorAll('#joint .bars dd:not(.ticks)');
+  function select(){
+    const p=group.querySelector('input:checked').value;
+    const scenario=settings[p];
+    id('reading').textContent=p;
+    rows.forEach((row,i)=>{
+      const [label,length,meets]=scenario.gains[i];
+      row.querySelector('strong').textContent=label;
+      row.querySelector('i').style.setProperty('--length',length+'%');
+      row.classList.toggle('met',meets);
+    });
+    id('result').textContent=scenario.message;
   }
   group.addEventListener('change',select);
   select();

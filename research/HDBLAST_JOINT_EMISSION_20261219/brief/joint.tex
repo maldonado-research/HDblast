@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00675D}
+\definecolor{ember}{HTML}{984016}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={Which radiation can carry the pulse?},
+pdfauthor={Ricardo Maldonado},pdfsubject={Spectral selection, entropy and surface pressure},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#joint}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_JOINT_EMISSION_20261219}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} RESEARCH BRIEF}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}19 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace5}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\begin{document}
+\renewcommand{\running}{THE SOURCE OF THE PULSE}
+\pdfbookmark[1]{Which radiation can carry the pulse?}{summary}
+{\raggedright\fontsize{27}{32}\selectfont\color{marine}Which radiation can carry the pulse?\par}
+\vspace{4pt}
+{\sffamily\large\bfseries\color{tide}Ricardo Maldonado}
+\hspace{9pt}{\sffamily\color{grey}19 December 2026}
+\par\vspace{6pt}
+
+Two spherical shells shine on opposite faces of an expanding wall in a five-dimensional model. Holding back energy early lets the shells shine more brightly later. An \href{https://doi.org/10.5281/zenodo.25404906}{earlier calculation} set a target for that later pulse, a \textbf{5.68\% increase in mean flux} over continuous maximum emission. Can a thermal source supply it?
+
+We keep the gravitational model fixed and vary which frequencies escape. Turning down all frequencies equally fails our test. Passing the lowest frequencies first allows more entropy to leave the source per unit of energy lost. Even that ideal filter can require substantial capacity.
+
+\subhead{How much radiation must be available?}
+Let $P$ limit how fast the source pressure can change on its own clock. Let $K$ be the power its thermal channels could carry if fully open, divided by the power required for full emission at the first return of a gravitational signal. Both powers refer to that instant.
+
+\vspace{6pt}
+\input{work/bars.tex}
+
+{\small\sffamily\color{grey}Each bar estimates the smallest capacity ratio that permits the same target in the idealized control problem. The unrestricted case allows an instantaneous pressure change. The vertical order runs from the slowest pressure response shown to the fastest.\par}
+
+\callout{\textbf{At $P=2$, the required capacity is about 31.35 times the initial demand.} More channels let the filter reach the requested power using a narrower range of low frequencies. The model leaves the physical channel count and the design of the filter open.}
+
+With $P=1$, even the earlier calculation with no entropy constraint allows only about 5.18\% more mean flux. Increasing channel capacity alone cannot reach the target there.
+
+\subhead{What the detector measures}
+We compare the energy arriving per unit wall area and time over a fixed late interval. Continuous maximum emission gives $8.39789\times10^{-7}$ in the model units. The target is $8.87509\times10^{-7}$. This comparison concerns the brightness of that interval. The wall can still end with a lower radiation density.
+
+\vfill
+{\small\sffamily\color{grey}AI-assisted theoretical research. The signals and thresholds are model calculations. They do not establish a physical emitter or an observed origin of the Big Bang.\par}
+
+\pagetop{PRESSURE AND ENTROPY}{Two limits on pressure}{What stops the pressure from falling?}
+The source has fixed radius 1.8 in units where light speed and the anti-de Sitter length are one. From first return onward we impose $|p_e'|\le P$. At first return the pressure equals its surface density. To describe a departure from this state, suppose a thermal component of density $U$ can transfer energy to a second component of density $V$ with negative pressure and negligible entropy. Then
+\[
+ \Sigma=U+V,\qquad p_e=U-V,\qquad V_*=0 .
+\]
+A star denotes first return. The source emits power per area $J=-\Sigma'$. Primes denote derivatives in emitter proper time. The gravitational matching conditions give
+\[
+ J=f(\Sigma)-6bV/e,\qquad b=A-2e\Sigma,\qquad
+ f(\Sigma)=\Sigma(3A/e-e/A-8\Sigma)
+\]
+with $e=1.8$ and $A=\sqrt{1+e^2}$. When $V=0$ the emitter is at its current power limit $f$.
+
+\subhead{An entropy budget}
+Let $T$ be the material temperature and $S$ its entropy per area. At fixed area and zero chemical potentials the thermal component satisfies $T S'=U'=-J-V'$. Let $C$ be a dimensionless allowance for entropy loss. If the source can lose entropy no faster than $CJ/T$, then $V'\le(C-1)J$. Consequently
+\[
+ \boxed{\quad -p_e'=J+2V'\ \le\ \min\{P,(2C-1)J\} .\quad}
+\]
+For an ordinary ideal one-way bosonic stream at the material temperature, $C=2$. At $P=2$ that allows only about 3.04\% more mean flux. Even arbitrarily rapid pressure control raises the ceiling only to about 3.29\%.
+
+\subhead{If the allowance is constant}
+Suppose $C$ can be set independently of power. With unrestricted pressure response, the target requires $C\simeq4.13797$. Slower responses require more. The fraction $\alpha=J/f$ reaches its minimum at the pressure turn and rises toward one as the detector opens.
+
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Pressure limit $P$ & Required $C$ & Minimum $\alpha$ & $\alpha$ at opening \\
+\midrule
+1.50 & 6.7053 & 3.18\% & 99.02\% \\
+2.00 & 5.5080 & 4.63\% & 99.04\% \\
+4.00 & 4.7225 & 5.71\% & 99.05\% \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\callout{All three cases start the exposure close to full power. Earlier measurements could help distinguish them. For a spectral filter the allowance $C$ varies as the source dims.}
+
+\vfill
+{\small\sffamily\href{\docs/independent.md}{Constant-allowance calculation}\enspace·\enspace\href{\docs/comparison.md}{Optimal schedules}\par}
+
+\pagetop{THE TWO OUTPUTS}{What a gray filter can do}{Can a dim beam remove more entropy?}
+
+Imagine sending thermal radiation and vacuum into a lossless beam splitter. One output escapes and the other returns to the source. A gray filter transmits the same fraction $\tau$ of power at every frequency. Dimming the beam can increase its entropy per unit energy dramatically. How much of this entropy did the source actually lose?
+
+\subhead{Follow both outputs}
+For a mode with mean occupation $n$, write its thermal entropy in units of $k_B$ as
+\[
+ g(n)=(1+n)\log(1+n)-n\log n .
+\]
+Set $g(0)=0$. The outgoing and returned modes are each thermal when examined separately, with occupations $\tau n$ and $(1-\tau)n$. Together they retain the input entropy $g(n)$ because the splitter acts unitarily. The sum of their individual entropies exceeds the joint entropy by their mutual information,
+\[
+ I=g(\tau n)+g((1-\tau)n)-g(n) .
+\]
+The source trades the input mode for the returned mode. Under the assumptions below, the maximum possible loss of entropy per mode is bounded by
+\[
+ g(n)-g((1-\tau)n)=g(\tau n)-I .
+\]
+
+\subhead{A filter that transmits 10\%}
+\vspace{5pt}
+\input{work/split.tex}
+
+{\small\sffamily\color{grey}The bars integrate the mode entropies over a continuum of one-way bosonic channels. Subtracting the correlation term from the outgoing value leaves the local allowance. All three use the same outgoing power for normalization.\par}
+
+\callout{\textbf{The escaping beam gives 5.5004, while the source can use at most 1.03202.} Counting the entire outgoing entropy would substantially overstate how much energy the source can transfer into $V$. Every such gray filter has a local allowance of at most two.}
+
+The calculation assumes independent thermal inputs initially uncorrelated with the rest of the source. Of the two outputs, a cyclic controller can access only the returned modes. It has no other entropy sink and keeps no record of the process. Reversible operation gives the upper bound. The splitter alone does not perform the internal energy transfer. A controller with access to both outputs would face a different limit.
+
+\vfill
+{\small\sffamily\href{\docs/modes.md}{Mode entropies, channel assumptions and checks}\par}
+
+\pagetop{SPECTRAL SELECTION}{Why low frequencies help}{Which frequencies should escape?}
+
+At fixed transmitted power, the most favorable filter in this class opens low frequencies completely and returns the rest. To see why, write $x=\hbar\omega/(k_B T)$ and $n=1/(\exp x-1)$. Concavity of $g$ implies
+\[
+ g(n)-g((1-\tau)n)\le \tau g(n) .
+\]
+The right side is attained for a fully open or closed mode. For an open mode the entropy removed per energy, multiplied by $T$, is $g(n)/(xn)$. This decreases with $x$. Filling the lowest frequencies first therefore gives the largest available entropy at fixed power.
+
+\subhead{A power-dependent allowance}
+For a continuum of one-dimensional channels let $F$ be the unfiltered power per area. The assumed thermal law gives $F=KJ_*U/\Sigma_*$ since $U$ and $F$ both scale as $T^2$. Define $\rho=J/F$. For the optimal low-pass filter choose its cutoff $x_c$ so that
+\[
+ \rho=\frac{6}{\pi^2}\int_0^{x_c}\frac{x}{\exp x-1}\,dx,\qquad
+ C(\rho)=\frac{6}{\pi^2\rho}\int_0^{x_c} g\!\left(\frac{1}{\exp x-1}\right)dx .
+\]
+
+\vspace{7pt}
+\input{work/spectral.tex}
+
+{\small\sffamily\color{grey}The horizontal scale gives equal space to equal ratios. At full transmission $C=2$. As the filter narrows, the allowance per emitted energy grows, but the maximum rate of energy storage $(C-1)J$ tends to zero at fixed $F$.\par}
+
+\callout{\textbf{Two percentages describe different limits.} At the turn in the $P=2$ example, the emitter uses 2.77\% of its gravitational power limit $f$ and just 0.131\% of its thermal channel capacity $F$. This requires $x_c\simeq0.002155$ and gives $C\simeq8.144$.}
+
+\subhead{A test that can rule out the target}
+If all available frequencies satisfy $x\ge0.048$ throughout preparation, even the best mode gives $g(n)/(xn)<4.13797$. The source then falls short at every channel count. This test assumes the same independent ports and thermal law. Very long waves may also take too long to establish the stationary currents assumed here.
+
+\vfill
+{\small\sffamily\href{\docs/aperture.md}{Capacity calculation}\enspace·\enspace\href{\docs/cases.csv}{Numerical cases}\par}
+
+\pagetop{THE RECEIVED PULSE}{Timing, checks and limitations}{When does the source brighten?}
+
+Two identical streams travel to the expanding wall, which absorbs all the incident energy. The source stays at full power until the first return. The ray it emits then arrives at wall age 2.23774. The detector measures incoming flux per area from age 3.67142 through 4.67142, with wall age measured from first light.
+
+\subhead{One schedule at the target}
+\vspace{4pt}
+\input{work/pulse.tex}
+
+{\small\sffamily\color{grey}The curve shows the emitted power fraction on the ray arriving at each wall age. For $P=2$ and $K\simeq31.35$ it reaches a minimum at age 3.29873. The pressure then rises, restoring full power at age 3.67536, just after opening.\par}
+
+\callout{\textbf{The late gain does not replace all the earlier radiation.} The mean incoming flux increases by about 5.68\%, yet the wall ends the exposure with about 12.45\% less radiation density than in the uninterrupted history. Expansion also does work.}
+
+\subhead{How the comparison was made}
+For finite $P$ and $K\ge2$ in this window, the \href{\docs/comparison.md}{comparison argument} reduces the search to one turn. Lower the pressure as fast as both limits permit, then raise it as fast as permitted until it reaches the density and follow that limit. The numerical search varies when the rise begins. Different choices of turn time could tie.
+
+The figure code integrates the shell equations in wall time. Using the reported turn times, it recovers the flux and density ratios for 35 cases and reproduces the target at the five capacities on page one. The numerical thresholds have no certified error bounds.
+
+\subhead{What remains to be demonstrated}
+A physical source would need enough channels, a means of converting thermal energy reversibly, and a stable response to perturbations. This model establishes neither a thermal plasma on the wall nor evidence for a higher-dimensional origin of the Big Bang.
+
+\vfill
+{\small\sffamily\color{grey}© 2026 Ricardo Maldonado. Text and figures under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. \enspace\href{\repo}{Study and code}\par}
+\end{document}

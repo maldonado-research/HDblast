@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00675D}
+\definecolor{ember}{HTML}{984016}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={How radial can the radiation be?},
+pdfauthor={Ricardo Maldonado},pdfsubject={Thermal scalar channels, energy flux and normal force on a spherical shell},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#joint}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_JOINT_EMISSION_20261219}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} GEOMETRY SUPPLEMENT}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}19 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace4}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\begin{document}
+\pagetop{THERMAL SCALARS}{Radial power}{How radial can the radiation be?}
+A spherical shell can radiate uniformly over its surface while individual rays leave at an angle. In HDblast that distinction matters. The radial model requires a particular outward power \emph{and} the full recoil of a beam aimed straight out.
+
+\callout{\textbf{The first power requirement already poses a problem.} In the passive scalar model below, one exactly radial thermal channel per species cannot supply the required signal when the gravitational coupling is weak and the thermal wavelength is short compared with the curvature radius.}
+
+\subhead{Count the exactly radial channels}
+Use $c=\hbar=k_B=1$. The emitter is a three-sphere of radius $eR$, where $e=1.8$ and $R$ is the anti-de Sitter curvature radius. At the first possible gravitational reply, the local temperature is $T_*$. The model requires an outward energy flux per unit area of
+\[
+ J_*=\frac{3f_*}{4\pi G_5 R^2},\qquad f_*\simeq0.17837454 .
+\]
+Here $G_5$ is the five-dimensional Newton constant. Take $N$ independent, effectively massless real scalar species. Assume free outward propagation, vacuum incident from outside and occupations no greater than the Planck distribution at $T_*$.
+
+Each species has just one angular harmonic with zero tangential momentum. Its full one-way power follows from the density of outgoing modes per unit time,
+\[
+ P_0=\int_0^\infty\frac{d\omega}{2\pi}\frac{\omega}{\exp(\omega/T_*)-1}
+ =\frac{\pi T_*^2}{12}.
+\]
+Dividing the power of all $N$ radial channels by the power required over the surface area $2\pi^2(eR)^3$ gives the radial capacity relative to demand,
+\[
+ K_0=\frac{N\pi T_*^2/12}{2\pi^2(eR)^3 J_*}
+ =\frac{\epsilon}{18e^3 f_* X}
+ \simeq\frac{\epsilon}{18.72505\,X},\qquad
+ X=RT_*,\quad \epsilon=N G_5 T_*^3 .
+\]
+Meeting the signal requires $K_0\ge1$. With $\epsilon=0.01$ and $X=10$, the radial modes supply at most \textbf{0.00534\%} of the required power.
+
+\subhead{Why the angle matters}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=stealth]
+\foreach \x in {0,7.7}{
+ \draw[mist,line width=3pt] (\x,-.40)--(\x,2.25);
+ \draw[grey,densely dotted] (\x,0)--++(5.35,0);}
+\draw[tide,line width=1.8pt,->] (0,0)--(4,0);
+\fill[marine] (0,0) circle(2.5pt);
+\node[anchor=west,text=marine] at (.27,1.85) {\textbf{Radial ray}};
+\node[anchor=west,text=tide] at (.27,.55) {Momentum $E$};
+\node[anchor=west,text=grey] at (.27,-.50) {Normal component $E$};
+\begin{scope}[xshift=7.7cm]
+ \draw[ember,line width=1.8pt,->] (0,0)--(3.2,2.4);
+ \draw[grey,densely dashed] (3.2,2.4)--(3.2,0);
+ \draw[tide,line width=1.8pt,->] (0,0)--(3.2,0);
+ \draw[grey] (1.04,0) arc(0:36.87:1.04);
+ \node[text=grey] at (1.33,.4) {$\theta$};
+ \fill[marine] (0,0) circle (2.5pt);
+ \node[anchor=west,text=marine] at (3.40,1.85) {\textbf{Oblique ray}};
+ \node[anchor=west,text=ember] at (3.40,1.28) {Momentum $E$};
+ \node[anchor=west,text=grey] at (.27,-.50) {Normal component $E\cos\theta$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\sffamily\color{grey}The two rays have the same energy. Only momentum perpendicular to the emitting surface contributes to normal recoil. The diagrams use the emitter’s rest frame.\par}
+
+\pagetop{NORMAL MOMENTUM}{Force deficit}{The cost of adding oblique rays}
+Allow the source to fill each higher angular harmonic independently up to its thermal occupation. For each degree $\ell$ the local tangential momentum is $\sqrt{\ell(\ell+2)}/(eR)$ with multiplicity $(\ell+1)^2$. At frequency $\omega$ the outgoing angle satisfies
+\[
+ \sin\theta=\frac{\sqrt{\ell(\ell+2)}}{eR\omega}.
+\]
+Every unit of outward energy at angle $\theta$ contributes $\cos\theta$ units of normal momentum. The smallest force deficit therefore comes from filling the most radial available modes first, up to a limiting angle $\theta_c$ that supplies the required power.
+
+\subhead{Least possible loss of normal force}
+{\small\sffamily\color{grey}Shortfall relative to a purely radial beam at the same outward power, with $\epsilon=0.01$\par}
+\newcommand{\barrow}[3]{%
+ \node[anchor=east,text=marine] at (-.6,#1) {$X=#2$};
+ \fill[ember] (0,{#1-.14}) rectangle (#3,{#1+.14});
+ \node[anchor=west,text=ember] at ({#3+.3},#1) {\textbf{#3\%}};}
+\begin{center}
+\begin{tikzpicture}[x=.398cm,y=.90cm,font=\small\sffamily]
+\foreach \v in {0,5,10,15,20,25,30}{
+ \draw[mist] (\v,.52)--(\v,4.5);
+ \node[text=grey] at (\v,.13) {\v\%};}
+\barrow{4}{10}{26.57}
+\barrow{3}{30}{5.30}
+\barrow{2}{100}{1.04}
+\barrow{1}{300}{0.24}
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\begin{center}
+\small\sffamily\color{marine}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$X$ & Capacity / required power & Limiting angle $\theta_c$ & Normal force retained \\
+\midrule
+10 & 1.571 & $59.33^\circ$ & 73.43\% \\
+30 & 14.137 & $24.43^\circ$ & 94.70\% \\
+100 & 157.068 & $10.68^\circ$ & 98.96\% \\
+300 & 1413.603 & $5.11^\circ$ & 99.76\% \\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\sffamily\color{grey}Capacity includes all outward angles. Each row is a separate model example. At $X=5$ the available power reaches only 39.34\% of demand even with the entire outward hemisphere.\par}
+
+\callout{\textbf{The wall calculation must change.} At $X=10$ the angular modes can meet the energy demand. Even the most radial arrangement loses about 26.57\% of the recoil. A self-consistent solution must include tangential stress, the changed normal force and the trajectories of the oblique rays.}
+
+\subhead{Scope and checks}
+Two numerical integrations agree on these four examples. One counts modes within each angular cone. The other integrates directly in normal momentum. These local bounds assume a specific thermal source and give no observational constraint on the Big Bang. A coherent field or a different emission law needs a separate calculation.
+
+{\small\sffamily\href{\docs/README.md}{Study}\enspace·\enspace\href{\docs/radial.md}{Radial channels}\enspace·\enspace\href{\docs/cone.md}{Angular selection}\enspace·\enspace\href{\docs/angular_check.md}{Independent calculation}\par}
+
+\pagetop{SOURCE COOLING}{Cooling budget}{Cooling nearly doubles the requirement}
+Can the emitter store energy while the radiation still carries away enough entropy and normal momentum? For this test, replace the individual harmonics by a continuum of outward directions in four spatial dimensions. The time and energy targets come from the earlier radial model.
+
+\callout{\textbf{The requirement rises by about 89\%.} Allow a 1\% shortfall in normal momentum, averaged over the emitted energy. With $\epsilon=0.01$, an ideal cooling source needs $X$ of roughly \textbf{896 or more} to meet the combined targets. This tests the source alone.}
+
+\subhead{Minimum $\epsilon X^2$ required by each test}
+{\small\sffamily\color{grey}A larger value means more thermal power is needed at the start.\par}
+\begin{center}
+\begin{tikzpicture}[x=.001165cm,y=.90cm,font=\small\sffamily]
+\foreach \v in {0,2000,4000,6000,8000}{
+ \draw[mist] (\v,.47)--(\v,2.48);
+ \node[text=grey] at (\v,.13) {\v};}
+\node[anchor=east,text=marine] at (-200,2) {Ignoring cooling};
+\node[anchor=east,text=marine] at (-200,1) {With cooling};
+\fill[tide] (0,1.83) rectangle (4237.10,2.17);
+\fill[ember] (0,.83) rectangle (8022.55,1.17);
+\node[anchor=west,text=tide] at (4350,2) {\textbf{4237.10}};
+\node[anchor=west,text=ember] at (8130,1) {\textbf{8022.55}};
+\end{tikzpicture}
+\end{center}
+{\small\sffamily\color{grey}The first test credits the emitter with its starting thermal capacity throughout. The second tracks the temperature as the emitter spends thermal energy.\par}
+
+\subhead{Why the power falls so quickly}
+Use a fixed area and a thermal component with energy density $U$ proportional to $T^2$. The emitter has $0.14509$ units of source time to store at least $0.019789$ in a component carrying negligible entropy while radiating at most $0.024015$. These targets are rounded. Time is in units of $R$ and surface energy densities are multiplied by $4\pi G_5 R/3$.
+
+The computed schedule reaches both energy limits. Thermal energy starts at $U_*\simeq0.102782$ and pays for both storage and radiation. The unfiltered power per area $J_{\rm all}$ scales as $T^5$ in four spatial dimensions. At the end,
+\[
+ \frac{T_{\rm end}}{T_*}=\sqrt{\frac{U_{\rm end}}{U_*}}\simeq0.7575,
+ \qquad
+ \frac{J_{\rm all}(T_{\rm end})}{J_{\rm all}(T_*)}
+ =\left(\frac{T_{\rm end}}{T_*}\right)^5\simeq0.2494 .
+\]
+A 24\% temperature drop therefore removes about three quarters of the available power.
+
+\subhead{How close can a source come?}
+A lower bound on preparation time applies to every permitted history. A schedule that selects frequencies and angles reaches that bound numerically. The schedule favors lower frequencies for entropy removal and near-normal rays for recoil. The instantaneous shortfall rises from $0.986\%$ to $1.015\%$. The energy-weighted average meets the $1\%$ cap over the full interval.
+
+This assumes independent thermal inputs, vacuum outside, reversible storage, free control changes and no other entropy sink. A physical conversion mechanism and a matching wall evolution remain open problems.
+
+{\small\sffamily\href{\docs/aggregate.md}{Fixed capacity test}\enspace·\enspace\href{\docs/cooling.md}{Cooling bound and schedule}\enspace·\enspace\href{\docs/modes.md}{Entropy accounting}\par}
+
+\pagetop{EMITTER JUNCTION}{Stationary source}{The shell must also balance forces}
+Page 3 allowed the source to choose its outgoing radiation without enforcing the stress required to hold the emitter still. Restoring that condition makes the preparation take longer than the allowed time over a wider range of parameters.
+
+\callout{\textbf{For the stated targets, every $\epsilon X^2\le 16\,000$ fails.} At $\epsilon=0.01$ this requires $X>1264.91$. The estimate near 896 on page 3 applied to the relaxed problem. Larger values still need a physical solution.}
+
+\subhead{Why storing energy changes the radiation}
+Consider a stationary spherical emitter with a pure anti-de Sitter core. Let $\Sigma=U+V$ be the total surface density. The thermal component $U$ adds pressure while the store $V$ contributes tension, giving $p_e=U-V$. With $A=\sqrt{1+e^2}$ and $b=A-2e\Sigma$, the local Einstein equations and Israel junction conditions fix the normal stress at the outer face,
+\[
+ T_{nn}=\Sigma\left(\frac{3A}{e}-\frac{e}{A}-8\Sigma\right)-\frac{6b}{e}V.
+\]
+At fixed $\Sigma$, filling the store lowers the required normal stress. If outgoing free massless radiation supplies all exterior stress apart from the cosmological constant, the very same rays must satisfy
+\[
+ J=-\frac{d\Sigma}{du},\qquad T_{nn}=J\,\langle\cos\theta\rangle_{\rm energy}.
+\]
+Here $u$ is source proper time in units of $R$. This balance applies at each instant, even though the 1\% allowance for missing normal momentum applies to the interval as a whole.
+
+\textbf{A direct check.} At the end of the page 3 schedule, the radiation supplies about $0.904\,J_*$ of normal stress. The stationary shell requires only $0.195\,J_*$. Could a different schedule work within the same deadline?
+
+\subhead{The two time ranges do not overlap}
+{\small\sffamily\color{grey}Both times use the same fixed scale $4484\,u$. Arrows show the allowed directions.\par}
+\begin{center}
+\begin{tikzpicture}[x=.243cm,y=1cm,font=\small\sffamily,>=stealth]
+\foreach \v in {640,650,660,670,680,690}{
+ \draw[mist] (\v-640,.44)--(\v-640,.87);
+ \node[text=grey] at (\v-640,.13) {\v};}
+\draw[tide,line width=2pt,->] (10.59,.72)--(0,.72);
+\draw[ember,line width=2pt,->] (38.28,.72)--(50,.72);
+\fill[tide] (10.59,.72) circle(2.6pt);
+\fill[ember] (38.28,.72) circle(2.6pt);
+\node[text=tide] at (10.59,1.17) {\textbf{Allowed at most 650.59}};
+\node[text=ember] at (38.28,1.17) {\textbf{Required at least 678.28}};
+\end{tikzpicture}
+\end{center}
+A calculation with outward rounding bounds every permitted filter over 512 intervals of thermal energy loss, including histories with temporary reheating. It gives a minimum time more than 4.25\% above the deadline. The scale 4484 bounds the initial unfiltered power over the entire excluded range.
+
+This exclusion uses the specific surface material, passive continuum and targets on page 3. Incident flux, additional stresses or different targets require a new test. The calculation leaves propagation to the moving wall open and gives no observational bound on the Big Bang.
+
+{\small\sffamily\href{\docs/junction.md}{Time inequality}\enspace·\enspace\href{\docs/junction_check.md}{Field equations}\enspace·\enspace\href{\docs/certificate.py}{Verification code}\enspace·\enspace\href{\docs/prices.csv}{Coefficient table}\par}
+\end{document}
