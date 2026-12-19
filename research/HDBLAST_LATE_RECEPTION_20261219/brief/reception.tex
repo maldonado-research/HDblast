@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00675D}
+\definecolor{ember}{HTML}{984016}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={What reaches the expanding wall?},
+pdfauthor={Ricardo Maldonado},pdfsubject={Emission, flux and radiation density at fixed receiver age},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#reception}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_LATE_RECEPTION_20261219}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} RESEARCH BRIEF}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}19 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace6}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\begin{document}
+\renewcommand{\running}{LATE RECEPTION}
+\pdfbookmark[1]{What reaches the expanding wall?}{summary}
+{\raggedright\fontsize{31}{36}\selectfont\color{marine}What reaches the expanding wall?\par}
+\vspace{4pt}
+{\sffamily\large\bfseries\color{tide}Ricardo Maldonado}
+\hspace{9pt}{\sffamily\color{grey}19 December 2026}
+\par\vspace{8pt}
+{\large\raggedright
+A shell emits more light in some directions than in others. Does an expanding wall receive more energy in those same directions?\par}
+
+\textbf{The pattern can reverse in transit.} In our five-dimensional model, a brighter region of the emitter eventually corresponds to a dimmer region on the wall. The change in frequency along the rays is large enough to reverse the contrast. The energy still flows outward from the emitter.
+
+\vspace{10pt}
+\input{work/sign.tex}
+\par
+{\small\sffamily\color{grey}
+The curves show the angular variation in local power at the source and in incident flux at the wall, each divided by its spherical background. Dots on the right mark the ray labeled $u=0.65$. The full history includes the gravitational response of the wall.\par}
+
+\callout{\sffamily\bfseries Which event came first?\\[3pt]
+\normalfont The wall sees the contrast reverse on the ray emitted at $u\simeq0.22911$. The first gravitational signal from the wall reaches the emitter only at $u\simeq0.50491$. That signal arrives too late to have caused this reversal.}
+
+\vspace{6pt}
+A second comparison isolates a much smaller effect. Change the source just enough to cancel the returning tide’s effect on its emitted power. At $u=0.65$, the difference in received contrast between the two histories is \textbf{positive}, about $9.63\times10^{-9}$. Page 3 explains why this can coexist with the negative value in the chart.
+
+All angular results factor out a small initial amplitude $\varepsilon$ and a degree-two pattern $Y$, unless specified otherwise. For example, the received flux at the marked ray is $Q_0[1-0.71662\,\varepsilon Y]+O(\varepsilon^2)$. The plotted numbers are coefficients. They do not describe order-one changes in brightness.
+
+\vfill
+{\small\sffamily\color{grey}AI-assisted theoretical research. These results test a model of interacting shells. They provide no observational evidence for a higher-dimensional origin of the Big Bang.\par}
+
+\pagetop{LIGHT IN TRANSIT}{How a positive contrast becomes negative}{Why the brighter region looks dimmer}
+Two identical emitters illuminate opposite faces of an expanding wall. The emitters stay at radius $e=1.8$ in the spherical background. They send massless particles along the outward normals. The wall absorbs both streams. We use unit light speed and anti-de Sitter length, initial gap mass parameter $8$ and wall tension $9/8$.
+
+Only the fraction of markers in a bright state varies initially, by $\varepsilon Y$. We set the response rate and gain to one. The main calculation treats matter on the wall as a perfect radiation fluid with isotropic pressure.
+
+\subhead{Two clocks on the same ray}
+Let $u$ label a ray by the proper age of the unperturbed emitter at departure. At the wall, freely falling observers start their clocks at first light. We compare their measurements at equal wall age $\tau$. At $u=0.65$ this age is $3.67142$ and the background radius is $15.45262$.
+
+Track a narrow bundle of rays with proper areas $A_e$ and $A_w$ at emission and reception. If $J_e$ is the emitted power per unit area into one gap, the wall receives energy per unit area and proper time
+\[
+ Q=2J_e\frac{A_e}{A_w}\left(\frac{d\tau_e}{d\tau}\right)^2+O(\varepsilon^2).
+\]
+Here $\tau_e$ is the emitting material age sampled at wall age $\tau$. The frequency ratio enters twice. One factor changes each particle’s energy and the other changes the arrival rate. The factor of two counts the two faces.
+
+\vspace{7pt}
+\input{work/waterfall.tex}
+\par
+{\small\sffamily\color{grey}Each colored bar starts where the previous contribution ended. The dark bar gives the sum from zero. Values are fractional coefficients, rounded independently.\par}
+
+\subhead{What the four contributions mean}
+The source term compares emitted power at equal emitter ages. A shift in the age sampled by the ray adds $0.37830$. Beam spreading removes $0.09480$. Together these terms give $+1.14590$. The frequency term contributes $-1.86253$, bringing the received coefficient to $-0.71662$.
+
+\callout{The sign also depends on angular scale. With degree $\ell=4$ at the same rate, the received coefficient crosses back above zero near $u=0.63183$ and reaches $+0.05241$ at $0.65$. The \href{\docs/flux.md}{flux calculation} includes the emitter and wall clock corrections.}
+
+\pagetop{A CONTROLLED COMPARISON}{Isolating a small change in emission}{How much of the return gets through?}
+The \href{https://maldonado-research.github.io/HDblast/arrival/\#echo}{first echo study} found that the gravitational reply changes the source’s tidal field immediately. The change in its local power begins at the fifth power of the elapsed time since return. We now follow those rays back to the wall.
+
+\subhead{Change only the late source drive}
+The physical and compensated histories are identical until the first return. Both retain the same incoming gravitational disturbance at the emitter. In the compensated history, a designed local adjustment restores the emitted power at equal age to the value from a smooth continuation without a reply. Throughout pages 3 and 4, $\Delta$ means physical minus compensated. This tests one specific change in emission. The smooth continuation is a mathematical reference.
+
+\callout{At $u=0.65$ the difference in normalized emitted power is $+1.06532\times10^{-8}$. The corresponding difference in normalized received flux is $+9.62885\times10^{-9}$. Their ratio is \textbf{90.4\%}. It compares contrasts against two different backgrounds and gives no energy conversion efficiency.}
+
+\subhead{Input peaks before storage}
+The background flux $Q_0$ falls rapidly as the wall expands. The absolute flux difference $\Delta Q$ can therefore fall even while the fractional difference $\Delta Q/Q_0$ rises. The radiation density difference $\Delta\mathcal R$ also depends on expansion and the flow of matter along the wall.
+
+\vspace{6pt}
+\input{work/peaks.tex}
+\par
+{\small\sffamily\color{grey}The solid line tracks $\Delta Q$. The dashed line tracks $\Delta\mathcal R$. Each uses its own peak value in the plotted interval. The curves compare timing, since flux and density have different units.\par}
+
+\vspace{6pt}
+In model units $\Delta Q$ reaches $2.3015\times10^{-14}$ at wall age $3.58373$. The density difference reaches $9.1129\times10^{-15}$ at age $4.01335$, about $0.430$ later. By $u=0.70$, $\Delta Q$ has dropped to $9.76\times10^{-15}$ while the fractional difference has risen to $4.08\times10^{-8}$.
+
+\vfill
+{\small\sffamily\color{grey}We evolve the difference directly to keep this small signal numerically distinct from the much larger full solution. The comparison assumes the chosen local adjustment can be imposed.\par}
+\pagetop{THE LATE TIDE}{The wall’s intrinsic tide}{A later reversal in the tidal difference}
+At wall age $5.474$ the difference between physical and compensated histories changes sign in another channel. This time the quantity is the wall’s intrinsic electric Weyl coefficient $E_4$, which describes part of the directional curvature of the wall’s own spacetime.
+
+\subhead{Two negative terms and a positive one}
+For a perfect radiation fluid, projecting the bulk curvature onto the wall gives
+\[
+ \Delta E_4 = \frac{\Delta W_++\Delta W_-}{8} + \frac{3\Delta y}{4}.
+\]
+Here $W_+$ and $W_-$ use the two radial lightlike directions in the wall frame. The mixed projection $y$ involves both directions. At the crossing, both null differences are negative, about $-7.57\times10^{-12}$ each. The mixed contribution grows large enough to cancel their sum after weighting.
+
+\vspace{8pt}
+\input{work/tide.tex}
+\par
+{\small\sffamily\color{grey}At $u\simeq0.73351$ the wall has radius $39.00$. The flux and density differences remain positive. The full $E_4$ is also positive there, about $9.92\times10^{-4}$. Only the small difference between histories reverses in this plot.\par}
+
+\subhead{Sensitivity to the wall’s matter}
+We also let massless particles travel on the wall after isotropic injection, with a constant rate $\Gamma$ damping their angular stress. The timing shifts slightly in the two examples below. They use the same degree-two perturbation and source rate.
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Wall model & $u$ at peak $\Delta Q$ & $u$ at peak $\Delta\mathcal R$ & $u$ at $\Delta E_4=0$\\
+\midrule
+Perfect fluid & $0.64371$ & $0.67209$ & $0.73351$\\
+Free streaming ($\Gamma=0$) & $0.64397$ & $0.67231$ & $0.73364$\\
+Damped ($\Gamma=3$) & $0.64393$ & $0.67228$ & $0.73362$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-6pt}
+The \href{\docs/receive.py}{metric calculation} and an independent \href{\docs/curvature.py}{curvature calculation} check the timing. The plots stop at $u=0.75$, before the limiting emission time $0.78910$. They establish neither stability at infinite wall age nor a mechanism for thermalization.
+
+\pagetop{A SPHERICAL CONTROL}{A finite spherical change of schedule}{Can reducing power raise later flux?}
+We now change the power in every direction by a finite amount. The angular variations on the preceding pages average to zero at first order and cannot produce this effect.
+
+\subhead{Hold back half the available power briefly}
+The emitting shell stays at fixed radius. We lower its pressure within the dominant energy condition, $|p_e|\leq\Sigma$, where $\Sigma$ is the surface energy density. Keeping the stiff law $p_e=\Sigma$ would force maximum emission in this spherical family.
+
+\vspace{6pt}
+\input{work/cap.tex}
+\par
+{\small\sffamily\color{grey}The dashed reference uses the full limit throughout. The modified source uses half its instantaneous limit for $0.55<u<0.60$. The two sources have different masses and hence different limits after that interval.\par}
+
+\subhead{Compare at the same wall age}
+At matched wall ages the two rays generally left their sources at different times.
+\begin{center}\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Wall age & Reference $u$ & Modified $u$ & Flux change & Density change\\
+\midrule
+\input{work/comparison.tex}
+\end{tabular*}
+\end{center}
+\vspace{-4pt}
+\callout{At age $3.67142$ the wall receives \textbf{1.646\% more flux} while holding \textbf{3.631\% less radiation density}. Both schedules deliver less flux as time passes across these samples. The enhancement is relative to the other schedule at the same age.}
+
+\subhead{Why the deficit survives}
+The reduced emission leaves the source with more mass and raises its later power limit. The slightly larger radius of the wall cannot erase the flux advantage. Stored density records the full history through $\dot{\mathcal R}+4H\mathcal R=Q$, where $H=\dot r/r$ and dots use wall proper time.
+
+The \href{\docs/radial.md}{spherical argument} gives the two signs after maximum emission resumes for the stated late reductions. The \href{\docs/radial.py}{numerical check} matches clocks, halves the integration step and balances deposited heat against expansion work and stored energy.
+
+\vfill
+\pagetop{THE SPHERICAL LIMIT}{Maximizing flux at one age}{How large can the later flux be?}
+Choose one target wall age. Keep both sources at maximum power up to the first possible gravitational return, $u_*\simeq0.50491$. After that event allow each identical source to vary its emission between zero and the limit set by its current mass. The shell stays at fixed radius and may adjust its pressure as on page 5.
+
+\subhead{One switch for each target}
+The \href{\docs/bounds.md}{spherical comparison proof} gives a sharp upper bound. Turn the source off at $u_*$ and restore the instantaneous maximum on the ray reaching the wall at the chosen age. Evaluate the received flux just after that ray arrives. The stored density is continuous through the switch and is smallest for this history.
+
+\vspace{12pt}
+\input{work/envelope.tex}
+\par
+{\small\sffamily\color{grey}Each row describes a separate choice of switch time. A value of one means equality with continuous full power at the same wall age. The last row gives limiting ratios as the target age increases without bound.\par}
+
+\callout{At wall age $3.67142$ the maximum instantaneous flux is \textbf{6.312\% higher}. The radiation density at that moment is \textbf{21.592\% lower}. This is the cost of retaining as much mass as possible until the target ray.}
+
+\subhead{A finite ratio as both fluxes vanish}
+As the target age tends to infinity the maximum flux ratio approaches $1.206125$. Both absolute fluxes tend to zero. Even the comoving radiation yield $r^4\mathcal R$ in the delayed history reaches only about $66.49\%$ of the continuous history’s value in this limit.
+
+This strategy maximizes the input at one instant. Repeating the calculation for a later target requires a longer interruption. No single history delivers every maximum, and the result gives no net energy gain.
+
+\vfill
+{\small\sffamily\color{grey}© 2026 Ricardo Maldonado. Text and figures under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Study code under the MIT license.\par}
+\end{document}

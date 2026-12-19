@@ -17,6 +17,7 @@ on:
       - 'research/HDBLAST_UNEVEN_LAUNCH_20261219/**'
       - 'research/HDBLAST_RECEIVER_TIDES_20261219/**'
       - 'research/HDBLAST_FIRST_ECHO_20261219/**'
+      - 'research/HDBLAST_LATE_RECEPTION_20261219/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -48,6 +49,7 @@ jobs:
             /research/HDBLAST_UNEVEN_LAUNCH_20261219/
             /research/HDBLAST_RECEIVER_TIDES_20261219/
             /research/HDBLAST_FIRST_ECHO_20261219/
+            /research/HDBLAST_LATE_RECEPTION_20261219/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -129,3 +131,10 @@ jobs:
           python -I -B clock_bounds.py
           python -I -B transmission.py
           python -I -B leading.py
+      - name: Check the late spherical comparison and angular reception laws
+        working-directory: research/HDBLAST_LATE_RECEPTION_20261219
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B radial.py
+          python -I -B bounds.py
+          python -I -B front.py

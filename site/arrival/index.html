@@ -566,6 +566,79 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #echo-choice,#echo-controls{display:none}
  #echo-snapshot{display:block!important}
 }
+
+#reception{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;scroll-margin-top:1.25rem}
+#reception figure{margin:0}
+#reception-options{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;min-width:0;padding:0;margin:0 0 .85rem;border:0;font-size:.93rem;font-weight:640}
+#reception-degree{margin-right:auto}
+#reception-options label{cursor:pointer}
+#reception-options input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+#reception-options label span{display:block;min-width:3rem;line-height:1.2;text-align:center;padding:.68rem .46rem;border-radius:.4rem;color:var(--teal);border:1px solid var(--edge)}
+#reception-options input:checked+span,#reception-options label:hover span{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+#reception-options input:focus-visible+span{outline:3px solid var(--focus);outline-offset:.16rem}
+#reception-snapshot{font-size:.94rem;font-weight:650;margin-bottom:.92rem}
+#reception .actions{display:grid;grid-template-columns:1fr 1fr;gap:.43rem;margin:.32rem 0 .78rem}
+#reception .actions button{padding:.65rem .72rem}
+#reception .actions button:not(:hover){background:var(--panel);color:var(--teal);border-color:var(--edge)}
+#reception .when{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.22rem .5rem;color:var(--sub);font-size:.89rem;padding-block:.55rem;border-block:1px solid var(--line)}
+#reception .when strong{color:var(--ink);margin-left:.1rem}
+#reception .balance{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 .72rem;align-items:center;font-size:.89rem;margin-top:.75rem}
+#reception .scale{grid-column:2;display:flex;justify-content:space-between;margin-bottom:.32rem;color:var(--sub);font-size:.76rem}
+#reception .scale span{width:0;display:flex;justify-content:center}
+#reception .balance .term{grid-column:1;font-weight:545}
+#reception .track{grid-column:2;position:relative;height:2.7rem;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0 / 25% 100%;border-right:1px solid var(--line)}
+#reception .track:before{content:"";position:absolute;top:0;bottom:0;left:25%;border-left:1px solid var(--edge)}
+#reception .track i{position:absolute;left:var(--left);width:var(--width);height:.86rem;top:calc(50% - .43rem);background:currentColor;border-radius:2px}
+#reception .track:after{content:"";position:absolute;top:calc(50% + .43rem);height:1.84rem;left:var(--end);border-left:1px dashed var(--edge)}
+#reception .track.total:after{display:none}
+#reception .track.total i{height:1.18rem;top:calc(50% - .59rem);box-shadow:inset 0 0 0 2px currentColor;background:var(--panel)}
+#reception .track.total i.empty{display:none}
+#reception .balance strong{grid-column:3;text-align:right}
+#reception .balance .total{font-weight:730}
+#reception-sense{grid-column:1/-1;font-weight:660;text-align:center;background:var(--wash);border-radius:.45rem;padding:.55rem .36rem;margin-top:.75rem}
+#reception details{grid-column:1/-1;margin:0}
+#reception summary{padding-top:.75rem}
+#reception-radial{margin-top:-.46rem!important}
+#reception details p{max-width:96ch}
+#reception table{margin-top:.92rem;max-width:36rem}
+@media(max-width:860px){#reception{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ #reception table{font-size:.8rem}
+ #reception td,#reception th{padding-inline:.18rem}
+}
+@media(max-width:485px),(min-width:861px) and (max-width:965px){
+ #reception .balance{font-size:.83rem;column-gap:.5rem}
+ #reception .actions button{padding:.62rem .53rem;font-size:.81rem}
+ #reception .when{font-size:.82rem}
+ #reception .actions{gap:.35rem}
+}
+@media(max-width:430px){
+ #reception .balance{grid-template-columns:minmax(0,1fr) auto;margin-inline:.44rem;column-gap:0}
+ #reception .balance .term{grid-column:1;padding-top:.4rem}
+ #reception .balance strong{grid-column:2;grid-row:var(--row);padding-top:.4rem}
+ #reception .scale,#reception .track{grid-column:1/-1}
+ #reception .scale{order:1;margin:0}
+ #reception .track{height:1.5rem}
+ #reception .track:after{display:none}
+ #reception-sense{order:2}
+ #reception table{font-size:.79rem}
+}
+@media(max-width:388px){
+ #reception .actions button{padding:.62rem .42rem;font-size:.76rem}
+ #reception .when{font-size:.77rem}
+ #reception table{font-size:.78rem}
+ #reception td,#reception th{padding-inline:.08rem}
+}
+@media(max-width:350px){
+ #reception .actions button{padding:.58rem .36rem;font-size:.72rem}
+ #reception .when{font-size:.73rem}
+ #reception table{font-size:.77rem}
+}
+@media(forced-colors:active){
+ #reception .track i{background:CanvasText}
+ #reception-options input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
+}
+@media print{#reception{grid-template-columns:1fr 1fr}#reception-options,#reception-controls{display:none}#reception-snapshot{display:block!important}#reception .balance{print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -588,6 +661,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#onset">Uneven emission</a> · Can a round source begin to shine unevenly?</p>
 <p class="small"><a href="#receiver">Receiver response</a> · Does the tidal reversal travel with the light?</p>
 <p class="small"><a href="#echo">First return</a> · When the tide returns</p>
+<p class="small"><a href="#reception">Absorbed light</a> · What reaches the expanding wall?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -1271,6 +1345,80 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <tr><th scope="row">4</th><td>Perfect fluid</td><td>33.68</td><td>0.12385</td></tr>
 </tbody>
 </table>
+</details>
+</section>
+<section id="reception" class="panel conversion" aria-labelledby="reception-title">
+<div>
+<div class="kicker">Absorbed light · Angular contrast</div>
+<h2 id="reception-title">What reaches the expanding wall?</h2>
+<p><strong>A brighter patch can deliver less light.</strong> Follow the light emitted at source time 0.65. For a quadrupole (degree 2), the angular coefficient of emitted power is <strong class="teal">+0.86241</strong>. Comparing patches of the wall at the same age gives a coefficient of <strong class="warm">−0.71662</strong> for the absorbed flux.</p>
+<p><strong>The inversion begins before any echo.</strong> The wall coefficient first crosses zero for light emitted at time <strong>0.22911</strong>. The first gravitational signal reaches the source at <strong>0.50491</strong>. Redshift changes both the energy of the light and how often it arrives. At time 0.65 that effect outweighs the extra power from the source.</p>
+<p><strong>The finer pattern behaves differently.</strong> At degree 4 the beam spreads less where the source shines more brightly. After an initial inversion, the received contrast crosses back through zero at emission time <strong>0.63183</strong>, when the ray reaches wall radius <strong>13.6443</strong>. Later rays in the chart carry the same sign as the source.</p>
+<p class="small">Each coefficient measures a response per unit initial perturbation, relative to the spherical background at its own location. Multiply by the small amplitude and angular pattern to get the fractional change. A negative coefficient means less light where the pattern is positive. The energy flux stays positive.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/reception.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/README.md">Study overview</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/cases.csv">Numerical cases (CSV)</a></p>
+</div>
+<figure aria-labelledby="reception-caption">
+<fieldset id="reception-options" aria-labelledby="reception-degree" hidden>
+<span id="reception-degree">Pattern degree <i>ℓ</i></span>
+<label><input type="radio" name="reception-ell" value="2" checked><span>2</span></label>
+<label><input type="radio" name="reception-ell" value="4"><span>4</span></label>
+</fieldset>
+<div id="reception-snapshot">Degree 2 · Perfect fluid</div>
+<div class="tag"><span>Emission time <i>u</i></span><strong id="reception-reading" class="teal">0.65000</strong></div>
+<div id="reception-controls" hidden>
+<input type="range" id="reception-time" aria-label="Emission time" aria-describedby="reception-caption" min="0" max="0.7" step="any" value="0.65">
+<div class="actions">
+<button type="button" id="reception-first">First zero</button>
+<button type="button" id="reception-return">First return</button>
+<button type="button" id="reception-cross">Later zero · ℓ = 4</button>
+<button type="button" id="reception-example">Time 0.65</button>
+</div>
+</div>
+<div class="when"><span>Wall age <strong id="reception-age">3.6714</strong></span><span>Wall radius <strong id="reception-radius">15.4526</strong></span></div>
+<div class="balance" role="status" aria-atomic="true">
+<div class="scale" aria-hidden="true"><span>−1</span><span>0</span><span>1</span><span>2</span><span>3</span></div>
+<span class="term">Source power</span>
+<div class="track teal" aria-hidden="true" id="reception-source-track" style="--left:25.00000000%;--width:21.56021220%;--end:46.56021220%"><i></i></div>
+<strong class="teal" id="reception-source" style="--row:1">+0.86241</strong>
+<span class="term">Sampled age</span>
+<div class="track teal" aria-hidden="true" id="reception-sample-track" style="--left:46.56021220%;--width:9.45740474%;--end:56.01761694%"><i></i></div>
+<strong class="teal" id="reception-sample" style="--row:3">+0.37830</strong>
+<span class="term">Beam area</span>
+<div class="track warm" aria-hidden="true" id="reception-beam-track" style="--left:53.64761789%;--width:2.36999906%;--end:53.64761789%"><i></i></div>
+<strong class="warm" id="reception-beam" style="--row:5">−0.09480</strong>
+<span class="term">Redshift</span>
+<div class="track warm" aria-hidden="true" id="reception-redshift-track" style="--left:7.08443292%;--width:46.56318497%;--end:7.08443292%"><i></i></div>
+<strong class="warm" id="reception-redshift" style="--row:7">−1.86253</strong>
+<span class="term total">At wall</span>
+<div class="track warm total" aria-hidden="true" id="reception-fraction-track" style="--left:7.08443292%;--width:17.91556708%;--end:7.08443292%"><i></i></div>
+<strong class="warm" id="reception-fraction" style="--row:9">−0.71662</strong>
+<p id="reception-sense">The pattern arrives inverted.</p>
+</div>
+<figcaption id="reception-caption">Read from top to bottom. Each step begins where the previous one ends. The last bar shows the sum from zero. First return marks the arrival of the <a href="#echo">gravitational signal at the source</a>.</figcaption>
+</figure>
+<details open id="reception-details">
+<summary>What the wall measures and how much the returning signal changes it</summary>
+<p>Both sides of the wall absorb light. We compare the incoming energy per unit physical area and proper time at equal wall age since first light. The two patterns use a perfect fluid on the wall and a source of radius 1.8 with unit response rate and gain. The chart uses the unperturbed emission clock in units set by the anti-de Sitter length. The chart stops at 0.70. The first zero occurs at 0.22911 for degree 2 and 0.25911 for degree 4.</p>
+<p>The <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/flux.md">four terms</a> describe the full angular response. Source power compares emission at equal source age. The sampling term accounts for which source age a ray actually probes. The beam term tracks the area of that bundle of rays at each end. Redshift compares the two clock rates. The angular average vanishes at first order.</p>
+<table>
+<caption>Signed coefficients at emission time 0.65 for two patterns with the same small initial drive.</caption>
+<thead><tr><th scope="col">Term</th><th scope="col">Degree 2</th><th scope="col">Degree 4</th></tr></thead>
+<tbody>
+<tr><th scope="row">Source power</th><td>+0.86241</td><td>+1.05069</td></tr>
+<tr><th scope="row">Sampled age</th><td>+0.37830</td><td>+0.42268</td></tr>
+<tr><th scope="row">Beam area</th><td>−0.09480</td><td>+0.89265</td></tr>
+<tr><th scope="row">Redshift</th><td>−1.86253</td><td>−2.31362</td></tr>
+<tr><th scope="row">At wall</th><td>−0.71662</td><td>+0.05241</td></tr>
+</tbody>
+</table>
+<p><strong>How much comes from the change in source power?</strong> In a second calculation the source compensates for the change in its power caused by the returning signal. Both models retain the gravitational signal. Subtracting the compensated result from the original gives a wall flux coefficient difference of just <strong>+9.63 × 10<sup>−9</sup></strong> at degree 2 and time 0.65.</p>
+<p>Later, near emission time <strong>0.73351</strong>, the difference in the wall’s intrinsic tidal curvature changes sign in this comparison. The differences in incoming flux and stored radiation density are still positive. The full tidal coefficient stays positive through that crossing.</p>
+</details>
+<details open id="reception-radial">
+<summary>Can the wall receive more light while storing less radiation?</summary>
+<p><strong>Yes, if the source can change its pressure.</strong> A <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/radial.md">separate spherical test</a> uses half the maximum allowed power from source time 0.55 to 0.60. At wall age 3.6714 the incoming flux is about 1.65% higher and the stored radiation density 3.63% lower than in the uninterrupted case. These percentages compare two spherical histories.</p>
+<p>At this age the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/bounds.md">largest possible instantaneous increase</a> in this family is about <strong>6.3123%</strong>. Switch the source off at first return, then restore full allowed power on the ray arriving at wall age 3.67142. Just as the light resumes, the stored radiation density is still <strong>21.592% lower</strong>.</p>
+<p>Across all later ages the ratio of this maximum incoming flux to the uninterrupted flux approaches <strong>1.206125</strong> only as both fluxes go to zero. Delaying the light never increases the stored radiation density in this comparison.</p>
 </details>
 </section>
 </main>
@@ -3101,6 +3249,126 @@ el('data').open=false;
   node('controls').hidden=false;
   node('snapshot').hidden=true;
   node('details').open=false;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  // Full physical response from receive.solve(31, ell, end=.70, history=True).
+  // The four contributions and the independent flux solution share one clock.
+  const data={"early": {
+    "time": [0.0, 0.0013829732806143467, 0.005516740977789151, 0.012356012667587747, 0.021825855858167015, 0.033822516965838885, 0.04821455806104503, 0.06484429692981811, 0.08352953467311525, 0.10406555191608353, 0.1262273517563711, 0.14977212487727298, 0.17444190981741614, 0.19996641925051192, 0.22606600130986423, 0.25245470351274213, 0.2788434057156202, 0.30494298777497264, 0.33046749720806834, 0.35513728214821144, 0.3786820552691133, 0.4008438551094009, 0.4213798723523691, 0.44006511009566635, 0.45669484896443946, 0.4710868900596456, 0.4830835511673175, 0.49255339435789675, 0.49939266604769533, 0.5035264337448702, 0.5049094070254845],
+    "age": [0.0, 0.0043304388764304, 0.017301414175204, 0.038852398954913, 0.06888406061205, 0.10726021913449, 0.1538099586849, 0.20832943072797, 0.27058291072904, 0.34030271493038, 0.41718761288218, 0.50089936755506, 0.59105700202339, 0.68722835117555, 0.788918440183, 0.89555427509307, 1.0064657750854, 1.1208628663431, 1.2378092480163, 1.3561940925203, 1.4747040126455, 1.5917990398661, 1.7056980435114, 1.8143807326068, 1.9156146003312, 2.0070150535305, 2.0861444668469, 2.150650151078, 2.1984322562053, 2.2278221064731, 2.2377428738681],
+    "radius": [2.4667481301483, 2.4727665873074, 2.4908043278832, 2.520815316972, 2.5627445606638, 2.6165570427022, 2.682271834059, 2.7599967289634, 2.8499591638841, 2.9525299540725, 3.0682371557601, 3.1977678440404, 3.3419556309931, 3.5017512937399, 3.6781729794777, 3.8722312192605, 4.0848226308094, 4.3165851106876, 4.5677071746199, 4.8376859701728, 5.1250339052128, 5.4269447293296, 5.7389480495736, 6.0546070521211, 6.3653445339639, 6.6605080589229, 6.9277896383739, 7.1540781793937, 7.3267300712092, 7.4351041640218, 7.4720670603004],
+    "2": {
+    "source": [1.0648721688306, 1.0620123187058, 1.0534158645731, 1.0390466875654, 1.0188904107512, 0.99301380630799, 0.96163115603309, 0.92516462353113, 0.88428655708156, 0.83993452468684, 0.79329416123848, 0.74574978048236, 0.69880736345008, 0.65399829845282, 0.61277464120718, 0.57640745526287, 0.54589899553579, 0.52191734773308, 0.50475904903701, 0.4943417150604, 0.49022532769784, 0.49165806310494, 0.49764066734543, 0.50700253199633, 0.51848270773798, 0.530809904811, 0.54277677782571, 0.55330518835089, 0.56150044048351, 0.56669352825471, 0.56847113978657],
+    "sample": [1.250324877589e-18, -6.4672472681195e-07, -1.0140005852681e-05, -4.9588891685254e-05, -0.00014905472524101, -0.00034006679744086, -0.00064564129957359, -0.0010685154601038, -0.0015787429238792, -0.0021022722925506, -0.0025125280467624, -0.0026271746264542, -0.0022120175821034, -0.00099328944811239, 0.0013215921327234, 0.0050161508347831, 0.010332654912819, 0.017439473045882, 0.026402302021018, 0.037163253981219, 0.049530750025779, 0.0631816599784, 0.077675492860183, 0.092479004299207, 0.10699857133866, 0.12061717821038, 0.13273281737071, 0.14279541529257, 0.15033989205768, 0.15501352480857, 0.15659631614754],
+    "beam": [2.5524416326876e-17, -1.5299899008531e-06, -2.4066596463805e-05, -0.0001184441887504, -0.0003599249799803, -0.00083581606826225, -0.001631305969694, -0.0028158173734502, -0.0044319146209084, -0.0064882646001785, -0.0089574736419038, -0.011778921037064, -0.014866047272675, -0.018116971686183, -0.021426851581553, -0.024700111958995, -0.027860641734342, -0.030858322729547, -0.033670835945259, -0.0363005057387, -0.038766852994828, -0.041096345551926, -0.043311375793466, -0.04542063603541, -0.047412768155697, -0.049254499380299, -0.050893584381185, -0.052265939059092, -0.05330555660015, -0.053955287299754, -0.054176424858815],
+    "redshift": [2.6586588734307e-17, -0.002771593300108, -0.011123165008962, -0.025160447209596, -0.045044262985093, -0.070967813676559, -0.10312595864577, -0.14167814042401, -0.18670758713163, -0.23818038690246, -0.29590873447174, -0.35952286481018, -0.42845573544728, -0.50194332805573, -0.57904159722507, -0.6586588654474, -0.7396002622615, -0.82061910143329, -0.90046927175583, -0.97795296552785, -1.0519592932483, -1.121491200952, -1.1856801555023, -1.2437898468318, -1.2952113662653, -1.3394528438915, -1.3761264351203, -1.4049350267722, -1.4256603177151, -1.4381532249242, -1.4423270147495],
+    "fraction": [1.0648721688306, 1.0592385486911, 1.0422584929618, 1.0137182072754, 0.97333716806087, 0.92087010976573, 0.85622825011806, 0.77960215027356, 0.69156831240514, 0.59316360089165, 0.48591542507807, 0.37182082000866, 0.25327356314802, 0.1329447092628, 0.013627784533278, -0.10193537130875, -0.21122925354723, -0.31212060338387, -0.40297875664306, -0.48274850222492, -0.55097006851951, -0.60774782342062, -0.65367537109015, -0.68972894657167, -0.71714285534432, -0.7372802602504, -0.75151042430511, -0.76110036218784, -0.76712554177405, -0.7704014591607, -0.77143598367419],
+    "zero": 0.2291131339273602},
+    "4": {
+    "source": [1.0648721688306, 1.0620123171414, 1.0534157673458, 1.0390456337864, 1.0188848971114, 0.99299467301065, 0.96158052538935, 0.92505484521977, 0.8840837456178, 0.83960907420451, 0.7928395586043, 0.74520922160435, 0.6983054716519, 0.6537731850465, 0.61320420495817, 0.57802362069736, 0.54938470054236, 0.52808334477915, 0.51450053836223, 0.50857788608926, 0.50982745905657, 0.51737348683149, 0.53002043977696, 0.54634011625769, 0.56476959085038, 0.58371217141596, 0.60163457146906, 0.61715497731894, 0.6291182435602, 0.63665583220862, 0.63922917380027],
+    "sample": [1.3339162863167e-18, -6.4672513543899e-07, -1.0140107367832e-05, -4.9591364833491e-05, -0.00014907770331772, -0.00034019124509607, -0.00064611507694347, -0.0010699130489764, -0.0015821164252411, -0.0021091339510188, -0.0025244014406792, -0.0026443818910602, -0.0022313812627935, -0.0010045586382214, 0.0013405178040929, 0.0051047548950247, 0.01055324140503, 0.017881306776485, 0.027183079259389, 0.038426627806758, 0.051439043673132, 0.065903597969861, 0.081369664402832, 0.097274688026712, 0.11297630811656, 0.12779190412394, 0.14104233870757, 0.15209648054843, 0.16041314895332, 0.16557739023283, 0.16732844642023],
+    "beam": [2.6515092138184e-17, 1.0748093113289e-06, 1.8083093425879e-05, 9.8677188043634e-05, 0.00034125887340469, 0.00091702795630561, 0.0020900529053405, 0.0042284504079323, 0.0078015744120031, 0.013360769718056, 0.021504032804571, 0.032827388084324, 0.04786773151474, 0.067043248616085, 0.090598220683092, 0.11855898695416, 0.15070691910191, 0.18657245660225, 0.22545168600562, 0.2664439675698, 0.30850622376938, 0.35051725643769, 0.39134430275728, 0.42990419994684, 0.46521294516666, 0.49641979073665, 0.52282481482158, 0.5438816168043, 0.55918893632586, 0.56847626678882, 0.5715887927714],
+    "redshift": [2.8315111034857e-17, -0.0027715968000744, -0.011123387111558, -0.025162941676376, -0.045058006283262, -0.071018944566868, -0.10327407626864, -0.14203861844867, -0.18747888774443, -0.23967445532715, -0.29858179469308, -0.36400336929473, -0.43556588030062, -0.51271045793294, -0.59469601776716, -0.68061508249885, -0.76941950389589, -0.85995217032512, -0.9509803173486, -1.0412266073148, -1.1293955504618, -1.2141946950109, -1.294351787763, -1.3686303196238, -1.435846230659, -1.4948880186201, -1.5447412703988, -1.5845170701434, -1.6134822343388, -1.6310882398196, -1.6369952847377],
+    "fraction": [1.0648721688306, 1.0592411484255, 1.0423003232203, 1.0139317779332, 0.9740190719982, 0.92255256515499, 0.8597503869491, 0.78617476413005, 0.70282431586013, 0.61118625464439, 0.51323739527511, 0.41138885850289, 0.30837594160323, 0.20710141709142, 0.1104469256782, 0.021072280047694, -0.058774642846588, -0.12741506216723, -0.18384501372136, -0.22777812584903, -0.25962282396274, -0.28040035377184, -0.29161738082588, -0.29511131539256, -0.29288738652535, -0.28696415234355, -0.27923954540062, -0.2713839954717, -0.2647619054994, -0.26037875058936, -0.25884887174575],
+    "zero": 0.2591083771876534}},
+    "late": {
+    "time": [0.5049094070254845, 0.5054437703659744, 0.5070410057908633, 0.509683613654593, 0.5133426409924071, 0.5179779987350921, 0.5235389009332079, 0.5299644211785783, 0.5371841601267688, 0.5451190168070353, 0.5536820552691133, 0.5627794570716813, 0.5723115491768367, 0.5821738959887568, 0.5922584435719416, 0.6024547035127422, 0.6126509634535429, 0.6227355110367276, 0.6325978578486477, 0.6421299499538031, 0.651227351756371, 0.6597903902184491, 0.6677252468987156, 0.674944985846906, 0.6813705060922766, 0.6869314082903923, 0.6915667660330773, 0.6952257933708914, 0.6978684012346211, 0.69946563665951, 0.7],
+    "age": [2.2377428738681, 2.2415881546749, 2.2531221567617, 2.2723391596356, 2.2992289445952, 2.3337756986941, 2.3759563392739, 2.4257381119643, 2.4830752642536, 2.5479045393831, 2.620139170368, 2.6996609812115, 2.7863101235116, 2.8798718967524, 2.9800600307789, 3.0864957705093, 3.1986821330326, 3.3159728666582, 3.437536023361, 3.5623127921605, 3.6889734980065, 3.8158746211882, 3.9410234355351, 4.0620602689982, 4.1762718520336, 4.2806513863956, 4.3720196542596, 4.4472141524177, 4.5033383934414, 4.5380429131114, 4.549789715217],
+    "radius": [7.4720670603004, 7.4864458648511, 7.5297504746455, 7.6024877957836, 7.7055103017032, 7.8400271222941, 8.0076187781874, 8.2102545741438, 8.4503110738223, 8.7305891988266, 9.0543261992068, 9.4251968609111, 9.8472956330533, 10.325087620387, 10.863311332522, 11.466809523743, 12.140256457892, 12.887741137837, 13.712158253596, 14.614355669414, 15.591996184623, 16.638123150874, 17.739489056722, 18.874827686374, 20.013426661545, 21.114559335219, 22.128479669541, 22.999627574695, 23.672281503576, 24.098091924029, 24.243959857193],
+    "2": {
+    "source": [0.56847113978657, 0.56916338370561, 0.57125045491351, 0.57476242034591, 0.57974626706242, 0.58626137865233, 0.59437352474342, 0.60414767626418, 0.61564003187216, 0.6288896979768, 0.64391050048367, 0.6606834157305, 0.67915008759097, 0.69920784638189, 0.72070656507171, 0.74344758456295, 0.76718482043296, 0.79162803820341, 0.81644816329124, 0.8412843848741, 0.86575272769634, 0.88945570733881, 0.91199265455065, 0.93297029172527, 0.95201316575328, 0.96877358075662, 0.9829407251499, 0.99424874363895, 1.0024835604931, 1.0074883114318, 1.0091672851809],
+    "sample": [0.15659631614754, 0.15721047130383, 0.1590548080562, 0.1621345929572, 0.16645745623578, 0.17203170771704, 0.17886405600297, 0.186956813807, 0.19630470231825, 0.20689139865163, 0.21868599999822, 0.23163960239352, 0.2456822071961, 0.26072017098948, 0.27663440237908, 0.29327948137254, 0.31048383488558, 0.32805104834742, 0.34576233267702, 0.36338010306226, 0.38065256599356, 0.39731915821831, 0.41311663891287, 0.42778560630226, 0.44107719278097, 0.45275968781502, 0.46262484430205, 0.47049363999497, 0.47622128930725, 0.47970133065005, 0.48086864892573],
+    "beam": [-0.054176424858818, -0.054262386970542, -0.054521073160875, -0.054954899149201, -0.055567937155376, -0.056365958007607, -0.057356438002486, -0.05854848278215, -0.059952613631994, -0.061580360507247, -0.063443612309513, -0.065553689582904, -0.067920128220246, -0.07054919414755, -0.073442186114294, -0.076593623101888, -0.079989449805662, -0.083605422863926, -0.087405856834016, -0.091342908087684, -0.095356554239611, -0.099375386106638, -0.10331827074575, -0.10709687252867, -0.11061894121434, -0.11379219960718, -0.11652859702085, -0.11874864610987, -0.12038553576609, -0.12138871537232, -0.12172667654989],
+    "redshift": [-1.4423270147495, -1.4439389326833, -1.4487544179779, -1.4567129534272, -1.4677146414368, -1.4816216603553, -1.4982603156955, -1.5174236836092, -1.5388748253322, -1.5623505247753, -1.5875654701673, -1.614216769254, -1.6419886612557, -1.6705572724606, -1.6995952595411, -1.7287761969059, -1.7577785906853, -1.7862894389997, -1.8140073009528, -1.8406448794298, -1.8659311595971, -1.8896131714906, -1.9114574585972, -1.9312513344181, -1.9488039972584, -1.9639475531545, -1.9765379721506, -1.9864559784922, -1.9936078546976, -1.9979261258198, -1.9993700851108],
+    "fraction": [-0.77143598367419, -0.77182746464444, -0.77297022816911, -0.77477083927327, -0.77707885529396, -0.77969453199356, -0.78237917295163, -0.7848676763202, -0.78688270477381, -0.78814978865414, -0.78841258199493, -0.78744744071287, -0.78507649468886, -0.78117844923678, -0.77569647820457, -0.76864275407231, -0.76009938517246, -0.75021577531281, -0.7392026618186, -0.72732329958114, -0.7148824201468, -0.70221369204013, -0.68966643587943, -0.67759230891925, -0.66633257993845, -0.65620648419004, -0.64750099971946, -0.64046224096812, -0.63528854066329, -0.6321251991103, -0.63106082755403]},
+    "4": {
+    "source": [0.63922917380027, 0.64023040958447, 0.6432461722668, 0.64831148249433, 0.65548094039605, 0.66482324972672, 0.67641390192318, 0.69032636652639, 0.70662222395508, 0.72534075321526, 0.7464885435421, 0.77002972773021, 0.79587742971754, 0.82388697609112, 0.85385134045098, 0.88549917501667, 0.91849564346842, 0.95244611384686, 0.98690261311426, 1.0213727983864, 1.0553310748574, 1.088231395036, 1.119521212312, 1.1486560344526, 1.1751140264105, 1.1984101414032, 1.218109307907, 1.2338382611385, 1.2452956746453, 1.2522603160523, 1.2545970176684],
+    "sample": [0.16732844642023, 0.16800817896521, 0.17005041146692, 0.1734638716935, 0.17826185679233, 0.18446038521412, 0.19207566476995, 0.20112094089643, 0.21160281779687, 0.223517178013, 0.23684486099043, 0.25154729513797, 0.2675623069408, 0.28480035099955, 0.30314141303555, 0.32243283147902, 0.34248826102703, 0.36308796363222, 0.38398056008296, 0.40488631097116, 0.42550192244466, 0.44550679323937, 0.46457053899086, 0.48236155196856, 0.49855628368661, 0.51284887906084, 0.52496074862485, 0.53464964411678, 0.54171780591332, 0.54601878023576, 0.54746255970043],
+    "beam": [0.5715887927714, 0.5727921227316, 0.57639114963529, 0.58235269352839, 0.59062052926388, 0.60111415244572, 0.61372734770818, 0.62832682812391, 0.64475125256302, 0.66281093753066, 0.68228855710495, 0.70294106721202, 0.72450300010134, 0.74669115705606, 0.7692105917989, 0.79176163709422, 0.81404759840035, 0.83578263724299, 0.85669930756931, 0.87655520096557, 0.89513820568852, 0.91226998757775, 0.92780744889798, 0.9416420991084, 0.95369746074578, 0.96392481389663, 0.97229773505852, 0.97880599479419, 0.9834494326385, 0.98623242226615, 0.98715947602792],
+    "redshift": [-1.6369952847377, -1.6392799713712, -1.6461166029113, -1.6574528825762, -1.67320161421, -1.6932406634605, -1.717412926898, -1.7455263256668, -1.7773538379432, -1.8126335810266, -1.8510689524891, -1.8923288441584, -1.9360479561853, -1.9818272630245, -2.0292347185506, -2.0778063305852, -2.1270477797939, -2.1764367958796, -2.2254265257828, -2.2734501251816, -2.3199267691145, -2.3642692068988, -2.4058928823384, -2.4442265093338, -2.4787238469882, -2.5088762723035, -2.5342256195009, -2.5543766594101, -2.569008544143, -2.5778845506168, -2.5808595245515],
+    "fraction": [-0.25884887174575, -0.25824926008993, -0.25642886954227, -0.25332483486, -0.24883828775774, -0.24284287607394, -0.23519601249667, -0.22575219012007, -0.21437754362819, -0.20096471226773, -0.18544699085167, -0.1678107540782, -0.14810521942556, -0.12644877887774, -0.10303137326516, -0.078112686995276, -0.052016276898117, -0.025120081157561, 0.002155954983718, 0.029364185141555, 0.056044433876091, 0.08173896895436, 0.10600631786244, 0.12843317619575, 0.14864392385475, 0.16630756205713, 0.18114217208953, 0.19291724063941, 0.20145436905417, 0.2066269679374, 0.2083595288452],
+    "zero": 0.6318301945547506}}};
+  const node=id=>document.getElementById('reception-'+id);
+  const slider=node('time'), u=data.late.time;
+  const boundary=u[0], end=u[u.length-1];
+  const weights=u.map((_,i)=>(i%2?-1:1)*(i===0||i===u.length-1 ? .5 : 1));
+  function value(y,t,u){
+    let total=0,sum=0;
+    for(let j=0;j<u.length;j++){
+      if(Math.abs(t-u[j])<1e-14)return y[j];
+      const w=weights[j]/(t-u[j]);
+      total+=w*y[j];
+      sum+=w;
+    }
+    return total/sum;
+  }
+  function read(){
+    const raw=slider.valueAsNumber;
+    const ell=node('options').querySelector('input:checked').value;
+    const early=data.early[ell].zero, late=data.late[ell].zero;
+    const t=[0,early,boundary,end,late].find(z=>Math.abs(raw-z)<1e-12)??raw;
+    const panel=t<=boundary?data.early:data.late;
+    const at=y=>value(y,t,panel.time);
+    node('snapshot').textContent='Degree '+ell+' · Perfect fluid';
+    node('reading').textContent=t.toFixed(5);
+    const age=at(panel.age).toFixed(4), radius=at(panel.radius).toFixed(4);
+    node('age').textContent=age;
+    node('radius').textContent=radius;
+    slider.setAttribute('aria-valuetext',t.toFixed(5)+'. Wall age '+age+', radius '+radius+'.');
+    let position=0;
+    for(const id of ['source','sample','beam','redshift','fraction']){
+      const total=id==='fraction';
+      const exactZero=total&&(t===early||t===late) || t===0&&!total&&id!=='source';
+      const v=exactZero?0:at(panel[ell][id]);
+      const from=total?0:position;
+      position=from+v;
+      const track=node(id+'-track');
+      track.style.setProperty('--left',25*(1+Math.min(from,position))+'%');
+      track.style.setProperty('--width',25*Math.abs(v)+'%');
+      track.style.setProperty('--end',25*(1+position)+'%');
+      track.querySelector('i').classList.toggle('empty',v===0);
+      for(const el of [track,node(id)]){
+        el.classList.toggle('teal',v>0);
+        el.classList.toggle('warm',v<0);
+      }
+      const sign=v<0?'−':v>0?'+':'';
+      node(id).textContent=v!==0&&Math.abs(v)<.000005?sign+Math.abs(v).toExponential(1):sign+Math.abs(v).toFixed(5);
+    }
+    node('sense').textContent=position===0?'The angular contrast vanishes at the wall.':
+      position<0?'The pattern arrives inverted.':'The pattern arrives with the same sign.';
+  }
+  function choose(t){
+    slider.value=String(Math.min(end,Math.max(0,t)));
+    read();
+  }
+  node('options').addEventListener('change',read);
+  slider.addEventListener('input',read);
+  slider.addEventListener('keydown',event=>{
+    const step={ArrowLeft:-.001,ArrowDown:-.001,ArrowRight:.001,ArrowUp:.001,PageDown:-.01,PageUp:.01};
+    if(Object.hasOwn(step,event.key)){
+      event.preventDefault();
+      choose(slider.valueAsNumber+step[event.key]);
+    }
+  });
+  node('first').addEventListener('click',()=>{
+    const ell=node('options').querySelector('input:checked').value;
+    choose(data.early[ell].zero);
+  });
+  node('return').addEventListener('click',()=>choose(boundary));
+  node('example').addEventListener('click',()=>choose(.65));
+  node('cross').addEventListener('click',()=>{
+    node('options').querySelector('input[value="4"]').checked=true;
+    choose(data.late['4'].zero);
+  });
+  read();
+  node('options').hidden=false;
+  node('controls').hidden=false;
+  node('snapshot').hidden=true;
+  node('details').open=false;
+  node('radial').open=false;
 })();
 </script>
 </body>
