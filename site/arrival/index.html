@@ -639,6 +639,71 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #reception-options input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
 }
 @media print{#reception{grid-template-columns:1fr 1fr}#reception-options,#reception-controls{display:none}#reception-snapshot{display:block!important}#reception .balance{print-color-adjust:exact}}
+#pressure{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;scroll-margin-top:1.25rem}
+#pressure figure{margin:0}
+#pressure-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:.38rem 0 0;padding:0;border:0;min-width:0;gap:.43rem}
+#pressure-options label{cursor:pointer}
+#pressure-options input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+#pressure-options label span{display:block;text-align:center;font-size:.92rem;font-weight:650;color:var(--teal);padding:.61rem 0;border:1px solid var(--edge);border-radius:.4rem}
+#pressure-options label:hover span,#pressure-options input:checked+span{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+#pressure-options input:focus-visible+span{outline:3px solid var(--focus);outline-offset:.16rem}
+#pressure .head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.12rem .28rem;font-size:.91rem;color:var(--sub);margin-top:1.02rem}
+#pressure .head strong{color:var(--ink)}
+#pressure .chart{margin:1.06rem 1.25rem 0 2.96rem;height:9.15rem;position:relative}
+#pressure .chart svg{position:absolute;inset:0;max-width:none;width:100%;height:100%;overflow:visible}
+#pressure .chart path{fill:none;stroke:var(--teal);stroke-width:2.7;vector-effect:non-scaling-stroke}
+#pressure .chart .window{position:absolute;inset:0 0 0 var(--open);background:var(--wash);border-left:1px dashed var(--edge)}
+#pressure .window span{position:absolute;inset:0;display:grid;place-items:center;font-size:.83rem;color:var(--teal);font-weight:650;text-align:center;line-height:1.26}
+#pressure .guide span,#pressure .xtick{font-size:.78rem}
+#pressure .guide{position:absolute;left:0;width:100%;border-top:1px solid var(--line)}
+#pressure .guide span{position:absolute;right:calc(100% + .5rem);transform:translateY(-55%);line-height:1.3;color:var(--sub)}
+#pressure .xtick{top:calc(100% + .45rem)}
+#pressure .axis{text-align:center;color:var(--sub);font-size:.81rem;padding:1.78rem 0 .6rem 1.6rem}
+#pressure-state{margin:0;padding:.45rem .5rem;border-radius:.4rem;font-weight:620;background:var(--wash);text-align:center;font-size:.88rem}
+#pressure .changes{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.46rem .6rem;align-items:center;font-size:.9rem;padding-top:.9rem}
+#pressure .changes strong{text-align:right;min-width:4rem}
+#pressure .track{position:relative;height:1.32rem;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/33.333333% 100%;border-right:1px solid var(--line)}
+#pressure .track:before{content:"";position:absolute;top:0;bottom:0;left:66.666667%;border-left:1px solid var(--edge)}
+#pressure .track i{position:absolute;top:18%;height:64%;width:var(--width);left:66.666667%;border-radius:2px;background:currentColor}
+#pressure .track.warm i{left:auto;right:33.333333%}
+#pressure .scale{grid-column:2;display:flex;justify-content:space-between;margin-top:-.26rem;color:var(--sub);font-size:.73rem}
+#pressure .scale span{width:0;display:flex;justify-content:center}
+#pressure details{grid-column:1/-1;margin:0}
+#pressure summary{padding-top:.76rem}
+#pressure details p{max-width:96ch}
+#pressure table{margin-top:.9rem;max-width:40rem}
+@media(max-width:1020px) and (min-width:861px),(max-width:470px){
+ #pressure .changes{font-size:.84rem;column-gap:.43rem}
+ #pressure .head,#pressure-state{font-size:.85rem}
+ #pressure .window span{font-size:.78rem}
+}
+@media(max-width:860px){#pressure{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){
+ #pressure table{font-size:.82rem}
+ #pressure td,#pressure th{padding-inline:.2rem}
+}
+@media(max-width:427px){
+ #pressure-options{gap:.31rem}
+ #pressure .changes{grid-template-columns:minmax(0,1fr) auto;row-gap:.21rem}
+ #pressure .track{grid-column:1/-1;grid-row:var(--row);height:1.04rem;margin-inline:1.02rem}
+ #pressure .track.teal{margin-bottom:.38rem}
+ #pressure .scale{grid-column:1/-1;margin:.02rem 1.02rem 0}
+ #pressure .head,#pressure-state{font-size:.82rem}
+ #pressure table{font-size:.77rem}
+ #pressure td,#pressure th{padding-inline:.12rem}
+}
+@media(max-width:350px){
+ #pressure .chart{margin-left:2.6rem;margin-right:.96rem;height:7.82rem}
+ #pressure .guide span,#pressure .xtick{font-size:.72rem}
+ #pressure table{font-size:.73rem}
+ #pressure .head{font-size:.79rem}
+}
+@media(forced-colors:active){
+ #pressure .chart path{stroke:CanvasText}
+ #pressure .track i{background:CanvasText}
+ #pressure-options input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
+}
+@media print{#pressure{grid-template-columns:1fr 1.1fr}#pressure-options{display:none}}
 </style>
 </head>
 <body>
@@ -662,6 +727,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#receiver">Receiver response</a> · Does the tidal reversal travel with the light?</p>
 <p class="small"><a href="#echo">First return</a> · When the tide returns</p>
 <p class="small"><a href="#reception">Absorbed light</a> · What reaches the expanding wall?</p>
+<p class="small"><a href="#pressure">Source pressure</a> · How fast must the pressure change?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -1420,6 +1486,65 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p>At this age the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/bounds.md">largest possible instantaneous increase</a> in this family is about <strong>6.3123%</strong>. Switch the source off at first return, then restore full allowed power on the ray arriving at wall age 3.67142. Just as the light resumes, the stored radiation density is still <strong>21.592% lower</strong>.</p>
 <p>Across all later ages the ratio of this maximum incoming flux to the uninterrupted flux approaches <strong>1.206125</strong> only as both fluxes go to zero. Delaying the light never increases the stored radiation density in this comparison.</p>
 <p><strong>What if the detector stays on?</strong> Over the next unit of wall time, one schedule with free switches can raise mean flux by 7.40%. If the fraction of the power limit on arriving rays can change by at most two per unit wall time, the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_LATE_RECEPTION_20261219/exposure.md">best schedule for that exposure</a> starts the window at 98.85% of the limit. It delivers <strong>5.68% more mean flux</strong> while leaving <strong>12.46% less radiation density</strong> at the end, compared with uninterrupted emission.</p>
+</details>
+</section>
+<section id="pressure" class="panel conversion" aria-labelledby="pressure-title">
+<div>
+<div class="kicker">Source pressure · Spherical emission</div>
+<h2 id="pressure-title">How fast must the pressure change?</h2>
+<p><strong>Delaying the light changes the source.</strong> A source that radiates less early on retains more mass and can shine more brightly later. We limit how fast its surface pressure can change. The limit <i>P</i> is the largest allowed pressure change per unit time on the emitter’s own clock, in model units.</p>
+<p><strong>Two clocks matter.</strong> The detector runs from wall age <strong>3.67142</strong> to <strong>4.67142</strong>. The curve shows how much of the available power the source used on each arriving ray. In these five examples, the two slowest settings keep the source shining. The three faster settings let it pause before the detector opens.</p>
+<p><strong>What does the wall retain?</strong> Each schedule delivers higher mean flux during the window than continuous maximum emission. The extra light during the exposure fails to make up for the earlier shortfall. The wall ends with a lower radiation density in all five cases.</p>
+<p class="small">The source radius stays fixed at 1.8, and the wall absorbs all incident light. The graph starts at the earliest possible reply to a signal sent by the wall at first light. Each schedule lowers the pressure, then raises it back to the allowed limit. The search covers all allowed spherical schedules under this pressure limit. The plotted values are numerical estimates.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/pressure.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/README.md">Study overview</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/cases.csv">Numerical cases (CSV)</a></p>
+</div>
+<figure aria-labelledby="pressure-caption">
+<div class="tag"><span id="pressure-label">Pressure rate limit <i>P</i></span><strong class="teal" id="pressure-reading">1</strong></div>
+<fieldset id="pressure-options" aria-labelledby="pressure-label" hidden>
+<label><input type="radio" name="pressure-limit" value="0.25"><span>0.25</span></label>
+<label><input type="radio" name="pressure-limit" value="0.5"><span>0.5</span></label>
+<label><input type="radio" name="pressure-limit" value="1" checked><span>1</span></label>
+<label><input type="radio" name="pressure-limit" value="2"><span>2</span></label>
+<label><input type="radio" name="pressure-limit" value="4"><span>4</span></label>
+</fieldset>
+<div aria-live="polite" aria-atomic="true">
+<div class="head"><strong>Fraction of power limit</strong><span id="pressure-opening">98.89% at opening</span></div>
+<div class="chart" style="--open:58.9098817%" aria-hidden="true">
+<div class="window"><span>Detector<br>on</span></div>
+<div class="guide" style="top:0"><span>100%</span></div>
+<div class="guide" style="top:50%"><span>50%</span></div>
+<div class="guide" style="top:100%"><span>0%</span></div>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="pressure-path" d="M0.00000,0.00000 0.34880,1.53307 0.69759,3.07020 1.04639,4.61124 1.39519,6.15605 1.74399,7.70446 2.09278,9.25633 2.44158,10.81150 2.79038,12.36982 3.13917,13.93113 3.48797,15.49528 3.83677,17.06211 4.18557,18.63147 4.53436,20.20319 4.88316,21.77713 5.23196,23.35312 5.58076,24.93101 5.92955,26.51064 6.27835,28.09185 6.62715,29.67449 6.97594,31.25840 7.32474,32.84342 7.67354,34.42941 8.02234,36.01619 8.37113,37.60363 8.71993,39.19156 9.06873,40.77983 9.41752,42.36830 9.76632,43.95680 10.11512,45.54519 10.46392,47.13332 10.81271,48.72104 11.16151,50.30821 11.51031,51.89467 11.85910,53.48028 12.20790,55.06490 12.55670,56.64839 12.90550,58.23061 13.25429,59.81141 13.60309,61.39066 13.95189,62.96822 14.30068,64.54396 14.64948,66.11775 14.99828,67.68945 15.34708,69.25893 15.69587,70.82607 16.04467,72.39074 16.39347,73.95281 16.74227,75.51217 17.09106,77.06869 17.43986,78.62226 17.78866,80.17275 18.13745,81.72005 18.48625,83.26405 18.83505,84.80464 19.18385,86.34171 19.53264,87.87516 19.88144,89.40487 20.23024,90.93075 20.57903,92.45269 20.92783,93.97060 21.27663,95.48438 21.62543,96.99393 21.97422,98.49917 22.32302,100.00000 30.92205,100.00000 31.36460,98.29505 31.80716,96.59677 32.24971,94.90501 32.69227,93.21964 33.13482,91.54053 33.57737,89.86753 34.01993,88.20052 34.46248,86.53938 34.90504,84.88399 35.34759,83.23421 35.79014,81.58994 36.23270,79.95107 36.67525,78.31748 37.11780,76.68905 37.56036,75.06569 38.00291,73.44729 38.44547,71.83375 38.88802,70.22497 39.33057,68.62085 39.77313,67.02129 40.21568,65.42620 40.65824,63.83549 41.10079,62.24907 41.54334,60.66686 41.98590,59.08876 42.42845,57.51469 42.87101,55.94457 43.31356,54.37832 43.75611,52.81586 44.19867,51.25711 44.64122,49.70199 45.08378,48.15044 45.52633,46.60237 45.96888,45.05772 46.41144,43.51641 46.85399,41.97839 47.29655,40.44357 47.73910,38.91189 48.18165,37.38329 48.62421,35.85770 49.06676,34.33507 49.50932,32.81532 49.95187,31.29840 50.39442,29.78425 50.83698,28.27281 51.27953,26.76403 51.72209,25.25784 52.16464,23.75419 52.60719,22.25304 53.04975,20.75431 53.49230,19.25797 53.93485,17.76396 54.37741,16.27222 54.81996,14.78272 55.26252,13.29540 55.70507,11.81021 56.14762,10.32711 56.59018,8.84605 57.03273,7.36698 57.47529,5.88986 57.91784,4.41464 58.36039,2.94129 58.80295,1.46976 58.90988,1.11446 59.24550,0.00000 100.00000,0.00000"/></svg>
+<span class="xtick" style="left:0">2.238</span><span class="xtick" style="left:var(--open)">3.671</span><span class="xtick" style="left:100%">4.671</span>
+</div>
+<div class="axis">Wall age since first light</div>
+<p id="pressure-state">Emission pauses between wall ages 2.781 and 2.990.</p>
+<div class="changes">
+<span>Mean incident flux</span><span class="track teal" aria-hidden="true" style="--row:2"><i id="pressure-flux-bar" style="--width:17.2753295%"></i></span><strong id="pressure-flux" class="teal">+5.18%</strong>
+<span>Closing density</span><span class="track warm" aria-hidden="true" style="--row:4"><i id="pressure-density-bar" style="--width:36.5748361%"></i></span><strong id="pressure-density" class="warm">−10.97%</strong>
+<div class="scale" aria-hidden="true"><span>−20%</span><span>−10%</span><span>0</span><span>+10%</span></div>
+</div>
+</div>
+<figcaption id="pressure-caption">The shaded interval marks the exposure. Both bars show changes relative to uninterrupted emission at maximum power, measured at the same wall ages.</figcaption>
+</figure>
+<details id="pressure-details" open>
+<summary>Compare the five schedules and the two rate limits</summary>
+<table>
+<caption>Pressure rate <i>P</i> on the source clock, power fraction at opening and changes at the wall</caption>
+<thead><tr><th scope="col"><i>P</i></th><th scope="col">At opening</th><th scope="col">Mean flux</th><th scope="col">Closing density</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.25</th><td>99.63%</td><td>+0.99%</td><td>−1.72%</td></tr>
+<tr><th scope="row">0.5</th><td>99.11%</td><td>+2.86%</td><td>−5.34%</td></tr>
+<tr><th scope="row">1</th><td>98.89%</td><td>+5.18%</td><td>−10.97%</td></tr>
+<tr><th scope="row">2</th><td>99.17%</td><td>+6.46%</td><td>−15.15%</td></tr>
+<tr><th scope="row">4</th><td>99.32%</td><td>+6.97%</td><td>−17.31%</td></tr>
+</tbody>
+</table>
+<p><strong>Why not use the earlier limit of two?</strong> The <a href="#reception-radial">earlier comparison</a> caps the change in the fraction of power used per unit of wall time. Its 5.68% gain requires a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/cost.md">peak pressure rate</a> of about <strong>1.57438</strong> on the source clock. The two numbers constrain different quantities. Starting at full power when the first message returns to the source requires <i>P</i> of at least about <strong>0.17837</strong> from then on.</p>
+<p><strong>Can a different schedule give the same reading?</strong> Yes. With control over pressure alone, the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/match.md">same 5.68% gain</a> needs a peak rate of about <strong>1.22039</strong>, a reduction of 22.48%. The two histories leave slightly different amounts of radiation on the wall.</p>
+<p><strong>What could change the pressure?</strong> Suppose the surface pressure depends only on the source density and the slope of that relation lies between zero and one. If they start equal and pressure cannot exceed density, they must stay equal as the density falls. That <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/material.md">restriction on the material</a> rules out each of the five reductions. They require another influence on pressure, such as a changing internal state of the source.</p>
+<p><strong>How big a change?</strong> To match the earlier 5.68% gain, the gap between source density and pressure must reach at least about <strong>38.5%</strong> of the source density at first return. This bound applies before the detector opens, even if pressure can change arbitrarily fast.</p>
+<p><strong>Can an ordinary thermal current do it?</strong> In a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SOURCE_PRESSURE_20261219/channels.md">specific two-component model</a>, ideal one-way bosonic channels at the emitting material’s temperature allow at most about <strong>3.29%</strong> extra mean flux. This calculation assumes those channels carry all outgoing entropy. A different source needs its own test.</p>
 </details>
 </section>
 </main>
@@ -3370,6 +3495,96 @@ el('data').open=false;
   node('snapshot').hidden=true;
   node('details').open=false;
   node('radial').open=false;
+})();
+</script>
+<script>
+(()=>{
+  // P limits the source pressure derivative. Curve times use the wall clock.
+  const examples={
+  "0.25": {
+    "opening": "99.63% at opening",
+    "state": "The source stays on, dipping to 79.5% of its limit.",
+    "path": "M0.00000,0.00000 0.68426,0.26316 1.36851,0.52895 2.05277,0.79736 2.73703,1.06835 3.42129,1.34189 4.10554,1.61794 4.78980,1.89647 5.47406,2.17744 6.15831,2.46082 6.84257,2.74657 7.52683,3.03466 8.21108,3.32505 8.89534,3.61770 9.57960,3.91256 10.26386,4.20961 10.94811,4.50879 11.63237,4.81008 12.31663,5.11342 13.00088,5.41878 13.68514,5.72611 14.36940,6.03537 15.05366,6.34652 15.73791,6.65952 16.42217,6.97432 17.10643,7.29087 17.79068,7.60914 18.47494,7.92908 19.15920,8.25064 19.84346,8.57378 20.52771,8.89845 21.21197,9.22461 21.89623,9.55222 22.58048,9.88122 23.26474,10.21157 23.94900,10.54324 24.63325,10.87616 25.31751,11.21030 26.00177,11.54561 26.68603,11.88205 27.37028,12.21956 28.05454,12.55811 28.73880,12.89765 29.42305,13.23813 30.10731,13.57951 30.79157,13.92175 31.47583,14.26479 32.16008,14.60860 32.84434,14.95314 33.52860,15.29835 34.21285,15.64419 34.89711,15.99063 35.58137,16.33761 36.26563,16.68510 36.94988,17.03305 37.63414,17.38142 38.31840,17.73017 39.00265,18.07925 39.68691,18.42863 40.37117,18.77827 41.05542,19.12813 41.73968,19.47816 42.42394,19.82832 43.10820,20.17858 43.79245,20.52890 44.03304,20.20239 44.27363,19.87605 44.51421,19.54990 44.75480,19.22394 44.99538,18.89815 45.23597,18.57256 45.47656,18.24714 45.71714,17.92191 45.95773,17.59686 46.19831,17.27200 46.43890,16.94732 46.67948,16.62282 46.92007,16.29851 47.16066,15.97438 47.40124,15.65043 47.64183,15.32666 47.88241,15.00307 48.12300,14.67967 48.36359,14.35645 48.60417,14.03342 48.84476,13.71056 49.08534,13.38789 49.32593,13.06540 49.56652,12.74309 49.80710,12.42096 50.04769,12.09901 50.28827,11.77725 50.52886,11.45567 50.76945,11.13427 51.01003,10.81305 51.25062,10.49201 51.49120,10.17116 51.73179,9.85048 51.97238,9.52999 52.21296,9.20968 52.45355,8.88955 52.69413,8.56961 52.93472,8.24984 53.17531,7.93026 53.41589,7.61086 53.65648,7.29164 53.89706,6.97260 54.13765,6.65375 54.37824,6.33508 54.61882,6.01659 54.85941,5.69828 55.09999,5.38015 55.34058,5.06221 55.58117,4.74445 55.82175,4.42687 56.06234,4.10947 56.30292,3.79226 56.54351,3.47523 56.78410,3.15838 57.02468,2.84172 57.26527,2.52524 57.50585,2.20894 57.74644,1.89282 57.98703,1.57689 58.22761,1.26115 58.46820,0.94558 58.70878,0.63020 58.90988,0.36673 58.94937,0.31501 59.18995,0.00000 100.00000,0.00000",
+    "flux": {
+      "label": "+0.99%",
+      "width": 3.3124727
+    },
+    "density": {
+      "label": "−1.72%",
+      "width": 5.7205539
+    }
+  },
+  "0.5": {
+    "opening": "99.11% at opening",
+    "state": "The source stays on, dipping to 41.8% of its limit.",
+    "path": "M0.00000,0.00000 0.49622,0.85448 0.99244,1.71266 1.48866,2.57443 1.98488,3.43972 2.48110,4.30843 2.97732,5.18047 3.47354,6.05574 3.96977,6.93416 4.46599,7.81563 4.96221,8.70005 5.45843,9.58733 5.95465,10.47737 6.45087,11.37008 6.94709,12.26535 7.44331,13.16310 7.93953,14.06321 8.43575,14.96560 8.93197,15.87016 9.42819,16.77680 9.92441,17.68541 10.42063,18.59590 10.91686,19.50816 11.41308,20.42210 11.90930,21.33762 12.40552,22.25462 12.90174,23.17300 13.39796,24.09266 13.89418,25.01349 14.39040,25.93542 14.88662,26.85832 15.38284,27.78212 15.87906,28.70670 16.37528,29.63198 16.87150,30.55786 17.36772,31.48424 17.86395,32.41102 18.36017,33.33812 18.85639,34.26544 19.35261,35.19288 19.84883,36.12036 20.34505,37.04777 20.84127,37.97504 21.33749,38.90207 21.83371,39.82878 22.32993,40.75506 22.82615,41.68085 23.32237,42.60604 23.81859,43.53057 24.31481,44.45433 24.81103,45.37726 25.30726,46.29926 25.80348,47.22026 26.29970,48.14017 26.79592,49.05892 27.29214,49.97644 27.78836,50.89263 28.28458,51.80744 28.78080,52.72077 29.27702,53.63257 29.77324,54.54276 30.26946,55.45127 30.76568,56.35803 31.26190,57.26297 31.75812,58.16602 32.18926,57.21087 32.62040,56.25761 33.05154,55.30622 33.48268,54.35667 33.91381,53.40894 34.34495,52.46300 34.77609,51.51882 35.20723,50.57639 35.63837,49.63567 36.06950,48.69665 36.50064,47.75929 36.93178,46.82359 37.36292,45.88951 37.79405,44.95703 38.22519,44.02614 38.65633,43.09680 39.08747,42.16901 39.51861,41.24274 39.94974,40.31797 40.38088,39.39468 40.81202,38.47285 41.24316,37.55247 41.67430,36.63351 42.10543,35.71597 42.53657,34.79981 42.96771,33.88502 43.39885,32.97159 43.82998,32.05950 44.26112,31.14873 44.69226,30.23927 45.12340,29.33110 45.55454,28.42421 45.98567,27.51857 46.41681,26.61419 46.84795,25.71103 47.27909,24.80910 47.71023,23.90837 48.14136,23.00882 48.57250,22.11046 49.00364,21.21326 49.43478,20.31721 49.86592,19.42230 50.29705,18.52851 50.72819,17.63584 51.15933,16.74427 51.59047,15.85380 52.02160,14.96440 52.45274,14.07607 52.88388,13.18880 53.31502,12.30258 53.74616,11.41739 54.17729,10.53323 54.60843,9.65009 55.03957,8.76795 55.47071,7.88681 55.90185,7.00666 56.33298,6.12749 56.76412,5.24929 57.19526,4.37206 57.62640,3.49577 58.05753,2.62043 58.48867,1.74603 58.90988,0.89266 58.91981,0.87255 59.35095,0.00000 100.00000,0.00000",
+    "flux": {
+      "label": "+2.86%",
+      "width": 9.538306
+    },
+    "density": {
+      "label": "−5.34%",
+      "width": 17.8061522
+    }
+  },
+  "1": {
+    "opening": "98.89% at opening",
+    "state": "Emission pauses between wall ages 2.781 and 2.990.",
+    "path": "M0.00000,0.00000 0.34880,1.53307 0.69759,3.07020 1.04639,4.61124 1.39519,6.15605 1.74399,7.70446 2.09278,9.25633 2.44158,10.81150 2.79038,12.36982 3.13917,13.93113 3.48797,15.49528 3.83677,17.06211 4.18557,18.63147 4.53436,20.20319 4.88316,21.77713 5.23196,23.35312 5.58076,24.93101 5.92955,26.51064 6.27835,28.09185 6.62715,29.67449 6.97594,31.25840 7.32474,32.84342 7.67354,34.42941 8.02234,36.01619 8.37113,37.60363 8.71993,39.19156 9.06873,40.77983 9.41752,42.36830 9.76632,43.95680 10.11512,45.54519 10.46392,47.13332 10.81271,48.72104 11.16151,50.30821 11.51031,51.89467 11.85910,53.48028 12.20790,55.06490 12.55670,56.64839 12.90550,58.23061 13.25429,59.81141 13.60309,61.39066 13.95189,62.96822 14.30068,64.54396 14.64948,66.11775 14.99828,67.68945 15.34708,69.25893 15.69587,70.82607 16.04467,72.39074 16.39347,73.95281 16.74227,75.51217 17.09106,77.06869 17.43986,78.62226 17.78866,80.17275 18.13745,81.72005 18.48625,83.26405 18.83505,84.80464 19.18385,86.34171 19.53264,87.87516 19.88144,89.40487 20.23024,90.93075 20.57903,92.45269 20.92783,93.97060 21.27663,95.48438 21.62543,96.99393 21.97422,98.49917 22.32302,100.00000 30.92205,100.00000 31.36460,98.29505 31.80716,96.59677 32.24971,94.90501 32.69227,93.21964 33.13482,91.54053 33.57737,89.86753 34.01993,88.20052 34.46248,86.53938 34.90504,84.88399 35.34759,83.23421 35.79014,81.58994 36.23270,79.95107 36.67525,78.31748 37.11780,76.68905 37.56036,75.06569 38.00291,73.44729 38.44547,71.83375 38.88802,70.22497 39.33057,68.62085 39.77313,67.02129 40.21568,65.42620 40.65824,63.83549 41.10079,62.24907 41.54334,60.66686 41.98590,59.08876 42.42845,57.51469 42.87101,55.94457 43.31356,54.37832 43.75611,52.81586 44.19867,51.25711 44.64122,49.70199 45.08378,48.15044 45.52633,46.60237 45.96888,45.05772 46.41144,43.51641 46.85399,41.97839 47.29655,40.44357 47.73910,38.91189 48.18165,37.38329 48.62421,35.85770 49.06676,34.33507 49.50932,32.81532 49.95187,31.29840 50.39442,29.78425 50.83698,28.27281 51.27953,26.76403 51.72209,25.25784 52.16464,23.75419 52.60719,22.25304 53.04975,20.75431 53.49230,19.25797 53.93485,17.76396 54.37741,16.27222 54.81996,14.78272 55.26252,13.29540 55.70507,11.81021 56.14762,10.32711 56.59018,8.84605 57.03273,7.36698 57.47529,5.88986 57.91784,4.41464 58.36039,2.94129 58.80295,1.46976 58.90988,1.11446 59.24550,0.00000 100.00000,0.00000",
+    "flux": {
+      "label": "+5.18%",
+      "width": 17.2753295
+    },
+    "density": {
+      "label": "−10.97%",
+      "width": 36.5748361
+    }
+  },
+  "2": {
+    "opening": "99.17% at opening",
+    "state": "Emission pauses between wall ages 2.485 and 3.276.",
+    "path": "M0.00000,0.00000 0.15882,1.54648 0.31764,3.09475 0.47646,4.64473 0.63528,6.19638 0.79410,7.74963 0.95292,9.30442 1.11174,10.86068 1.27056,12.41835 1.42938,13.97738 1.58820,15.53769 1.74702,17.09924 1.90584,18.66194 2.06466,20.22575 2.22347,21.79060 2.38229,23.35642 2.54111,24.92316 2.69993,26.49074 2.85875,28.05912 3.01757,29.62822 3.17639,31.19798 3.33521,32.76835 3.49403,34.33925 3.65285,35.91063 3.81167,37.48241 3.97049,39.05456 4.12931,40.62698 4.28813,42.19964 4.44695,43.77246 4.60577,45.34538 4.76459,46.91834 4.92341,48.49129 5.08223,50.06415 5.24105,51.63687 5.39987,53.20938 5.55869,54.78163 5.71751,56.35356 5.87633,57.92510 6.03515,59.49620 6.19397,61.06679 6.35279,62.63682 6.51161,64.20623 6.67042,65.77495 6.82924,67.34294 6.98806,68.91012 7.14688,70.47646 7.30570,72.04188 7.46452,73.60632 7.62334,75.16975 7.78216,76.73208 7.94098,78.29328 8.09980,79.85329 8.25862,81.41204 8.41744,82.96949 8.57626,84.52557 8.73508,86.08025 8.89390,87.63346 9.05272,89.18514 9.21154,90.73526 9.37036,92.28374 9.52918,93.83055 9.68800,95.37563 9.84682,96.91894 10.00564,98.46041 10.16446,100.00000 42.67456,100.00000 42.93044,98.34818 43.18632,96.70030 43.44220,95.05630 43.69807,93.41612 43.95395,91.77969 44.20983,90.14694 44.46571,88.51783 44.72159,86.89228 44.97747,85.27024 45.23335,83.65165 45.48923,82.03645 45.74511,80.42458 46.00099,78.81599 46.25687,77.21062 46.51275,75.60842 46.76863,74.00932 47.02451,72.41329 47.28039,70.82026 47.53626,69.23019 47.79214,67.64301 48.04802,66.05869 48.30390,64.47717 48.55978,62.89840 48.81566,61.32234 49.07154,59.74893 49.32742,58.17812 49.58330,56.60988 49.83918,55.04415 50.09506,53.48089 50.35094,51.92005 50.60682,50.36159 50.86270,48.80546 51.11858,47.25162 51.37446,45.70003 51.63033,44.15064 51.88621,42.60341 52.14209,41.05830 52.39797,39.51527 52.65385,37.97427 52.90973,36.43527 53.16561,34.89823 53.42149,33.36311 53.67737,31.82986 53.93325,30.29845 54.18913,28.76884 54.44501,27.24100 54.70089,25.71488 54.95677,24.19044 55.21265,22.66766 55.46852,21.14649 55.72440,19.62690 55.98028,18.10886 56.23616,16.59232 56.49204,15.07725 56.74792,13.56361 57.00380,12.05138 57.25968,10.54052 57.51556,9.03100 57.77144,7.52277 58.02732,6.01581 58.28320,4.51009 58.53908,3.00557 58.79496,1.50221 58.90988,0.82737 59.05084,0.00000 100.00000,0.00000",
+    "flux": {
+      "label": "+6.46%",
+      "width": 21.5343282
+    },
+    "density": {
+      "label": "−15.15%",
+      "width": 50.4992285
+    }
+  },
+  "4": {
+    "opening": "99.32% at opening",
+    "state": "Emission pauses between wall ages 2.356 and 3.457.",
+    "path": "M0.00000,0.00000 0.07611,1.55427 0.15222,3.10939 0.22833,4.66532 0.30443,6.22203 0.38054,7.77951 0.45665,9.33771 0.53276,10.89662 0.60887,12.45620 0.68498,14.01642 0.76109,15.57726 0.83720,17.13869 0.91330,18.70068 0.98941,20.26321 1.06552,21.82624 1.14163,23.38974 1.21774,24.95369 1.29385,26.51806 1.36996,28.08282 1.44606,29.64794 1.52217,31.21340 1.59828,32.77916 1.67439,34.34520 1.75050,35.91149 1.82661,37.47800 1.90272,39.04471 1.97882,40.61158 2.05493,42.17858 2.13104,43.74569 2.20715,45.31288 2.28326,46.88013 2.35937,48.44740 2.43548,50.01466 2.51159,51.58189 2.58769,53.14906 2.66380,54.71615 2.73991,56.28311 2.81602,57.84994 2.89213,59.41659 2.96824,60.98304 3.04435,62.54927 3.12045,64.11524 3.19656,65.68093 3.27267,67.24631 3.34878,68.81135 3.42489,70.37603 3.50100,71.94031 3.57711,73.50418 3.65322,75.06760 3.72932,76.63055 3.80543,78.19301 3.88154,79.75493 3.95765,81.31630 4.03376,82.87709 4.10987,84.43728 4.18598,85.99683 4.26208,87.55572 4.33819,89.11393 4.41430,90.67142 4.49041,92.22818 4.56652,93.78418 4.64263,95.33938 4.71874,96.89377 4.79484,98.44732 4.87095,100.00000 50.07952,100.00000 50.21846,98.38699 50.35741,96.77614 50.49635,95.16741 50.63530,93.56078 50.77424,91.95621 50.91319,90.35368 51.05213,88.75316 51.19107,87.15461 51.33002,85.55802 51.46896,83.96335 51.60791,82.37057 51.74685,80.77967 51.88579,79.19060 52.02474,77.60334 52.16368,76.01787 52.30263,74.43415 52.44157,72.85217 52.58052,71.27189 52.71946,69.69329 52.85840,68.11635 52.99735,66.54103 53.13629,64.96731 53.27524,63.39516 53.41418,61.82457 53.55312,60.25550 53.69207,58.68793 53.83101,57.12183 53.96996,55.55719 54.10890,53.99397 54.24785,52.43215 54.38679,50.87171 54.52573,49.31262 54.66468,47.75486 54.80362,46.19841 54.94257,44.64324 55.08151,43.08933 55.22046,41.53665 55.35940,39.98519 55.49834,38.43491 55.63729,36.88580 55.77623,35.33784 55.91518,33.79100 56.05412,32.24525 56.19306,30.70058 56.33201,29.15697 56.47095,27.61439 56.60990,26.07282 56.74884,24.53224 56.88779,22.99262 57.02673,21.45395 57.16567,19.91620 57.30462,18.37936 57.44356,16.84340 57.58251,15.30830 57.72145,13.77403 57.86039,12.24059 57.99934,10.70794 58.13828,9.17607 58.27723,7.64495 58.41617,6.11457 58.55512,4.58491 58.69406,3.05594 58.83300,1.52764 58.90988,0.68232 58.97195,0.00000 100.00000,0.00000",
+    "flux": {
+      "label": "+6.97%",
+      "width": 23.2416536
+    },
+    "density": {
+      "label": "−17.31%",
+      "width": 57.7056452
+    }
+  }
+};
+  const id=name=>document.getElementById('pressure-'+name);
+  const group=id('options');
+  function select(){
+    const value=group.querySelector('input:checked').value;
+    const item=examples[value];
+    id('reading').textContent=value;
+    id('opening').textContent=item.opening;
+    id('state').textContent=item.state;
+    id('path').setAttribute('d',item.path);
+    for(const k of ['flux','density']){
+      id(k).textContent=item[k].label;
+      id(k+'-bar').style.setProperty('--width',item[k].width+'%');
+    }
+  }
+  group.addEventListener('change',select);
+  select();
+  group.hidden=false;
+  id('details').open=false;
 })();
 </script>
 </body>

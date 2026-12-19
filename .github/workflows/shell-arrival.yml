@@ -18,6 +18,7 @@ on:
       - 'research/HDBLAST_RECEIVER_TIDES_20261219/**'
       - 'research/HDBLAST_FIRST_ECHO_20261219/**'
       - 'research/HDBLAST_LATE_RECEPTION_20261219/**'
+      - 'research/HDBLAST_SOURCE_PRESSURE_20261219/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -50,6 +51,7 @@ jobs:
             /research/HDBLAST_RECEIVER_TIDES_20261219/
             /research/HDBLAST_FIRST_ECHO_20261219/
             /research/HDBLAST_LATE_RECEPTION_20261219/
+            /research/HDBLAST_SOURCE_PRESSURE_20261219/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -140,3 +142,13 @@ jobs:
           python -I -B front.py
           python -I -B exposure.py
           python -I -B concavity.py
+      - name: Check pressure limits, optimal turns and entropy budgets
+        working-directory: research/HDBLAST_SOURCE_PRESSURE_20261219
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B cost.py
+          python -I -B reduction.py
+          python -I -B interior.py
+          python -I -B material.py
+          python -I -B entropy.py
+          python -I -B verify.py
