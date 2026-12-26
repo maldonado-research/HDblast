@@ -21,6 +21,7 @@ on:
       - 'research/HDBLAST_SOURCE_PRESSURE_20261219/**'
       - 'research/HDBLAST_JOINT_EMISSION_20261219/**'
       - 'research/HDBLAST_OBLIQUE_TRANSPORT_20261226/**'
+      - 'research/HDBLAST_THERMAL_BANDS_20261226/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -56,6 +57,7 @@ jobs:
             /research/HDBLAST_SOURCE_PRESSURE_20261219/
             /research/HDBLAST_JOINT_EMISSION_20261219/
             /research/HDBLAST_OBLIQUE_TRANSPORT_20261226/
+            /research/HDBLAST_THERMAL_BANDS_20261226/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -173,3 +175,13 @@ jobs:
           python -I -B variation.py
           python -I -B width.py
           python -I -B verify.py
+      - name: Reproduce thermal radiation bands, source bounds and gradual launch
+        working-directory: research/HDBLAST_THERMAL_BANDS_20261226
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B launch.py
+          python -I -B modes.py
+          python -I -B verify.py
+          python -I -B verify.py --cross
+          python -I -B shift.py
+          python -I -B shift_check.py
