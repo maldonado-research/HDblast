@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00665E}
+\definecolor{ember}{HTML}{A53E19}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={Same steering spectrum, different late pulses},
+pdfauthor={Ricardo Maldonado},pdfsubject={Phase and causal response in five-dimensional radiation transport},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#steering}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_CAUSAL_STEERING_20261226}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CAUSAL_STEERING_20261226}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} RESEARCH BRIEF}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}26 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace5}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\usetikzlibrary{arrows.meta,plotmarks}
+\input{work/curves.tex}
+\newcommand{\captiontext}[1]{\par{\small\sffamily\color{grey}#1\par}}
+\newcommand{\previous}{https://doi.org/10.5281/zenodo.25655335}
+\tikzset{axes/.style={font=\small\sffamily,text=grey},line/.style={line width=1.4pt,line join=round,line cap=round},fine/.style={line width=.5pt,draw=mist}}
+\begin{document}
+\renewcommand{\running}{PHASE AND ARRIVAL TIME}
+\pdfbookmark[1]{Same steering spectrum, different late pulses}{summary}
+{\raggedright\fontsize{24}{29}\selectfont\color{marine}Same steering spectrum, different late pulses\par}
+\vspace{5pt}
+{\sffamily\large\bfseries\color{tide}Ricardo Maldonado}
+\hspace{9pt}{\sffamily\color{grey}HDblast\enspace ·\enspace 26 December 2026}
+\par\vspace{5pt}
+
+Can one predict whether a pulse will brighten by measuring how much of each temporal frequency appears in its steering signal? In this five-dimensional model, two simulations have the same emitted power at every age and the same Fourier magnitude of their complete steering histories. In each run, the two faces of the wall receive radiation from identical emitters.
+
+\subhead{Two ways to steer the same amount of light}
+\captiontext{Steering coordinate $a$ divided by the command amplitude $\delta=0.004$. Time is measured at the emitter. A larger value directs the band farther from the outward normal.}
+
+\begin{center}
+\begin{tikzpicture}[axes,x=.335mm,y=43mm]
+\fill[wash] (185,0) rectangle (420,.9);
+\foreach \y/\v in {0/0,.25/0.25,.50/0.50,.75/0.75}{
+ \draw[fine] (0,\y)--(420,\y);
+ \node[left] at (0,\y){\v};}
+\foreach \x/\v in {0/0.50,100/0.60,200/0.70,300/0.80,400/0.90}{
+ \node[below=2pt] at (\x,0){\v};}
+\draw[grey,dashed] (185,0)--(185,.9);
+\draw[line,ember,dash pattern=on 4pt off 1.7pt] plot coordinates {\traceB};
+\draw[line,tide] plot coordinates {\traceA};
+\node[font=\sffamily\bfseries,text=tide] at (268,.852){A};
+\node[font=\sffamily\bfseries,text=ember] at (160,.852){B};
+\node[text=grey,anchor=east,align=right] at (411,.56){Later rays\\still in flight\\or yet to leave};
+\node[below=15pt] at (210,0){Emitter age $s$};
+\end{tikzpicture}
+\end{center}
+
+\captiontext{The dashed vertical line marks the approximate source age sampled at the end of the exposure. Across the two trials the closing rays left at ages near 0.683--0.687. The curves include the formal continuation of the control law beyond the tested source interval.}
+
+\subhead{One exposure brightens. The other dims.}
+\captiontext{Change in late mean flux at the expanding wall, relative to the same unsteered band.}
+\begin{center}
+\begin{tikzpicture}[axes,x=22mm,y=1mm]
+\foreach \x in {-4,-3,-2,-1,0,1}{
+ \draw[fine] (\x,1)--(\x,22);
+ \node[below=2pt] at (\x,1){$\x$\%};}
+\draw[grey] (0,1)--(0,22);
+\fill[tide] (0,14) rectangle (\changeA,21);
+\fill[ember] (0,3) rectangle (\changeB,10);
+\node[anchor=west,font=\sffamily\bfseries,text=tide,fill=white] at (\changeA,17.5){A\quad\lateA};
+\node[anchor=west,font=\sffamily\bfseries,text=white] at (-3.42,6.5){B\quad\lateB};
+\end{tikzpicture}
+\end{center}
+
+\callout{\textbf{What the comparison establishes.} Before rounding, the two changes differ by \gap\ percentage points. Fourier magnitude omits the phase that distinguishes the histories. The equality applies to that signal over its full duration. It makes no claim about the spectrum of the radiation itself.}
+
+The emitted radiation spans a range of angles, with less power near the edges. Each source adjusts its pressure to balance the recoil. Each comparison holds the shape of the band and the power schedule fixed while changing the direction schedule.
+
+\vfill
+\captiontext{AI-assisted theoretical study. The effects are relative to a model reference. No astronomical observation is fitted, and the calculation does not establish an origin for the Big Bang.}
+
+\pagetop{THE MATCHED PAIR}{What is matched exactly}{What is matched exactly}
+Let $h$ be a continuously differentiable command that rises from zero at age 0.52, stays at one from 0.60 to 0.635 and returns to zero at 0.697. Let $h_\tau$ be its relaxed response, initially zero, satisfying $\tau h_\tau'+h_\tau=h$. The figure on page 1 uses $\tau=0.005$.
+
+\subhead{Reverse the weights about the same center}
+\captiontext{Each vertical line gives a weight and a delay for a copy of $h_\tau$. All delays are nonnegative.}
+\begin{center}
+\begin{tikzpicture}[axes,x=1mm,y=1mm]
+\foreach \start/\letter/\clr/\xx/\yy in {0/A/tide/0/40,84/B/ember/60/20}{
+ \begin{scope}[xshift=\start mm]
+ \node[anchor=west,font=\sffamily\bfseries,text=\clr] at (-7,29){\letter};
+ \draw[grey] (0,0)--(60,0);
+ \draw[fine,dashed] (30,0)--(30,26);
+ \node[anchor=south] at (30,26){Mean 0.09};
+ \foreach \x/\label in {0/0,20/0.06,40/0.12,60/0.18}{\node[below=1pt] at (\x,0){\label};}
+ \foreach \x/\height/\label in {\xx/6/25,\yy/18/75}{
+   \draw[\clr,line width=2pt] (\x,0)--(\x,\height);
+   \fill[\clr] (\x,\height) circle (1mm);
+   \node[above=1pt,text=\clr,font=\small\sffamily\bfseries] at (\x,\height){\label\%};}
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\[
+ \begin{aligned}
+ a_A(s)/\delta &= \tfrac14 h_\tau(s)+\tfrac34 h_\tau(s-0.12),\\
+ a_B(s)/\delta &= \tfrac34 h_\tau(s-0.06)+\tfrac14 h_\tau(s-0.18).
+ \end{aligned}
+\]
+Both delay distributions have mean $0.09$ and variance $0.0027$. Convolution with the same exponential relaxation gives the two full response kernels a common mean of $0.095$ and variance of $0.002725$ at the chosen $\tau$.
+
+\subhead{A frequency test that cannot tell them apart}
+Using the convention $e^{-i\omega s}$, the first delay factor is $F_A=(1+3e^{-0.12i\omega})/4$. Reflection gives $F_B=e^{-0.18i\omega}\overline{F_A}$, hence
+\[
+ |\widehat a_A|^2=|\widehat a_B|^2
+ =\delta^2|\widehat h_\tau|^2\left[\tfrac58+\tfrac38\cos(0.12\omega)\right].
+\]
+\begin{center}
+\begin{tikzpicture}[axes,x=35mm,y=24mm]
+\foreach \y/\n in {.25/0.25,1/1.00}{
+ \draw[fine] (0,\y)--(4,\y);
+ \node[left] at (0,\y){\n};}
+\foreach \x in {0,1,2,3,4}{\node[below=1pt] at (\x,.16){\x};}
+\draw[line,tide] plot coordinates {\kernelplot};
+\node[below=14pt] at (2,.16){Scaled frequency $0.12\omega/\pi$};
+\end{tikzpicture}
+\end{center}
+\captiontext{Shared squared magnitude of the two-delay factor alone. Multiplying both by the common relaxed command preserves equality at all frequencies.}
+
+\callout{The identity needs the entire controls, including their tails. Ending the controls at $s=0.8$ can break the equality. Branch B's last copy begins at $s=0.70$, after the source ages sampled at closing. The receiver therefore sees only part of each history.}
+
+A shorter test fits both complete commands inside the source interval. Replace the delay step 0.06 by 0.0237 and use zero relaxation. The last copy ends at age 0.7681. The exact Fourier match survives, and the simulated late changes are \shortA\ for A and \shortB\ for B.
+\vfill
+\captiontext{\href{\docs/phase.md}{Phase argument and scope}\qquad\href{\docs/results.csv}{Numerical data}}
+\pagetop{CAUSAL RESPONSE}{How delays change the measured flux}{Why the kind of delay matters}
+
+The emitters start at radius 1.8 on opposite sides of a spherical wall of initial radius 2. Take the anti-de Sitter length as one. Radiation propagates in four spatial dimensions. Rays in different directions can overlap, and all contribute to the same gravitational field. The expanding wall absorbs the incident energy on both faces.
+
+\subhead{A second test with a single command}
+At the same mean delay $\tau$, one source uses $a(s)=\delta h_\tau(s)$ while another uses $a(s)=\delta h(s-\tau)$. The first spreads the response across earlier command times. The second shifts the entire command by a fixed interval. Both have $\delta=0.004$.
+
+\captiontext{Late mean flux change relative to the unsteered band. Markers denote simulations. Lines connect selected trials to guide the eye.}
+\begin{center}
+\begin{tikzpicture}[axes,x=1.67mm,y=3.9mm]
+\foreach \y in {-6,-3,0,3,6}{
+ \draw[fine] (0,\y)--(80,\y);
+ \node[left] at (0,\y){$\y$\%};}
+\foreach \x/\n in {0/0,20/0.02,40/0.04,60/0.06,80/0.08}{
+ \node[below=1pt] at (\x,-6){\n};}
+\draw[grey] (0,0)--(80,0);
+\draw[fine,dashed] (40,-6)--(40,6);
+\draw[line,ember,dashed] plot coordinates {\pureplot};
+\fill[ember] plot[only marks,mark=square*,mark size=2.2pt] coordinates {\pureplot};
+\draw[line,tide] plot[mark=*,mark size=2pt] coordinates {\decayplot};
+\node[anchor=west,text=tide,font=\small\sffamily\bfseries] at (43,2.8){Exponential response};
+\node[anchor=west,text=ember,font=\small\sffamily\bfseries] at (16,-3.7){Pure delay};
+\node[below=16pt] at (40,-6){Mean delay $\tau$ in emitter time};
+\end{tikzpicture}
+\end{center}
+
+\callout{At $\tau=0.04$ the relaxed response gives \delayA\ and the pure delay gives \delayB. With a larger command $\delta=0.005$ and faster relaxation $\tau=0.005$, the late change reaches \gain\ while the total energy received by closing changes by \enter.}
+
+\subhead{Return to the matched pair}
+The wall clock starts when a radial marker from launch arrives. At $t_1=3.671418026706$ the first exposure ends and the second begins. Both last one unit of wall time. We compare the average incident power per unit proper area in each interval with its unsteered value.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Relaxation $\tau$ & A earlier & A late & B earlier & B late\\
+\midrule
+\timesrows
+\bottomrule
+\end{tabular*}
+\end{center}
+\captiontext{The paired response kernels have mean delay $0.09+\tau$. In all four sampled comparisons the early exposures are dimmer for both, while the late changes have opposite signs.}
+
+\vfill
+\captiontext{\href{\docs/transport.md}{Transport and clock conventions}\qquad\href{\docs/grid.md}{Independent numerical method}}
+
+\pagetop{THERMAL CAPACITY}{How wider angular support helps}{How wider angular support helps}
+
+An exact direction carries zero power in a continuous thermal sky. The \href{\previous}{previous gradual model} sent radiation into a band with uniform energy density in $q=\sin^3\theta$, where $\theta$ is the angle from the outward normal. That prescription used almost all the available thermal power at some ages. A uniform loss of about 0.632\% exhausted its margin.
+
+\subhead{Let the intensity fall smoothly to zero}
+Keep the same power and the same inner edge. To spread energy over a wider interval, take uniform energy weights in $0\le u\le1$ and use
+\[
+ q=q_{\min}+f G(u),\quad
+ G(u)=u+\beta\left[\sqrt[3]{u}+1-\sqrt[3]{1-u}\right],\qquad
+ q_{\min}=10^{-8}+[a(2-a)]^{3/2}.
+\]
+Here $f$ is the width of the uniform reference profile at the same age. In scaled position $x=(q-q_{\min})/f$, the probability density is $1/G'(u)$. Both profiles integrate to one.
+
+\begin{center}
+\begin{tikzpicture}[axes,x=108mm,y=36mm]
+\foreach \y/\n in {0/0,.5/0.5,1/1.0}{
+ \draw[fine] (0,\y)--(1.25,\y);
+ \node[left] at (0,\y){\n};}
+\foreach \x/\n in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1.00,1.25/1.25}{\node[below=2pt] at (\x,0){\n};}
+\fill[wash] plot coordinates {\shapeplot} --cycle;
+\draw[line,ember,dashed] (0,0)--(0,1)--(1,1)--(1,0);
+\draw[line,tide] plot coordinates {\shapeplot};
+\node[text=ember,font=\small\sffamily\bfseries] at (.5,1.14){Uniform reference};
+\node[text=tide,font=\small\sffamily\bfseries] at (.59,.53){Soft edges, $\beta=1/8$};
+\node[below=16pt] at (.625,0){Scaled position $x$ in the angular band};
+\end{tikzpicture}
+\end{center}
+
+\captiontext{The vertical scale shows energy per unit $x$, normalized to the total. Soft edges widen the support by 25\% in $q$. The peak drops to about 0.883 of its former height.}
+
+\subhead{How much capacity can be unavailable?}
+Use reference hemisphere power 800, take $R_{\rm AdS}T_{\rm ref}=10^6$ and block a fixed fraction of independent ports at every angle and frequency. For $\beta=1/8$ the pressure required to hold the emitter stationary changes with the mean direction. Its magnitude and rate pass the assumed material bounds through age 0.8. The spectral test also allows a finite set of spherical harmonics at the chosen scale when normal frequencies remain continuous.
+
+\callout{\textbf{At 12\% loss the power test passes. At 12.5\% it fails.} The failure occurs already at $s=0.60$ at the center of the band. Both conclusions hold for all response times and $0\le\delta\le0.005$. The calculation removes available ports without charging extra heat or recoil. It leaves the directional filter idealized.}
+\vfill
+\captiontext{\href{\docs/source.md}{Angular density, material model and rational bounds}\qquad\href{\previous}{Previous study}}
+
+\pagetop{ENERGY BALANCE}{Two budgets that must close}{Two budgets that must close}
+
+\subhead{At the wall}
+For the matched pair at $\tau=0.005$, late flux values are displayed in units of $10^{-7}$. The remaining rows give cumulative energy per unit solid angle through the end of the exposure. Both changes use the unsteered case as reference.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Quantity & Unsteered & A & B & A change & B change\\
+\midrule
+$10^7$ × late flux & \firstlate & \lateA & \lateB\\
+\midrule
+\energyrows
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In both trials the wall receives less total energy. Expansion takes part of that input as work. The difference remains stored on the wall. The table reports each change relative to its own reference value, so subtract the absolute energies when checking the balance.
+
+\subhead{At the emitter}
+As an example of a steering cost, consider a \emph{single} command $m=\delta h$ driving a coordinate with stiffness $k=0.4$ and drag $k\tau$. Its stored energy $E$, drive power $P$ and dissipated power $D$ obey
+\[
+ E=\tfrac12 ka^2,\qquad P=kma',\qquad D=k\tau(a')^2,\qquad E'=P-D .
+\]
+The source assigns a reserve of $5\times10^{-6}$ per proper area from its internal work store $V$. Drag heats the material. A local converter must cover $V'+D$, with the dissipated heat counted once. For the assumed thermal ports, the entropy available per emitted energy is sufficient in this model.
+
+\callout{From age 0.52 through 0.8, $D/J<0.00254$ and $|V'|/J<0.036$, where $J$ is the emitted power per area. Their sum is below the available dimensionless excess of 0.236. This budget omits the physical cost of generating delayed copies and selecting individual frequencies.}
+
+\subhead{What would challenge this explanation?}
+Compute the angular transmission of a causal device including frequency conversion and loss, then recompute the normal force and energy budget. The simulations assume perfect absorption at the wall and immediate radiation pressure. Establishing a visible plasma requires separate calculations of production, inverse reactions and relaxation during expansion.
+
+\subhead{How to check the numbers}
+Two numerical methods follow the rays with different coordinates. They agree on the signs in the matched pair. The Fourier identity is exact and the flux differences are numerical. The linked study includes the equations, code, raw data and independent checks.
+\vfill
+\captiontext{\href{\docs/actuator.md}{Steering work}\quad ·\quad\href{\docs/README.md}{Reproduction and limitations}\quad ·\quad\href{\docs/results.csv}{Data}\quad ·\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\end{document}
