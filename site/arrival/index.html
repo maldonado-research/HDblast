@@ -799,6 +799,60 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #oblique-options input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
 }
 @media print{#oblique-options{display:none}}
+
+#bands{scroll-margin-top:1.25rem;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+#bands figure{margin:0}
+#bands fieldset{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;min-width:0;padding:0;margin:.38rem 0 .88rem;border:0}
+#bands #bands-base{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bands label{cursor:pointer}
+#bands input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+#bands label span{display:block;text-align:center;font-size:.92rem;font-weight:650;padding:.56rem 0;color:var(--teal);border:1px solid var(--edge);border-radius:.4rem}
+#bands label:hover span{background:var(--wash)}
+#bands input:checked+span{background:var(--teal);color:var(--panel);border-color:var(--teal)}
+#bands input:focus-visible+span{outline:3px solid var(--focus);outline-offset:.16rem}
+#bands .tag{gap:.04rem .6rem}
+#bands .trial .tag{margin-top:.57rem;font-weight:500;font-size:.89rem}
+#bands .measure{margin-top:1rem;border-top:1px solid var(--line);padding-top:.86rem}
+#bands .track{position:relative;height:.94rem;border-inline-end:1px solid var(--edge);background:linear-gradient(to right,var(--edge) 1px,transparent 1px) 0 0/calc(100% / 3) 100%;margin:.18rem .93rem .15rem}
+#bands .track:not(.angular)::after{position:absolute;left:calc(100% / 3);height:100%;content:"";border-left:1.5px solid var(--ink)}
+#bands .track i{position:absolute;background:var(--teal);border-radius:2px;top:14%;height:72%}
+#bands .track.angular{background-size:calc(100% / 7) 100%}
+#bands .track.angular i{background:var(--warm)}
+#bands .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--sub);margin:0 .93rem}
+#bands .ticks span{display:flex;justify-content:center;width:0;white-space:nowrap}
+#bands .reading-box{background:var(--wash);padding:.58rem .76rem;border-radius:.42rem;font-size:.91rem;line-height:1.44;max-width:none}
+#bands-launch{grid-column:1/-1;margin:0;max-width:none;padding:.82rem 1rem;background:var(--wash);border-radius:.42rem;font-size:.93rem}
+#bands details{grid-column:1/-1;margin:0}
+#bands summary{padding-top:.76rem}
+#bands table{max-width:46rem;margin-top:1.1rem}
+#bands caption{font-weight:670}
+#bands details p{max-width:96ch}
+@media(max-width:860px){#bands{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){
+ #bands table{font-size:.79rem}
+ #bands td,#bands th{padding-inline:.16rem}
+}
+@media(max-width:440px){
+ #bands fieldset{gap:.25rem}
+ #bands label span{font-size:.8rem}
+ #bands .trial .tag{font-size:.82rem}
+ #bands table{font-size:.7rem}
+ #bands td,#bands th{padding-inline:.05rem}
+}
+@media(max-width:375px){
+ #bands table{font-size:.83rem}
+ #bands table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #bands table,#bands caption,#bands tbody,#bands td,#bands th,#bands tr{display:block}
+ #bands tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:.06rem .6rem;margin-bottom:.76rem}
+ #bands table tbody th{color:var(--teal);text-align:right}
+ #bands table tbody th,#bands td{padding-block:.25rem}
+ #bands table tbody th::before,#bands td::before{float:left;content:attr(data-title);font-weight:550}
+}
+@media(forced-colors:active){
+ #bands .track i{background:CanvasText;forced-color-adjust:none}
+ #bands input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
+}
+@media print{#bands-controls{display:none}#bands .track{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -825,6 +879,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#pressure">Source pressure</a> · How fast must the pressure change?</p>
 <p class="small"><a href="#joint">Thermal radiation</a> · Can the source carry away enough entropy?</p>
 <p class="small"><a href="#oblique">Emission angle</a> · Can a change in direction mimic a brighter pulse?</p>
+<p class="small"><a href="#bands">Thermal beam</a> · Does the gain survive a spread of angles?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -1744,6 +1799,186 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </table>
 <p>The tilted phase lasts from source age 0.52 to 0.697 and reaches its widest angle from 0.60 to 0.635. The peak stress loss equals 1 minus the cosine of this angle. The shell expands while it absorbs radiation, so a brief gain in flux can leave a much smaller change in density.</p>
 <p><strong>What else could we measure?</strong> In the <a href="#joint">thermal calculation</a> with pressure rate 2 and capacity near 31.35, the same mean gain accompanied a <strong>12.45% drop</strong> in final density. Checking both quantities would separate those two model histories.</p>
+</details>
+</section>
+<section class="panel conversion" id="bands" aria-labelledby="bands-title">
+<div>
+<div class="kicker">Light in flight · Thermal emission</div>
+<h2 id="bands-title">Does the gain survive a spread of angles?</h2>
+<p><strong>Yes, in this simulation.</strong> The emitter now sends light over a band of angles. It briefly steers the band away from the outward normal, then brings it back. All trials use the same power history. The pressure changes to support the new directions.</p>
+<p>With the band’s inner edge at <strong>4.28°</strong>, the late mean flux rises by <strong>4.03%</strong> relative to radial light. Moving that edge to <strong>4.86°</strong> gives <strong>5.71%</strong>, slightly above the <a href="#oblique">single-angle result of 5.68%</a>. The earlier window dims.</p>
+<p><strong>Which comparison matters?</strong> The radial reference sends every ray straight out. The unsteered band starts at 0° and includes a spread of angles. Use it to isolate the effect of steering. At 4.86°, changing the reference even reverses the sign of the final density change.</p>
+<p class="small">These are model calculations for a thermal source with adjustable pressure and an internal energy store. All rays travel through one shared gravitational field. Passing the local energy and entropy tests leaves the microscopic mechanism open.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BANDS_20261226/bands.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BANDS_20261226/README.md">Overview</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BANDS_20261226/method.md">Method</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BANDS_20261226/ports.md">Thermal source</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BANDS_20261226/flow.md">Transport</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BANDS_20261226/cases.csv">Data (CSV)</a></p>
+</div>
+<figure aria-labelledby="bands-caption">
+<div id="bands-controls" hidden>
+<div class="tag" id="bands-angle-label">Peak angle of the inner edge</div>
+<fieldset id="bands-angle" aria-labelledby="bands-angle-label">
+<label><input type="radio" name="bands-edge" value="0"><span>0°</span></label>
+<label><input type="radio" name="bands-edge" value="1"><span>4.28°</span></label>
+<label><input type="radio" name="bands-edge" value="2"><span>4.80°</span></label>
+<label><input type="radio" name="bands-edge" value="3" checked><span>4.86°</span></label>
+<label><input type="radio" name="bands-edge" value="4"><span>5.73°</span></label>
+</fieldset>
+<div class="tag" id="bands-base-label">Compare with</div>
+<fieldset id="bands-base" aria-labelledby="bands-base-label">
+<label><input type="radio" name="bands-reference" value="0" checked><span>Radial light</span></label>
+<label><input type="radio" name="bands-reference" value="1"><span>Unsteered band</span></label>
+</fieldset>
+</div>
+<div role="status" aria-atomic="true" id="bands-results">
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>0° to 3.98°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:0.000000%;width:56.923715%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. radial emission</div>
+<div class="tag"><span>Earlier window</span><strong>−0.144%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:32.371937%;width:0.961396%"></i></div>
+<div class="tag"><span>Later window</span><strong>−0.157%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:32.289681%;width:1.043652%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.116%</strong>. The change in radiation density is <strong>−0.121%</strong>.</p>
+</div>
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>4.28° to 5.22°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:61.133261%;width:13.370144%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. radial emission</div>
+<div class="tag"><span>Earlier window</span><strong>−2.489%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:16.737645%;width:16.595688%"></i></div>
+<div class="tag"><span>Later window</span><strong>+4.029%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:26.859291%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.153%</strong>. The change in radiation density is <strong>−0.102%</strong>.</p>
+</div>
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>4.80° to 5.58°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:68.501544%;width:11.222527%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. radial emission</div>
+<div class="tag"><span>Earlier window</span><strong>−3.234%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:11.772200%;width:21.561133%"></i></div>
+<div class="tag"><span>Later window</span><strong>+5.500%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:36.668999%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.165%</strong>. The change in radiation density is <strong>−0.096%</strong>.</p>
+</div>
+<div class="trial">
+<div class="tag"><span>Rays at source age 0.62</span><strong>4.86° to 5.63°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:69.473826%;width:10.973226%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. radial emission</div>
+<div class="tag"><span>Earlier window</span><strong>−3.340%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:11.065819%;width:22.267515%"></i></div>
+<div class="tag"><span>Later window</span><strong>+5.714%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:38.094955%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.167%</strong>. The change in radiation density is <strong>−0.095%</strong>.</p>
+</div>
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>5.73° to 6.32°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:81.885257%;width:8.351705%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. radial emission</div>
+<div class="tag"><span>Earlier window</span><strong>−4.848%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:1.014884%;width:32.318449%"></i></div>
+<div class="tag"><span>Later window</span><strong>+8.870%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:59.130237%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.193%</strong>. The change in radiation density is <strong>−0.083%</strong>.</p>
+</div>
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>0° to 3.98°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:0.000000%;width:56.923715%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. the unsteered band</div>
+<div class="tag"><span>Earlier window</span><strong>0%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:0.000000%"></i></div>
+<div class="tag"><span>Later window</span><strong>0%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:0.000000%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>0%</strong>. The change in radiation density is <strong>0%</strong>.</p>
+</div>
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>4.28° to 5.22°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:61.133261%;width:13.370144%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. the unsteered band</div>
+<div class="tag"><span>Earlier window</span><strong>−2.349%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:17.676463%;width:15.656870%"></i></div>
+<div class="tag"><span>Later window</span><strong>+4.192%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:27.946693%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.038%</strong>. The change in radiation density is <strong>+0.019%</strong>.</p>
+</div>
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>4.80° to 5.58°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:68.501544%;width:11.222527%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. the unsteered band</div>
+<div class="tag"><span>Earlier window</span><strong>−3.094%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:12.703847%;width:20.629487%"></i></div>
+<div class="tag"><span>Later window</span><strong>+5.666%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:37.771781%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.050%</strong>. The change in radiation density is <strong>+0.025%</strong>.</p>
+</div>
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>4.86° to 5.63°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:69.473826%;width:10.973226%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. the unsteered band</div>
+<div class="tag"><span>Earlier window</span><strong>−3.201%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:11.996445%;width:21.336888%"></i></div>
+<div class="tag"><span>Later window</span><strong>+5.880%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:39.199974%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.052%</strong>. The change in radiation density is <strong>+0.026%</strong>.</p>
+</div>
+<div class="trial" hidden>
+<div class="tag"><span>Rays at source age 0.62</span><strong>5.73° to 6.32°</strong></div>
+<div class="track angular" aria-hidden="true"><i style="left:81.885257%;width:8.351705%"></i></div>
+<div class="ticks" aria-hidden="true"><span>0°</span><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span></div>
+<div class="measure">Mean flux change vs. the unsteered band</div>
+<div class="tag"><span>Earlier window</span><strong>−4.710%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:1.930995%;width:31.402338%"></i></div>
+<div class="tag"><span>Later window</span><strong>+9.040%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:33.333333%;width:60.268237%"></i></div>
+<div class="ticks" aria-hidden="true"><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div>
+<p class="reading-box">Through closing, the change in total energy received is <strong>−0.077%</strong>. The change in radiation density is <strong>+0.039%</strong>.</p>
+</div>
+</div>
+<figcaption id="bands-caption">The upper strip shows angles measured from the outward normal. Both flux windows use the same percentage scale and each lasts one unit of shell time.</figcaption>
+</figure>
+<p id="bands-launch"><strong>Does a gradual start change the result?</strong> The chart uses an abrupt start. In a separate <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BANDS_20261226/launch.md">gradual launch test</a>, the source turns on over 0.1 unit of emitter time. With the inner edge reaching 5.13° (peak cosine deficit 0.004), the later mean flux rises by <strong>5.729%</strong> relative to an unsteered band with the same gradual power history.</p>
+<details id="bands-details" open>
+<summary>Compare both references and check the energy balance</summary>
+<table>
+<caption>Changes relative to radial emission</caption>
+<thead><tr><th scope="col">Inner<br>edge</th><th scope="col">Earlier<br>flux</th><th scope="col">Later<br>flux</th><th scope="col">Final<br>density</th><th scope="col">Energy<br>received</th><th scope="col">Work<br>done</th></tr></thead>
+<tbody>
+<tr><th scope="row" data-title="Edge">0°</th><td data-title="Early">−0.144%</td><td data-title="Late">−0.157%</td><td data-title="Density">−0.121%</td><td data-title="Energy">−0.116%</td><td data-title="Work">−0.115%</td></tr>
+<tr><th scope="row" data-title="Edge">4.28°</th><td data-title="Early">−2.489%</td><td data-title="Late">+4.029%</td><td data-title="Density">−0.102%</td><td data-title="Energy">−0.153%</td><td data-title="Work">−0.166%</td></tr>
+<tr><th scope="row" data-title="Edge">4.80°</th><td data-title="Early">−3.234%</td><td data-title="Late">+5.500%</td><td data-title="Density">−0.096%</td><td data-title="Energy">−0.165%</td><td data-title="Work">−0.182%</td></tr>
+<tr><th scope="row" data-title="Edge">4.86°</th><td data-title="Early">−3.340%</td><td data-title="Late">+5.714%</td><td data-title="Density">−0.095%</td><td data-title="Energy">−0.167%</td><td data-title="Work">−0.184%</td></tr>
+<tr><th scope="row" data-title="Edge">5.73°</th><td data-title="Early">−4.848%</td><td data-title="Late">+8.870%</td><td data-title="Density">−0.083%</td><td data-title="Energy">−0.193%</td><td data-title="Work">−0.218%</td></tr>
+</tbody>
+</table>
+<table>
+<caption>Changes relative to the unsteered band</caption>
+<thead><tr><th scope="col">Inner<br>edge</th><th scope="col">Earlier<br>flux</th><th scope="col">Later<br>flux</th><th scope="col">Final<br>density</th><th scope="col">Energy<br>received</th><th scope="col">Work<br>done</th></tr></thead>
+<tbody>
+<tr><th scope="row" data-title="Edge">0°</th><td data-title="Early">0%</td><td data-title="Late">0%</td><td data-title="Density">0%</td><td data-title="Energy">0%</td><td data-title="Work">0%</td></tr>
+<tr><th scope="row" data-title="Edge">4.28°</th><td data-title="Early">−2.349%</td><td data-title="Late">+4.192%</td><td data-title="Density">+0.019%</td><td data-title="Energy">−0.038%</td><td data-title="Work">−0.050%</td></tr>
+<tr><th scope="row" data-title="Edge">4.80°</th><td data-title="Early">−3.094%</td><td data-title="Late">+5.666%</td><td data-title="Density">+0.025%</td><td data-title="Energy">−0.050%</td><td data-title="Work">−0.067%</td></tr>
+<tr><th scope="row" data-title="Edge">4.86°</th><td data-title="Early">−3.201%</td><td data-title="Late">+5.880%</td><td data-title="Density">+0.026%</td><td data-title="Energy">−0.052%</td><td data-title="Work">−0.069%</td></tr>
+<tr><th scope="row" data-title="Edge">5.73°</th><td data-title="Early">−4.710%</td><td data-title="Late">+9.040%</td><td data-title="Density">+0.039%</td><td data-title="Energy">−0.077%</td><td data-title="Work">−0.103%</td></tr>
+</tbody>
+</table>
+<p>Mean incoming flux per area is measured from shell age 2.67142 to 3.67142 and from 3.67142 to 4.67142. The clock starts when a radial marker from launch reaches the shell. Energy received and expansion work are cumulative through closing, per unit solid angle. Each percentage uses its own reference value, so subtracting the percentages does not give the change in stored energy.</p>
+<p>With either reference, the later gain is below 5.6824% at 4.80° and above it at 4.86°. The two settings use peak cosine deficits of 0.0035 and 0.0036. The data file includes an extra trial between them. At a deficit of 0.00359, the gain is 5.693% over radial light. The target comes from a model calculation.</p>
+<p>Both tables use the wider band with reference thermal power <i>K</i> = 800. The inner edge tilts from emitter age 0.52 to 0.697 and holds its peak from 0.60 to 0.635. The outer edge also depends on the cooling of the emitter. The strip shows the angular limits at a single instant, with energy spread uniformly in sin³ of the angle. The prescription is tested for a finite time. It would run short of thermal power if continued indefinitely.</p>
 </details>
 </section>
 </main>
@@ -4029,6 +4264,23 @@ el('data').open=false;
   options.addEventListener('change',select);
   select();
   options.hidden=false;
+  id('details').open=false;
+})();
+</script>
+
+<script>
+(()=>{
+  const id=name=>document.getElementById('bands-'+name);
+  const controls=id('controls');
+  const trials=id('results').querySelectorAll('.trial');
+  const selected=name=>Number(id(name).querySelector('input:checked').value);
+  function show(){
+    const which=selected('base')*5+selected('angle');
+    trials.forEach((trial,i)=>trial.hidden=i!==which);
+  }
+  controls.addEventListener('change',show);
+  show();
+  controls.hidden=false;
   id('details').open=false;
 })();
 </script>

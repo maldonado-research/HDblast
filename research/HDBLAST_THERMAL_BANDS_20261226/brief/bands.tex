@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00665E}
+\definecolor{ember}{HTML}{A53E19}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={Can thermal radiation brighten a late pulse?},
+pdfauthor={Ricardo Maldonado},pdfsubject={Thermal emission into a five-dimensional collisionless bulk},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#bands}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_THERMAL_BANDS_20261226}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_BANDS_20261226}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} RESEARCH BRIEF}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}26 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace5}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\usetikzlibrary{arrows.meta}
+\input{work/curves.tex}
+\newcommand{\captiontext}[1]{\par{\small\sffamily\color{grey}#1\par}}
+\newcommand{\previous}{https://doi.org/10.5281/zenodo.25650181}
+\tikzset{axes/.style={font=\small\sffamily,text=grey},line/.style={line width=1.4pt,line join=round,line cap=round},fine/.style={line width=.5pt,draw=mist}}
+\begin{document}
+\renewcommand{\running}{RADIATION AND GRAVITY}
+\pdfbookmark[1]{Can thermal radiation brighten a late pulse?}{summary}
+{\raggedright\fontsize{25}{30}\selectfont\color{marine}Can thermal radiation brighten a late pulse?\par}
+\vspace{5pt}
+{\sffamily\large\bfseries\color{tide}Ricardo Maldonado}
+\hspace{9pt}{\sffamily\color{grey}HDblast\enspace ·\enspace 26 December 2026}
+\par\vspace{6pt}
+
+A source can send more light into a particular time window by changing the directions of its rays. In the \href{\previous}{earlier HDblast calculation} the rays all left at a single angle at any one time. A thermal surface cannot concentrate finite power into that exact angle in a continuous sky. What happens when the rays occupy a band of angles and gravitate together?
+
+\callout{\textbf{The increase survives in a numerical example.} At unchanged emitted power, two settings of a finite band give \gainlow\ and \gainhigh\ increases in the late mean flux. They straddle the earlier 5.6824\% benchmark. The emitter must change its pressure, and the calculation assumes an ideal filter.}
+
+\subhead{What the receiver sees}
+\captiontext{Change in mean incident energy flux over the late exposure, relative to radial rays.}
+\begin{center}
+\begin{tikzpicture}[axes,x=11.5mm,y=1mm]
+\foreach \x in {0,2,4,6,8,10}{
+ \draw[fine] (\x,0)--(\x,50);
+ \node[below=3pt] at (\x,0){\x\%};}
+\draw[grey,thin] (0,0)--(0,50);
+\node[anchor=east,text=marine,font=\sffamily\small\bfseries] at (-.5,55){Peak setting};
+\draw[ember,line width=.85pt,densely dashed] (5.682426,0)--(5.682426,50);
+\node[text=ember,font=\small\sffamily\bfseries] at (5.682426,55){Benchmark};
+\chartbars
+\end{tikzpicture}
+\end{center}
+\captiontext{The setting is $100\delta$ percent, the peak deficit in the outward direction cosine at the band's inner edge. Zero selects the unsteered band. These trials use a sharp launch and reference thermal power $K=800$.}
+
+\subhead{Why the comparison matters}
+The 0.359\% trial comes close to the earlier calculation, at \middle\ above radial. A second comparison changes only the steering of the band. The 0.35\% and 0.36\% settings give gains of \lowown\ and \gainown\ relative to this unsteered band, again straddling the benchmark. The preceding interval gets dimmer. Measuring the two intervals helps separate a timing effect from a sustained increase in power.
+
+\vfill
+\captiontext{AI-assisted theoretical study of an expanding wall in five dimensions. The target is a previous calculation. No cosmological signal has been measured or fitted here.}
+
+\pagetop{THE EMITTER}{What changes at the source}{What changes at the source}
+At every point of a spherical surface, measure angle $\theta$ from the outward normal. The surface populates all sideways orientations equally. A low-frequency filter selects the power emitted into a band of $\theta$. As the band tilts away from the normal, rays spend longer crossing the gap to the moving wall. When the band tilts back, later radiation can catch up.
+
+\subhead{The directions available at each instant}
+\captiontext{Model angles for $K=800$ and $\delta=0.0036$. Shading shows all occupied angles.}
+\begin{center}
+\begin{tikzpicture}[axes,x=575mm,y=8.4mm]
+\foreach \y in {0,2,4,6}{
+ \draw[fine] (.49,\y)--(.73,\y);
+ \node[left=3pt] at (.49,\y){$\y^\circ$};}
+\foreach \x/\lab in {.52/.520,.60/.600,.635/.635,.697/.697}{
+ \draw[fine] (\x,0)--(\x,6);
+ \node[below=4pt] at (\x,0){0\lab};}
+\fill[tide!18] plot coordinates {\ribbon} -- cycle;
+\draw[tide,line] plot coordinates {\outerangles};
+\draw[ember,line] plot coordinates {\innerangles};
+\node[text=ember,font=\small\sffamily\bfseries] at (.616,3.65){Inner edge};
+\node[text=tide,font=\small\sffamily\bfseries] at (.523,4.65){Outer edge};
+\node at (.61,-1.6){Emitter proper time $s$};
+\end{tikzpicture}
+\end{center}
+\captiontext{At $s=0.620$ the band spans $4.86^\circ$ to $5.63^\circ$. At $s=0.697$ the band extends from the normal to $4.36^\circ$. Its outer edge continues to widen as the available thermal power falls.}
+
+\subhead{How to prescribe the band}
+In four spatial dimensions the hemispheric energy flux is uniform in $q=\sin^3\theta$. This weight includes the normal speed through the surface. At time $s$ populate $q_0\le q\le q_0+w$ uniformly, with
+\[
+ q_0=[\delta h(2-\delta h)]^{3/2},\qquad
+ w=\frac{1.01\,J}{K(\Sigma/\Sigma_{\rm ref})^{5/2}},
+ \qquad \Sigma_{\rm ref}=0.10278215 .
+\]
+The steering profile $h$ is zero outside $[0.52,0.697]$ and one from $0.60$ to $0.635$. It rises as $\sin^4[\pi(s-0.52)/0.16]$ and falls as $\sin^4[\pi(0.697-s)/0.124]$.
+
+\subhead{Power law for the sharp launch}
+Set the speed of light and the anti-de Sitter radius to one. Let $e=1.8$ be the source radius, $A=\sqrt{1+e^2}$ and $\Sigma$ the total surface energy density. The imposed power per area is
+\[
+ J=-\frac{d\Sigma}{ds}=\Sigma(3A/e-e/A-8\Sigma).
+\]
+This fixes the source's energy loss independently of the beam direction. The reference density sets the scale for thermal power. The factor 1.01 allows for energy in an internal store.
+\vfill
+\captiontext{\href{\docs/ports.md}{Source derivation and material assumptions}\qquad\href{\docs/ports.py}{Rational checks}}
+
+\pagetop{GRAVITY IN THE GAP}{How the directions interact}{How the directions interact}
+Two identical interiors meet at the expanding receiver. Each contains a regular vacuum core inside the stationary emitting layer. Before launch the vacuum gap has mass parameter $\mu=8$ per side. The receiver starts at radius 2 on the same static vacuum time slice as the launch.
+
+\subhead{One gravitational field for the whole band}
+Different directions emitted at different times can pass through the same event. Denote a stream's energy density and radial cosine in the local static frame by $\rho_i$ and $c_i$. The combined density, outward current and normal stress are
+\[
+ (\rho,J_{\rm gap},P)=\sum_i \rho_i(1,c_i,c_i^2),\qquad
+ \rho P-J_{\rm gap}^2=\sum_{i<j}\rho_i\rho_j(c_i-c_j)^2 .
+\]
+The last expression is positive wherever distinct radial cosines carry positive energy. Treating the whole distribution as a single ray with the mean cosine would lose this contribution.
+
+\begin{center}
+\begin{tikzpicture}[axes,x=1mm,y=1mm]
+\fill[wash] (0,0) rectangle (153,44);
+\draw[marine,line width=1pt] (11,4)--(11,40);
+\draw[marine,line width=1pt] (57,4)--(75,40);
+\draw[ember,line,-{Stealth}] (11,8)--(71,32);
+\draw[tide,line,-{Stealth}] (11,19)--(68,27.55);
+\fill[marine] (55,25.6) circle[radius=2pt];
+\node[rotate=90] at (5.5,22){Launch};
+\node[text=marine] at (56,37){Wall};
+\node[anchor=west,text=ember,font=\small\sffamily\bfseries] at (82,33){Earlier, more oblique ray};
+\node[anchor=west,text=tide,font=\small\sffamily\bfseries] at (82,23){Later, more radial ray};
+\node[anchor=west] at (82,12){Shared spacetime event};
+\draw[grey,thin] (81,12)--(74,12)--(55,25.6);
+\end{tikzpicture}
+\end{center}
+\captiontext{Schematic time–radius diagram. Time increases upward and radius to the right. A crossing of the projected histories allows several velocities at the same radius and time.}
+
+\subhead{A check that total energy can miss}
+At radius $r$, put $f=1+r^2-\mu/r^2$ and $x=1/e-1/r$. For each branch let $\mathcal K_i=\sqrt{f}\,E_i$ be the Kodama energy built from the local particle energy $E_i$. The \href{\docs/flow.md}{transport equations} give
+\[
+ G_i=\frac{d\log\mathcal K_i}{dx}
+ =\sum_j\frac{M_j(d_i-d_j)}{2f^2},\qquad
+ M_i=4r^3 f\rho_i c_i,\qquad d_i=\frac{(1-c_i)^2}{c_i}.
+\]
+The pair contributions cancel in $\sum_i M_iG_i$. Individual rays still gain or lose energy in this normalization. A separate check tracks the second moment of the impact parameter $\ell_i/\mathcal K_i$, where $\ell_i$ is conserved angular momentum magnitude. Its local transport equation has a strictly negative source where distinct radial cosines overlap. Testing an integrated balance requires counting rays still in flight.
+
+\vfill
+\captiontext{\href{\docs/flow.py}{Symbolic geometry and exact mixture checks}\quad ·\quad\href{\docs/method.md}{Numerical method}}
+
+\pagetop{AT THE RECEIVER}{Two exposures and two controls}{A brighter interval can hide a loss}
+Use the same clock for all receivers, with $t=0$ at the arrival of a radial marker sent at launch. The marker carries negligible energy. The angular band can include radial motion at its edge, but exactly radial directions occupy zero measure. The clock convention therefore avoids using a detection threshold to start each observation.
+
+\subhead{Compare the two adjacent exposures}
+\captiontext{Percent change in each mean relative to radial emission. Both intervals last one unit of wall proper time. The band uses $K=800$.}
+\begin{center}
+\begin{tikzpicture}[axes,x=12mm,y=1mm]
+\foreach \x in {-4,-2,0,2,4,6}{
+ \draw[fine] (\x,0)--(\x,35);
+ \node[below=3pt] at (\x,0){\x\%};}
+\draw[marine,thin] (0,0)--(0,35);
+\node[anchor=east] at (-4.5,38){Setting};
+\node[text=ember,font=\small\sffamily\bfseries] at (-2,38){Preceding};
+\node[text=tide,font=\small\sffamily\bfseries] at (3,38){Late};
+\pairedrows
+\end{tikzpicture}
+\end{center}
+The late interval begins at $t=3.671418026706$. The preceding radial mean is about 13.5 times larger than the late radial mean. Each percentage uses its own denominator. Equal percentage changes in opposite directions would transfer unequal amounts per unit area.
+
+\subhead{How much radiation remains?}
+Write $a$ for the expanding radius, $H=\dot a/a$ for the expansion rate and $R$ for the added radiation density on the wall. Let $Q$ be the total flux absorbed by both faces. The wall law $\dot R=Q-4HR$ implies $d(a^3R)/dt=a^3 Q-Ha^3R$. The terms on the right give the received energy rate and the work rate per unit solid angle.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Through closing & Radial & Band, no steering & Band, 0.36\%\\
+\midrule
+\balancerows
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\callout{At the 0.36\% setting the closing density is \denlower\ \textbf{below radial} but \denhigher\ \textbf{above the unsteered band}. The slight decrease in expansion work outweighs the heat lost relative to the unsteered band.}
+\vfill
+\captiontext{\href{\docs/cases.csv}{Data for both exposures, energy balance and closing density}. Energy columns use model units.}
+
+\pagetop{THERMAL TEST}{What the material has to do}{What the material has to do}
+For the sharp launch, the source is assumed to have a stiff thermal component $U$ and an internal energy store $V$ with negligible entropy. The surface density and pressure are $\Sigma=U+V$ and $p_e=\Sigma-2V$. With $b=A-2e\Sigma$, let $d$ denote the mean deficit $1-\cos\theta$ across the uniformly illuminated $q$ band. Equating the radiation pressure to the stationary junction gives
+\[
+ T_{nn}=J(1-d)=J-6bV/e,\qquad V=\frac{eJd}{6b}.
+\]
+
+\subhead{Thermal power and entropy}
+The temperature scales as $\sqrt U$. Available radiation power from four spatial dimensions scales as its fifth power. Since $V$ reduces $U$, the required fraction of power within the angular band is
+\[
+ \eta=\frac{J}{w K(U/\Sigma_{\rm ref})^{5/2}}
+ =\frac{1}{1.01(1-V/\Sigma)^{5/2}}.
+\]
+With $\eta<1$, an ideal filter can fully transmit the lowest frequencies up to a cutoff at every selected angle. The escaping entropy per unit energy, multiplied by the material temperature, is at least $5/4$ under the assumed independent thermal inputs. The required ratio $1+V'/J$ stays below $1.043$ through emitter age $0.80$, covering the sampled emission times at closing. The \href{\docs/ports.md}{source proof} also bounds the pressure rate after launch.
+
+\callout{\textbf{Two limits.} For $K=800$ even the entire hemisphere supplies less than 4350 in the chosen units, below the earlier ceiling of 4484. At age about 1.43906 the prescribed band needs all frequencies. It cannot keep supplying the imposed power after that point. The narrower $K=4000$ example reaches this limit at 1.85734 and exceeds the earlier hemisphere ceiling at launch.}
+
+\subhead{Does the pressure jump matter?}
+A stationary emitter facing vacuum before launch would need a jump of about 0.08564 in surface pressure for the sharp start at $K=800$. A \href{\docs/launch.md}{gradual start} multiplies the power law by $\sin^2(5\pi s)$ through $s=0.1$, keeping the width formula based on the unsuppressed power at the current density. Pressure and emitted power now start continuously.
+
+Relative to an \href{\docs/gradual.csv}{unsteered band with the same gradual start}, the late gain falls to \ramplow\ at the 0.36\% setting. At 0.40\% the gain reaches \ramphigh, with a \rampearly\ loss in the preceding interval. The benchmark still lies between the trials. An \href{\docs/ramp_check.md}{independent calculation} checks the shift.
+
+\textbf{Limits.} The source bounds and geometric identities have mathematical checks. The fluxes are numerical estimates subject to refinement error. No exact match is proved. A mechanism for the filter and store must account for switching costs and relaxation. The absorbing wall leaves the production of visible particles and a thermal plasma unresolved.
+
+\vfill
+\captiontext{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\quad ·\quad\href{\previous}{Previous edition}\quad ·\quad\href{\docs/method.md}{Reproduction and limitations}\quad ·\quad\href{\docs/ports.py}{Source checks}}
+\end{document}
