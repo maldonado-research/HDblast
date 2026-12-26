@@ -20,6 +20,7 @@ on:
       - 'research/HDBLAST_LATE_RECEPTION_20261219/**'
       - 'research/HDBLAST_SOURCE_PRESSURE_20261219/**'
       - 'research/HDBLAST_JOINT_EMISSION_20261219/**'
+      - 'research/HDBLAST_OBLIQUE_TRANSPORT_20261226/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -54,6 +55,7 @@ jobs:
             /research/HDBLAST_LATE_RECEPTION_20261219/
             /research/HDBLAST_SOURCE_PRESSURE_20261219/
             /research/HDBLAST_JOINT_EMISSION_20261219/
+            /research/HDBLAST_OBLIQUE_TRANSPORT_20261226/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -164,3 +166,10 @@ jobs:
           python -I -B dual.py
           python -I -B verify.py
           python -I -B certificate.py
+      - name: Check angular transport, timing and cumulative energy bounds
+        working-directory: research/HDBLAST_OBLIQUE_TRANSPORT_20261226
+        run: |
+          sha256sum -c SHA256SUMS
+          python -I -B variation.py
+          python -I -B width.py
+          python -I -B verify.py

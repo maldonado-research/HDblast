@@ -759,6 +759,46 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #joint-options input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
 }
 @media print{#joint{grid-template-columns:1fr 1.1fr}#joint-options{display:none}}
+
+#oblique{scroll-margin-top:1.25rem;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+#oblique-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:.4rem 0 0;padding:0;border:0;min-width:0;gap:.4rem}
+#oblique-options label{cursor:pointer}
+#oblique-options input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+#oblique-options label span{display:block;text-align:center;font-size:.92rem;font-weight:650;padding:.61rem 0;color:var(--teal);border:1px solid var(--edge);border-radius:.4rem}
+#oblique-options label:hover span,#oblique-options input:checked+span{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+#oblique-options input:focus-visible+span{outline:3px solid var(--focus);outline-offset:.16rem}
+#oblique .measure{margin-top:1rem}
+#oblique .frame{height:13rem;position:relative;margin:1rem 1.1rem 1.95rem 3.32rem;border-block:1px solid var(--line);color:var(--sub);font-size:.8rem;line-height:1.3}
+#oblique .trace svg{height:100%;position:absolute;inset:0;max-width:none;stroke:var(--teal);stroke-width:2.6;fill:none}
+#oblique .trace span{position:absolute;right:calc(100% + .55rem);transform:translateY(-50%)}
+#oblique .strip{position:absolute;height:100%;background:var(--wash);border-inline:1.5px solid var(--warm)}
+#oblique .base{position:absolute;width:100%;top:50%;border-top:1px dashed var(--sub)}
+#oblique .times{display:flex;justify-content:space-between;position:absolute;width:100%;top:calc(100% + .46rem)}
+#oblique .times span{display:flex;justify-content:center;width:0}
+#oblique .times span::before{position:absolute;bottom:calc(100% + .18rem);height:.28rem;border-left:1px solid var(--edge);content:""}
+#oblique .axis{text-align:center;font-size:.84rem;color:var(--sub);margin-bottom:.72rem}
+#oblique-result{padding:.58rem .76rem;background:var(--wash);font-size:.91rem;line-height:1.44;border-radius:.42rem;max-width:none}
+#oblique details{margin:0;grid-column:1/-1}
+#oblique summary{padding-top:.76rem}
+#oblique details p{max-width:96ch}
+#oblique table{max-width:42rem;margin-top:.9rem}
+@media(max-width:860px){#oblique{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+ #oblique table{font-size:.8rem}
+ #oblique td,#oblique th{padding-inline:.14rem}
+}
+@media(max-width:390px){
+ #oblique-options label span{font-size:.83rem}
+ #oblique .frame{margin-left:2.85rem;font-size:.74rem}
+ #oblique table{font-size:.7rem}
+ #oblique td,#oblique th{padding-inline:.05rem}
+}
+@media(forced-colors:active){
+ #oblique .trace svg{stroke:CanvasText}
+ #oblique .strip{border-color:Highlight}
+ #oblique-options input:checked+span{color:HighlightText;background:Highlight;forced-color-adjust:none}
+}
+@media print{#oblique-options{display:none}}
 </style>
 </head>
 <body>
@@ -784,6 +824,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#reception">Absorbed light</a> · What reaches the expanding wall?</p>
 <p class="small"><a href="#pressure">Source pressure</a> · How fast must the pressure change?</p>
 <p class="small"><a href="#joint">Thermal radiation</a> · Can the source carry away enough entropy?</p>
+<p class="small"><a href="#oblique">Emission angle</a> · Can a change in direction mimic a brighter pulse?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -1656,6 +1697,53 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p><strong>Can the source supply even the starting power?</strong> Suppose each free massless scalar field in the bulk supplies <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/radial.md">one radial thermal channel per sphere</a>. At first return, weak collective gravity at the thermal scale and a thermal wavelength much shorter than the curvature radius imply <i>K</i> ≪ 1. This falls short even before filtering. Adding angular modes could raise the power, but they change the force on the shell. Its motion would need a new calculation.</p>
 <p><strong>How much does cooling matter?</strong> Suppose the energy-weighted average shortfall in normal force is at most 1%. For passive thermal channels, a local calculation puts the lower limit on <i>εX</i>² near <strong>4,237</strong> at fixed temperature and nearly twice as high at <strong>8,023</strong> <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/cooling.md">with cooling</a>. Here <i>ε</i> = <i>NG</i>₅<i>T</i><sub>∗</sub>³ and <i>X</i> = <i>RT</i><sub>∗</sub> combine the number of fields, the five-dimensional gravitational constant, the curvature radius and the temperature at first return. Both calculations use duration, energy and storage targets from the radial model. They leave the force required by gravity free.</p>
 <p><strong>Can that schedule hold the emitter at its fixed radius?</strong> At the end it pushes with about 4.6 times the force the layer requires. Enforcing <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/junction.md">the gravitational force balance</a> rules out <strong>every value of <i>εX</i>² up to 16,000</strong> for this thermal source and these targets. The expanding receiver’s motion with angled rays remains open. <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_EMISSION_20261219/force.pdf">Force supplement (PDF)</a></p>
+</details>
+</section>
+<section id="oblique" class="panel conversion" aria-labelledby="oblique-title">
+<div>
+<div class="kicker">Light in flight · Emission angle</div>
+<h2 id="oblique-title">Can a change in direction mimic a brighter pulse?</h2>
+<p><strong>The source keeps the same power.</strong> It starts by sending light straight out. For a short time it tilts the rays away from the outward normal, then returns to radial emission. At each instant the rays share one angle and spread evenly around that axis.</p>
+<p><strong>The first light arrives at the same time.</strong> Later rays take a longer route. As the angle narrows, arrivals bunch together. The shell receives less flux early and more during the measurement window.</p>
+<p>A peak angle near <strong>4.28°</strong> reproduces the <a href="#reception-radial">earlier 5.68% gain</a> in mean flux. The shell’s radiation density at the end rises by only <strong>0.028%</strong>. A single window average cannot identify the cause.</p>
+<p class="small">This model changes the normal stress on the emitter. A passive filter on a continuous thermal source cannot send finite power into a single exact angle. A beam with a range of angles needs a separate test.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OBLIQUE_TRANSPORT_20261226/oblique.pdf">Research brief (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OBLIQUE_TRANSPORT_20261226/README.md">Methods</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OBLIQUE_TRANSPORT_20261226/bounds.md">Bounds</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OBLIQUE_TRANSPORT_20261226/transport.py">Code</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OBLIQUE_TRANSPORT_20261226/cases.csv">Data (CSV)</a></p>
+</div>
+<figure aria-labelledby="oblique-caption">
+<div class="tag"><span id="oblique-label">Peak emission angle</span><strong id="oblique-reading" class="teal">4.28°</strong></div>
+<fieldset id="oblique-options" aria-labelledby="oblique-label" hidden>
+<label><input type="radio" name="oblique-angle" value="0"><span>2.56°</span></label>
+<label><input type="radio" name="oblique-angle" value="1" checked><span>4.28°</span></label>
+<label><input type="radio" name="oblique-angle" value="2"><span>5.73°</span></label>
+<label><input type="radio" name="oblique-angle" value="3"><span>8.11°</span></label>
+</fieldset>
+<div class="measure">Instantaneous flux change vs. radial emission</div>
+<div class="frame" aria-hidden="true">
+<div class="strip" style="left:56.85672107%;width:40%"></div><div class="base"></div>
+<div class="trace" hidden><span style="top:0%">+4%</span><span style="top:25%">+2%</span><span style="top:50%">0%</span><span style="top:75%">−2%</span><span style="top:100%">−4%</span><svg viewBox="0 0 1600 1000" preserveAspectRatio="none"><polyline points="0,500.000 73,500.047 94,501.471 117,507.484 128,512.688 138,518.915 149,527.475 160,537.822 172,551.056 184,566.132 207,599.119 248,663.733 265,689.303 282,712.326 298,730.673 308,740.139 317,747.176 326,752.702 335,756.633 344,758.901 353,759.455 362,758.263 370,755.724 386,746.471 394,739.786 403,730.668 420,709.027 437,682.041 454,650.354 473,610.333 491,569.017 524,488.574 525,487.270 787,485.986 820,374.086 832,335.481 843,301.792 854,270.090 865,240.691 875,216.198 885,194.011 895,174.275 905,157.099 915,142.554 925,130.682 935,121.486 945,114.940 955,110.984 966,109.520 981,112.127 996,119.607 1012,132.327 1028,149.210 1044,169.470 1062,195.318 1081,224.956 1142,323.520 1163,354.932 1182,381.070 1205,409.265 1227,432.379 1249,451.610 1271,467.041 1293,478.909 1315,487.572 1339,493.894 1366,497.907 1410,499.943 1600,500.006" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="trace"><span style="top:0%">+10%</span><span style="top:25%">+5%</span><span style="top:50%">0%</span><span style="top:75%">−5%</span><span style="top:100%">−10%</span><svg viewBox="0 0 1600 1000" preserveAspectRatio="none"><polyline points="0,500.000 72,500.038 83,500.440 92,501.345 103,503.484 114,507.067 125,512.346 135,518.760 146,527.668 157,538.511 168,551.202 180,566.958 191,582.902 203,601.586 215,621.204 246,672.994 264,701.452 274,716.081 283,728.299 292,739.474 301,749.481 311,759.095 321,766.998 331,773.080 341,777.250 351,779.438 361,779.591 371,777.674 380,774.163 388,769.620 397,762.917 405,755.555 414,745.719 423,734.272 432,721.257 441,706.731 450,690.757 459,673.408 468,654.770 478,632.660 488,609.216 498,584.593 509,556.354 521,524.451 535,486.241 536,485.723 800,484.287 801,481.890 830,369.576 842,323.801 852,286.698 862,250.964 872,216.993 882,185.159 891,158.626 900,134.340 905,121.894 910,110.236 915,99.392 919,91.320 924,82.000 928,75.171 933,67.429 937,61.877 942,55.745 946,51.487 950,47.804 955,44.007 959,41.608 964,39.400 969,38.057 974,37.562 980,38.057 987,40.084 993,43.009 1000,47.734 1007,53.787 1014,61.072 1021,69.488 1029,80.359 1036,90.850 1043,102.144 1051,115.902 1059,130.421 1077,165.119 1118,247.949 1137,285.137 1148,305.729 1158,323.700 1168,340.871 1177,355.586 1189,374.051 1200,389.771 1211,404.307 1222,417.648 1233,429.799 1244,440.776 1255,450.607 1267,460.071 1278,467.639 1289,474.205 1300,479.829 1312,484.966 1324,489.149 1337,492.713 1350,495.393 1364,497.435 1385,499.201 1410,499.936 1600,500.006" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="trace" hidden><span style="top:0%">+20%</span><span style="top:25%">+10%</span><span style="top:50%">0%</span><span style="top:75%">−10%</span><span style="top:100%">−20%</span><svg viewBox="0 0 1600 1000" preserveAspectRatio="none"><polyline points="0,500.000 72,500.034 82,500.338 91,501.086 102,502.898 112,505.636 117,507.453 122,509.591 127,512.064 132,514.880 137,518.046 142,521.562 147,525.427 153,530.519 158,535.129 164,541.083 170,547.473 176,554.267 186,566.384 198,581.999 210,598.439 244,646.145 254,659.622 264,672.502 275,685.787 285,696.903 295,706.975 304,715.057 310,719.892 316,724.264 322,728.157 327,731.026 333,734.006 338,736.097 344,738.126 349,739.410 355,740.458 360,740.916 366,740.960 371,740.573 377,739.598 382,738.356 388,736.349 393,734.244 398,731.747 402,729.466 406,726.933 411,723.413 415,720.314 420,716.088 424,712.427 429,707.499 433,703.279 438,697.657 442,692.885 447,686.578 456,674.281 461,666.932 466,659.221 475,644.445 480,635.751 485,626.719 494,609.639 499,599.710 504,589.481 513,570.348 523,548.084 529,534.266 535,520.140 548,488.625 549,487.111 817,485.811 818,483.077 819,479.633 825,458.754 831,437.537 841,401.601 861,328.816 869,299.923 878,267.989 886,240.385 891,223.625 895,210.541 899,197.782 903,185.378 907,173.362 911,161.766 915,150.619 919,139.951 924,127.332 928,117.842 932,108.916 936,100.575 941,91.005 945,84.053 949,77.743 953,72.087 957,67.094 961,62.770 965,59.119 969,56.139 973,53.830 977,52.186 981,51.198 985,50.857 990,51.319 993,52.058 996,53.135 1001,55.657 1004,57.593 1007,59.834 1013,65.190 1019,71.642 1025,79.101 1032,88.951 1038,98.272 1044,108.305 1051,120.784 1058,133.962 1065,147.701 1073,163.923 1082,182.622 1111,243.584 1121,264.096 1130,282.075 1140,301.386 1150,319.892 1160,337.506 1169,352.545 1175,362.127 1181,371.345 1187,380.194 1192,387.286 1197,394.120 1203,401.981 1208,408.250 1214,415.435 1225,427.667 1231,433.835 1237,439.654 1248,449.443 1254,454.316 1260,458.871 1271,466.425 1283,473.551 1295,479.592 1307,484.634 1319,488.765 1332,492.317 1346,495.199 1360,497.246 1371,498.364 1382,499.127 1408,499.922 1600,500.005" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="trace" hidden><span style="top:0%">+50%</span><span style="top:25%">+25%</span><span style="top:50%">0%</span><span style="top:75%">−25%</span><span style="top:100%">−50%</span><svg viewBox="0 0 1600 1000" preserveAspectRatio="none"><polyline points="0,500.000 72,500.027 82,500.270 90,500.779 96,501.414 101,502.144 107,503.290 112,504.491 117,505.932 122,507.623 127,509.572 132,511.784 136,513.744 141,516.431 146,519.377 151,522.574 156,526.013 161,529.680 166,533.563 172,538.482 177,542.776 182,547.228 192,556.520 203,567.174 225,588.990 235,598.784 245,608.318 254,616.584 260,621.894 265,626.180 270,630.330 275,634.337 280,638.192 285,641.889 290,645.422 294,648.126 300,651.975 305,654.986 311,658.359 316,660.966 322,663.845 327,666.034 333,668.405 338,670.167 344,672.019 349,673.345 355,674.671 360,675.554 366,676.346 371,676.782 376,677.012 381,677.036 388,676.721 394,676.125 401,675.045 407,673.789 414,671.933 420,670.004 427,667.355 433,664.740 440,661.282 446,657.963 453,653.674 459,649.634 466,644.491 472,639.708 478,634.574 484,629.085 490,623.235 496,617.019 502,610.432 508,603.469 514,596.125 520,588.396 526,580.278 532,571.767 538,562.860 544,553.556 550,543.854 556,533.755 562,523.261 568,512.376 574,501.108 580,489.524 856,488.467 857,487.583 860,479.317 863,470.873 866,462.251 869,453.451 873,441.444 878,425.999 883,410.082 888,393.710 892,380.300 897,363.173 901,349.202 906,331.439 910,317.022 915,298.795 930,243.500 936,221.547 941,203.544 946,185.947 949,175.643 952,165.569 955,155.757 957,149.378 960,140.078 962,134.070 964,128.229 966,122.563 969,114.415 972,106.714 975,99.492 978,92.775 980,88.592 981,86.591 983,82.775 984,80.962 986,77.529 987,75.910 989,72.871 991,70.100 992,68.817 994,66.456 995,65.379 997,63.434 998,62.566 1000,61.041 1002,59.795 1003,59.278 1005,58.452 1007,57.905 1008,57.735 1010,57.601 1012,57.739 1014,58.145 1016,58.814 1018,59.742 1020,60.923 1022,62.351 1024,64.020 1027,66.957 1029,69.195 1032,72.949 1034,75.706 1037,80.201 1039,83.424 1042,88.577 1044,92.210 1047,97.936 1049,101.924 1051,106.038 1055,114.609 1057,119.049 1060,125.878 1065,137.646 1069,147.339 1074,159.710 1079,172.271 1095,212.746 1100,225.229 1104,235.091 1109,247.228 1114,259.120 1119,270.737 1123,279.816 1128,290.881 1133,301.618 1138,312.014 1143,322.064 1148,331.762 1153,341.107 1158,350.098 1163,358.739 1167,365.401 1172,373.420 1177,381.101 1182,388.449 1187,395.473 1192,402.179 1197,408.576 1202,414.671 1207,420.473 1212,425.991 1217,431.232 1223,437.169 1228,441.832 1234,447.100 1239,451.225 1245,455.872 1251,460.200 1257,464.222 1263,467.952 1269,471.403 1275,474.588 1281,477.518 1287,480.207 1294,483.054 1300,485.258 1307,487.572 1314,489.624 1321,491.432 1328,493.012 1336,494.561 1343,495.709 1351,496.805 1363,498.068 1375,498.941 1389,499.567 1404,499.893 1425,500.003 1600,500.004" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="times"><span>2.25</span><span>2.75</span><span>3.25</span><span>3.75</span><span>4.25</span><span>4.75</span></div>
+</div>
+<div class="axis">Wall age since first light</div>
+<p id="oblique-result" role="status" aria-atomic="true">At 4.28° the mean flux changes by +5.6824% and the final density by +0.027626%.</p>
+<figcaption id="oblique-caption"><span id="oblique-shape">The change dips to about −5.60% at age 2.81 and rises to +9.25% at age 3.77.</span> Vertical lines mark wall ages 3.67142 to 4.67142. The mean compares the fluxes integrated over this window. The vertical scale adjusts to each angle.</figcaption>
+</figure>
+<details id="oblique-details" open>
+<summary>Compare all four angles and the stress cost</summary>
+<table>
+<caption>Changes relative to radial light at the same emitted power. Stress loss is the largest fractional drop in the normal stress at the source.</caption>
+<thead><tr><th scope="col">Peak<br>angle</th><th scope="col">Stress<br>loss</th><th scope="col">Mean<br>flux</th><th scope="col">Final<br>density</th></tr></thead>
+<tbody>
+<tr data-curve="The change dips to about −2.08% at age 2.80 and rises to +3.12% at age 3.76."><th scope="row">2.56°</th><td>0.1000%</td><td>+1.9359%</td><td>+0.009908%</td></tr>
+<tr data-curve="The change dips to about −5.60% at age 2.81 and rises to +9.25% at age 3.77."><th scope="row">4.28°</th><td>0.2788%</td><td>+5.6824%</td><td>+0.027626%</td></tr>
+<tr data-curve="The change dips to about −9.64% at age 2.82 and rises to +17.97% at age 3.79."><th scope="row">5.73°</th><td>0.5000%</td><td>+10.8303%</td><td>+0.049556%</td></tr>
+<tr data-curve="The change dips to about −17.71% at age 2.84 and rises to +44.24% at age 3.83."><th scope="row">8.11°</th><td>1.0000%</td><td>+24.0092%</td><td>+0.099156%</td></tr>
+</tbody>
+</table>
+<p>The tilted phase lasts from source age 0.52 to 0.697 and reaches its widest angle from 0.60 to 0.635. The peak stress loss equals 1 minus the cosine of this angle. The shell expands while it absorbs radiation, so a brief gain in flux can leave a much smaller change in density.</p>
+<p><strong>What else could we measure?</strong> In the <a href="#joint">thermal calculation</a> with pressure rate 2 and capacity near 31.35, the same mean gain accompanied a <strong>12.45% drop</strong> in final density. Checking both quantities would separate those two model histories.</p>
 </details>
 </section>
 </main>
@@ -3920,6 +4008,27 @@ el('data').open=false;
   group.addEventListener('change',select);
   select();
   group.hidden=false;
+  id('details').open=false;
+})();
+</script>
+
+<script>
+(()=>{
+  const id=name=>document.getElementById('oblique-'+name);
+  const options=id('options');
+  const plots=document.querySelectorAll('#oblique .trace');
+  const rows=document.querySelectorAll('#oblique tbody tr');
+  function select(){
+    const i=Number(options.querySelector('input:checked').value);
+    const [angle,,gain,density]=Array.from(rows[i].cells,cell=>cell.textContent);
+    plots.forEach((plot,j)=>plot.hidden=i!==j);
+    id('reading').textContent=angle;
+    id('shape').textContent=rows[i].dataset.curve;
+    id('result').textContent='At '+angle+' the mean flux changes by '+gain+' and the final density by '+density+'.';
+  }
+  options.addEventListener('change',select);
+  select();
+  options.hidden=false;
   id('details').open=false;
 })();
 </script>
