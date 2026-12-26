@@ -43,6 +43,8 @@ The last two rows fall on opposite sides of the old benchmark under either compa
 
 ## What could change the conclusion?
 
+A [uniform loss test](loss.md) puts the available power margin at 0.63180% to 0.63183% for the prescribed gradual continuum pair. With discrete spherical harmonics and a translated band, 0.57% loss still leaves enough power, while 0.635% fails. These are limits for retaining the prescribed history.
+
 The spectral gates and negligible-entropy store are stipulated. Compute transmission with a finite response time, actual mode spacing, diffraction and loss. If the available modes cannot jointly carry the required power, normal stress and entropy, the proposed source fails. Compare timing changes from a different luminosity history before attributing a measured brightening to direction.
 
 Even if this source can be realized, the receiver's assumed absorption and equation of state require a separate microscopic calculation. A coherent field, collisionless radiation and an equilibrated visible plasma are distinct. This example supplies no evidence that a higher-dimensional blast initiated our universe.

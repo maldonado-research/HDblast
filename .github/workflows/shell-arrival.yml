@@ -180,6 +180,8 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS
           python -I -B launch.py
+          python -I -B loss.py
+          python -I -B loss_check.py
           python -I -B modes.py
           python -I -B verify.py
           python -I -B verify.py --cross

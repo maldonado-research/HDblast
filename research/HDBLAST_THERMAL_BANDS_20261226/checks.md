@@ -5,7 +5,7 @@
 Run from this directory with Python 3.12, SymPy and a C++17 compiler named g++. The numerical programs use temporary build directories. Leave Python assertions enabled.
 
     sha256sum -c SHA256SUMS
-    for job in ports launch modes flow verify retarded ramp_check shift shift_check
+    for job in ports launch modes loss loss_check flow verify retarded ramp_check shift shift_check
     do
         python3 -IB "$job.py" || exit 1
     done
@@ -16,7 +16,7 @@ The optional PDF build needs XeLaTeX and the [listed dependencies](brief/require
 
 ## Interpreting the checks
 
-* The rational inequalities in [ports.py](ports.py), [launch.py](launch.py), [modes.py](modes.py) and [shift.py](shift.py) concern prescribed local source models. [flow.py](flow.py) uses symbolic algebra and rational test mixtures for the gravitational equations.
+* The rational inequalities in [ports.py](ports.py), [launch.py](launch.py), [modes.py](modes.py), [loss.py](loss.py) and [shift.py](shift.py) concern prescribed local source models. [flow.py](flow.py) uses symbolic algebra and rational test mixtures for the gravitational equations.
 * [verify.py](verify.py) replays all ten sharp and four gradual cases at 1,000 label intervals per time unit, 12 angular nodes for bands and wall resolution 96. It checks the old radial value and cold tilted ratio, the signs and margins in the comparisons, sampled arrival maps, positive incidence and independent mass and energy integrals. The measured minimum sampled clock derivative exceeded 0.46 and the minimum sampled incident wall cosine exceeded 0.98.
 * The refinement option tests both launch laws at $\delta=0.0036$. It varies label, angular and wall resolution separately and compares with a combined mesh of (1600, 16, 160). Across the six receiver quantities the largest fractional change was below $1.1\times10^{-6}$. Shortening the source grid from 0.80 to 0.75 alone changed these entries by less than $10^{-12}$. Closing labels at sampled nodes were below 0.71.
 * The cross option uses [retarded.cpp](retarded.cpp) at (1800, 8, 480) to compare earlier and later means, density, cumulative input and work. At $K=800$ maximum fractional discrepancies were $6.89\times10^{-8}$ or less for the three sharp cases (0, 0.0035, 0.0036) and $9.81\times10^{-8}$ or less for all four gradual cases. [shift_check.py](shift_check.py) tests the translated pair independently. These are observed discrepancies. No theorem here bounds discretization error or rules out unsampled folds.
