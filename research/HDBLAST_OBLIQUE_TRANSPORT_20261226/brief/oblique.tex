@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in,top=1in,bottom=.97in]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math,microtype,tikz,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{marine}{HTML}{123448}
+\definecolor{tide}{HTML}{00665E}
+\definecolor{ember}{HTML}{A53E19}
+\definecolor{grey}{HTML}{405966}
+\definecolor{mist}{HTML}{C6DBD9}
+\definecolor{wash}{HTML}{EBF5F3}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,
+pdftitle={Can a change of direction brighten a pulse?},
+pdfauthor={Ricardo Maldonado},pdfsubject={Angular transport through a five-dimensional spacetime},
+bookmarksopen=true,pdfdisplaydoctitle=true}
+\newcommand{\web}{https://maldonado-research.github.io/HDblast/arrival/\#oblique}
+\newcommand{\repo}{https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_OBLIQUE_TRANSPORT_20261226}
+\newcommand{\docs}{https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_OBLIQUE_TRANSPORT_20261226}
+\newcommand{\running}{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{31pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{tide}HDblast \hspace{1em}{\color{grey}/\hspace{1em} RESEARCH BRIEF}}
+\fancyhead[R]{\small\sffamily\color{grey}\running}
+\fancyfoot[L]{\small\sffamily\color{grey}Ricardo Maldonado\hspace{.8em}·\hspace{.8em}26 December 2026}
+\fancyfoot[R]{\small\sffamily\href{\web}{Study overview}\enspace{\color{mist}/}\enspace\href{\repo}{Study files}
+\hspace{1.25em}\makebox[2.1em][r]{\bfseries\color{marine}\thepage\enspace/\enspace5}}
+\renewcommand{\headrulewidth}{0.65pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tide}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\pagetop}[3]{%
+ \clearpage\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#1}%
+ {\raggedright\fontsize{26}{30}\selectfont\color{marine}#3\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\raggedright\sffamily\Large\bfseries\color{tide}#1\par}}
+\newcommand{\callout}[1]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{11pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}\raggedright\color{marine}#1\end{minipage}}\par\endgroup}
+\usetikzlibrary{arrows.meta}
+\input{work/curves.tex}
+\newcommand{\captiontext}[1]{\par{\small\sffamily\color{grey}#1\par}}
+\newcommand{\previous}{https://doi.org/10.5281/zenodo.25432694}
+\tikzset{axes/.style={font=\small\sffamily,text=grey},line/.style={line width=1.4pt,line join=round,line cap=round},fine/.style={line width=.5pt,draw=mist}}
+\begin{document}
+\renewcommand{\running}{LIGHT AT AN ANGLE}
+\pdfbookmark[1]{Can a change of direction brighten a pulse?}{summary}
+{\raggedright\fontsize{26}{31}\selectfont\color{marine}Can a change of direction brighten a pulse?\par}
+\vspace{4pt}
+{\sffamily\large\bfseries\color{tide}Ricardo Maldonado}
+\hspace{9pt}{\sffamily\color{grey}HDblast\enspace ·\enspace 26 December 2026}
+\par\vspace{6pt}
+
+Imagine two spherical emitters illuminating opposite faces of an expanding wall. Each sends the same power as in a reference calculation. For a short time the radiation leaves at a slight angle. The earlier rays take longer to arrive. As the emission turns back toward the normal, later rays follow them more closely. A detector can receive more energy during a chosen interval.
+
+\callout{\textbf{A peak tilt of about $4.28^\circ$ reproduces the earlier 5.68\% increase in mean arriving flux.} The calculation changes the direction and the pressure required at the source. Its emitted energy per unit time remains the same at each instant on the source clock.}
+
+\subhead{How much does the late signal change?}
+\captiontext{Change in mean energy flux over one unit of wall time, relative to radial emission}
+\begin{center}
+\begin{tikzpicture}[axes,x=138mm,y=1.96mm]
+\foreach \y in {0,5,10,15,20,25}{
+  \draw[fine] (0,\y)--(1,\y);
+  \node[left=2pt] at (0,\y){\y\%};}
+\foreach \x/\lab in {0/0,.2/0.2,.4/0.4,.6/0.6,.8/0.8,1/1.0}{
+  \node[below=3pt] at (\x,0){\lab\%};}
+\draw[tide,line] plot coordinates {\response};
+\draw[ember,densely dashed] (0,5.68243)--(.278788,5.68243)--(.278788,0);
+\fill[ember] (.278788,5.68243) circle[radius=2.5pt];
+\node[text=ember,above left=1pt,font=\sffamily\small\bfseries] at (.278788,5.68243){+5.68\%};
+\fill[tide] (1,24.0092) circle[radius=2.5pt];
+\node[text=tide,left=5pt,font=\sffamily\small\bfseries] at (1,23.6){+24.01\%};
+\node at (.5,-10){Peak shortfall in outward momentum per unit energy};
+\end{tikzpicture}
+\end{center}
+\captiontext{Each point on the curve uses the same timing of the turn. The horizontal axis is $100(1-\cos\theta_{\max})$ percent. The marked solution has a shortfall of 0.279\%.}
+
+\subhead{Where does the energy go?}
+At a 1\% peak shortfall the late mean rises about 24\%, while the radiation density left on the wall at closing rises only 0.099\%. The wall receives much of its radiation before this measurement starts. It also expands and does work as the pulse arrives.
+
+\vfill
+\captiontext{AI-assisted theoretical research in a five-dimensional model. The signal is a calculation. No cosmological measurement or physical production of a thermal plasma is claimed.}
+
+\pagetop{THE SOURCE}{Changing the launch direction}{What the emitter changes}
+At each point on the source, the rays lie on a cone around the outward normal. Every direction around that normal occurs equally often. Their sideways momenta cancel on average, but each ray carries less outward momentum than a radial ray of equal energy.
+
+\begin{center}
+\begin{tikzpicture}[axes,x=1mm,y=1mm]
+\fill[wash] (0,1) rectangle (153,46);
+\draw[marine,line width=1.1pt] (18,5)--(18,42);
+\fill[tide!13] (18,23)--(65,40)--(65,6)--cycle;
+\draw[-{Stealth},tide,line] (18,23)--(65,40);
+\draw[-{Stealth},tide,line] (18,23)--(65,6);
+\draw[-{Stealth},marine,densely dashed] (18,23)--(75,23);
+\draw[ember,line width=.9pt] (34,23) arc[start angle=0,end angle=19.89,radius=16];
+\node[text=ember] at (39,26.2){$\theta$};
+\node[rotate=90] at (13,23){Source};
+\node[anchor=west,font=\small\sffamily\bfseries,text=marine] at (80,35){Local force balance};
+\node[anchor=west] at (80,27.5){Energy flux\hspace{7mm} $J$};
+\node[anchor=west] at (80,20){Normal pressure\hspace{2mm} $J\cos\theta$};
+\node[anchor=west] at (80,12.5){Outward normal\hspace{2mm} \tikz\draw[-{Stealth},marine,densely dashed] (0,0)--(10mm,0);};
+\end{tikzpicture}
+\end{center}
+\captiontext{A cross-section through the cone in the emitter frame. Angles are enlarged for clarity. The two arrows show representative rays.}
+
+\subhead{A turn that starts after the common launch}
+Write $s$ for time measured on the stationary emitter. The outward cosine is $C(s)=1-\delta h(s)$. The two temporary tilts begin with radial emission until $s=0.52$. The profile rises as a fourth power of a sine, stays high briefly, then falls as a fourth power of a cosine. After $s=0.697$ the source is radial again.
+
+\begin{center}
+\begin{tikzpicture}[axes,x=575mm,y=.285mm]
+\draw[fine] (.49,0)--(.73,0);
+\foreach \x/\lab in {.52/.520,.60/.600,.635/.635,.697/.697}{
+ \draw[fine] (\x,0)--(\x,100);
+ \node[below=3pt] at (\x,0){0\lab};}
+\node[left] at (.49,100){1};
+\node[left] at (.49,0){0};
+\draw[tide,line] plot coordinates {\gate};
+\node at (.61,-64){Emitter proper time $s$};
+\node[text=tide] at (.536,78){Profile $h(s)$};
+\end{tikzpicture}
+\end{center}
+
+\subhead{The imposed power history}
+Set the speed of light and the anti-de Sitter length to one. Each source has radius $e=1.8$ and surface density $\Sigma$. With $A_e=\sqrt{1+e^2}$ the power per area follows
+\[
+ J=-\frac{d\Sigma}{ds}=\Sigma\big(3A_e/e-e/A_e-8\Sigma\big).
+\]
+Changing $\theta$ leaves $J(s)$ unchanged. The source must change its surface pressure to supply the required normal stress. A mechanism capable of steering this distribution remains an assumption.
+
+\vfill
+\captiontext{\href{\docs/transport.py}{Launch profile and integration code}\qquad \href{\docs/cases.csv}{Numerical cases}}
+
+\pagetop{THE GRAVITATING GAP}{A spacetime for the rays}{A spacetime for the tilted rays}
+The gravitational field responds to the radiation in the gap. Take the same mass parameter $\mu=8$ before emission in each gap. A regular vacuum core lies inside the emitter. In the gap label rays by the time $s$ at which they left the source. Let $r$ denote the radius of a spherical wavefront.
+
+\subhead{A special collisionless solution}
+For a fixed emission time, take a single magnitude of angular momentum per unit reference energy. Its squared impact parameter $L$ and the local outward cosine $c$ at radius $r$ obey
+\[
+ f=1+r^2-\frac{\mu(s)}{r^2},\quad b=\sqrt{f(s,e)},\qquad
+ L=\frac{e^2(1-C^2)}{b^2},\quad c=\sqrt{1-\frac{Lf}{r^2}}.
+\]
+The mass changes according to $\mu'=-4e^3 b J$ where the prime denotes an $s$ derivative. An exact metric for these streams, with $d\Omega_3^2$ the unit three-sphere metric, is
+\[
+ d\ell^2=-f B^2 ds^2-\frac{2B}{c}\,ds\,dr-\frac{L}{r^2 c^2}\,dr^2+r^2d\Omega_3^2,
+ \qquad
+ \frac{\partial B}{\partial r}=\frac{L'-\mu'L^2/r^4}{2r^2c^3}.
+\]
+Here $B(s,e)=1/b$. The derivative $L'$ allows changes of direction to alter the separation of neighboring rays. When $L$ is identically zero, $c=1$ and $B$ depends only on $s$. This recovers the radial outgoing metric after a change of time coordinate.
+
+\callout{\textbf{What has been checked exactly?} The \href{\docs/geometry.py}{symbolic calculation} checks all 25 Ricci components against the required stress, together with null motion, conservation of the stream intensity and the moving surface equations. It assumes smooth fields with $B,c,f>0$.}
+
+\subhead{Can the rays catch the wall?}
+Write $a$ for the wall radius, $t$ for its proper time, $H=\dot a/a$ and $R$ for absorbed radiation density. Put $S=9/8+R$, including the tension $9/8$. The outward wall speed relative to a static observer at $r=a$ is $v=H/S$. The gravitational matching condition
+\[
+ H^2=S^2-f(s,a)/a^2
+\]
+makes $c>v$ equivalent to $L S^2<1$ for an expanding wall in this region. The rays must also reach it in time. A change of direction that makes later rays cross earlier ones would require a more general description.
+
+\subhead{How a shorter arrival interval raises the flux}
+At the wall, the equations give the time separating arrivals and the energy received per particle relative to its energy at emission,
+\[
+ \frac{dt}{ds}=\frac{B f}{a(S-H/c)},\qquad
+ D=\frac{ba(S-Hc)}{f}.
+\]
+Each side delivers $J_w=(e/a)^3 J D/(dt/ds)$ per unit wall area. As the rays turn back toward the normal, a sufficiently rapid fall in $L$ reduces $B$ below $1/b$. More of the pulse can then reach the wall in a short time. The area and particle energies also change, so timing alone cannot set the gain.
+
+\vfill
+\captiontext{\href{\docs/geometry.md}{Derivation, kinetic stress and equations for a spread of angles}}
+
+\pagetop{THE RECEIVER}{When the extra light arrives}{When the extra light arrives}
+Set wall time zero at the first radial arrival. The two steering histories have the same first light as the reference. Their brightness initially drops below the radial prediction and then rises above it. The timing of the measurement determines how much of each change is included.
+
+\subhead{Instantaneous flux compared at equal wall ages}
+\captiontext{Percent difference from the radial signal. Shading marks the one-unit exposure.}
+\begin{center}
+\begin{tikzpicture}[axes,x=52mm,y=.94mm]
+\fill[wash] (3.671418,-20) rectangle (4.671418,50);
+\foreach \y in {-20,0,20,40}{
+  \draw[fine] (2.2,\y)--(4.8,\y);
+  \node[left=2pt] at (2.2,\y){$\y$\%};}
+\foreach \x in {2.5,3.0,3.5,4.0,4.5}{
+ \node[below=3pt] at (\x,-20){\x};}
+\draw[tide,line] plot coordinates {\highwave};
+\draw[ember,line] plot coordinates {\targetwave};
+\node[text=tide,font=\small\sffamily\bfseries] at (4.39,39){1.000\% shortfall};
+\node[text=ember,font=\small\sffamily\bfseries] at (3.08,15){0.279\% shortfall};
+\draw[ember,thin] (3.39,14)--(3.70,8.6);
+\node at (3.5,-38){Wall proper time $t$};
+\end{tikzpicture}
+\end{center}
+\captiontext{The shortfall labels refer to the peak reduction in normal momentum per emitted energy. Both curves divide each flux by the radial flux at the same age.}
+
+\subhead{What remains at closing?}
+The window runs from $t=3.671418$ to $4.671418$. Integrate each flux first and then compare the integrals. The radial mean is $8.39789\times10^{-7}$ in the model units. Taking an unweighted mean of the percent curve above would give a different statistic.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Peak shortfall & Tilt & Mean flux change & Closing density change\\
+\midrule
+0.27879\% & $4.28^\circ$ & +5.6824\% & +0.0276\%\\
+1.00000\% & $8.11^\circ$ & +24.0092\% & +0.0992\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The wall receives flux $J_w$ from each side and expands at rate $H$. Energy conservation gives $\dot R=2J_w-4HR$. At the matched gain the total incident energy per solid angle during the window is about 0.00558. Expansion work is about 0.03712. The wall can do this much work because it already contains radiation at opening.
+
+\vfill
+\captiontext{Curves sampled every 0.01 in wall time. The mean ratios use the integrated equations.}
+
+\pagetop{INTERPRETATION}{Testing the clock}{A different start can change the sign}
+As a control, keep the tilt fixed from the initial launch. Now the first tilted rays arrive later than the first radial rays. Are we comparing observers at the same wall age, or letting each observer start a clock on seeing the first light?
+
+\subhead{Three ways to reproduce the same mean increase}
+Each row gives +5.6824\% on the common clock. The last column repeats the comparison with the same duration and starting age measured from each signal's own first arrival.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Change at the source & Peak shortfall & First delay & Reset-clock gain\\
+\midrule
+Fixed tilt, pressure at limit & 3.4210\% & 0.04473 & $-5.97$\% \\
+Fixed tilt, same power & 4.9133\% & 0.06855 & $-11.58$\% \\
+Temporary tilt, same power & 0.2788\% & 0 & $+5.68$\% \\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first control keeps the source at its pressure limit for the current density, so it consumes energy faster. The other two controls use the same power history as radial emission. A temporary tilt allows the common launch and the late gain to coexist.
+
+\callout{\textbf{An observational question.} If an experiment could measure the time dependence on both sides of the exposure, the early dip and later excess would test this proposed steering profile. Agreement in one late average alone cannot identify the emission history.}
+
+\subhead{Why the thermal constraint still matters}
+The \href{\previous}{previous study} ruled out a range of thermal sources trying to store energy internally and lose entropy through passive radiation channels. This calculation prescribes a collisionless cone of directions and a compatible surface pressure. It does not require the same stored energy or prescribe a thermal mechanism. Assigning the source a material law would add constraints on its ability to launch and steer the rays.
+
+\subhead{What the result leaves open}
+The steering amplitude $\delta\simeq0.00278787984464$ gives a numerical match for a chosen profile and window. The digits describe a numerical calculation with no measured input. We have no proof of an optimal steering history. A more realistic source would emit a spread of angles simultaneously. Their gravity, collisions, absorption and relaxation would have to be computed to establish whether a plasma could form.
+
+\vfill
+\captiontext{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\quad ·\quad \href{\previous}{Previous edition}\quad ·\quad \href{\docs/geometry.md}{Field equations}\quad ·\quad \href{\docs/cases.csv}{Comparison data}}
+\end{document}
