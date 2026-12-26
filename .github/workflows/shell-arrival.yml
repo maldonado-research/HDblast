@@ -23,6 +23,7 @@ on:
       - 'research/HDBLAST_OBLIQUE_TRANSPORT_20261226/**'
       - 'research/HDBLAST_THERMAL_BANDS_20261226/**'
       - 'research/HDBLAST_CAUSAL_STEERING_20261226/**'
+      - 'research/HDBLAST_RADIATION_STORAGE_20261226/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -60,6 +61,7 @@ jobs:
             /research/HDBLAST_OBLIQUE_TRANSPORT_20261226/
             /research/HDBLAST_THERMAL_BANDS_20261226/
             /research/HDBLAST_CAUSAL_STEERING_20261226/
+            /research/HDBLAST_RADIATION_STORAGE_20261226/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -199,3 +201,14 @@ jobs:
           python -I -B verify.py --compare
           python -I -B verify.py
           python -I -B grid.py
+      - name: Check angular tracking, source pressure, spectral power and delayed transport
+        working-directory: research/HDBLAST_RADIATION_STORAGE_20261226
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB budget/budget.py
+          python -IB spectral.py
+          python -IB obstruction/witness.py
+          python -IB obstruction/obstruction.py
+          python -IB sim/check.py
+          python -IB retarded/retarded.py
+          python -IB retarded/scan.py --tables
