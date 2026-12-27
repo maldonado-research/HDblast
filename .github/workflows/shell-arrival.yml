@@ -27,6 +27,7 @@ on:
       - 'research/HDBLAST_POSITIVE_TRACKING_20261227/**'
       - 'research/HDBLAST_RESONATOR_BUDGET_20261227/**'
       - 'research/HDBLAST_THERMAL_RESONANCE_20261227/**'
+      - 'research/HDBLAST_RETURN_PATHS_20261227/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -68,6 +69,7 @@ jobs:
             /research/HDBLAST_POSITIVE_TRACKING_20261227/
             /research/HDBLAST_RESONATOR_BUDGET_20261227/
             /research/HDBLAST_THERMAL_RESONANCE_20261227/
+            /research/HDBLAST_RETURN_PATHS_20261227/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -248,3 +250,14 @@ jobs:
           python -IB angular.py
           python -IB bank_bound.py
           python -IB capacity.py
+
+      - name: Check delayed reuse, launch controls, sorting and shell pressure
+        working-directory: research/HDBLAST_RETURN_PATHS_20261227
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB launch.py
+          python -IB force/check.py
+          python -IB force/cutoff.py
+          python -IB selective/check.py
+          python -IB selective/selector.py
+          python -IB frozen/check.py --bounds
