@@ -968,6 +968,18 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media print{#rpath-controls{display:none!important}}
 .rpath-ticks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub)}
 #rpath-load[data-open]{background:var(--teal)}
+#thermal-routing{scroll-margin-top:1rem;align-items:center}
+#thermal-routing figure{min-width:0}
+#throute-signals{overflow:hidden;max-width:none;margin:.85rem 0 1.15rem;fill:none;stroke:var(--teal);stroke-width:2.4}
+#throute-offset{stroke:var(--warm)}
+#throute-value{color:var(--warm)}
+.throute-ticks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub)}
+#throute-bar{height:1.2rem;margin:1.35rem 0 .68rem;border-radius:.28rem;background:var(--warm);overflow:hidden}
+#throute-common{display:block;height:100%;background:var(--teal)}
+#throute-ports{display:grid;gap:.24rem;color:var(--teal)}
+#throute-ports .tag+ .tag{color:var(--warm)}
+@media(forced-colors:active){#throute-signals{stroke:CanvasText}#throute-offset{stroke:Highlight}#throute-bar{display:none}}
+@media print{#throute-controls{display:none!important}#throute-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1001,6 +1013,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#resonators">Reflected waves</a> · Can the resonators load fast enough?</p>
 <p class="small"><a href="#thermal-resonance">Thermal resonators</a> · Can thermal radiation drive the resonators?</p>
 <p class="small"><a href="#return-paths">Return paths</a> · Can the shell reuse reflected radiation?</p>
+<p class="small"><a href="#thermal-routing">Thermal routing</a> · Can two paths share one thermal wave?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2335,6 +2348,36 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </div>
 <p id="rpath-result" aria-live="polite" aria-atomic="true">The return line and resonators exceed the pressure allowance.</p>
 <figcaption id="rpath-caption">Both bars and the delay use millionths of one source time unit. Frozen launch at age 0.10001. The lower bound rounds down. The pressure ceiling rounds up. The model sets light speed and the anti-de Sitter radius to one.</figcaption>
+</figure>
+</section>
+<section id="thermal-routing" class="panel conversion" aria-labelledby="throute-title">
+<div>
+<div class="kicker">Source physics · Thermal routing</div>
+<h2 id="throute-title">Can two paths share one thermal wave?</h2>
+<p>Split a random wave in two. Send one half through a fast loop and then a slow loop. Reverse the order on the other path. The two signals still arrive in step. At a balanced combiner they add at one port and cancel at the other.</p>
+<p><strong>Two designs match the shell’s total power and outward momentum flux.</strong> The crossed loops and a simpler reciprocal filter each use a smooth high-pass response and one thermal input per mode copy. In both designs, more than 2.4% of the power escapes past the original beam edge. More than 98.7% stays within <i>q</i> ≤ 2<i>f</i>.</p>
+<p><strong>Turning the filter around can break the pressure limit.</strong> With every nonzero angular degree active, reversing the two-port leaves the transmitted wave unchanged. The reflected wave then stores too much energy for the assumed shell pressure. The same outward signal can hide very different conditions inside.</p>
+<p class="small">Here <i>q</i> = sin³ θ measures direction from the outward normal and <i>f</i> sets the original beam width. The calculation treats each source age from 0.10001 to 0.52 separately. A working device would have to follow the changing beam.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_ROUTING_20261227/routing.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_ROUTING_20261227/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_ROUTING_20261227/beam.md">Beam shape</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_ROUTING_20261227/coherence/README.md">Interference</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_ROUTING_20261227/cascade/README.md">Crossed loops</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_ROUTING_20261227/entropy/README.md">Entropy</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_ROUTING_20261227/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="throute-caption">
+<div class="tag"><b>Signals reaching the combiner</b><span id="throute-value">60° apart</span></div>
+<svg viewBox="0 -26 360 52" aria-hidden="true" id="throute-signals">
+<path d="M0 0H360" stroke="var(--edge)" stroke-width=".8"/>
+<path id="throute-wave" d="M0 0C3.75 -2.749 7.5 -5.497 11.25 -8.036C15 -10.576 18.75 -12.905 22.5 -14.849C26.25 -16.793 30 -18.350 33.75 -19.401C37.5 -20.453 41.25 -21.000 45 -21.000C48.75 -21.000 52.5 -20.453 56.25 -19.401C60 -18.350 63.75 -16.793 67.5 -14.849C71.25 -12.905 75 -10.576 78.75 -8.036C82.5 -5.497 86.25 -2.749 90 -0.000C93.75 2.749 97.5 5.497 101.25 8.036C105 10.576 108.75 12.905 112.5 14.849C116.25 16.793 120 18.350 123.75 19.401C127.5 20.453 131.25 21.000 135 21.000C138.75 21.000 142.5 20.453 146.25 19.401C150 18.350 153.75 16.793 157.5 14.849C161.25 12.905 165 10.576 168.75 8.036C172.5 5.497 176.25 2.749 180 0.000C183.75 -2.749 187.5 -5.497 191.25 -8.036C195 -10.576 198.75 -12.905 202.5 -14.849C206.25 -16.793 210 -18.350 213.75 -19.401C217.5 -20.453 221.25 -21.000 225 -21.000C228.75 -21.000 232.5 -20.453 236.25 -19.401C240 -18.350 243.75 -16.793 247.5 -14.849C251.25 -12.905 255 -10.576 258.75 -8.036C262.5 -5.497 266.25 -2.749 270 -0.000C273.75 2.749 277.5 5.497 281.25 8.036C285 10.576 288.75 12.905 292.5 14.849C296.25 16.793 300 18.350 303.75 19.401C307.5 20.453 311.25 21.000 315 21.000C318.75 21.000 322.5 20.453 326.25 19.401C330 18.350 333.75 16.793 337.5 14.849C341.25 12.905 345 10.576 348.75 8.036C352.5 5.497 356.25 2.749 360 0.000C363.75 -2.749 367.5 -5.497 371.25 -8.036C375 -10.576 378.75 -12.905 382.5 -14.849C386.25 -16.793 390 -18.350 393.75 -19.401C397.5 -20.453 401.25 -21.000 405 -21.000C408.75 -21.000 412.5 -20.453 416.25 -19.401C420 -18.350 423.75 -16.793 427.5 -14.849C431.25 -12.905 435 -10.576 438.75 -8.036C442.5 -5.497 446.25 -2.749 450 -0.000"/>
+<use id="throute-offset" href="#throute-wave" transform="translate(-30 0)" stroke-dasharray="4 5"/>
+</svg>
+<div id="throute-controls" hidden>
+<label for="throute-angle" class="tag">Phase error on one path</label>
+<input id="throute-angle" type="range" min="0" max="180" step="1" value="60" aria-describedby="throute-caption">
+<div class="throute-ticks" aria-hidden="true"><span>0°</span><span>45°</span><span>90°</span><span>135°</span><span>180°</span></div>
+</div>
+<div id="throute-bar" aria-hidden="true"><span id="throute-common" style="width:75%"></span></div>
+<div id="throute-ports" aria-live="polite" aria-atomic="true">
+<div class="tag"><span>Common port</span><b id="throute-bright">75.00%</b></div>
+<div class="tag"><span>Difference port</span><b id="throute-dark">25.00%</b></div>
+</div>
+<figcaption id="throute-caption">The curves show one frequency in the crossed loops. A phase error φ applied equally at every frequency sends sin²(φ/2) of the power reaching the combiner to the difference port. This split excludes losses inside the loops.</figcaption>
 </figure>
 </section>
 </main>
@@ -4788,6 +4831,25 @@ refresh();
     el("result").textContent=open?
       "The bound leaves this delay open. A working source would also need enough power at every angle.":
       "The return line and resonators exceed the pressure allowance.";
+  }
+  slider.addEventListener("input",update);
+  update();
+  el("controls").hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const el=name=>document.getElementById("throute-"+name);
+  const slider=el("angle");
+  function update(){
+    const angle=Number(slider.value);
+    const dark=100*Math.sin(angle*Math.PI/360)**2;
+    el("value").textContent=angle===0?"In phase":angle+"° apart";
+    slider.setAttribute("aria-valuetext",angle+" degrees");
+    el("offset").setAttribute("transform","translate("+(-angle/2)+" 0)");
+    el("common").style.width=(100-dark)+"%";
+    el("bright").textContent=(100-dark).toFixed(2)+"%";
+    el("dark").textContent=dark.toFixed(2)+"%";
   }
   slider.addEventListener("input",update);
   update();
