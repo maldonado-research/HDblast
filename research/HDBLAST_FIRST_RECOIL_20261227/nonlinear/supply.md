@@ -2,6 +2,8 @@
 
 [Coupled solution](README.md) · [Thermal assumptions](../tail.md) · [Bounds](bounds.py)
 
+[A sharper calculation](capacity.md) raises the minimum count to 244 and the highest required index to 176806. The shorter estimates below suffice to exclude a single degree.
+
 The feedback law fixes the scalar current. Can a passive device realize it from the previous thermal inputs without moving power between angular degrees? **Even the best single degree fails an energy test alone.** This test ignores all costs of the controller.
 
 Through $T=0.1$ the required energy per area exceeds $0.189\int_0^T w\,du=0.00945$. The mean required power exceeds 0.0945. Assume no stored radiation initially, no extra active work and no transfer between degrees. Include all $n^2$ independent hot inputs at index $n$ at the [upper temperature](../tail.md), with $D=e\Theta=2538000$, $C<4500$ and $I_4=24\zeta(5)>24.88$. Grant unit transmission and ignore the threshold in the integral. Then

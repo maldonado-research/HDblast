@@ -10,6 +10,7 @@ From this study directory use Python 3.12 with assertions enabled. The first gro
     python3 -IB force.py
     python3 -IB tail.py
     python3 -IB nonlinear/bounds.py
+    python3 -IB nonlinear/capacity.py
     python3 -IB front/check.py
     python3 -IB front/window.py
     python3 -IB steady/check.py
