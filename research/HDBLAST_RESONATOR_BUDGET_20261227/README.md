@@ -23,6 +23,8 @@ The [wave bound](resonator.md) assumes no direct transmission, a frozen decay la
 * At 0.00016, retaining the same outputs requires peak drive power above 68.9% of simultaneous output on ages 0.10001 to 0.10401. Net work transferred to the resonant radiation from 0.10001 to 0.10051 must exceed 66.6% of the energy emitted during that shorter interval. This term may involve internal transfers.
 * At 0.00010, with a separate temporal covariance assumption and independent angular harmonics, a uniform cap on the number of complex storage states per harmonic copy and scalar species must be at least 37 across the two branches. The [independent numerical checks](numerical/check.md) reproduce the shell pressure, mode count and work estimates and test energy balance with two driven resonators.
 
+**How much direct transmission is needed?** If a lossless prompt path bypasses the resonators at 0.00016, its [power on its own](resonator.md#how-much-direct-transmission-would-change-the-test) must exceed 1.35% of simultaneous output at some point on the launch interval. If direct and resonant powers add without interference in each outgoing branch, that necessary peak rises above 13.8%. Neither value guarantees a working source.
+
 ## Can another design avoid reflection?
 
 These are separate tests of an alternate device. Its input switch sends one output to the store and returns the unused energy locally. Orthogonal flight paths replace reflective resonators. The loading bound above does not apply to the lines.

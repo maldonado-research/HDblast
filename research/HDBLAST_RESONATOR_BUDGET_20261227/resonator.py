@@ -87,3 +87,14 @@ print('Upper bound B/J per harmonic copy and species, averaged over hot ports',
 assert 36*per_mode < F('.0001')*(F('1.5')+extra)
 assert 29*per_mode < F('.00015')
 print('At tau = .00010 a uniform mode cap must be at least 37 with the loading test')
+
+# A prompt field can interfere with the outward leakage. Use square completion
+# in the two weighted branches. Test additive powers separately.
+for r, mu, a, target in [(F('.0135'), F('11.83'), F('1.85'), F('1.52206')),
+                         (F('.138'), None, F('1.94'), F('1.52356'))]:
+    m = (mu/(2*(1+mu))+mu/(2+mu)-mu*r if mu is not None else F('1.5')-2*r)
+    drive = 1-r-(C-r)/a
+    assert a >= F('1.84') and drive > 0 and m > 0
+    lower = m+drive*(1-eps)/(a-1)
+    assert lower > target > P0/tau
+    print('Prompt ratio cap',float(r),'would require B/(tau J) above',float(lower))

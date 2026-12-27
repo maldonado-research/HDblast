@@ -106,3 +106,36 @@ $$
 The prefactor already incorporates the species normalization. To recover it, integrate the continuum count $(e\omega)^3/3$ times $\omega/(\exp(\omega/\Theta)-1)$ against $d\omega/(2\pi)$ and match the full hemisphere power $800(\Theta/10^6)^5$.
 
 For a direct upper sum integrate $(y+2)^2 b(y/w_m)$ over $y\in[n-2,n-1]$ for each $n$. This gives the bound $w_m^3(I_3+4 I_2/w_m+4 I_1/w_m^2)$, with an optional harmless padding of $8/3$. Consequently $B/J<5.11\,10^{-6}M$. At $\tau=.00010$ the loading bound forces $B/J>.00018726$, so **$M\ge37$**. This excludes a uniform cap of 36. It does not require every harmonic to contain 37 states, or show 37 suffice. Modes with access to wider illumination or angular conversion require a different count.
+
+## How much direct transmission would change the test?
+
+The reflecting background matters. A small direct path still leaves a quantitative obstruction at $\tau=.00016$. Keep the earlier input cap, stress and two equal **net** outgoing powers. Grant a lossless, memoryless background which now sends a direct field $d_i$ to each outgoing branch. Write $y_i$ for the total field in that branch, $\|y_i\|^2=J/2$, and $P=\sum_i\|d_i\|^2$. The prompt return alone has power $X-P$. Retain the frozen leakage bound for the resonant fields $y_i-d_i$ and $l$, and require $W\le0$. The ratio $P/J$ compares powers of the direct field alone and the total field. With interference it need not be a fraction of photons taking one path.
+
+Assume $P\le rJ$ throughout $I$. For every $\mu>0$ and $w=1,2$, completing a square gives
+$$
+ w\|y-d\|^2+\mu\|d\|^2
+ =\frac{w\mu}{w+\mu}\|y\|^2+(w+\mu)\left\|d-\frac{w}{w+\mu}y\right\|^2 .
+$$
+Thus $B\ge\tau(mJ+L)$ with
+$$
+ m=\frac{\mu}{2(1+\mu)}+\frac{\mu}{2+\mu}-\mu r.
+$$
+If the direct and resonant fields have zero real cross term **within each output branch**, the powers add and one may instead take $m=1.5-2r$ by assigning the whole prompt saving to the slower branch.
+
+The same energy estimate now gives
+$$
+ B'\le P+2\sqrt{(X-P)L}-L-J
+ \le(a-1)L-[1-r-(C-r)/a]J .
+$$
+Use the earlier integrating factor on $u=B-\tau mJ$ for the positive $m$ and bracket below. The resulting lower bound on $B(s_0)/(\tau J(s_0))$ is
+$$
+ m+\frac{1-r-(C-r)/a}{a-1}\,(1-10^{-8}).
+$$
+Both rows exceed the pressure ceiling $P_0/\tau=1.521875$.
+
+| Output condition | Trial upper limit $r$ | $\mu$ | $a$ | Required ratio exceeds |
+|---|---:|---:|---:|---:|
+| Arbitrary interference | 0.0135 | 11.83 | 1.85 | 1.52206 |
+| Powers add in each branch | 0.138 | unused | 1.94 | 1.52356 |
+
+At some point during the interval the prompt power must therefore exceed **1.35%** of simultaneous output, or **13.8%** under the stronger independence condition. These are necessary peak bounds. They say nothing about sufficiency, the average prompt share, or a source with a different delay or pressure law. A direct path can also change the residence response, which must be checked anew.
