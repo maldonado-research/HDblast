@@ -955,6 +955,19 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media print{#tres-controls{display:none!important}}
 .tres-ticks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub)}
 #tres-load[data-open]{background:var(--teal)}
+#return-paths{scroll-margin-top:1rem;align-items:center}
+#return-paths figure{min-width:0}
+#return-paths .tag{flex-wrap:wrap}
+#rpath-bars{margin:1.25rem 0 1.45rem}
+.rpath-track{height:1.15rem;margin-top:.32rem;border-radius:.25rem;background:var(--line);position:relative}
+.rpath-track span{height:100%;background:var(--teal);display:block;border-radius:.25rem}
+.rpath-track:after{content:"";position:absolute;left:19.48%;width:2px;background:var(--ink);top:-.18rem;bottom:-.18rem}
+.rpath-track .rpath-limit{width:19.48%;background:var(--sub)}
+#rpath-load{background:var(--warm)}
+#rpath-result{border-left:3px solid var(--teal);padding-left:.85rem;font-size:1rem;font-weight:640;margin:1rem 0}
+@media print{#rpath-controls{display:none!important}}
+.rpath-ticks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub)}
+#rpath-load[data-open]{background:var(--teal)}
 </style>
 </head>
 <body>
@@ -987,6 +1000,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#tracking">Angular tracking</a> · How closely can stored light follow a moving beam?</p>
 <p class="small"><a href="#resonators">Reflected waves</a> · Can the resonators load fast enough?</p>
 <p class="small"><a href="#thermal-resonance">Thermal resonators</a> · Can thermal radiation drive the resonators?</p>
+<p class="small"><a href="#return-paths">Return paths</a> · Can the shell reuse reflected radiation?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2295,6 +2309,32 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </div>
 <p id="tres-result" aria-live="polite" aria-atomic="true">The required input exceeds the available power.</p>
 <figcaption id="tres-caption">One resonance per carrier. Source temperature at least 1,350,000 in model units. The direct field alone carries at most 4.008% of required output power. The lower bound rounds down.</figcaption>
+</figure>
+</section>
+<section id="return-paths" class="panel conversion" aria-labelledby="rpath-title">
+<div>
+<div class="kicker">Source physics · Energy in flight</div>
+<h2 id="rpath-title">Can the shell reuse reflected radiation?</h2>
+<p>Returning a wave gives it another chance to escape. While it travels, its energy adds pressure to the emitting shell. The longer the journey, the more energy the line has to hold.</p>
+<p><strong>Try changing the delay.</strong> This test sends every reflection through a line before reuse or disposal. Each direction and lifetime class has one fixed resonance. Even perfect matching at each frequency cannot rescue a line above the pressure ceiling.</p>
+<p class="small">A prepared wave with changing controls can pass a different test. A short loop can track the moving beam if most of the output uses the direct path. Neither calculation establishes that a thermal source can prepare the wave.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RETURN_PATHS_20261227/returns.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RETURN_PATHS_20261227/frozen/README.md">Delay bound</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RETURN_PATHS_20261227/launch.md">Moving beam</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RETURN_PATHS_20261227/selective/selector.md">Sorting cost</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RETURN_PATHS_20261227/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="rpath-caption">
+<div class="tag"><b>Stored energy divided by outgoing power</b></div>
+<div id="rpath-bars">
+<div class="bar-title">Minimum required <b id="rpath-need">296.9</b></div>
+<div class="rpath-track"><span id="rpath-load" style="width:23.75%"></span></div>
+<div class="bar-title">Shell ceiling <b>243.5</b></div>
+<div class="rpath-track"><span class="rpath-limit"></span></div>
+</div>
+<div id="rpath-controls" hidden>
+<label for="rpath-count" class="tag">Return delay <output id="rpath-picked">10.00</output></label>
+<input id="rpath-count" type="range" min="0" max="4000" step="1" value="1000" aria-describedby="rpath-caption">
+<div class="rpath-ticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+</div>
+<p id="rpath-result" aria-live="polite" aria-atomic="true">The return line and resonators exceed the pressure allowance.</p>
+<figcaption id="rpath-caption">Both bars and the delay use millionths of one source time unit. Frozen launch at age 0.10001. The lower bound rounds down. The pressure ceiling rounds up. The model sets light speed and the anti-de Sitter radius to one.</figcaption>
 </figure>
 </section>
 </main>
@@ -4726,6 +4766,28 @@ refresh();
     el("result").textContent=open?
       "This bound leaves the design open. It cannot establish that the resonators work.":
       "The required input exceeds the available power.";
+  }
+  slider.addEventListener("input",update);
+  update();
+  el("controls").hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const el=name=>document.getElementById("rpath-"+name);
+  const slider=el("count");
+  function update(){
+    const delay=Number(slider.value)/100;
+    const need=30.25*delay-1.264*.001265*Math.max(0,750*delay-4000);
+    const open=need<243.5;
+    el("picked").value=delay.toFixed(2);
+    slider.setAttribute("aria-valuetext",delay.toFixed(2)+" millionths of a source time unit");
+    el("need").textContent=(Math.floor(need*10+1e-9)/10).toFixed(1);
+    el("load").style.width=100*need/1250+"%";
+    el("load").toggleAttribute("data-open",open);
+    el("result").textContent=open?
+      "The bound leaves this delay open. A working source would also need enough power at every angle.":
+      "The return line and resonators exceed the pressure allowance.";
   }
   slider.addEventListener("input",update);
   update();
