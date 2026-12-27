@@ -28,6 +28,7 @@ on:
       - 'research/HDBLAST_RESONATOR_BUDGET_20261227/**'
       - 'research/HDBLAST_THERMAL_RESONANCE_20261227/**'
       - 'research/HDBLAST_RETURN_PATHS_20261227/**'
+      - 'research/HDBLAST_THERMAL_ROUTING_20261227/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -70,6 +71,7 @@ jobs:
             /research/HDBLAST_RESONATOR_BUDGET_20261227/
             /research/HDBLAST_THERMAL_RESONANCE_20261227/
             /research/HDBLAST_RETURN_PATHS_20261227/
+            /research/HDBLAST_THERMAL_ROUTING_20261227/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -261,3 +263,14 @@ jobs:
           python -IB selective/check.py
           python -IB selective/selector.py
           python -IB frozen/check.py --bounds
+
+      - name: Check stationary thermal routing, pressure and work
+        working-directory: research/HDBLAST_THERMAL_ROUTING_20261227
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB coherence/check.py
+          python -IB cascade/check.py
+          python -IB budget.py
+          python -IB reverse.py
+          python -IB coherence/uncut.py
+          python -IB entropy/check.py
