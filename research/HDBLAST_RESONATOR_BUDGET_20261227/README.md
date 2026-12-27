@@ -25,6 +25,8 @@ The [wave bound](resonator.md) assumes no direct transmission, a frozen decay la
 
 **How much direct transmission is needed?** If a lossless prompt path bypasses the resonators at 0.00016, its [power on its own](resonator.md#how-much-direct-transmission-would-change-the-test) must exceed 1.35% of simultaneous output at some point on the launch interval. If direct and resonant powers add without interference in each outgoing branch, that necessary peak rises above 13.8%. Neither value guarantees a working source.
 
+A [coherent envelope example](coherent/README.md) reproduces the two total powers with a direct contribution below 4.008% in isolation. At constant power the missing 32% comes from constructive interference. This uses a prescribed coherent drive and an ideal rotation. Thermal preparation and the angular stress remain open.
+
 ## Can another design avoid reflection?
 
 These are separate tests of an alternate device. Its input switch sends one output to the store and returns the unused energy locally. Orthogonal flight paths replace reflective resonators. The loading bound above does not apply to the lines.
