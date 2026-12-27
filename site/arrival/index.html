@@ -931,6 +931,17 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 #tr-values .tag+.tag{color:var(--teal)}
 #tr-picked{font-size:1rem;font-weight:700}
 @media print{#tr-controls,#tr-slider{display:none!important}}
+#resonators{scroll-margin-top:1rem;align-items:center}
+#resonators figure{min-width:0}
+#resonators .tag{flex-wrap:wrap}
+#rb-bars{margin:1.25rem 0 1.45rem}
+.rb-track{height:1.15rem;margin-top:.32rem;border-radius:.25rem;background:var(--line);position:relative}
+.rb-track span{height:100%;background:var(--teal);display:block;border-radius:.25rem}
+.rb-track:after{content:"";position:absolute;left:76.09375%;width:2px;background:var(--ink);top:-.18rem;bottom:-.18rem}
+.rb-track .rb-limit{width:76.09375%;background:var(--sub)}
+#rb-load{background:var(--warm)}
+#rb-result{border-left:3px solid var(--teal);padding-left:.85rem;font-size:1rem;font-weight:640;margin:1rem 0}
+@media print{#rb-controls{display:none!important}}
 </style>
 </head>
 <body>
@@ -961,6 +972,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#steering">Response time</a> · Can the same lag brighten or dim a pulse?</p>
 <p class="small"><a href="#storage">Radiation in storage</a> · Can an emitter turn a beam before its stored light escapes?</p>
 <p class="small"><a href="#tracking">Angular tracking</a> · How closely can stored light follow a moving beam?</p>
+<p class="small"><a href="#resonators">Reflected waves</a> · Can the resonators load fast enough?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2216,6 +2228,33 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <button id="tr-peak" type="button">Find the largest original error</button></div>
 <div id="tr-values" aria-live="polite" aria-atomic="true"><div class="tag"><b>Original · solid</b><strong>9942.83</strong></div><div class="tag"><b>Corrected · dashed</b><strong>1157.58</strong></div></div>
 <figcaption id="tr-caption">Beam B at age 0.643. With shorter lifetime 0.00016, the estimated mean falls from 2601.51 to 152.66 ppm over ages 0.52 to 0.80.</figcaption>
+</figure>
+</section>
+<section id="resonators" class="panel conversion" aria-labelledby="rb-title">
+<div>
+<div class="kicker">Source physics · Reflected waves</div>
+<h2 id="rb-title">Can the resonators load fast enough?</h2>
+<p>Imagine a source that reflects incoming light until the light inside it cancels part of the reflection. That cancellation takes stored energy. The gravity of the shell limits how much energy it can hold at launch.</p>
+<p><strong>The longer setting fails this test.</strong> With a shorter lifetime of 0.00016 and a second lifetime twice as long, the resonators would need net drive work above 66.6% of the energy emitted from age 0.10001 to 0.10051.</p>
+<p class="small">This test assumes equal outgoing powers, no direct path to the wall and a thermal input limited to the launch cone. A model with separate flight paths avoids this reflection cost. Its physical preparation remains open.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONATOR_BUDGET_20261227/resonators.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONATOR_BUDGET_20261227/resonator.md">Derivation</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONATOR_BUDGET_20261227/switch/cutoff.md">Faster switch</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONATOR_BUDGET_20261227/paths/paths.md">Delay lines</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONATOR_BUDGET_20261227/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="rb-caption">
+<div class="tag"><b>Stored energy ÷ emitted power</b><span>× 10⁻⁶</span></div>
+<div id="rb-bars">
+<div class="bar-title">Ideal storage <b id="rb-base">240.0</b></div>
+<div class="rb-track"><span id="rb-first" style="width:75%"></span></div>
+<div class="bar-title">Shell allows less than <b>243.5</b></div>
+<div class="rb-track"><span class="rb-limit"></span></div>
+<div class="bar-title">Passive resonators need over <b id="rb-need">299.6</b></div>
+<div class="rb-track"><span id="rb-load" style="width:93.63%"></span></div>
+</div>
+<div id="rb-controls" hidden>
+<label for="rb-t" class="tag">Shorter lifetime <output id="rb-picked">0.000160</output></label>
+<input id="rb-t" type="range" min="100" max="160" step="1" value="160">
+</div>
+<p id="rb-result" aria-live="polite" aria-atomic="true">Passive loading fails. Peak drive power must exceed 68.9% of output.</p>
+<figcaption id="rb-caption">The bars show time in millionths of the model unit at age 0.10001. The peak compares drive with simultaneous output over the next 0.004 units. The net work calculation at 0.00016 uses a shorter interval.</figcaption>
 </figure>
 </section>
 </main>
@@ -4602,6 +4641,29 @@ refresh();
   get('peak').addEventListener('click',()=>plot(false,true));
   plot(true);
   get('controls').hidden=get('slider').hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const el=name=>document.getElementById("rb-"+name);
+  const slider=el("t");
+  function update(){
+    const t=Number(slider.value),z=243.5/t-1.5;
+    const work=Math.max(...[1.84,2.3,3.2,7.6].map(a=>1-1.264/a-(a-1)*z/(1-1e-8)));
+    const text=(t/1e6).toFixed(6);
+    slider.setAttribute("aria-valuetext",text);
+    el("picked").value=text;
+    el("base").textContent=(1.5*t).toFixed(1);
+    el("need").textContent=(Math.floor(18726*t/1000)/10).toFixed(1);
+    el("first").style.width=(1.5*t/3.2)+"%";
+    el("load").style.width=(1.8726*t/3.2)+"%";
+    el("result").textContent=work>0
+      ? "Passive loading fails. Peak drive power must exceed "+(Math.floor(1000*work)/10).toFixed(1)+"% of output."
+      : "This bound leaves passive loading open. It does not show that a device works.";
+  }
+  slider.addEventListener("input",update);
+  update();
+  el("controls").hidden=false;
 })();
 </script>
 </body>

@@ -25,6 +25,7 @@ on:
       - 'research/HDBLAST_CAUSAL_STEERING_20261226/**'
       - 'research/HDBLAST_RADIATION_STORAGE_20261226/**'
       - 'research/HDBLAST_POSITIVE_TRACKING_20261227/**'
+      - 'research/HDBLAST_RESONATOR_BUDGET_20261227/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -224,3 +225,12 @@ jobs:
           python -IB capacity/capacity.py
           python -IB pressure/pressure.py
           python -IB smooth/check.py
+      - name: Check resonator loading, thermal selection, oscillator gates and fixed paths
+        working-directory: research/HDBLAST_RESONATOR_BUDGET_20261227
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB resonator.py
+          python -IB split/split.py
+          python -IB switch/switch.py
+          python -IB switch/cutoff.py
+          python -IB paths/paths.py
