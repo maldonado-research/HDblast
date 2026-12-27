@@ -980,6 +980,18 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 #throute-ports .tag+ .tag{color:var(--warm)}
 @media(forced-colors:active){#throute-signals{stroke:CanvasText}#throute-offset{stroke:Highlight}#throute-bar{display:none}}
 @media print{#throute-controls{display:none!important}#throute-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#first-recoil{scroll-margin-top:1rem;align-items:center}
+#first-recoil figure{min-width:0}
+#frec-value{color:var(--teal)}
+.frec-ticks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub)}
+#first-recoil figure p{margin:1.5rem 0 .75rem}
+.frec-track{height:1rem;margin:.3rem 0 .78rem;border-radius:.2rem;background:var(--wash);overflow:hidden}
+.frec-track span{display:block;height:100%;background:var(--teal)}
+#frec-limit{background:var(--warm)}
+#frec-verdict{display:block;padding-top:.25rem}
+#frec-why{font-size:.94rem}
+@media(forced-colors:active){.frec-track{display:none}}
+@media print{#frec-controls{display:none!important}.frec-track,.frec-track span{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1014,6 +1026,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#thermal-resonance">Thermal resonators</a> · Can thermal radiation drive the resonators?</p>
 <p class="small"><a href="#return-paths">Return paths</a> · Can the shell reuse reflected radiation?</p>
 <p class="small"><a href="#thermal-routing">Thermal routing</a> · Can two paths share one thermal wave?</p>
+<p class="small"><a href="#first-recoil">First recoil</a> · How soon can the field deliver the right push?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2378,6 +2391,35 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <div class="tag"><span>Difference port</span><b id="throute-dark">25.00%</b></div>
 </div>
 <figcaption id="throute-caption">The curves show one frequency in the crossed loops. A phase error φ applied equally at every frequency sends sin²(φ/2) of the power reaching the combiner to the difference port. This split excludes losses inside the loops.</figcaption>
+</figure>
+</section>
+<section id="first-recoil" class="panel conversion" aria-labelledby="frec-title">
+<div>
+<div class="kicker">Source physics · First recoil</div>
+<h2 id="frec-title">How soon can the field deliver the right push?</h2>
+<p>A wave leaving the shell carries energy and pushes back. The model calls for slightly less outward momentum per unit energy than a purely radial beam carries. Can a scalar field do that from the start?</p>
+<p><strong>Angular structure takes time to build.</strong> Start with the field zero on a fixed spherical shell. Limit how fine its angular features can be. Over a short enough opening interval, the field then exerts too much normal force for the requested energy.</p>
+<p>A higher maximum harmonic index <i>n</i> allows finer structure. Compare the shortest time the bound allows with a sample opening interval. An interval above the bound leaves the question open.</p>
+<p><strong>What if the pressure can change?</strong> In a separate calculation the shell adjusts its scalar output as the surrounding gravity changes. With ideal control the third angular mode keeps enough stored work through the whole turn-on. The first two run short. Numerical runs find that the third mode loses its reserve later, near age 0.19627. Its own thermal inputs supply less than one part in 100 trillion of the required energy.</p>
+<p class="small">The chart sums the force and energy flux over the whole shell and the opening interval. It assumes a free massless scalar and shell radius 1.8 in anti-de Sitter units. We round the lower limit on the target momentum deficit down to 0.0438%. These are model inputs.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/recoil.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/force.md">Force bound</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/tail.md">High harmonics</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/nonlinear/README.md">Changing pressure</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/front/README.md">Wave front</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/steady/README.md">Steady emission</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/numerical/README.md">Numerical fits</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_FIRST_RECOIL_20261227/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="frec-caption">
+<div class="tag"><b id="frec-label">Highest harmonic index</b><span id="frec-value">1,300,000</span></div>
+<div id="frec-controls" hidden>
+<input id="frec-n" type="range" min="200000" max="3000000" step="10000" value="1300000" aria-labelledby="frec-label" aria-describedby="frec-caption">
+<div class="frec-ticks" aria-hidden="true"><span>200,000</span><span>3,000,000</span></div>
+</div>
+<p class="small">Time in billionths of one AdS light-crossing time</p>
+<div id="frec-result" aria-live="polite" aria-atomic="true">
+<div class="tag warm"><span>Lower bound</span><b id="frec-bound">64.37</b></div>
+<div class="frec-track" aria-hidden="true"><span id="frec-limit" style="width:100%"></span></div>
+<div class="tag teal"><span>Sample interval</span><b>50.00</b></div>
+<div class="frec-track" aria-hidden="true"><span id="frec-interval" style="width:77.6813%"></span></div>
+<strong id="frec-verdict">Ruled out</strong>
+<span id="frec-why">The interval is shorter than the lower bound.</span>
+</div>
+<figcaption id="frec-caption">Approximate test for a nonzero outward pulse. The longer bar sets the scale for both times. At the default cutoff, even the shortest allowed duration exceeds the sample interval by about 29%.</figcaption>
 </figure>
 </section>
 </main>
@@ -4850,6 +4892,29 @@ refresh();
     el("common").style.width=(100-dark)+"%";
     el("bright").textContent=(100-dark).toFixed(2)+"%";
     el("dark").textContent=dark.toFixed(2)+"%";
+  }
+  slider.addEventListener("input",update);
+  update();
+  el("controls").hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const el=name=>document.getElementById("frec-"+name);
+  const slider=el("n");
+  const d=0.000438, duration=50;
+  function update(){
+    const n=Number(slider.value);
+    const bound=1e9*Math.PI*1.8*Math.sqrt(d*(2-d))/(2*Math.sqrt(n*n-1));
+    const scale=Math.max(duration,bound);
+    const excluded=duration<bound;
+    el("value").textContent=n.toLocaleString("en-US");
+    slider.setAttribute("aria-valuetext",el("value").textContent);
+    el("bound").textContent=bound.toFixed(2);
+    el("limit").style.width=100*(bound/scale)+"%";
+    el("interval").style.width=100*(duration/scale)+"%";
+    el("verdict").textContent=excluded?"Ruled out":"This test is inconclusive";
+    el("why").textContent=excluded?"The interval is shorter than the lower bound.":"The interval reaches the lower bound.";
   }
   slider.addEventListener("input",update);
   update();
