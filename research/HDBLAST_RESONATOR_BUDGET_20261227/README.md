@@ -27,6 +27,8 @@ The [wave bound](resonator.md) assumes no direct transmission, a frozen decay la
 
 A [coherent envelope example](coherent/README.md) reproduces the two total powers with a direct contribution below 4.008% in isolation. At constant power the missing 32% comes from constructive interference. This uses a prescribed coherent drive and an ideal rotation. Thermal preparation and the angular stress remain open.
 
+**Can a thermal copy do the same?** With the direct term capped at 4.008% of output, the resonant and direct waves need [normalized field correlation above 0.465](coherent/thermal.md) somewhere in the launch interval. A simple delayed replica of the specified thermal spectrum stays below 0.43 for delays between 0.00008 and 0.00032. An actual resonant filter can reshape the spectrum, so that case remains open.
+
 ## Can another design avoid reflection?
 
 These are separate tests of an alternate device. Its input switch sends one output to the store and returns the unused energy locally. Orthogonal flight paths replace reflective resonators. The loading bound above does not apply to the lines.

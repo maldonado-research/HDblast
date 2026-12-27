@@ -11,8 +11,9 @@ Keep the research directories together. The exact checks import the [earlier pre
     python3 -IB switch/cutoff.py
     python3 -IB paths/paths.py
     python3 -IB coherent/control.py
+    python3 -IB coherent/thermal.py
 
-The first script bounds the junction, thermal cone, passive inventory, active drive and mode count. The next three check the splitter and two different ranges of carriers. The fifth checks delay errors with rational arithmetic, then runs a floating-point wave test at three smaller sizes. The final check tests the coherent envelope construction and integrates two synthetic pulses. The checks verify numerical inequalities used in the written derivations. They cannot verify a proposed material law.
+The first script bounds the junction, thermal cone, passive inventory, active drive and mode count. The next three check the splitter and two different ranges of carriers. The fifth checks delay errors with rational arithmetic, then runs a floating-point wave test at three smaller sizes. The sixth check tests the coherent envelope construction with two lifetimes. The final one compares the required field correlation with the bound for delayed thermal replicas. The checks verify numerical inequalities used in the written derivations. They cannot verify a proposed material law.
 
 For [independent calculations](numerical/check.md) run the first command below with NumPy and SciPy. The second rebuilds the illustrated PDF using Matplotlib. Font installations may change its bytes.
 
