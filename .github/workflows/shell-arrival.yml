@@ -24,6 +24,7 @@ on:
       - 'research/HDBLAST_THERMAL_BANDS_20261226/**'
       - 'research/HDBLAST_CAUSAL_STEERING_20261226/**'
       - 'research/HDBLAST_RADIATION_STORAGE_20261226/**'
+      - 'research/HDBLAST_POSITIVE_TRACKING_20261227/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -62,6 +63,7 @@ jobs:
             /research/HDBLAST_THERMAL_BANDS_20261226/
             /research/HDBLAST_CAUSAL_STEERING_20261226/
             /research/HDBLAST_RADIATION_STORAGE_20261226/
+            /research/HDBLAST_POSITIVE_TRACKING_20261227/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -212,3 +214,13 @@ jobs:
           python -IB sim/check.py
           python -IB retarded/retarded.py
           python -IB retarded/scan.py --tables
+      - name: Check angular error bounds, source capacity, launch pressure and causal smoothing
+        working-directory: research/HDBLAST_POSITIVE_TRACKING_20261227
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB baseline.py
+          python -IB lower/lower.py
+          python -IB upper/upper.py
+          python -IB capacity/capacity.py
+          python -IB pressure/pressure.py
+          python -IB smooth/check.py
