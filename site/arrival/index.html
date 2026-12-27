@@ -942,6 +942,19 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 #rb-load{background:var(--warm)}
 #rb-result{border-left:3px solid var(--teal);padding-left:.85rem;font-size:1rem;font-weight:640;margin:1rem 0}
 @media print{#rb-controls{display:none!important}}
+#thermal-resonance{scroll-margin-top:1rem;align-items:center}
+#thermal-resonance figure{min-width:0}
+#thermal-resonance .tag{flex-wrap:wrap}
+#tres-bars{margin:1.25rem 0 1.45rem}
+.tres-track{height:1.15rem;margin-top:.32rem;border-radius:.25rem;background:var(--line);position:relative}
+.tres-track span{height:100%;background:var(--teal);display:block;border-radius:.25rem}
+.tres-track:after{content:"";position:absolute;left:57.454545%;width:2px;background:var(--ink);top:-.18rem;bottom:-.18rem}
+.tres-track .tres-limit{width:57.454545%;background:var(--sub)}
+#tres-load{background:var(--warm)}
+#tres-result{border-left:3px solid var(--teal);padding-left:.85rem;font-size:1rem;font-weight:640;margin:1rem 0}
+@media print{#tres-controls{display:none!important}}
+.tres-ticks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub)}
+#tres-load[data-open]{background:var(--teal)}
 </style>
 </head>
 <body>
@@ -973,6 +986,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#storage">Radiation in storage</a> · Can an emitter turn a beam before its stored light escapes?</p>
 <p class="small"><a href="#tracking">Angular tracking</a> · How closely can stored light follow a moving beam?</p>
 <p class="small"><a href="#resonators">Reflected waves</a> · Can the resonators load fast enough?</p>
+<p class="small"><a href="#thermal-resonance">Thermal resonators</a> · Can thermal radiation drive the resonators?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2255,6 +2269,32 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </div>
 <p id="rb-result" aria-live="polite" aria-atomic="true">Passive loading fails. Peak drive power must exceed 68.9% of output.</p>
 <figcaption id="rb-caption">The bars show time in millionths of the model unit at age 0.10001. The peak compares drive with simultaneous output over the next 0.004 units. The net work calculation at 0.00016 uses a shorter interval.</figcaption>
+</figure>
+</section>
+<section id="thermal-resonance" class="panel conversion" aria-labelledby="tres-title">
+<div>
+<div class="kicker">Source physics · Thermal radiation</div>
+<h2 id="tres-title">Can thermal radiation drive the resonators?</h2>
+<p>A delayed copy of the thermal field briefly lines up with the original. A resonator averages over many delays. In the changing launch example, more than 96% of the power returns to the inlet at age 0.10001.</p>
+<p><strong>Can more frequencies help?</strong> Give each incoming carrier its best available resonance. In the stationary test at high temperature, even 444 choices per direction and class require more power than the launch cone supplies.</p>
+<p class="small">A separate calculation allows any number of parallel resonators with the specified couplings. When stored energy reduces the heat supply, those resonators cannot maintain both the required power and the force on the shell during launch, even with short smoothing.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_RESONANCE_20261227/thermal.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_RESONANCE_20261227/bank.md">Frequency bound</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_RESONANCE_20261227/startup.md">Changing launch</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_RESONANCE_20261227/force.md">Shell force</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_THERMAL_RESONANCE_20261227/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="tres-caption">
+<div class="tag"><b>Minimum input per unit of output</b></div>
+<div id="tres-bars">
+<div class="bar-title">Input must exceed <b id="tres-need">1.2702</b></div>
+<div class="tres-track"><span id="tres-load" style="width:57.74%"></span></div>
+<div class="bar-title">Launch cone supplies at most <b>1.2640</b></div>
+<div class="tres-track"><span class="tres-limit"></span></div>
+</div>
+<div id="tres-controls" hidden>
+<label for="tres-count" class="tag">Resonance frequencies available <output id="tres-picked">440</output></label>
+<input id="tres-count" type="range" min="200" max="600" step="1" value="440">
+<div class="tres-ticks"><span>200</span><span>400</span><span>600</span></div>
+</div>
+<p id="tres-result" aria-live="polite" aria-atomic="true">The required input exceeds the available power.</p>
+<figcaption id="tres-caption">One resonance per carrier. Source temperature at least 1,350,000 in model units. The direct field alone carries at most 4.008% of required output power. The lower bound rounds down.</figcaption>
 </figure>
 </section>
 </main>
@@ -4660,6 +4700,32 @@ refresh();
     el("result").textContent=work>0
       ? "Passive loading fails. Peak drive power must exceed "+(Math.floor(1000*work)/10).toFixed(1)+"% of output."
       : "This bound leaves passive loading open. It does not show that a device works.";
+  }
+  slider.addEventListener("input",update);
+  update();
+  el("controls").hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const el=name=>document.getElementById("tres-"+name);
+  const slider=el("count");
+  function update(){
+    const n=Number(slider.value),a=n*(4.82/11.54)*.000192;
+    const spectral=slope=>{
+      const b=slope*n/444;
+      return a+b*Math.atan((1-a)/b);
+    };
+    const fast=spectral(1.026396),slow=spectral(.552021);
+    const need=.5/fast+.5/slow-.04008*Math.max(3.33/fast,2.53/slow);
+    const open=need<=1.264;
+    el("picked").value=n;
+    el("need").textContent=(Math.floor(need*10000)/10000).toFixed(4);
+    el("load").style.width=100*need/2.2+"%";
+    el("load").toggleAttribute("data-open",open);
+    el("result").textContent=open?
+      "This bound leaves the design open. It cannot establish that the resonators work.":
+      "The required input exceeds the available power.";
   }
   slider.addEventListener("input",update);
   update();
