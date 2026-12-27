@@ -12,9 +12,10 @@ From this study directory, enable assertions. The first group uses the standard 
     python3 -IB budget.py
     python3 -IB coherence/uncut.py
     python3 -IB reverse.py
+    python3 -IB stress.py
     python3 -IB entropy/check.py
 
-Earlier studies supply the [initial pressure interval](../HDBLAST_RETURN_PATHS_20261227/selective/check.py), [pressure derivative](../HDBLAST_POSITIVE_TRACKING_20261227/pressure/pressure.md) and [reference angular moment](../HDBLAST_THERMAL_RESONANCE_20261227/force.md). The current scripts check thermal sums, response functions, the finite and infinite degree estimates, the reversal contradiction and the entropy and work inequalities.
+Earlier studies supply the [initial pressure interval](../HDBLAST_RETURN_PATHS_20261227/selective/check.py), [pressure derivative](../HDBLAST_POSITIVE_TRACKING_20261227/pressure/pressure.md) and [reference angular moment](../HDBLAST_THERMAL_RESONANCE_20261227/force.md). The current scripts check thermal sums, response functions, the finite and infinite degree estimates, the reversal contradiction, [pressure sensitivity](stress.md) and the entropy and work inequalities.
 
 Use NumPy and SciPy for the numerical comparisons. The report generator also uses Matplotlib.
 

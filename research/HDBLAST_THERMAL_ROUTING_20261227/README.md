@@ -22,6 +22,8 @@ The [calculation](beam.md) freezes each age from 0.10001 through 0.52 separately
 
 The ceiling starts between 243.47 and 243.5 and stays below 860. Each passing case matches both required moments and uses the temperature left after paying for storage. The reversed bound is a contradiction under the assumption of an admissible state. It does not exclude reversing a device with a finite cutoff.
 
+**Pressure sensitivity.** A [further check](stress.md) allows a small apparatus energy and varies the pressure of stored radiation from −0.10 to 0.45 times its density. With every nonzero degree active, a tighter estimate puts the forward value below 140 in the same units. The reversed device still fails. This check assumes isotropic pressure and leaves the scattering response fixed.
+
 **A distinguishing prediction within the model.** More than 2.4% of the power of each fitted design falls beyond the original outer edge, yet more than 98.7% stays within $q\le2f$, where $q=\sin^3\theta$ and $f$ sets the nominal angular width. At the first age the numerical examples put about 7.38% beyond the edge. Resolving that tail could separate these sources from the earlier compact beam. It cannot identify the orientation of an otherwise identical reciprocal two-port. Measuring the reflected phase or the stored energy would provide additional information.
 
 ## What a physical source would still have to do
