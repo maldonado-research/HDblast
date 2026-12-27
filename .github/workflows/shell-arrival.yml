@@ -26,6 +26,7 @@ on:
       - 'research/HDBLAST_RADIATION_STORAGE_20261226/**'
       - 'research/HDBLAST_POSITIVE_TRACKING_20261227/**'
       - 'research/HDBLAST_RESONATOR_BUDGET_20261227/**'
+      - 'research/HDBLAST_THERMAL_RESONANCE_20261227/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -66,6 +67,7 @@ jobs:
             /research/HDBLAST_RADIATION_STORAGE_20261226/
             /research/HDBLAST_POSITIVE_TRACKING_20261227/
             /research/HDBLAST_RESONATOR_BUDGET_20261227/
+            /research/HDBLAST_THERMAL_RESONANCE_20261227/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -237,3 +239,12 @@ jobs:
           python -IB paths/paths.py
           python -IB coherent/control.py
           python -IB coherent/thermal.py
+
+      - name: Check the thermal resonance, angular redistribution and force limits
+        working-directory: research/HDBLAST_THERMAL_RESONANCE_20261227
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB force.py
+          python -IB angular.py
+          python -IB bank_bound.py
+          python -IB capacity.py
