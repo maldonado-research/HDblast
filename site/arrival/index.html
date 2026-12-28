@@ -1050,6 +1050,36 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media print{#sf-controls{display:none}}
 #sf-readings div:nth-child(2){border-top-style:solid}
 #sf-readings div:nth-child(3){color:var(--sub)}
+#induced-expansion{scroll-margin-top:1rem;align-items:center}
+#induced-expansion figure{min-width:0}
+#induced-expansion .ie-equation{font:1.11rem Georgia,serif;color:var(--ink);line-height:1.4;margin:.45rem 0 1rem}
+#ie-range{width:100%;margin:.35rem 0 .5rem;accent-color:var(--teal)}
+#ie-r{color:var(--teal)}
+#ie-controls{margin-top:.7rem}
+#ie-key{font-weight:640;line-height:1.4;text-wrap:pretty;margin:.9rem 0 1.25rem}
+#ie-readings .tag{margin-top:1.12rem;color:var(--sub)}
+#ie-readings b{font-size:1.24rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+#ie-readings .ie-track{background:var(--line);border-radius:.18rem;overflow:hidden;margin-top:.25rem}
+#ie-readings .ie-track div{height:1rem;background:var(--teal)}
+#ie-readings #ie-rhobar{background:var(--warm)}
+#ie-readings #ie-mbar{background:var(--sub)}
+#ie-scale{position:relative;margin:.33rem 0 1rem;height:1.4rem;color:var(--sub);font-size:.82rem}
+#ie-scale span{position:absolute;transform:translateX(-50%)}
+#ie-scale span:first-child{transform:none}
+#ie-scale span:last-child{transform:translateX(-100%)}
+@media print{#ie-controls{display:none}}
+#ie-readings #ie-shapebar{background:repeating-linear-gradient(120deg,var(--teal) 0 6px,var(--wash) 6px 9px);print-color-adjust:exact}
+#ie-readings .ie-group{border-top:1px solid var(--line);padding-top:.83rem;margin-top:1.3rem;color:var(--teal);font-size:.83rem;font-weight:700;letter-spacing:.03em}
+#ie-readings .ie-group+.tag{margin-top:.5rem}
+#ie-common{border-radius:.47rem;background:var(--wash);padding:.85rem 1rem;color:var(--ink)}
+#ie-common .tag{margin:.6rem 0}
+#ie-cut{color:var(--ink);background:var(--panel);border:1px solid var(--edge);padding:.45rem;border-radius:.27rem;font:inherit}
+#ie-numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.25rem;color:var(--sub);font-size:.88rem}
+#ie-numbers b{display:block;color:var(--teal);font-size:clamp(.87rem,2vw,1.1rem);font-variant-numeric:tabular-nums}
+#ie-units{margin-top:.42rem}
+#ie-fallback{font-size:.86rem}
+#ie-fallback ul{list-style:none;padding:0;margin:.4rem 0}
+@media(max-width:400px){#ie-common{padding:.72rem .45rem}#ie-numbers b{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -1089,6 +1119,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#angular-response">Angular motion</a> · Can a small change inside the emitter reverse the signal?</p>
 <p class="small"><a href="#receiver-delay">Receiver storage</a> · Can two sources produce the same radiation history?</p>
 <p class="small"><a href="#surface-field">Particle spectrum</a> · Can radiation appear before a plasma forms?</p>
+<p class="small"><a href="#induced-expansion">Vacuum fluctuations</a> · Which measurement separates the pulses best?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2651,6 +2682,54 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <div><span>Fixed history</span><b id="sf-c">2.279%</b></div>
 </div>
 <figcaption id="sf-caption">Each curve shows the first 80 harmonic levels for pulse A as shares of its own energy across all 512 levels. The thermal curve uses the same energy as the feedback run. The dashed curve holds the shell to its classical trajectory.</figcaption>
+</figure>
+</section>
+<section id="induced-expansion" class="panel conversion" aria-labelledby="ie-title">
+<div>
+<div class="kicker">Vacuum fluctuations · Two emitters</div>
+<h2 id="ie-title">Can expansion distinguish the pulses?</h2>
+<p>At radius 3.75, the expansion rates of the two receiving shells differ by less than the predicted fluctuation of that difference for one quantum field. The shell’s matter density gives a clearer distinction.</p>
+<p>Combining expansion rate <i>k</i> with matter density <i>ρ</i> accounts for their correlated fluctuations. The adjacent bulk mass <i>m</i> reconstructed at this radius gives a larger ratio than either input alone. The density excludes tension.</p>
+<p class="ie-equation"><i>m</i> = <i>R</i><sup>4</sup> [<i>k</i><sup>2</sup> − (9/8 + <i>ρ</i>)<sup>2</sup> + 1 + <i>R</i><sup>−2</sup>].</p>
+<p><strong>What if we track the change in expansion?</strong> For each shell, calculate the percentage change between two radii.</p>
+<p class="ie-equation">100 [<i>k</i>(4) / <i>k</i>(3.5) − 1]</p>
+<p>The rate falls 0.336% for A and 0.271% for B. The ratio cancels a constant calibration factor for each shell and reduces the effect of shared fluctuations. The two radii were chosen after viewing the simulation.</p>
+<p><strong>The receiver changes the answer.</strong> With one field, the two-radius ratio is 17.49 at the reference threshold for particle production. Lowering that threshold on both shells by 8.1% or 9.7% increases the fluctuations. The ratio falls to 0.62 or 0.53. The bars stay at the reference threshold.</p>
+<p class="small">If B’s material is unknown, one fixed linear combination of the expansion change, rate and mass has a worst-case ratio of at most 1.23 over 15 tested settings on the reference grid. <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_INDUCED_EXPANSION_20261228/design.md">How the bound works</a></p>
+<p class="small">These linear estimates include only the response to the modeled vacuum fluctuations. They omit detector noise and establish neither a detection nor statistical significance.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_INDUCED_EXPANSION_20261228/induced.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_INDUCED_EXPANSION_20261228/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_INDUCED_EXPANSION_20261228/response.md">Response</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_INDUCED_EXPANSION_20261228/comparison.md">Comparison</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_INDUCED_EXPANSION_20261228/independent.md">Cross-check</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_INDUCED_EXPANSION_20261228/pairs.csv">Data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_INDUCED_EXPANSION_20261228/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="ie-caption">
+<div class="tag"><b id="ie-label">Independent fields per shell</b><b id="ie-r">1</b></div>
+<div id="ie-controls" hidden><input id="ie-range" type="range" min="1" max="16" step="1" value="1" aria-labelledby="ie-label" aria-describedby="ie-caption"></div>
+<p id="ie-key">Difference between A and B in units of the pair’s root-mean-square fluctuation</p>
+<div id="ie-readings" aria-live="polite" aria-atomic="true">
+<div class="ie-group">At radius 3.75</div>
+<div class="tag"><span>Expansion rate</span><b id="ie-k">0.418</b></div>
+<div class="ie-track" aria-hidden="true"><div id="ie-kbar" style="width:0.5978368819%"></div></div>
+<div class="tag"><span>Shell matter density</span><b id="ie-rho">2.569</b></div>
+<div class="ie-track" aria-hidden="true"><div id="ie-rhobar" style="width:3.6696018210%"></div></div>
+<div class="tag"><span>Reconstructed mass</span><b id="ie-m">5.411</b></div>
+<div class="ie-track" aria-hidden="true"><div id="ie-mbar" style="width:7.7303739674%"></div></div>
+<div class="ie-group">Two radii · Exploratory</div>
+<div class="tag"><span>Change from 3.5 to 4</span><b id="ie-shape">17.486</b></div>
+<div class="ie-track" aria-hidden="true"><div id="ie-shapebar" style="width:24.9796653742%"></div></div>
+</div>
+<div id="ie-scale" aria-hidden="true"><span style="left:0%">0</span><span style="left:20%">14</span><span style="left:40%">28</span><span style="left:60%">42</span><span style="left:80%">56</span><span style="left:100%">70</span></div>
+<div id="ie-common">
+<strong>Two radii with a common threshold</strong>
+<div id="ie-test" hidden>
+<div class="tag"><label for="ie-cut">Both receivers</label><select id="ie-cut" aria-describedby="ie-units"><option value="0">Reference</option><option value="1">8.1% lower</option><option value="2">9.7% lower</option></select></div>
+<div id="ie-numbers" aria-live="polite" aria-atomic="true">
+<div>Gap<b id="ie-gap"></b></div>
+<div>RMS<b id="ie-rms"></b></div>
+<div>Ratio<b id="ie-ratio"></b></div>
+</div>
+</div>
+<div id="ie-fallback">One field per shell<ul><li>Reference · gap 0.06485, RMS 0.00371, ratio 17.486</li><li>8.1% lower · gap 0.06580, RMS 0.10679, ratio 0.616</li><li>9.7% lower · gap 0.07046, RMS 0.13225, ratio 0.533</li></ul></div>
+<div class="small" id="ie-units">Divide the absolute gap by the root-mean-square fluctuation (RMS). Both are in percentage points.</div>
+</div>
+<figcaption id="ie-caption">Each bar divides the absolute difference in the two means by the predicted fluctuation of that difference for independent runs. All fields share a fixed total weight equally, so the means stay the same. Four times as many fields double each ratio.</figcaption>
 </figure>
 </section>
 </main>
@@ -5249,6 +5328,39 @@ refresh();
   show();
   range.addEventListener('input',show);
   item('controls').hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const data={"k": 0.41848581730859524, "rho": 2.568721274714752, "m": 5.411261777172894, "shape": 17.48576576194508};
+  const item=id=>document.getElementById('ie-'+id);
+  const range=item('range');
+  const effects=[["Reference", 0.06485209465351138, 0.003708850703848007], ["8.1% lower", 0.0657986624402418, 0.10678576981234444], ["9.7% lower", 0.07045725410169679, 0.1322501477247339]];
+  const cut=item('cut');
+  function compare(){
+    const [,gap,spread]=effects[cut.selectedIndex];
+    const rms=spread/Math.sqrt(Number(range.value));
+    item('gap').textContent=gap.toFixed(5);
+    item('rms').textContent=rms.toFixed(5);
+    item('ratio').textContent=(gap/rms).toFixed(3);
+  }
+  function show(){
+    compare();
+    const count=Number(range.value);
+    item('r').textContent=range.value;
+    range.setAttribute('aria-valuetext',range.value+(count===1?' field':' fields'));
+    for(const [id,v] of Object.entries(data)){
+      const ratio=Math.sqrt(count)*v;
+      item(id).textContent=ratio.toFixed(3);
+      item(id+'bar').style.width=(100*ratio/70)+'%';
+    }
+  }
+  show();
+  range.addEventListener('input',show);
+  cut.addEventListener('change',compare);
+  item('controls').hidden=false;
+  item('test').hidden=false;
+  item('fallback').hidden=true;
 })();
 </script>
 </body>
