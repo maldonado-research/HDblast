@@ -4,7 +4,7 @@ Run from this folder with assertions enabled. Keep [the source](../HDBLAST_AUTON
 
 ## Stored calculations
 
-The first six checks use the Python 3.12 standard library. Next come three NumPy checks and two independent numerical integrations using NumPy and SciPy. The two integrations can take several minutes.
+The first seven checks use the Python 3.12 standard library. Next come three NumPy checks and two independent numerical integrations using NumPy and SciPy. The two integrations can take several minutes.
 
 ~~~sh
 sha256sum -c SHA256SUMS
@@ -14,6 +14,7 @@ python3 -IB support.py
 python3 -IB counts.py
 python3 -IB count_check.py
 python3 -IB phase_control.py
+python3 -IB single_mode.py
 python3 -IB audit.py
 python3 -IB decision.py
 python3 -IB witness.py
@@ -22,7 +23,7 @@ python3 -IB switch.py
 python3 -IB outgoing.py
 ~~~
 
-* [Algebra](algebra.py) checks the normalization, characteristic function, ladder moments, sums, positivity and activation series. [Support](support.py) tests necessary positive moment matrices with exact arithmetic on the supplied decimals. [Counting](counts.md) includes direct enumeration and high-precision convolution.
+* [Algebra](algebra.py) checks the normalization, characteristic function, ladder moments, sums, positivity and activation series. [Support](support.py) tests necessary positive moment matrices with exact arithmetic on the supplied decimals. [Counting](counts.md) includes direct enumeration and high-precision convolution. A [redistribution experiment](single_mode.md) computes four oscillator count laws and a rate benchmark.
 * [Audit](audit.py) recomputes 60 responses using 19,968 level derivatives. It checks physical state perturbations, independent grid comparisons, paired energy, fold scaling, event lists and decision margins. [Moments](moments.csv) uses active for the sum of the active lengths in radius. For minimum it uses the depth at the stationary point. E is the final excitation energy. The first crossing's tiny reported sd is numerical residue. Its exact incoming vacuum response in this model vanishes and its standardized moments are undefined.
 * [Phase analysis](phase.md) uses 28 model pairs. The [Fourier check](phase_verify.md) independently diagonalizes the energy blocks and changes the clocks in 16 equal-threshold cases. Four scores agree within 1.5 × 10⁻¹³. [Witness](witness.py) checks 128 choices of measurement and numerical settings.
 * [Independent evolution](switch.md) checks four events by default. Add --full to switch.py for the 56 events, 18 derivative comparisons and two tangencies. The full comparison used saved intermediate integrations. [Outgoing](outgoing.py) regenerates all eight free spectra and checks the times available for reactions. It uses the earlier NumPy equations. It shares model inputs with the JAX solver.
