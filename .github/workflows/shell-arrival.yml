@@ -32,6 +32,7 @@ on:
       - 'research/HDBLAST_FIRST_RECOIL_20261227/**'
       - 'research/HDBLAST_AUTONOMOUS_SOURCE_20261228/**'
       - 'research/HDBLAST_ANGULAR_RESPONSE_20261228/**'
+      - 'research/HDBLAST_RECEIVER_DELAY_20261228/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -78,6 +79,7 @@ jobs:
             /research/HDBLAST_FIRST_RECOIL_20261227/
             /research/HDBLAST_AUTONOMOUS_SOURCE_20261228/
             /research/HDBLAST_ANGULAR_RESPONSE_20261228/
+            /research/HDBLAST_RECEIVER_DELAY_20261228/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -309,4 +311,12 @@ jobs:
           python -IB angular.py
           python -IB pair.py
           python -IB lag.py
+          python -IB audit.py
+
+      - name: Check passive energy storage and the initial expansion
+        working-directory: research/HDBLAST_RECEIVER_DELAY_20261228
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB reserve.py
+          python -IB onset.py
           python -IB audit.py

@@ -1020,6 +1020,21 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media print{#ang-controls{display:none}}
 #ang-readings div:nth-child(2){border-top-style:solid}
 #ang-readings div:nth-child(3){color:var(--sub)}
+#receiver-delay{scroll-margin-top:1rem;align-items:center}
+#receiver-delay figure{min-width:0}
+#receiver-delay svg{max-width:32rem;margin:.5rem auto 0}
+#receiver-delay svg text{font:500 14px system-ui,sans-serif;fill:var(--sub)}
+#dly-readings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.42rem}
+#dly-readings div{padding-top:.55rem;border-top:2px solid;color:var(--teal)}
+#dly-readings div+div{border-top-style:dashed;color:var(--warm)}
+#dly-readings b{display:block;font-size:clamp(.88rem,2.1vw,1.4rem);line-height:1.3}
+#dly-readings span{font-size:clamp(.71rem,1.9vw,.86rem);font-weight:640}
+#dly-range{width:100%;margin:.35rem 0 .5rem;accent-color:var(--teal)}
+#dly-r{color:var(--teal)}
+#dly-controls{margin-top:.7rem}
+@media print{#dly-controls{display:none}}
+#dly-readings div:nth-child(2){border-top-style:solid}
+#dly-readings div:nth-child(3){color:var(--sub)}
 </style>
 </head>
 <body>
@@ -1057,6 +1072,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#first-recoil">First recoil</a> · How soon can the field deliver the right push?</p>
 <p class="small"><a href="#autonomous-source">A returning wave</a> · Can an echo tell two emitters apart?</p>
 <p class="small"><a href="#angular-response">Angular motion</a> · Can a small change inside the emitter reverse the signal?</p>
+<p class="small"><a href="#receiver-delay">Receiver storage</a> · Can two sources produce the same radiation history?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2501,7 +2517,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p>Model A starts with two wave patterns mixed by a tiny angle. Increase that angle from 10⁻¹² to 10⁻⁸ radians. Both launches have the same initial energy. By the time the receiver reaches radius 4.5, the echo that increased the radiation density now decreases it.</p>
 <p>The shell stays round in this calculation. Its internal fields rearrange, changing the radiation it sends out. Model B resists that motion much more strongly.</p>
 <p>Move along the curves to see why the comparison radius matters. At 4.6, both starting angles in model A give an increase. Intermediate angles can give a decrease even there.</p>
-<p class="small">Each curve compares reflection of 0.25% of characteristic power with zero reflection for the same launch. The values are simulations in model units. Radiation conversion is assumed.</p>
+<p class="small">Each curve compares reflection of 0.25% of characteristic power with zero reflection for the same launch. The values are simulations in model units. Radiation conversion is assumed. The <a href="#receiver-delay">storage test</a> varies that assumption.</p>
 <p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/angles.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/angular.md">Angular modes</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/pair.md">Exact construction</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/model.md">Gravity</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/receiver.csv">Data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/checks.md">Reproduce</a></p>
 </div>
 <figure aria-labelledby="ang-caption">
@@ -2534,6 +2550,49 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <div><span>B · 10⁻⁸ rad</span><b id="ang-c">−0.035%</b></div>
 </div>
 <figcaption id="ang-caption">The curves show 81 samples from 4.00 to 4.80. Each angle describes a mixture of degree-seven and degree-five patterns inside the emitter.</figcaption>
+</figure>
+</section>
+<section id="receiver-delay" class="panel conversion" aria-labelledby="dly-title">
+<div>
+<div class="kicker">Energy storage · Two moving shells</div>
+<h2 id="dly-title">What can the receiving shell hide?</h2>
+<p>Two different emitters launch waves with the same initial energy. If the receiving shell converts the available power into radiation immediately, A leads B by about 0.106% at radius 3.75 after normalization.</p>
+<p>Let part of the wave spend time in the receiver before it returns. The reflected fraction for a steady wave stays the same at every frequency, yet B now leads at that radius. Storing half the available power for later heating gives a third curve.</p>
+<p>There is a stronger ambiguity. A common limit on how quickly the shell releases stored energy can give A and B the same radiation density while their expansion rates still differ. The match lasts only while both stores can supply the required power.</p>
+<p class="small">These are simulations with a prescribed conversion law. The calculation leaves open whether a hot plasma forms.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_DELAY_20261228/delay.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_DELAY_20261228/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_DELAY_20261228/reserve.md">Storage</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_DELAY_20261228/onset.md">Expansion</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_DELAY_20261228/model.md">Gravity</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_DELAY_20261228/profiles.csv">Data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RECEIVER_DELAY_20261228/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="dly-caption">
+<div class="tag"><b id="dly-label">Receiver radius</b><b id="dly-r">3.75</b></div>
+<div id="dly-controls" hidden><input id="dly-range" type="range" min="300" max="400" step="1" value="375" aria-labelledby="dly-label" aria-describedby="dly-caption"></div>
+<div class="small">Normalized radiation density of A relative to B (%)</div>
+<svg viewBox="0 0 400 232" role="img" aria-label="At radius 3.75 immediate conversion and half storage give positive differences. The wave memory curve is negative.">
+<path stroke="var(--line)" d="M54 179.0h332"/><text x="45" y="184.0" text-anchor="end">-0.08</text>
+<path stroke="var(--line)" d="M54 149.0h332"/><text x="45" y="154.0" text-anchor="end">-0.04</text>
+<path stroke="var(--edge)" d="M54 119.0h332"/><text x="45" y="124.0" text-anchor="end">0</text>
+<path stroke="var(--line)" d="M54 89.0h332"/><text x="45" y="94.0" text-anchor="end">0.04</text>
+<path stroke="var(--line)" d="M54 59.0h332"/><text x="45" y="64.0" text-anchor="end">0.08</text>
+<path stroke="var(--line)" d="M54 29.0h332"/><text x="45" y="34.0" text-anchor="end">0.12</text>
+<text x="54.0" y="210" text-anchor="middle">3.0</text>
+<text x="120.4" y="210" text-anchor="middle">3.2</text>
+<text x="186.8" y="210" text-anchor="middle">3.4</text>
+<text x="253.2" y="210" text-anchor="middle">3.6</text>
+<text x="319.6" y="210" text-anchor="middle">3.8</text>
+<text x="386.0" y="210" text-anchor="middle">4.0</text>
+<line id="dly-guide" x1="303.0" x2="303.0" y1="10" y2="188" stroke="var(--edge)" stroke-dasharray="3 3"/>
+<polyline fill="none" stroke="var(--teal)" stroke-width="2.6" points="54.00,119.000 57.32,118.706 60.64,118.259 63.96,117.690 67.28,117.032 70.60,116.319 73.92,115.581 77.24,114.848 80.56,114.148 83.88,113.504 87.20,112.938 90.52,112.468 93.84,112.108 97.16,111.870 100.48,111.762 103.80,111.788 107.12,111.949 110.44,112.243 113.76,112.668 117.08,113.215 120.40,113.878 123.72,114.646 127.04,115.507 130.36,116.450 133.68,117.459 137.00,118.521 140.32,119.618 143.64,120.735 146.96,121.854 150.28,122.960 153.60,124.034 156.92,125.061 160.24,126.024 163.56,126.908 166.88,127.698 170.20,128.381 173.52,128.945 176.84,129.379 180.16,129.673 183.48,129.819 186.80,129.809 190.12,129.637 193.44,129.296 196.76,128.779 200.08,128.075 203.40,127.172 206.72,126.054 210.04,124.698 213.36,123.083 216.68,121.185 220.00,118.991 223.32,116.499 226.64,113.724 229.96,110.695 233.28,107.453 236.60,104.044 239.92,100.508 243.24,96.885 246.56,93.208 249.88,89.501 253.20,85.790 256.52,82.092 259.84,78.426 263.16,74.807 266.48,71.251 269.80,67.771 273.12,64.379 276.44,61.086 279.76,57.903 283.08,54.837 286.40,51.896 289.72,49.087 293.04,46.415 296.36,43.884 299.68,41.498 303.00,39.258 306.32,37.167 309.64,35.226 312.96,33.436 316.28,31.797 319.60,30.309 322.92,28.973 326.24,27.789 329.56,26.758 332.88,25.884 336.20,25.175 339.52,24.642 342.84,24.310 346.16,24.220 349.48,24.442 352.80,25.087 356.12,26.328 359.44,28.405 362.76,31.629 366.08,36.362 369.40,42.984 372.72,51.883 376.04,63.454 379.36,78.140 382.68,96.461 386.00,119.049"/>
+<circle id="dly-apt" cx="303.0" cy="39.25789317500001" r="4.5" fill="var(--teal)" stroke="var(--panel)" stroke-width="1.5"/>
+<polyline fill="none" stroke="var(--warm)" stroke-width="2.6" points="54.00,119.000 57.32,119.052 60.64,118.995 63.96,118.845 67.28,118.619 70.60,118.334 73.92,118.010 77.24,117.663 80.56,117.310 83.88,116.968 87.20,116.651 90.52,116.372 93.84,116.143 97.16,115.974 100.48,115.872 103.80,115.843 107.12,115.891 110.44,116.019 113.76,116.227 117.08,116.514 120.40,116.879 123.72,117.317 127.04,117.825 130.36,118.396 133.68,119.023 137.00,119.699 140.32,120.415 143.64,121.162 146.96,121.930 150.28,122.709 153.60,123.489 156.92,124.258 160.24,125.005 163.56,125.721 166.88,126.395 170.20,127.017 173.52,127.578 176.84,128.068 180.16,128.480 183.48,128.805 186.80,129.038 190.12,129.170 193.44,129.196 196.76,129.109 200.08,128.900 203.40,128.561 206.72,128.078 210.04,127.438 213.36,126.625 216.68,125.623 220.00,124.420 223.32,123.010 226.64,121.396 229.96,119.589 233.28,117.609 236.60,115.478 239.92,113.218 243.24,110.850 246.56,108.393 249.88,105.864 253.20,103.277 256.52,100.646 259.84,97.984 263.16,95.302 266.48,92.611 269.80,89.923 273.12,87.247 276.44,84.593 279.76,81.971 283.08,79.388 286.40,76.853 289.72,74.372 293.04,71.951 296.36,69.597 299.68,67.314 303.00,65.108 306.32,62.981 309.64,60.939 312.96,58.984 316.28,57.119 319.60,55.346 322.92,53.669 326.24,52.090 329.56,50.611 332.88,49.236 336.20,47.972 339.52,46.825 342.84,45.810 346.16,44.949 349.48,44.278 352.80,43.858 356.12,43.777 359.44,44.166 362.76,45.194 366.08,47.066 369.40,50.003 372.72,54.239 376.04,60.015 379.36,67.599 382.68,77.304 386.00,89.504"/>
+<circle id="dly-bpt" cx="303.0" cy="65.1075197" r="4.5" fill="var(--warm)" stroke="var(--panel)" stroke-width="1.5"/>
+<polyline fill="none" stroke="var(--sub)" stroke-width="2.6" stroke-dasharray="5 4" points="54.00,119.000 57.32,118.225 60.64,117.550 63.96,116.983 67.28,116.523 70.60,116.166 73.92,115.905 77.24,115.736 80.56,115.656 83.88,115.665 87.20,115.766 90.52,115.965 93.84,116.268 97.16,116.685 100.48,117.222 103.80,117.888 107.12,118.689 110.44,119.628 113.76,120.711 117.08,121.936 120.40,123.304 123.72,124.811 127.04,126.451 130.36,128.216 133.68,130.098 137.00,132.084 140.32,134.161 143.64,136.315 146.96,138.529 150.28,140.787 153.60,143.072 156.92,145.365 160.24,147.650 163.56,149.908 166.88,152.123 170.20,154.279 173.52,156.359 176.84,158.349 180.16,160.237 183.48,162.011 186.80,163.660 190.12,165.175 193.44,166.551 196.76,167.781 200.08,168.863 203.40,169.793 206.72,170.572 210.04,171.201 213.36,171.682 216.68,172.019 220.00,172.218 223.32,172.283 226.64,172.223 229.96,172.046 233.28,171.759 236.60,171.373 239.92,170.895 243.24,170.336 246.56,169.704 249.88,169.008 253.20,168.256 256.52,167.456 259.84,166.615 263.16,165.739 266.48,164.833 269.80,163.902 273.12,162.950 276.44,161.981 279.76,161.000 283.08,160.009 286.40,159.013 289.72,158.014 293.04,157.015 296.36,156.020 299.68,155.030 303.00,154.048 306.32,153.075 309.64,152.112 312.96,151.160 316.28,150.219 319.60,149.289 322.92,148.370 326.24,147.459 329.56,146.555 332.88,145.655 336.20,144.758 339.52,143.858 342.84,142.953 346.16,142.035 349.48,141.098 352.80,140.134 356.12,139.133 359.44,138.086 362.76,136.982 366.08,135.813 369.40,134.576 372.72,133.269 376.04,131.893 379.36,130.455 382.68,128.957 386.00,127.406"/>
+<circle id="dly-cpt" cx="303.0" cy="154.047738725" r="4.5" fill="var(--sub)" stroke="var(--panel)" stroke-width="1.5"/>
+</svg>
+<div id="dly-readings" aria-live="polite" aria-atomic="true">
+<div><span>Immediate</span><b id="dly-a">+0.106%</b></div>
+<div><span>Half stored</span><b id="dly-b">+0.072%</b></div>
+<div><span>Wave memory</span><b id="dly-c">−0.047%</b></div>
+</div>
+<figcaption id="dly-caption">Divide each density by its own value at radius 3, then compare the two ratios at 101 radii. Positive values put A ahead. Each curve uses 320 radial cells.</figcaption>
 </figure>
 </section>
 </main>
@@ -5078,6 +5137,31 @@ refresh();
       item(id).textContent=(v>=0?'+':'−')+Math.abs(v).toFixed(3)+'%';
       item(id+'pt').setAttribute('cx',x);
       item(id+'pt').setAttribute('cy',81-165*v);
+    });
+  }
+  show();
+  range.addEventListener('input',show);
+  item('controls').hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const data=[[0.0, 0.0, 0.0], [0.0003926604, -6.90149e-05, 0.0010337108], [0.0009885948, 6.3681e-06, 0.001933149], [0.0017469479, 0.0002063183, 0.002689543], [0.0026238339, 0.0005080301, 0.0033029774], [0.0035752429, 0.0008873937, 0.0037792786], [0.0045589917, 0.001320202, 0.0041264456], [0.005535765, 0.0017828778, 0.0043514911], [0.0064695908, 0.0022528893, 0.0044582818], [0.0073281215, 0.0027090451, 0.0044465728], [0.0080829283, 0.0031317881, 0.0043120856], [0.0087098361, 0.0035035076, 0.0040472883], [0.0091892144, 0.0038088257, 0.0036425048], [0.0095061325, 0.0040348082, 0.0030870625], [0.0096503285, 0.004171067, 0.0023703091], [0.0096160016, 0.0042097555, 0.0014824357], [0.0094014752, 0.0041454793, 0.000415118], [0.0090087966, 0.0039751552, -0.0008379902], [0.0084433288, 0.0036978514, -0.0022808775], [0.0077133743, 0.0033146303, -0.0039148902], [0.0068298458, 0.0028284055, -0.0057385372], [0.0058059809, 0.0022438143, -0.0077473872], [0.0046570877, 0.0015670992, -0.0099340587], [0.0034003034, 0.0008059909, -0.0122882993], [0.0020543518, -3.04135e-05, -0.0147971445], [0.0006392896, -0.0009317858, -0.017445143], [-0.0008237613, -0.0018867128, -0.0202146351], [-0.002312894, -0.0028828559, -0.023086068], [-0.003805707, -0.0039071211, -0.02603834], [-0.0052795986, -0.0049458369, -0.0290491611], [-0.0067120634, -0.0059849389, -0.0320954214], [-0.0080809843, -0.0070101568, -0.035153564], [-0.0093649154, -0.0080072021, -0.0381999521], [-0.0105433534, -0.008961953, -0.0412112267], [-0.0115969906, -0.0098606345, -0.0441646386], [-0.0125079364, -0.0106899836, -0.0470383642], [-0.0132598967, -0.0114373968, -0.0498117957], [-0.0138382961, -0.0120910482, -0.0524657932], [-0.014230308, -0.0126399577, -0.0549828995], [-0.014424753, -0.0130739912, -0.0573475259], [-0.0144118223, -0.0133837635, -0.0595461029], [-0.0141825535, -0.0135604023, -0.0615671752], [-0.0137279921, -0.0135951359, -0.0634014736], [-0.0130380098, -0.0134786754, -0.0650419552], [-0.0120997964, -0.0132003962, -0.0664837871], [-0.0108962711, -0.0127474294, -0.067724315], [-0.0094048832, -0.0121038884, -0.0687630045], [-0.0075976516, -0.0112507049, -0.0696013356], [-0.0054434857, -0.0101666156, -0.0702426944], [-0.0029133911, -0.0088307482, -0.070692237], [1.19476e-05, -0.0072266243, -0.0709567269], [0.0033346191, -0.0053465094, -0.0710443738], [0.0070350413, -0.0031943634, -0.0709646395], [0.011073295, -0.0007859254, -0.0707280397], [0.0153953963, 0.0018540009, -0.0703459248], [0.0199419862, 0.0046958945, -0.0698302403], [0.024655774, 0.0077095618, -0.0691932716], [0.0294860204, 0.0108668228, -0.0684473706], [0.0343898056, 0.0141425795, -0.0676046759], [0.0393313534, 0.017514761, -0.066676843], [0.044280413, 0.0209637096, -0.06567481], [0.049210734, 0.0244715136, -0.0646086188], [0.0540988699, 0.0280214644, -0.0634873283], [0.0589234743, 0.0315977437, -0.062319008], [0.063664932, 0.0351852679, -0.0611108312], [0.0683052358, 0.0387696664, -0.0598692108], [0.0728279674, 0.0423373037, -0.0585999741], [0.0772183286, 0.04587534, -0.0573085124], [0.0814631529, 0.0493717702, -0.0559999024], [0.085550907, 0.0528154661, -0.0546789712], [0.0894716402, 0.0561961802, -0.0533503108], [0.093216929, 0.0595045498, -0.0520182563], [0.0967797723, 0.0627320692, -0.0506868248], [0.100154499, 0.0658710623, -0.0493596556], [0.1033366389, 0.0689146378, -0.0480399298], [0.1063228091, 0.0718566404, -0.0467303183], [0.1091105798, 0.074691598, -0.0454329186], [0.1116983374, 0.077414654, -0.0441492306], [0.1140851359, 0.0800215, -0.0428801255], [0.1162705117, 0.0825082815, -0.0416258411], [0.118254259, 0.0848714829, -0.0403859805], [0.1200361099, 0.0871077638, -0.0391595064], [0.1216152556, 0.0892137122, -0.0379447422], [0.1229895925, 0.0911854551, -0.0367393405], [0.1241544891, 0.0930180277, -0.0355402364], [0.125100663, 0.0947043037, -0.0343435471], [0.1258106858, 0.0962331885, -0.0331444134], [0.1262531033, 0.0975866622, -0.0319367843], [0.1263728708, 0.0987348631, -0.0307131364], [0.1260773091, 0.0996286746, -0.0294642201], [0.1252167183, 0.1001895236, -0.0281789502], [0.123562796, 0.1002969916, -0.0268446346], [0.120793486, 0.0997786462, -0.0254477926], [0.1164943949, 0.0984076818, -0.0239755881], [0.11018443, 0.0959125663, -0.0224176804], [0.1013542048, 0.0919958512, -0.0207678532], [0.0894897208, 0.0863484595, -0.0190247166], [0.0740609093, 0.0786472251, -0.0171911894], [0.0544798617, 0.0685351615, -0.0152729588], [0.0300516442, 0.0555952251, -0.0132766423], [-6.49712e-05, 0.0393274935, -0.0112083717]];
+  const item=id=>document.getElementById('dly-'+id);
+  const range=item('range');
+  function show(){
+    const i=Number(range.value)-300;
+    const x=54+332*i/100;
+    const radius=((i+300)/100).toFixed(2);
+    item('r').textContent=radius;
+    range.setAttribute('aria-valuetext',radius);
+    item('guide').setAttribute('x1',x);
+    item('guide').setAttribute('x2',x);
+    ['a','b','c'].forEach((id,j)=>{
+      const v=data[i][j];
+      item(id).textContent=(v>=0?'+':'−')+Math.abs(v).toFixed(3)+'%';
+      item(id+'pt').setAttribute('cx',x);
+      item(id+'pt').setAttribute('cy',119-750*v);
     });
   }
   show();
