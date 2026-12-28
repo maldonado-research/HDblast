@@ -29,3 +29,11 @@ for n in (160,320,640):
                   n,k,g,expected,*vals.ravel().tolist(),flush=True)
             assert np.max(abs(vals[0]-expected)) < 2.e-5
             assert np.max(abs(vals[1]-expected)) < .001
+            # Use the energy in both stores and the radiation, without the mass constraint.
+            r=h['R'][1:7]
+            t=h['tau'][1:7]
+            total=h['rho'][1:7]+(h['X_energy'][1:7]+h['reserve'][1:7])/r**3
+            uptake=np.polynomial.Polynomial.fit(t,total/t**3,5)(0.)
+            predicted=expected*(1-eta**2)/(1+eta**2)
+            print('Uptake prediction, estimate and difference',predicted,uptake,uptake-predicted)
+            assert abs(uptake-predicted)<2.e-5

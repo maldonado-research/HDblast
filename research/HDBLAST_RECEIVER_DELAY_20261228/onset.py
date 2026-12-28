@@ -94,3 +94,16 @@ hi=root(d*(1+F('0.00175')**2)/a-1)[1]
 assert F('.04') < lo < hi < F('.042')
 print('Cubic expansion deficit factors',float(a),float(c))
 print('Required magnitude in A to match B at onset',float(lo),float(hi))
+
+# Minimax mismatch after allowing either reflection amplitude to vary.
+a0,a1=onset(0,F(0),F('3.16e-9'))
+b0,b1=onset(200,F(0),F('1e-12'))
+assert F('.00031286094') < a0-b1 <= a1-b0 < F('.00031286095')
+assert a1<c and 2*a0>d
+assert F('.00062572188') < 2*(a0-b1) <= 2*(a1-b0) < F('.00062572190')
+optlo=root(F('.05')**2*b0/a1)[0]
+opthi=root(F('.05')**2*b1/a0)[1]
+assert F('.04997')<optlo<opthi<F('.04999')
+print('Incident factors',float(a0),float(b0))
+print('Least worst discrepancy and required amplitude in A',float(a0-b1),float(optlo))
+print('Remaining total uptake discrepancy at equal expansion',float(2*(a0-b1)))

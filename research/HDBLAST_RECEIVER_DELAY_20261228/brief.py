@@ -171,7 +171,7 @@ with PdfPages(base/"delay.pdf", metadata={"Title":title, "Author":"Ricardo Maldo
     para(.325,"This is the simulated difference in expansion rate. Close to launch, a\n"
               "separate calculation shows that the two expansion histories first differ\n"
               "at cubic order in receiver age. The initial difference is extremely small.")
-    para(.217,"Both conclusions depend on the prepared sources and receiver assumptions.\n"
-              "The next test is to predict reflection, storage pressure and heating from\n"
-              "a specific interaction and check whether a thermal plasma can form.")
+    para(.217,"Adjusting reflection can match that early expansion term. For the calibrated\n"
+              "sources it cannot also match total energy uptake. This test needs a way to\n"
+              "measure hidden energy, and its size is sensitive to the source calibration.")
     finish()

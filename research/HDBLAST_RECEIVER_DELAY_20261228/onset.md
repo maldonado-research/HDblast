@@ -86,3 +86,27 @@ Indeed $|\phi|^2\le2R^2G_\Omega/\nu_{\min}$ and $|A-B|^2\le(|A|+|B|)^2=R^3(L+\sq
 Run `OPENBLAS_NUM_THREADS=1 python3 -IB onset_numeric.py`. Using [the moving-shell solver](delay.py) at 160, 320 and 640 cells, compare instant absorption of the usable power with a memory rate of 15, full diversion into the reserve, release rate 3 and cap parameter 0.5. At the first four, five or six positive source ages spaced by 0.00025, form the expansion deficit divided by the **receiver** age cubed and extrapolate to zero using interpolating polynomials. Use both the separately integrated acceleration equation and the algebraic constraint in the same run.
 
 The temporal estimates agree with the coefficient to within 0.00002 in these runs. The algebraic estimates are less reliable. For example, the 320-cell constraint in B can miss by almost 0.0004. The nearby reflected front is poorly resolved at the earliest samples and dividing a small difference by age cubed amplifies errors. Coarser age sampling at 0.001 also gave biases over 0.0001 in B. Neither extrapolation is an error certificate. The expansion difference is much smaller than the coefficient difference, about $6.5\times 10^{-13}$ at age 0.001 at leading order.
+
+## Can a different reflection amplitude hide the expansion difference?
+
+There is a second coefficient available **if total uptake is independently known**. For the prepared $p=1$ launches, define
+$$
+ K=\lim_{t\downarrow0}(k_v-k)/t^3,\quad
+ S=\lim_{t\downarrow0}(\rho+\delta)/t^3,\quad C_a=|a|^2/12 .
+$$
+The conservation equation for $\dot\sigma$ gives $S=C_a(1-\eta^2)$ since the expansion work term is one order higher than the flux. Together with $K=C_a(1+\eta^2)$ this gives
+$$
+ C_a=(K+S)/2,\qquad \eta^2=(K-S)/(K+S),\qquad 0\le S\le K.
+$$
+Thus a negative $S$ or $S>K$ would reject this passive launch model in its stated units and regime. This test recovers neither the sign of $\eta$ nor an entire response function.
+
+For two preparations use $\Delta$ for A minus B. The algebraic identity $\max(|x+y|,|x-y|)=|x|+|y|$ implies
+$$
+ \max(|\Delta K|,|\Delta S|)=|\Delta C_a|+|\Delta(C_a\eta^2)|\ge|\Delta C_a|.
+$$
+This uses unweighted coefficients in AdS units. For fixed B the bound is attained here at $|\eta_A|=|\eta_B|\sqrt{C_{a,B}/C_{a,A}}\simeq0.04997978635$. If $\Delta K=0$ is required instead, $\Delta S=2\Delta C_a$. The rational check gives $0.00031286094<\Delta C_a<0.00031286095$, so no tuning of reflection can make **both coefficients** match for this calibration. In 12 numerical launch tests the six-point extrapolation of total uptake differs from its predicted coefficient by less than $2.3\times10^{-6}$.
+
+There are two important limitations.
+
+1. This gap depends on the small spline displacement slope above. With the intended zero slope, most of the gap disappears. Any remaining clock adjustment due to the specified seeds is extremely small. The bound cannot be transferred to another calibration.
+2. Total uptake includes hidden energy. One could infer it from the positive junction root with independently measured bulk mass and expansion, or from a calibrated matter measurement. Radiation alone only gives $(1-f)S$ at cubic order for a fixed fraction and a finite release rate because $W=O(t^4)$ and $hY=O(t^3)$. If $f=1$ and there is no ceiling, the leading radiation coefficient at order four is $hS/4$. With the fitted ceiling and full routing even this term vanishes. The measurement needed to use the bound may therefore be inaccessible.
