@@ -34,6 +34,7 @@ on:
       - 'research/HDBLAST_ANGULAR_RESPONSE_20261228/**'
       - 'research/HDBLAST_RECEIVER_DELAY_20261228/**'
       - 'research/HDBLAST_SURFACE_FIELD_20261228/**'
+      - 'research/HDBLAST_INDUCED_EXPANSION_20261228/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -82,6 +83,7 @@ jobs:
             /research/HDBLAST_ANGULAR_RESPONSE_20261228/
             /research/HDBLAST_RECEIVER_DELAY_20261228/
             /research/HDBLAST_SURFACE_FIELD_20261228/
+            /research/HDBLAST_INDUCED_EXPANSION_20261228/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -330,3 +332,12 @@ jobs:
           python -IB action.py
           python -IB feedback.py
           python -IB audit.py
+
+      - name: Check vacuum response, shell contrasts and rational bounds
+        working-directory: research/HDBLAST_INDUCED_EXPANSION_20261228
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB response.py
+          python -IB audit.py
+          python -IB contrast.py
+          python -IB certificate.py
