@@ -1005,6 +1005,21 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 #auto-r{color:var(--teal)}
 #auto-controls{margin-top:.7rem}
 @media print{#auto-controls{display:none}}
+#angular-response{scroll-margin-top:1rem;align-items:center}
+#angular-response figure{min-width:0}
+#angular-response svg{max-width:32rem;margin:.5rem auto 0}
+#angular-response svg text{font:500 14px system-ui,sans-serif;fill:var(--sub)}
+#ang-readings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.42rem}
+#ang-readings div{padding-top:.55rem;border-top:2px solid;color:var(--teal)}
+#ang-readings div+div{border-top-style:dashed;color:var(--warm)}
+#ang-readings b{display:block;font-size:clamp(.88rem,2.1vw,1.4rem);line-height:1.3}
+#ang-readings span{font-size:clamp(.71rem,1.9vw,.86rem);font-weight:640}
+#ang-range{width:100%;margin:.35rem 0 .5rem;accent-color:var(--teal)}
+#ang-r{color:var(--teal)}
+#ang-controls{margin-top:.7rem}
+@media print{#ang-controls{display:none}}
+#ang-readings div:nth-child(2){border-top-style:solid}
+#ang-readings div:nth-child(3){color:var(--sub)}
 </style>
 </head>
 <body>
@@ -1041,6 +1056,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#thermal-routing">Thermal routing</a> · Can two paths share one thermal wave?</p>
 <p class="small"><a href="#first-recoil">First recoil</a> · How soon can the field deliver the right push?</p>
 <p class="small"><a href="#autonomous-source">A returning wave</a> · Can an echo tell two emitters apart?</p>
+<p class="small"><a href="#angular-response">Angular motion</a> · Can a small change inside the emitter reverse the signal?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2441,7 +2457,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <div class="kicker">Source physics · A returning wave</div>
 <h2 id="auto-title">Can an echo tell two emitters apart?</h2>
 <p>Two model shells send nearly identical waves toward an expanding wall. Their materials differ in how strongly they resist departures from the original wave.</p>
-<p>Let the wall send back <strong>0.25% of the incident wave power</strong>. At radius 4.5, the echo raises the wall’s radiation density for model A and lowers it for model B. Earlier, at radius 4.0, both changes are negative.</p>
+<p>Let the wall send back <strong>0.25% of the incident wave power</strong>. At radius 4.5, the echo raises the wall’s radiation density for model A and lowers it for model B. Earlier, at radius 4.0, both changes are negative. The <a href="#angular-response">angular test</a> below changes the initial pattern.</p>
 <p>Each curve compares a material to its own result without reflection. Both use the same initial energy and the same internal clock functions. The only change between A and B is the coefficient of an extra term in the surface potential.</p>
 <p class="small">Two numerical methods agree on the signs at 4.5. The model assumes conversion to radiation. It leaves angular stability, particle creation and thermalization open.</p>
 <p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_AUTONOMOUS_SOURCE_20261228/response.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_AUTONOMOUS_SOURCE_20261228/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_AUTONOMOUS_SOURCE_20261228/material.md">Surface action</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_AUTONOMOUS_SOURCE_20261228/gravity.md">Gravity</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_AUTONOMOUS_SOURCE_20261228/thermal.md">Entropy</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_AUTONOMOUS_SOURCE_20261228/kinetic.md">Thermal beam</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_AUTONOMOUS_SOURCE_20261228/wall.csv">Data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_AUTONOMOUS_SOURCE_20261228/checks.md">Reproduce</a></p>
@@ -2476,6 +2492,48 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <div><span>Model B · 200</span><b id="auto-b">−0.035%</b></div>
 </div>
 <figcaption id="auto-caption">The horizontal axis shows receiver radius in model units. The curves use 320 simulated comparisons from 2.01 to 5.20. At the initial radius of 2, both densities vanish and the percentage is undefined.</figcaption>
+</figure>
+</section>
+<section id="angular-response" class="panel conversion" aria-labelledby="ang-title">
+<div>
+<div class="kicker">Angular stability · Two moving shells</div>
+<h2 id="ang-title">A small tilt can reverse the response</h2>
+<p>Model A starts with two wave patterns mixed by a tiny angle. Increase that angle from 10⁻¹² to 10⁻⁸ radians. Both launches have the same initial energy. By the time the receiver reaches radius 4.5, the echo that increased the radiation density now decreases it.</p>
+<p>The shell stays round in this calculation. Its internal fields rearrange, changing the radiation it sends out. Model B resists that motion much more strongly.</p>
+<p>Move along the curves to see why the comparison radius matters. At 4.6, both starting angles in model A give an increase. Intermediate angles can give a decrease even there.</p>
+<p class="small">Each curve compares reflection of 0.25% of characteristic power with zero reflection for the same launch. The values are simulations in model units. Radiation conversion is assumed.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/angles.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/angular.md">Angular modes</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/pair.md">Exact construction</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/model.md">Gravity</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/receiver.csv">Data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ANGULAR_RESPONSE_20261228/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="ang-caption">
+<div class="tag"><b id="ang-label">Receiver radius</b><b id="ang-r">4.50</b></div>
+<div id="ang-controls" hidden><input id="ang-range" type="range" min="400" max="480" step="1" value="450" aria-labelledby="ang-label" aria-describedby="ang-caption"></div>
+<div class="small">Change in radiation density (%)</div>
+<svg viewBox="0 0 400 232" role="img" aria-label="At radius 4.5 the two starts in A give opposite responses. At 4.6 both are positive. The dashed gray curve for B stays below zero.">
+<path stroke="var(--line)" d="M54 180.0h332"/><text x="45" y="185.0" text-anchor="end">-0.6</text>
+<path stroke="var(--line)" d="M54 147.0h332"/><text x="45" y="152.0" text-anchor="end">-0.4</text>
+<path stroke="var(--line)" d="M54 114.0h332"/><text x="45" y="119.0" text-anchor="end">-0.2</text>
+<path stroke="var(--edge)" d="M54 81.0h332"/><text x="45" y="86.0" text-anchor="end">0</text>
+<path stroke="var(--line)" d="M54 48.0h332"/><text x="45" y="53.0" text-anchor="end">0.2</text>
+<path stroke="var(--line)" d="M54 15.0h332"/><text x="45" y="20.0" text-anchor="end">0.4</text>
+<text x="54.0" y="210" text-anchor="middle">4.0</text>
+<text x="137.0" y="210" text-anchor="middle">4.2</text>
+<text x="220.0" y="210" text-anchor="middle">4.4</text>
+<text x="303.0" y="210" text-anchor="middle">4.6</text>
+<text x="386.0" y="210" text-anchor="middle">4.8</text>
+<line id="ang-guide" x1="261.5" x2="261.5" y1="10" y2="188" stroke="var(--edge)" stroke-dasharray="3 3"/>
+<polyline fill="none" stroke="var(--teal)" stroke-width="2.6" points="54.00,183.417 58.15,180.186 62.30,176.821 66.45,173.333 70.60,169.728 74.75,166.016 78.90,162.204 83.05,158.301 87.20,154.314 91.35,150.254 95.50,146.129 99.65,141.950 103.80,137.724 107.95,133.464 112.10,129.178 116.25,124.876 120.40,120.570 124.55,116.269 128.70,111.983 132.85,107.723 137.00,103.499 141.15,99.321 145.30,95.198 149.45,91.140 153.60,87.156 157.75,83.255 161.90,79.446 166.05,75.736 170.20,72.134 174.35,68.647 178.50,65.282 182.65,62.044 186.80,58.941 190.95,55.976 195.10,53.155 199.25,50.483 203.40,47.961 207.55,45.595 211.70,43.385 215.85,41.335 220.00,39.445 224.15,37.715 228.30,36.146 232.45,34.738 236.60,33.488 240.75,32.395 244.90,31.455 249.05,30.665 253.20,30.018 257.35,29.509 261.50,29.129 265.65,28.865 269.80,28.702 273.95,28.619 278.10,28.588 282.25,28.574 286.40,28.539 290.55,28.467 294.70,28.409 298.85,28.496 303.00,28.865 307.15,29.549 311.30,30.497 315.45,31.641 319.60,32.934 323.75,34.350 327.90,35.874 332.05,37.498 336.20,39.214 340.35,41.019 344.50,42.909 348.65,44.879 352.80,46.926 356.95,49.047 361.10,51.237 365.25,53.494 369.40,55.813 373.55,58.191 377.70,60.625 381.85,63.112 386.00,65.647"/>
+<circle id="ang-apt" cx="261.5" cy="29.128740235500004" r="4.5" fill="var(--teal)" stroke="var(--panel)" stroke-width="1.5"/>
+<polyline fill="none" stroke="var(--warm)" stroke-width="2.6" points="54.00,159.417 58.15,154.940 62.30,150.828 66.45,147.260 70.60,144.400 74.75,142.363 78.90,141.184 83.05,140.791 87.20,141.007 91.35,141.575 95.50,142.221 99.65,142.717 103.80,142.935 107.95,142.860 112.10,142.567 116.25,142.172 120.40,141.783 124.55,141.471 128.70,141.266 132.85,141.161 137.00,141.136 141.15,141.163 145.30,141.221 149.45,141.293 153.60,141.370 157.75,141.449 161.90,141.528 166.05,141.611 170.20,141.701 174.35,141.806 178.50,141.934 182.65,142.096 186.80,142.307 190.95,142.584 195.10,142.944 199.25,143.407 203.40,143.988 207.55,144.687 211.70,145.482 215.85,146.314 220.00,147.067 224.15,147.565 228.30,147.574 232.45,146.763 236.60,145.590 240.75,142.948 244.90,136.853 249.05,130.052 253.20,121.716 257.35,112.252 261.50,102.075 265.65,91.735 269.80,81.731 273.95,72.490 278.10,64.323 282.25,57.423 286.40,51.878 290.55,47.701 294.70,44.847 298.85,43.259 303.00,42.831 307.15,43.433 311.30,44.474 315.45,46.703 319.60,50.505 323.75,54.953 327.90,60.205 332.05,66.101 336.20,72.520 340.35,79.274 344.50,86.122 348.65,92.764 352.80,98.851 356.95,104.002 361.10,107.844 365.25,110.059 369.40,110.434 373.55,108.923 377.70,105.681 381.85,101.075 386.00,95.662"/>
+<circle id="ang-bpt" cx="261.5" cy="102.074963613" r="4.5" fill="var(--warm)" stroke="var(--panel)" stroke-width="1.5"/>
+<polyline fill="none" stroke="var(--sub)" stroke-width="2.6" stroke-dasharray="5 4" points="54.00,122.123 58.15,121.521 62.30,120.858 66.45,120.139 70.60,119.365 74.75,118.542 78.90,117.673 83.05,116.762 87.20,115.813 91.35,114.830 95.50,113.816 99.65,112.777 103.80,111.716 107.95,110.638 112.10,109.545 116.25,108.443 120.40,107.336 124.55,106.228 128.70,105.123 132.85,104.024 137.00,102.937 141.15,101.864 145.30,100.810 149.45,99.779 153.60,98.773 157.75,97.796 161.90,96.851 166.05,95.940 170.20,95.067 174.35,94.234 178.50,93.443 182.65,92.694 186.80,91.991 190.95,91.334 195.10,90.724 199.25,90.161 203.40,89.646 207.55,89.178 211.70,88.758 215.85,88.384 220.00,88.056 224.15,87.771 228.30,87.528 232.45,87.325 236.60,87.160 240.75,87.029 244.90,86.929 249.05,86.856 253.20,86.806 257.35,86.775 261.50,86.758 265.65,86.752 269.80,86.755 273.95,86.764 278.10,86.783 282.25,86.817 286.40,86.874 290.55,86.963 294.70,87.092 298.85,87.268 303.00,87.492 307.15,87.763 311.30,88.081 315.45,88.441 319.60,88.839 323.75,89.273 327.90,89.739 332.05,90.236 336.20,90.760 340.35,91.311 344.50,91.888 348.65,92.488 352.80,93.111 356.95,93.755 361.10,94.420 365.25,95.104 369.40,95.807 373.55,96.527 377.70,97.263 381.85,98.015 386.00,98.781"/>
+<circle id="ang-cpt" cx="261.5" cy="86.758369914" r="4.5" fill="var(--sub)" stroke="var(--panel)" stroke-width="1.5"/>
+</svg>
+<div id="ang-readings" aria-live="polite" aria-atomic="true">
+<div><span>A · 10⁻¹² rad</span><b id="ang-a">+0.314%</b></div>
+<div><span>A · 10⁻⁸ rad</span><b id="ang-b">−0.128%</b></div>
+<div><span>B · 10⁻⁸ rad</span><b id="ang-c">−0.035%</b></div>
+</div>
+<figcaption id="ang-caption">The curves show 81 samples from 4.00 to 4.80. Each angle describes a mixture of degree-seven and degree-five patterns inside the emitter.</figcaption>
 </figure>
 </section>
 </main>
@@ -4995,6 +5053,31 @@ refresh();
       item(id).textContent=(v>=0?'+':'−')+Math.abs(v).toFixed(3)+'%';
       item(id+'pt').setAttribute('cx',x);
       item(id+'pt').setAttribute('cy',84-150*v);
+    });
+  }
+  show();
+  range.addEventListener('input',show);
+  item('controls').hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const data=[[-0.6207085547, -0.4752545627, -0.2492286621], [-0.6011252643, -0.448123403, -0.2455792275], [-0.5807345171, -0.4231993033, -0.2415650508], [-0.5595924678, -0.4015740238, -0.2372041724], [-0.5377482691, -0.3842403398, -0.2325177435], [-0.5152499723, -0.3718982278, -0.2275287221], [-0.4921466207, -0.3647520435, -0.2222609553], [-0.4684889288, -0.3623704891, -0.2167386269], [-0.4443294265, -0.3636759317, -0.2109859999], [-0.4197224381, -0.3671191415, -0.2050273588], [-0.3947239758, -0.371035255, -0.19888705], [-0.3693915873, -0.3740441588, -0.1925895496], [-0.3437841667, -0.3753642786, -0.1861595168], [-0.3179617513, -0.3749091857, -0.1796218145], [-0.2919852985, -0.3731342916, -0.1730014884], [-0.2659164433, -0.3707394272, -0.1663237102], [-0.2398172411, -0.3683811517, -0.1596136906], [-0.2137499109, -0.3664932958, -0.1528965684], [-0.1877765692, -0.3652467044, -0.1461972875], [-0.161958958, -0.3646129322, -0.1395404627], [-0.1363581743, -0.364458557, -0.1329502386], [-0.1110343932, -0.3646241949, -0.1264501476], [-0.0860466088, -0.3649731656, -0.1200629655], [-0.0614523839, -0.3654100413, -0.1138105729], [-0.0373076, -0.3658787401, -0.1077138227], [-0.0136662221, -0.3663547026, -0.1017924123], [0.0094199229, -0.3668361766, -0.0960647656], [0.0319013558, -0.3673377134, -0.0905479224], [0.0537311391, -0.3678866086, -0.0852574397], [0.0748650404, -0.3685223283, -0.0802073015], [0.0952616885, -0.3692978253, -0.0754098424], [0.1148827124, -0.3702816727, -0.0708756823], [0.1336928608, -0.3715596477, -0.0666136695], [0.1516601052, -0.3732338046, -0.062630834], [0.1687557267, -0.3754185701, -0.0589323492], [0.1849543902, -0.3782271332, -0.0555214984], [0.2002342082, -0.3817442849, -0.0523996466], [0.2145767946, -0.385980372, -0.0495662129], [0.2279673138, -0.3908006962, -0.0470186404], [0.2403945361, -0.395840783, -0.0447523613], [0.2518509032, -0.4004074568, -0.0427607525], [0.2623326162, -0.4034251394, -0.0410350783], [0.2718397578, -0.4034774313, -0.0395644176], [0.280376472, -0.3985650324, -0.038335576], [0.2879512285, -0.391455749, -0.0373329905], [0.2945772159, -0.3754446467, -0.0365386432], [0.3002729249, -0.3385045196, -0.0359320245], [0.3050630196, -0.2972854984, -0.0354902199], [0.3089796433, -0.2467629936, -0.0351882517], [0.3120643873, -0.1894037993, -0.0349998875], [0.3143712713, -0.1277270522, -0.0348992116], [0.3159712397, -0.0650583548, -0.0348633046], [0.3169588045, -0.0044318628, -0.0348762429], [0.3174612021, 0.0515733207, -0.0349341476], [0.3176485323, 0.101071612, -0.0350500401], [0.31773595, 0.1428920306, -0.0352561176], [0.317947941, 0.176494905, -0.0356007908], [0.3183805372, 0.201811025, -0.036139644], [0.3187354342, 0.2191073822, -0.0369230535], [0.3182056615, 0.2287314539, -0.0379857546], [0.3159697976, 0.2313269673, -0.0393425474], [0.3118223782, 0.2276773864, -0.0409904844], [0.3060806953, 0.2213694647, -0.0429147288], [0.299148313, 0.2078605556, -0.0450947833], [0.2913090641, 0.1848186726, -0.0475091417], [0.282726059, 0.1578608871, -0.0501379343], [0.2734891938, 0.1260288011, -0.052963985], [0.2636514212, 0.0902994364, -0.0559729009], [0.2532485559, 0.0513937143, -0.0591526996], [0.2423087535, 0.0104607928, -0.0624932918], [0.2308567673, -0.0310432362, -0.0659859801], [0.218915799, -0.0712987726, -0.0696230409], [0.2065082942, -0.1081851058, -0.0733974019], [0.1936562824, -0.139403984, -0.0773024052], [0.1803815224, -0.1626925953, -0.0813316411], [0.1667055594, -0.1761130832, -0.0854788331], [0.1526497421, -0.1783890432, -0.0897377611], [0.1382352177, -0.1692317574, -0.094102212], [0.1234829136, -0.1495789613, -0.0985659489], [0.1084135111, -0.1216648159, -0.1031226928], [0.0930474108, -0.0888612729, -0.1077661131]];
+  const item=id=>document.getElementById('ang-'+id);
+  const range=item('range');
+  function show(){
+    const i=Number(range.value)-400;
+    const x=54+332*i/80;
+    const radius=((i+400)/100).toFixed(2);
+    item('r').textContent=radius;
+    range.setAttribute('aria-valuetext',radius);
+    item('guide').setAttribute('x1',x);
+    item('guide').setAttribute('x2',x);
+    ['a','b','c'].forEach((id,j)=>{
+      const v=data[i][j];
+      item(id).textContent=(v>=0?'+':'−')+Math.abs(v).toFixed(3)+'%';
+      item(id+'pt').setAttribute('cx',x);
+      item(id+'pt').setAttribute('cy',81-165*v);
     });
   }
   show();
