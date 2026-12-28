@@ -1035,6 +1035,21 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media print{#dly-controls{display:none}}
 #dly-readings div:nth-child(2){border-top-style:solid}
 #dly-readings div:nth-child(3){color:var(--sub)}
+#surface-field{scroll-margin-top:1rem;align-items:center}
+#surface-field figure{min-width:0}
+#surface-field svg{max-width:32rem;margin:.5rem auto 0}
+#surface-field svg text{font:500 14px system-ui,sans-serif;fill:var(--sub)}
+#sf-readings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.42rem}
+#sf-readings div{padding-top:.55rem;border-top:2px solid;color:var(--teal)}
+#sf-readings div+div{border-top-style:dashed;color:var(--warm)}
+#sf-readings b{display:block;font-size:clamp(.88rem,2.1vw,1.4rem);line-height:1.3}
+#sf-readings span{font-size:clamp(.71rem,1.9vw,.86rem);font-weight:640}
+#sf-range{width:100%;margin:.35rem 0 .5rem;accent-color:var(--teal)}
+#sf-r{color:var(--teal)}
+#sf-controls{margin-top:.7rem}
+@media print{#sf-controls{display:none}}
+#sf-readings div:nth-child(2){border-top-style:solid}
+#sf-readings div:nth-child(3){color:var(--sub)}
 </style>
 </head>
 <body>
@@ -1073,6 +1088,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#autonomous-source">A returning wave</a> · Can an echo tell two emitters apart?</p>
 <p class="small"><a href="#angular-response">Angular motion</a> · Can a small change inside the emitter reverse the signal?</p>
 <p class="small"><a href="#receiver-delay">Receiver storage</a> · Can two sources produce the same radiation history?</p>
+<p class="small"><a href="#surface-field">Particle spectrum</a> · Can radiation appear before a plasma forms?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2593,6 +2609,48 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <div><span>Wave memory</span><b id="dly-c">−0.047%</b></div>
 </div>
 <figcaption id="dly-caption">Divide each density by its own value at radius 3, then compare the two ratios at 101 radii. Positive values put A ahead. Each curve uses 320 radial cells.</figcaption>
+</figure>
+</section>
+<section id="surface-field" class="panel conversion" aria-labelledby="sf-title">
+<div>
+<div class="kicker">Particle creation · Expanding shell</div>
+<h2 id="sf-title">Can radiation appear before a plasma forms?</h2>
+<p>Start a quantum field in its vacuum on the receiving shell. As pulse A arrives, the changing field on the shell creates pairs of particles. Once the interaction switches off, their pressure equals one third of their energy density, just as it would for thermal radiation.</p>
+<p>The spectrum tells a different story. A thermal field with the same energy would contain 8.49 particles on average. The calculation gives 3.73, with the strongest contribution to the energy at level 10 instead of level 4.</p>
+<p>Allowing the new particles to act back on the shell also matters. The final energy in conformal units falls from 127.78 with the shell history held fixed to 35.63 with feedback.</p>
+<p class="small">This model produces a squeezed quantum state. It omits scattering and leaves thermalization open. For a single field, energy fluctuations exceed the mean.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SURFACE_FIELD_20261228/surface.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SURFACE_FIELD_20261228/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SURFACE_FIELD_20261228/action.md">Shell dynamics</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SURFACE_FIELD_20261228/feedback.md">Feedback</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SURFACE_FIELD_20261228/relaxation.md">Relaxation</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SURFACE_FIELD_20261228/spectra.csv">Spectra</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SURFACE_FIELD_20261228/checks.md">Reproduce</a></p>
+</div>
+<figure aria-labelledby="sf-caption">
+<div class="tag"><b id="sf-label">Harmonic level</b><b id="sf-r">10</b></div>
+<div id="sf-controls" hidden><input id="sf-range" type="range" min="1" max="80" step="1" value="10" aria-labelledby="sf-label" aria-describedby="sf-caption"></div>
+<div class="small">Share of total energy per level (%)</div>
+<svg viewBox="0 0 400 232" role="img" aria-label="Energy peaks at level 10 with feedback, level 4 for a thermal field and level 20 with the shell history held fixed.">
+<path stroke="var(--edge)" d="M54 182h332"/><text x="45" y="187" text-anchor="end">0</text>
+<path stroke="var(--line)" d="M54 149h332"/><text x="45" y="154" text-anchor="end">3</text>
+<path stroke="var(--line)" d="M54 116h332"/><text x="45" y="121" text-anchor="end">6</text>
+<path stroke="var(--line)" d="M54 83h332"/><text x="45" y="88" text-anchor="end">9</text>
+<path stroke="var(--line)" d="M54 50h332"/><text x="45" y="55" text-anchor="end">12</text>
+<path stroke="var(--line)" d="M54 17h332"/><text x="45" y="22" text-anchor="end">15</text>
+<text x="54.0" y="210" text-anchor="middle">1</text>
+<text x="133.84810126582278" y="210" text-anchor="middle">20</text>
+<text x="217.8987341772152" y="210" text-anchor="middle">40</text>
+<text x="301.9493670886076" y="210" text-anchor="middle">60</text>
+<text x="386.0" y="210" text-anchor="middle">80</text>
+<line id="sf-guide" x1="91.82278481012659" x2="91.82278481012659" y1="10" y2="188" stroke="var(--edge)" stroke-dasharray="3 3"/>
+<polyline fill="none" stroke="var(--teal)" stroke-width="2.6" points="54.00,172.675 58.20,163.608 62.41,155.048 66.61,147.222 70.81,140.324 75.01,134.514 79.22,129.908 83.42,126.576 87.62,124.545 91.82,123.795 96.03,124.268 100.23,125.869 104.43,128.471 108.63,131.925 112.84,136.061 117.04,140.699 121.24,145.652 125.44,150.738 129.65,155.780 133.85,160.616 138.05,165.106 142.25,169.131 146.46,172.605 150.66,175.472 154.86,177.705 159.06,179.314 163.27,180.332 167.47,180.820 171.67,180.856 175.87,180.531 180.08,179.942 184.28,179.187 188.48,178.357 192.68,177.533 196.89,176.782 201.09,176.157 205.29,175.694 209.49,175.415 213.70,175.325 217.90,175.421 222.10,175.684 226.30,176.092 230.51,176.613 234.71,177.211 238.91,177.849 243.11,178.488 247.32,179.090 251.52,179.620 255.72,180.047 259.92,180.347 264.13,180.506 268.33,180.518 272.53,180.385 276.73,180.121 280.94,179.749 285.14,179.297 289.34,178.799 293.54,178.288 297.75,177.800 301.95,177.362 306.15,177.001 310.35,176.731 314.56,176.562 318.76,176.495 322.96,176.525 327.16,176.641 331.37,176.829 335.57,177.074 339.77,177.360 343.97,177.673 348.18,177.999 352.38,178.328 356.58,178.651 360.78,178.963 364.99,179.257 369.19,179.529 373.39,179.775 377.59,179.993 381.80,180.179 386.00,180.333"/>
+<circle id="sf-apt" cx="91.82278481012659" cy="123.79513698095" r="4.5" fill="var(--teal)" stroke="var(--panel)" stroke-width="1.5"/>
+<polyline fill="none" stroke="var(--warm)" stroke-width="2.6" points="54.00,148.513 58.20,90.319 62.41,45.345 66.61,25.757 70.81,29.033 75.01,47.042 79.22,71.572 83.42,96.666 87.62,118.949 91.82,137.062 96.03,150.903 100.23,161.002 104.43,168.113 108.63,172.977 112.84,176.226 117.04,178.354 121.24,179.725 125.44,180.595 129.65,181.140 133.85,181.478 138.05,181.686 142.25,181.812 146.46,181.888 150.66,181.934 154.86,181.961 159.06,181.977 163.27,181.987 167.47,181.992 171.67,181.996 175.87,181.997 180.08,181.999 184.28,181.999 188.48,182.000 192.68,182.000 196.89,182.000 201.09,182.000 205.29,182.000 209.49,182.000 213.70,182.000 217.90,182.000 222.10,182.000 226.30,182.000 230.51,182.000 234.71,182.000 238.91,182.000 243.11,182.000 247.32,182.000 251.52,182.000 255.72,182.000 259.92,182.000 264.13,182.000 268.33,182.000 272.53,182.000 276.73,182.000 280.94,182.000 285.14,182.000 289.34,182.000 293.54,182.000 297.75,182.000 301.95,182.000 306.15,182.000 310.35,182.000 314.56,182.000 318.76,182.000 322.96,182.000 327.16,182.000 331.37,182.000 335.57,182.000 339.77,182.000 343.97,182.000 348.18,182.000 352.38,182.000 356.58,182.000 360.78,182.000 364.99,182.000 369.19,182.000 373.39,182.000 377.59,182.000 381.80,182.000 386.00,182.000"/>
+<circle id="sf-bpt" cx="91.82278481012659" cy="137.061851249648" r="4.5" fill="var(--warm)" stroke="var(--panel)" stroke-width="1.5"/>
+<polyline fill="none" stroke="var(--sub)" stroke-width="2.6" stroke-dasharray="5 4" points="54.00,179.150 58.20,176.322 62.41,173.539 66.61,170.821 70.81,168.189 75.01,165.663 79.22,163.259 83.42,160.993 87.62,158.879 91.82,156.929 96.03,155.154 100.23,153.563 104.43,152.162 108.63,150.957 112.84,149.951 117.04,149.145 121.24,148.538 125.44,148.129 129.65,147.912 133.85,147.881 138.05,148.028 142.25,148.341 146.46,148.811 150.66,149.423 154.86,150.164 159.06,151.020 163.27,151.976 167.47,153.017 171.67,154.129 175.87,155.299 180.08,156.513 184.28,157.760 188.48,159.029 192.68,160.308 196.89,161.589 201.09,162.862 205.29,164.119 209.49,165.353 213.70,166.556 217.90,167.722 222.10,168.846 226.30,169.923 230.51,170.948 234.71,171.920 238.91,172.835 243.11,173.692 247.32,174.491 251.52,175.233 255.72,175.918 259.92,176.549 264.13,177.128 268.33,177.658 272.53,178.140 276.73,178.579 280.94,178.977 285.14,179.337 289.34,179.660 293.54,179.951 297.75,180.211 301.95,180.442 306.15,180.647 310.35,180.828 314.56,180.987 318.76,181.126 322.96,181.247 327.16,181.353 331.37,181.444 335.57,181.522 339.77,181.590 343.97,181.649 348.18,181.700 352.38,181.744 356.58,181.782 360.78,181.814 364.99,181.843 369.19,181.867 373.39,181.887 377.59,181.905 381.80,181.920 386.00,181.932"/>
+<circle id="sf-cpt" cx="91.82278481012659" cy="156.929089670777" r="4.5" fill="var(--sub)" stroke="var(--panel)" stroke-width="1.5"/>
+</svg>
+<div id="sf-readings" aria-live="polite" aria-atomic="true">
+<div><span>Feedback</span><b id="sf-a">5.291%</b></div>
+<div><span>Thermal</span><b id="sf-b">4.085%</b></div>
+<div><span>Fixed history</span><b id="sf-c">2.279%</b></div>
+</div>
+<figcaption id="sf-caption">Each curve shows the first 80 harmonic levels for pulse A as shares of its own energy across all 512 levels. The thermal curve uses the same energy as the feedback run. The dashed curve holds the shell to its classical trajectory.</figcaption>
 </figure>
 </section>
 </main>
@@ -5162,6 +5220,30 @@ refresh();
       item(id).textContent=(v>=0?'+':'−')+Math.abs(v).toFixed(3)+'%';
       item(id+'pt').setAttribute('cx',x);
       item(id+'pt').setAttribute('cy',119-750*v);
+    });
+  }
+  show();
+  range.addEventListener('input',show);
+  item('controls').hidden=false;
+})();
+</script>
+<script>
+(()=>{
+  const data=[[0.847758703554, 3.044284416459, 0.259115600009], [1.671981283882, 8.334650668905, 0.516191665166], [2.450138399124, 12.423149835352, 0.76922352237], [3.161648471192, 14.203924366039, 1.016274148577], [3.788694136007, 13.906106776926, 1.255503082494], [4.316868470934, 12.268874867091, 1.485190155889], [4.735622347858, 10.038865888516, 1.703753393668], [5.038502779032, 7.757622627076, 1.909761139461], [5.223189515542, 5.731893985195, 2.101939119681], [5.29135118355, 4.085286250032, 2.279173666293], [5.248351398414, 2.827043557623, 2.44051260346], [5.102839042458, 1.908866818032, 2.585165327398], [4.866255691046, 1.262452450579, 2.712503374595], [4.552288333576, 0.820278818841, 2.822062323836], [4.176288907557, 0.524884859934, 2.913545288148], [3.754675724196, 0.331416204434, 2.986827621414], [3.30432730991, 0.206818610227, 3.041961894353], [2.841977590803, 0.127729822204, 3.079181779559], [2.383622945206, 0.078157207708, 3.098903294456], [1.943955821303, 0.04742774094, 3.101721918676], [1.535845031357, 0.028565048231, 3.088404422882], [1.16988774947, 0.017087556222, 3.059874774844], [0.854060887641, 0.010158518328, 3.017194149306], [0.593498501448, 0.006005035637, 2.961535764447], [0.390416462188, 0.003531318773, 2.894155898028], [0.244195973515, 0.002066674067, 2.816362908917], [0.151624630628, 0.001204143637, 2.729486336804], [0.107279352179, 0.000698708711, 2.634848140107], [0.104021793368, 0.000403878859, 2.533737862651], [0.133565916377, 0.000232624769, 2.427393034416], [0.187071004991, 0.000133540297, 2.316985480681], [0.25571260073, 7.6420919e-05, 2.203613527175], [0.331188734197, 4.3605293e-05, 2.088299441353], [0.406128619545, 2.4812425e-05, 1.971990928708], [0.474384079798, 1.4082237e-05, 1.855565173439], [0.531198293034, 7.972786e-06, 1.739833811658], [0.573259798617, 4.503424e-06, 1.625547353992], [0.598660162987, 2.538186e-06, 1.513397902999], [0.606779969232, 1.427584e-06, 1.404019480526], [0.598129373716, 8.01351e-07, 1.297985816156], [0.574166741124, 4.48983e-07, 1.195805968395], [0.537112949657, 2.51108e-07, 1.097918580642], [0.489771469383, 1.40202e-07, 1.004685855969], [0.435357035007, 7.8152e-08, 0.916388434936], [0.377330236988, 4.3497e-08, 0.833222274059], [0.319232718632, 2.4173e-08, 0.755298371197], [0.264518272673, 1.3415e-08, 0.682645812995], [0.216378616107, 7.434e-09, 0.615218188858], [0.177567980169, 4.115e-09, 0.55290299064], [0.150236460617, 2.275e-09, 0.495533257697], [0.135786798391, 1.256e-09, 0.442900481484], [0.134771580752, 6.93e-10, 0.394767679238], [0.146846933051, 3.82e-10, 0.350881590064], [0.170794437588, 2.1e-10, 0.310983121926], [0.204615796876, 1.15e-10, 0.274815452438], [0.24569578696, 6.3e-11, 0.24212951398], [0.29101984377, 3.5e-11, 0.212686925947], [0.337424811779, 1.9e-11, 0.186260727129], [0.38185637076, 1e-11, 0.162634473637], [0.421605379687, 6e-12, 0.141600379884], [0.454498125141, 3e-12, 0.122957186491], [0.479021823921, 2e-12, 0.106508349608], [0.494375675264, 1e-12, 0.092060983897], [0.500447828664, 1e-12, 0.079425787874], [0.497728208876, 0.0, 0.068417969459], [0.487174728043, 0.0, 0.058859003543], [0.470054909714, 0.0, 0.050578916836], [0.447785810439, 0.0, 0.043418723144], [0.421792449883, 0.0, 0.037232628158], [0.393399440911, 0.0, 0.031889679726], [0.36376328104, 0.0, 0.027274641935], [0.333845180015, 0.0, 0.0232879983], [0.304417677473, 0.0, 0.019845118749], [0.27609370696, 0.0, 0.016874736714], [0.24936480725, 0.0, 0.014316961232], [0.224635966557, 0.0, 0.01212108627], [0.202247701656, 0.0, 0.010243454327], [0.182480616057, 0.0, 0.008645589547], [0.165542819877, 0.0, 0.00729274768], [0.151545181385, 0.0, 0.006152949824]];
+  const item=id=>document.getElementById('sf-'+id);
+  const range=item('range');
+  function show(){
+    const i=Number(range.value)-1;
+    const x=54+332*i/79;
+    item('r').textContent=range.value;
+    range.setAttribute('aria-valuetext',range.value);
+    item('guide').setAttribute('x1',x);
+    item('guide').setAttribute('x2',x);
+    ['a','b','c'].forEach((id,j)=>{
+      const v=data[i][j];
+      item(id).textContent=v.toFixed(3)+'%';
+      item(id+'pt').setAttribute('cx',x);
+      item(id+'pt').setAttribute('cy',182-11*v);
     });
   }
   show();
