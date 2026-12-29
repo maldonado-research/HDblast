@@ -40,6 +40,7 @@ on:
       - 'research/HDBLAST_PUMP_20261229/**'
       - 'research/HDBLAST_PAIR_20261229/**'
       - 'research/HDBLAST_PROBE_20261229/**'
+      - 'research/HDBLAST_BLOCKS_20261229/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -94,6 +95,7 @@ jobs:
             /research/HDBLAST_PUMP_20261229/
             /research/HDBLAST_PAIR_20261229/
             /research/HDBLAST_PROBE_20261229/
+            /research/HDBLAST_BLOCKS_20261229/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -401,3 +403,17 @@ jobs:
           python -IB detector.py
           python -IB witness.py
           python -IB scattering.py
+
+      - name: Check finite scattering, protected pairs and local competition
+        working-directory: research/HDBLAST_BLOCKS_20261229
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB audit.py
+          python -IB obstruction.py
+          python -IB local.py
+          python -IB extension.py
+          python -IB higher.py
+          python -IB phase_check.py
+          python -IB dark.py
+          python -IB intervals.py
+          python -IB cartesian_blocks.py
