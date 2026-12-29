@@ -64,5 +64,42 @@ def check():
               *(round(float(y),7) for y in (f,b,f-b,f+b,val('odd'))))
 
 
+def finite():
+    from math import isqrt,factorial,sqrt
+    from collections import defaultdict
+    data=defaultdict(list)
+    for row in read('sectors'):
+        data[row['run'],row['stage']].append(row)
+    assert len(data)==12
+    for (run,stage),rows in data.items():
+        assert [int(v['N']) for v in rows]==list(range(4,21,2))
+        floor=F(0)
+        total=F(0)
+        for r in rows:
+            n=int(r['N'])
+            u=6*(n-3)
+            v=4*(n-2)
+            assert int(r['omega2'])==u+v==10*n-26
+            p,q,c=[F(r[x]) for x in ('pp','qq','c')]
+            assert p>0 and q>0 and p*q>=c*c
+            total+=p+q
+            d=(u*p+v*q)/(u+v)
+            assert abs(d-F(r['deph']))<F(1,10**13)
+            assert abs(float(d)+2*sqrt(u*v)*float(c)/(u+v)-float(r['amp']))<1.e-13
+            base=10**20
+            mix=F(isqrt(u*v*base**2)+(1 if c<0 else 0),base)
+            a=d+2*mix*c/(u+v)
+            assert a>0
+            # Use the upper Taylor bound for cos(2 omega theta) through degree 32.
+            z=F(9,100)*(u+v)
+            assert z<16
+            lo=sum((-1)**(j+1)*z**j/factorial(2*j) for j in range(1,17))/2
+            assert 0<lo<=1
+            floor+=a*lo
+        assert total<1 and floor>F(22,1000)
+        print(run,stage,'odd probability lower bound at area 0.15',int(10**8*floor)/1.e8)
+
+
 if __name__=='__main__':
     check()
+    finite()

@@ -54,7 +54,7 @@ def page(n, topic, heading, cite, data):
     for x, link, name in [(.39, "README.md", "Study"), (.51, cite, "Methods"),
                           (.655, data, "Data"), (.76, "brief.py", "Code")]:
         put(x, .061, name, 9, green, url=repo+link)
-    put(.915, .061, f"{n} / 5", 9, gray, True, ha="right")
+    put(.915, .061, f"{n} / 6", 9, gray, True, ha="right")
 
 
 def finish():
@@ -373,4 +373,66 @@ with PdfPages(root/"probe.pdf", metadata={"Title":title, "Author":"Ricardo Maldo
     put(.103, .157, "Exchange adds zero mean work here. Release still costs work and consumes time.\n"
         "Without a physical coupling, transfer within the remaining clock time is unknown.",
         9.8, ink, True, url=repo+"clock.md")
+    finish()
+
+    page(6, "FINITE EXCHANGE", "Can exchange restore even parity?", "finite.md", "sectors.csv")
+    put(.085, .827, "For these simulated states the chance of an odd count at level one stays positive\n"
+        "at every nonzero exchange area. Solving small groups of states exactly gives a\n"
+        "lower bound even when the approximation on page five no longer applies.")
+
+    sectors = read("sectors")
+    groups = {}
+    for row in sectors:
+        groups.setdefault((row["run"], row["stage"]), []).append(row)
+    for block in groups.values():
+        assert [int(r["N"]) for r in block] == list(range(4,21,2))
+        assert sum(float(r["pp"])+float(r["qq"]) for r in block) <= 1
+        for r in block:
+            n = int(r["N"])
+            f, g = np.sqrt([6*(n-3),4*(n-2)])
+            omega2 = float(r["omega2"])
+            assert omega2 == 10*n-26
+            amp = float(r["amp"])
+            p,q,c = (float(r[k]) for k in ("pp", "qq", "c"))
+            assert 0 < amp <= p+q+1e-14 and c*c <= p*q+1e-14
+            assert abs(amp-(f*f*p+g*g*q+2*f*g*c)/omega2) < 1.e-12
+            # Reconstruct the exact middle-state weight via the three eigenvectors.
+            energy, v = np.linalg.eigh([[0,f,0],[f,0,g],[0,g,0]])
+            density = np.array([[p,0,c],[0,0,0],[c,0,q]])
+            for angle in (.15,.4,.6):
+                middle = (v[1]*np.exp(-1j*angle*energy))@v.T
+                weight = middle@density@middle.conj()
+                assert abs(weight-amp*np.sin(np.sqrt(omega2)*angle)**2) < 1.e-12
+
+    put(.085, .733, "Lower bound on the probability of an odd count", 11.6, green, True)
+    ax = axes(.149, .503, .51, .192)
+    grid = np.arange(601)/1000
+    ax.axvline(.15,ls="--",lw=1.0,color=gray)
+    examples = [("B10b1_full","ground"), ("B10b0_full","pulse"), ("B10b1_full","pulse")]
+    put(.71, .688, "At area 0.15", 10.4, ink, True)
+    for j,key in enumerate(examples):
+        block = groups[key]
+        floor = column(block,"amp") @ np.sin(np.outer(np.sqrt(column(block,"omega2")),grid))**2
+        ax.plot(grid,100*floor,color=colors[j],lw=1.8,ls=("--","-","-.")[j])
+        assert round(100*floor[150],3) == (2.557,2.437,2.619)[j]
+        put(.71, .642-.045*j, names[j], 9.7, colors[j], True)
+        put(.915,.642-.045*j, f"{floor[150]:.3%}", 9.7, colors[j], True, ha="right")
+    ax.set_xlim(0,.6)
+    ax.set_ylim(0,5)
+    ax.set_xticks([0,.15,.30,.45,.60],["0","0.15","0.30","0.45","0.60"])
+    ax.set_yticks(range(6),[f"{i}%" for i in range(6)])
+    ax.set_xlabel("Exchange pulse area θ", fontsize=9.4, labelpad=4)
+    put(.085, .438, "Finest grid   /   Each curve sums nine selected groups. Other groups may add probability. Comparing\n"
+        "the lower bounds alone cannot rank the actual probabilities. Pulse area measures integrated coupling.",
+        9, gray, url=repo+"finite.py")
+    section(.371, "How the bound works",
+            "For even total count N from 4 to 20 and free energy N + 4, rotational symmetry\n"
+            "selects three states with counts (N − 4 + j, 4 − 2j, j) for j = 0, 1, 2. Only the middle\n"
+            "state has odd count at level one. Its two couplings are √(6(N − 3)) and √(4(N − 2)).")
+    put(.085, .252, "Each group contributes a positive weight times sin²(θ √(10N − 26)). For N = 4\n"
+        "and 6 the frequencies have irrational ratio √(14/34). Their zeros coincide only at\n"
+        "θ = 0. The bound still approaches zero for arbitrarily small nonzero areas.")
+    tint(.103,.167)
+    put(.103,.155, "Exchange area 0.15 and conformal release time 0.15 are different quantities.\n"
+        "These selected states give neither the total probability nor a physical rate.", 9.8, ink, True)
     finish()

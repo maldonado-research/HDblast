@@ -15,11 +15,12 @@ for key in list(cases):
 for key in ('B10b1_mesh','B10b1_time','B0b1_three'):
     cases[key]=(0,150)
 cases['B3b1_three']=(0,150,400)
-tables=['results','pulses','passes','schmidt','release','moments','correlations']
+tables=['results','pulses','passes','schmidt','release','moments','correlations','sectors']
 
 
 def run(key):
     from exchange import correlate
+    from finite import sector
     from emit import one
     from switch import release
     prefix,tag=key.split('_')
@@ -28,6 +29,7 @@ def run(key):
     summary=[]
     moments=[]
     correlations=[]
+    sectors=[]
     for t in cases[key]:
         for stage,u in [('ground',wave.u),('pulse',state)]:
             s,q,last=release(wave,u,key,stage,t,1000 if tag=='time' else 500)
@@ -35,7 +37,9 @@ def run(key):
             moments.extend(q)
             if t==150 and g==10 and tag in ('three','adapt','large','full'):
                 correlations.append(correlate(wave,last,key,stage))
-    return *out,summary,moments,correlations
+                if b or stage=='pulse':
+                    sectors.extend(sector(wave,last,key,stage))
+    return *out,summary,moments,correlations,sectors
 
 
 def compare(name,rows,labels):
