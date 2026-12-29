@@ -1233,6 +1233,25 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 #blocks figcaption{margin-top:.8rem}
 #blocks details table{max-width:40rem}
 #blocks table{font-variant-numeric:tabular-nums}#blocks tbody td{padding-left:.5rem}#blocks figure svg{display:block;margin:.9rem auto 0}#blocks figure text{font-weight:620}#bl-finding p:last-child{margin-bottom:0}
+#unmeasured{scroll-margin-top:1rem;align-items:center}
+#unmeasured>*,#um-extra>*,#unmeasured label{min-width:0}
+#um-inputs{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.15rem 0}
+#unmeasured label{flex:1 1 10.5rem;display:block;font-weight:650;font-size:.9rem}
+#unmeasured select{display:block;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:.45rem;padding:.55rem .4rem;width:100%;margin-top:.3rem;min-height:2.75rem}
+#um-finding{background:var(--wash);padding:1rem;border-radius:.6rem;margin:.85rem 0}
+#um-finding p{font-size:.93rem;margin-top:.3rem}
+#unmeasured table{font-size:.88rem;font-variant-numeric:tabular-nums}
+#unmeasured th,#unmeasured td{padding:.46rem .18rem;white-space:normal;text-align:right;overflow-wrap:anywhere}
+#unmeasured th:first-child{text-align:left}
+#um-inputs label:last-child{flex-basis:100%}
+#unmeasured figure svg{max-width:28rem;margin:.6rem auto 0}
+#unmeasured figure text{font-size:15px}
+#unmeasured details{grid-column:1/-1;margin-top:.1rem}
+#um-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem clamp(1.5rem,4.2vw,3.3rem);margin-top:1.25rem}
+#um-extra label{margin:1rem 0;max-width:18rem}
+@media(max-width:860px){#um-extra{grid-template-columns:minmax(0,1fr)}#unmeasured figure svg{max-width:32rem}}
+@media(max-width:420px){#unmeasured table{font-size:.8rem}#unmeasured figure text{font-size:17px}}
+@media(forced-colors:active){#unmeasured svg path,#unmeasured svg circle{stroke:CanvasText}#unmeasured svg text{fill:CanvasText}}
 </style>
 </head>
 <body>
@@ -1279,6 +1298,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#pair">A quantum source</a> · Can energy rise while the center stays still?</p>
 <p class="small"><a href="#probe14">A local detector</a> · When does the pulse lower the signal?</p>
 <p class="small"><a href="#blocks">After scattering</a> · Can the released field reach thermal equilibrium?</p>
+<p class="small"><a href="#unmeasured">A short interaction</a> · Can the pair signal survive?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -3156,6 +3176,71 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </figure>
 <details><summary>Why odd counts do not establish thermal equilibrium</summary>
 <p>A separate test uses a particular two-particle state at frequency 2. With any number of initially empty higher harmonics, the offset preparation retains at least 7.18% probability there if it stays rotationally invariant in the singlet subspace and each particle-number and energy sector keeps its population. A mixture of free thermal states gives at most 2.20%. A short local interaction can change those sector populations. The model has yet to show whether it produces a plasma.</p>
+</details>
+</section>
+<section id="unmeasured" class="panel conversion" aria-labelledby="um-title">
+<div>
+<div class="kicker">Local interaction · 14 oscillators</div>
+<h2 id="um-title">Can a short interaction erase the pair signal?</h2>
+<p>After release, turn a local quartic interaction on and off smoothly, then test for one specific pair at frequency 2 with every other mode empty. The control gets the same switches without the initial pulse.</p>
+<div id="um-inputs">
+<label>Conformal duration<select id="um-time" disabled><option value="0.15">0.15</option><option value="0.30" selected>0.30</option></select></label>
+<label>Interaction area<select id="um-area" disabled><option value="0.005" selected>0.005</option><option value="0.015">0.015</option><option value="0.030">0.030</option></select></label>
+<label>Before the interaction<select id="um-mode" disabled><option value="now">Start immediately</option><option value="delay">Allow any delay that fits</option><option value="joint">Measure energy and number</option></select></label>
+</div>
+<div id="um-finding" aria-live="polite" aria-atomic="true">
+<strong data-um="headline">The pair signal rises for all three inputs.</strong>
+<p data-um="reading">Measuring free energy and particle number first reverses this rise into a fall for both pulses and the control.</p>
+</div>
+<p class="small">Area is the coupling integrated over conformal time. Under the assumed expansion, less than 0.36 remains after release. The model prescribes the switch externally.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNMEASURED_20261229/unmeasured.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNMEASURED_20261229/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNMEASURED_20261229/paths.csv">Pair data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNMEASURED_20261229/speed.md">Speed limit</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_UNMEASURED_20261229/uv.md">Higher modes</a></p>
+</div>
+<figure aria-labelledby="um-plot-title">
+<h3 id="um-plot-title">Change in pair probability</h3>
+<p class="small">Percentage points · the scale adjusts to the bounds</p>
+<svg viewBox="0 0 356 204" aria-hidden="true" focusable="false">
+<path d="M178 5v166" stroke="var(--warm)" stroke-dasharray="4 4" stroke-width="1.7"/>
+<g transform="translate(0 16)"><text x="18" y="0">Centered</text>
+<path d="M18 25H338" stroke="var(--line)" stroke-width="1.6"/>
+<path data-um-path="interval0" d="M286.16607 18V32 M286.16607 25H293.85602 M293.85602 18V32" fill="none" stroke="var(--teal)" stroke-width="3.6"/></g>
+<g transform="translate(0 69)"><text x="18" y="0">Control</text>
+<path d="M18 25H338" stroke="var(--line)" stroke-width="1.6"/>
+<path data-um-path="interval1" d="M217.26422 18V32 M217.26422 25H223.77691 M223.77691 18V32" fill="none" stroke="var(--teal)" stroke-width="3.6"/></g>
+<g transform="translate(0 122)"><text x="18" y="0">Offset</text>
+<path d="M18 25H338" stroke="var(--line)" stroke-width="1.6"/>
+<path data-um-path="interval2" d="M192.39607 18V32 M192.39607 25H197.26484 M197.26484 18V32" fill="none" stroke="var(--teal)" stroke-width="3.6"/></g>
+
+<path d="M18 171h320" stroke="var(--edge)"/>
+<text x="18" y="194" data-um="left">−0.15</text>
+<text x="178" y="194" text-anchor="middle">0</text>
+<text x="338" y="194" text-anchor="end" data-um="right">+0.15</text>
+</svg>
+<table aria-label="Pair probability before and after the interaction"><thead><tr><th scope="col">Input</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Centered</th><td data-um="before0">9.226%</td><td data-um="after0">9.327 to 9.335%</td></tr><tr><th scope="row">Control</th><td data-um="before1">7.366%</td><td data-um="after1">7.402 to 7.409%</td></tr><tr><th scope="row">Offset</th><td data-um="before2">5.062%</td><td data-um="after2">5.075 to 5.081%</td></tr></tbody></table>
+<figcaption>Teal bars span the allowed changes from the starting probability. The dashed line marks zero. The intervals account for omitted states and time integration error. They assume the recorded input and exclude roundoff.</figcaption>
+</figure>
+<details>
+<summary>How do additional frequencies change the test?</summary>
+<p>Without an initial measurement, the estimated trace distance between level 2 and any mixture of free thermal states exceeds 0.0127. This means some measurement can distinguish their probabilities by more than 1.27 percentage points. The estimate covers 72 cases in the three-level model, including the control, across four preparation grids and all delays in the assumed time window.</p>
+<div id="um-extra">
+<div>
+<h3>How much interaction is necessary?</h3>
+<p class="small">Count the same pair at frequency 2, now allowing particles elsewhere. Choose how many frequency levels the model includes. Levels above 3 start empty.</p>
+<label>Frequency levels<select id="um-levels" disabled><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="12">12</option></select></label>
+<table aria-live="polite" aria-label="Lower bounds on the required absolute area"><thead><tr><th scope="col">Input</th><th scope="col">Distance ≤ 0.01</th><th scope="col">Exact match</th></tr></thead><tbody><tr><th scope="row">Centered</th><td data-um="floor0">0.013140</td><td data-um="exact0">0.019680</td></tr><tr><th scope="row">Control</th><td data-um="floor1">0.011576</td><td data-um="exact1">0.018456</td></tr><tr><th scope="row">Offset</th><td data-um="floor2">0.009279</td><td data-um="exact2">0.016904</td></tr></tbody></table>
+<p class="small" data-um="reason">With three levels, particle counts at frequency 2 stay even. That symmetry strengthens the test.</p>
+<p class="small">Each number is a lower bound on the absolute area needed for level 2 to approach a mixture of free thermal states in trace distance. Passing this threshold still leaves equilibration open.</p>
+</div>
+<div>
+<h3>What enters the empty levels?</h3>
+<p class="small">In a separate weak interaction calculation, sum over infinitely many levels. Consider events that create exactly four particles in levels 4 and above.</p>
+<label>Maximum conformal duration<select id="um-duration" disabled><option value="0.36" selected>0.36</option><option value="0.35047">0.35047</option><option value="0.30">0.30</option><option value="0.25">0.25</option><option value="0.20">0.20</option><option value="0.15">0.15</option><option value="0.10">0.10</option></select></label>
+<table aria-live="polite" aria-label="Coefficients of area squared for four particles at high frequencies"><thead><tr><th scope="col">Coefficient</th><th scope="col">Any shape</th><th scope="col">Smooth example</th></tr></thead><tbody>
+<tr><th scope="row">Probability</th><td data-um="prob">> 388</td><td data-um="pExample">≈ 569</td></tr>
+<tr><th scope="row">Energy</th><td data-um="energy">> 15,223</td><td data-um="eExample">≈ 18,070</td></tr>
+</tbody></table>
+<p class="small">These coefficients multiply the square of the signed area as the coupling tends to zero. The example uses the same smooth shape as the chart, stretched to the full duration. Energy counts only the high levels in these events. Applying this expansion directly at the finite areas above can be misleading.</p>
+</div>
+</div>
 </details>
 </section>
 </main>
@@ -5931,6 +6016,23 @@ show();
   for(const el of panel.querySelectorAll("[data-size]")) el.setAttribute("width",r[el.dataset.size]);
  }
  for(const el of inputs){el.disabled=false;el.addEventListener('change',refresh)}
+ refresh();
+})();
+</script>
+<script>
+(()=>{
+ const panel=document.getElementById('unmeasured');
+ const {pairs,speed,uv}={"pairs":{"0.15-0.005-now":{"before0":"9.226%","after0":"9.142 to 9.153%","before1":"7.366%","after1":"7.240 to 7.249%","before2":"5.062%","after2":"4.997 to 5.004%","left":"\u22120.15","right":"+0.15","interval0":"M88.77369 18V32 M88.77369 25H99.03381 M99.03381 18V32","interval1":"M44.12427 18V32 M44.12427 25H52.80445 M52.80445 18V32","interval2":"M109.18518 18V32 M109.18518 25H115.69606 M115.69606 18V32","headline":"The pair signal falls for all three inputs.","reading":"At this shorter duration all three signals fall. Measuring energy and number first makes the drop smaller."},"0.15-0.005-delay":{"before0":"9.226%","after0":"9.142 to 9.722%","before1":"7.366%","after1":"7.240 to 7.790%","before2":"5.062%","after2":"4.997 to 5.321%","left":"\u22120.5","right":"+0.5","interval0":"M151.23089 18V32 M151.23089 25H336.46141 M336.46141 18V32","interval1":"M137.83611 18V32 M137.83611 25H313.77535 M313.77535 18V32","interval2":"M157.35476 18V32 M157.35476 25H260.81629 M260.81629 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The ranges cover waits from zero through 0.21 before switching. The shell may allow less time."},"0.15-0.005-joint":{"before0":"9.226%","after0":"9.170 to 9.181%","before1":"7.366%","after1":"7.322 to 7.331%","before2":"5.062%","after2":"5.033 to 5.040%","left":"\u22120.10","right":"+0.10","interval0":"M89.19978 18V32 M89.19978 25H104.61363 M104.61363 18V32","interval1":"M108.80827 18V32 M108.80827 25H121.90226 M121.90226 18V32","interval2":"M132.76933 18V32 M132.76933 25H142.57100 M142.57100 18V32","headline":"The pair signal falls for all three inputs.","reading":"We average over the initial measurement outcomes. Without the measurement, the drop is larger for all three inputs."},"0.15-0.015-now":{"before0":"9.226%","after0":"8.320 to 9.598%","before1":"7.366%","after1":"6.467 to 7.541%","before2":"5.062%","after2":"4.438 to 5.245%","left":"\u22121","right":"+1","interval0":"M33.15438 18V32 M33.15438 25H237.45621 M237.45621 18V32","interval1":"M34.30767 18V32 M34.30767 25H206.01834 M206.01834 18V32","interval2":"M78.26584 18V32 M78.26584 25H207.13382 M207.13382 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The field evolves with all phases intact. Compare this with measuring energy and particle number first."},"0.15-0.015-delay":{"before0":"9.226%","after0":"8.320 to 11.211%","before1":"7.366%","after1":"6.467 to 9.162%","before2":"5.062%","after2":"4.438 to 6.231%","left":"\u22122","right":"+2","interval0":"M105.57611 18V32 M105.57611 25H336.73813 M336.73813 18V32","interval1":"M106.15276 18V32 M106.15276 25H321.64130 M321.64130 18V32","interval2":"M128.13213 18V32 M128.13213 25H271.44462 M271.44462 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The ranges cover waits from zero through 0.21 before switching. The shell may allow less time."},"0.15-0.015-joint":{"before0":"9.226%","after0":"8.222 to 9.492%","before1":"7.366%","after1":"6.541 to 7.621%","before2":"5.062%","after2":"4.475 to 5.284%","left":"\u22121.5","right":"+1.5","interval0":"M70.89769 18V32 M70.89769 25H206.31682 M206.31682 18V32","interval1":"M90.07784 18V32 M90.07784 25H205.17797 M205.17797 18V32","interval2":"M115.38108 18V32 M115.38108 25H201.62891 M201.62891 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"Measuring free energy and particle number first removes interference between sectors. We average over outcomes and start immediately."},"0.15-0.030-now":{"before0":"9.226%","after0":"3.497 to 15.846%","before1":"7.366%","after1":"2.453 to 12.766%","before2":"5.062%","after2":"1.476 to 9.160%","left":"\u22128","right":"+8","interval0":"M63.43011 18V32 M63.43011 25H310.38911 M310.38911 18V32","interval1":"M79.76527 18V32 M79.76527 25H285.98889 M285.98889 18V32","interval2":"M106.28994 18V32 M106.28994 25H259.94975 M259.94975 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The field evolves with all phases intact. Compare this with measuring energy and particle number first."},"0.15-0.030-delay":{"before0":"9.226%","after0":"3.497 to 18.943%","before1":"7.366%","after1":"2.453 to 16.161%","before2":"5.062%","after2":"1.471 to 11.513%","left":"\u221210","right":"+10","interval0":"M86.34377 18V32 M86.34377 25H333.46976 M333.46976 18V32","interval1":"M99.41190 18V32 M99.41190 25H318.72230 M318.72230 18V32","interval2":"M120.55099 18V32 M120.55099 25H281.21323 M281.21323 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The ranges cover waits from zero through 0.21 before switching. The shell may allow less time."},"0.15-0.030-joint":{"before0":"9.226%","after0":"3.221 to 15.251%","before1":"7.366%","after1":"2.394 to 12.631%","before2":"5.062%","after2":"1.478 to 9.165%","left":"\u22128","right":"+8","interval0":"M57.89890 18V32 M57.89890 25H298.48757 M298.48757 18V32","interval1":"M78.58528 18V32 M78.58528 25H283.28839 M283.28839 18V32","interval2":"M106.32971 18V32 M106.32971 25H260.04877 M260.04877 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"Measuring free energy and particle number first removes interference between sectors. We average over outcomes and start immediately."},"0.30-0.005-now":{"before0":"9.226%","after0":"9.327 to 9.335%","before1":"7.366%","after1":"7.402 to 7.409%","before2":"5.062%","after2":"5.075 to 5.081%","left":"\u22120.15","right":"+0.15","interval0":"M286.16607 18V32 M286.16607 25H293.85602 M293.85602 18V32","interval1":"M217.26422 18V32 M217.26422 25H223.77691 M223.77691 18V32","interval2":"M192.39607 18V32 M192.39607 25H197.26484 M197.26484 18V32","headline":"The pair signal rises for all three inputs.","reading":"Measuring free energy and particle number first reverses this rise into a fall for both pulses and the control."},"0.30-0.005-delay":{"before0":"9.226%","after0":"9.327 to 9.511%","before1":"7.366%","after1":"7.402 to 7.575%","before2":"5.062%","after2":"5.075 to 5.177%","left":"\u22120.5","right":"+0.5","interval0":"M210.44973 18V32 M210.44973 25H268.95251 M268.95251 18V32","interval1":"M189.77918 18V32 M189.77918 25H244.95236 M244.95236 18V32","interval2":"M182.31876 18V32 M182.31876 25H214.67506 M214.67506 18V32","headline":"The pair signal rises for all three inputs.","reading":"The ranges cover waits from zero through 0.06 before switching. The shell may allow less time."},"0.30-0.005-joint":{"before0":"9.226%","after0":"9.177 to 9.185%","before1":"7.366%","after1":"7.327 to 7.334%","before2":"5.062%","after2":"5.037 to 5.042%","left":"\u22120.05","right":"+0.05","interval0":"M22.88536 18V32 M22.88536 25H45.76915 M45.76915 18V32","interval1":"M57.24987 18V32 M57.24987 25H76.68934 M76.68934 18V32","interval2":"M99.12722 18V32 M99.12722 25H113.67852 M113.67852 18V32","headline":"The pair signal falls for all three inputs.","reading":"Without the initial measurement, the signal rises instead. The reversal also occurs in the control."},"0.30-0.015-now":{"before0":"9.226%","after0":"9.065 to 9.905%","before1":"7.366%","after1":"7.111 to 7.820%","before2":"5.062%","after2":"4.780 to 5.306%","left":"\u22120.75","right":"+0.75","interval0":"M143.63003 18V32 M143.63003 25H322.73462 M322.73462 18V32","interval1":"M123.80388 18V32 M123.80388 25H274.85961 M274.85961 18V32","interval2":"M117.90666 18V32 M117.90666 25H229.98492 M229.98492 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The field evolves with all phases intact. Compare this with measuring energy and particle number first."},"0.30-0.015-delay":{"before0":"9.226%","after0":"9.065 to 10.426%","before1":"7.366%","after1":"7.111 to 8.331%","before2":"5.062%","after2":"4.780 to 5.605%","left":"\u22121.5","right":"+1.5","interval0":"M160.81491 18V32 M160.81491 25H305.90576 M305.90576 18V32","interval1":"M150.90184 18V32 M150.90184 25H280.89095 M280.89095 18V32","interval2":"M147.95326 18V32 M147.95326 25H235.87669 M235.87669 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The ranges cover waits from zero through 0.06 before switching. The shell may allow less time."},"0.30-0.015-joint":{"before0":"9.226%","after0":"8.499 to 9.313%","before1":"7.366%","after1":"6.772 to 7.464%","before2":"5.062%","after2":"4.643 to 5.162%","left":"\u22120.75","right":"+0.75","interval0":"M22.89892 18V32 M22.89892 25H196.44846 M196.44846 18V32","interval1":"M51.42830 18V32 M51.42830 25H198.92343 M198.92343 18V32","interval2":"M88.64482 18V32 M88.64482 25H199.14565 M199.14565 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"Measuring free energy and particle number first removes interference between sectors. We average over outcomes and start immediately."},"0.30-0.030-now":{"before0":"9.226%","after0":"5.897 to 14.163%","before1":"7.366%","after1":"4.426 to 11.377%","before2":"5.062%","after2":"2.680 to 7.744%","left":"\u22125","right":"+5","interval0":"M71.47915 18V32 M71.47915 25H335.95852 M335.95852 18V32","interval1":"M83.94095 18V32 M83.94095 25H306.33763 M306.33763 18V32","interval2":"M101.78202 18V32 M101.78202 25H263.82090 M263.82090 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The field evolves with all phases intact. Compare this with measuring energy and particle number first."},"0.30-0.030-delay":{"before0":"9.226%","after0":"5.897 to 15.245%","before1":"7.366%","after1":"4.426 to 12.534%","before2":"5.062%","after2":"2.680 to 8.519%","left":"\u22128","right":"+8","interval0":"M111.42444 18V32 M111.42444 25H298.37031 M298.37031 18V32","interval1":"M119.21306 18V32 M119.21306 25H281.34951 M281.34951 18V32","interval2":"M130.36374 18V32 M130.36374 25H247.13569 M247.13569 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"The ranges cover waits from zero through 0.06 before switching. The shell may allow less time."},"0.30-0.030-joint":{"before0":"9.226%","after0":"4.904 to 12.599%","before1":"7.366%","after1":"3.779 to 10.325%","before2":"5.062%","after2":"2.467 to 7.380%","left":"\u22125","right":"+5","interval0":"M39.69695 18V32 M39.69695 25H285.90174 M285.90174 18V32","interval1":"M63.25030 18V32 M63.25030 25H272.67460 M272.67460 18V32","interval2":"M94.96987 18V32 M94.96987 25H252.14314 M252.14314 18V32","headline":"The bounds allow a rise or a fall for each input.","reading":"Measuring free energy and particle number first removes interference between sectors. We average over outcomes and start immediately."}},"speed":{"3":{"floor0":"0.013140","exact0":"0.019680","floor1":"0.011576","exact1":"0.018456","floor2":"0.009279","exact2":"0.016904","reason":"With three levels, particle counts at frequency 2 stay even. That symmetry strengthens the test."},"4":{"floor0":"0.005443","exact0":"0.006749","floor1":"0.004236","exact1":"0.005613","floor2":"0.002340","exact2":"0.003871","reason":"Higher levels can share the parity constraint. The test uses the pair probability alone and weakens as more levels enter."},"5":{"floor0":"0.003797","exact0":"0.004709","floor1":"0.002956","exact1":"0.003916","floor2":"0.001633","exact2":"0.002701","reason":"Higher levels can share the parity constraint. The test uses the pair probability alone and weakens as more levels enter."},"6":{"floor0":"0.002744","exact0":"0.003403","floor1":"0.002136","exact1":"0.002830","floor2":"0.001180","exact2":"0.001952","reason":"Higher levels can share the parity constraint. The test uses the pair probability alone and weakens as more levels enter."},"7":{"floor0":"0.002045","exact0":"0.002536","floor1":"0.001592","exact1":"0.002109","floor2":"0.000879","exact2":"0.001454","reason":"Higher levels can share the parity constraint. The test uses the pair probability alone and weakens as more levels enter."},"8":{"floor0":"0.001563","exact0":"0.001939","floor1":"0.001217","exact1":"0.001612","floor2":"0.000672","exact2":"0.001112","reason":"Higher levels can share the parity constraint. The test uses the pair probability alone and weakens as more levels enter."},"12":{"floor0":"0.000651","exact0":"0.000807","floor1":"0.000506","exact1":"0.000671","floor2":"0.000280","exact2":"0.000463","reason":"Higher levels can share the parity constraint. The test uses the pair probability alone and weakens as more levels enter."}},"uv":{"0.36":{"prob":"> 388","energy":"> 15,223","pExample":"\u2248 569","eExample":"\u2248 18,070"},"0.35047":{"prob":"> 471","energy":"> 18,748","pExample":"\u2248 696","eExample":"\u2248 22,350"},"0.30":{"prob":"> 1,390","energy":"> 60,043","pExample":"\u2248 2,111","eExample":"\u2248 73,470"},"0.25":{"prob":"> 4,524","energy":"> 217,798","pExample":"\u2248 6,992","eExample":"\u2248 274,400"},"0.20":{"prob":"> 17,405","energy":"> 970,362","pExample":"\u2248 27,150","eExample":"\u2248 1,263,000"},"0.15":{"prob":"> 88,736","energy":"> 6,073,278","pExample":"\u2248 138,900","eExample":"\u2248 8,247,000"},"0.10":{"prob":"> 778,193","energy":"> 71,835,603","pExample":"\u2248 1,217,000","eExample":"\u2248 104,800,000"}}};
+ const read=id=>panel.querySelector('#um-'+id).value;
+ function refresh(){
+  const record={...pairs[read('time')+'-'+read('area')+'-'+read('mode')],...speed[read('levels')],...uv[read('duration')]};
+  for(const e of panel.querySelectorAll('[data-um]')) e.textContent=record[e.dataset.um];
+  for(const e of panel.querySelectorAll('[data-um-path]')) e.setAttribute('d',record[e.dataset.umPath]);
+ }
+ for(const e of panel.querySelectorAll('select')){
+  e.disabled=false;
+  e.addEventListener('change',refresh);
+ }
  refresh();
 })();
 </script>
