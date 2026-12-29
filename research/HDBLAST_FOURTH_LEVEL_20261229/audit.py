@@ -3,6 +3,7 @@
 This checks stored results and selected identities. It does not rerun dynamics.
 """
 import csv
+import sys
 from itertools import product
 from math import isclose, isfinite, sqrt
 from pathlib import Path
@@ -119,6 +120,9 @@ def pair():
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Keep assertions enabled.')
+    sys.path.insert(0,str(HERE))
+    from uniform import run
+    run(HERE)
     timing()
     filter_audit()
     clock()

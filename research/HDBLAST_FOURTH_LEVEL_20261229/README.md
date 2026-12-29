@@ -22,7 +22,9 @@ At area 0.005 the [thirty-oscillator calculation](four.md) gives a probability a
 
 A [separate measurement](clock.md) of the four oscillators at frequency two excludes even ensembles uniform at each level-two count. At area 0.005, the estimated trace distance stays above 0.03174 with four levels, 0.01909 with five and 0.00796 with six. The auxiliary wall can fund all 108 tested switches at each of these cutoffs in expectation. Four of the 108 comparisons at seven levels give no funding guarantee.
 
-These are conditional calculations. Symmetry-constrained equilibrium, other particles and a real environment could change the comparison. The [higher-frequency cost](filter.md) grows sharply in the weak vacuum calculation. Neither a hot plasma nor an astronomical observation follows from the pair signal.
+A [whole-field test](uniform.md) allows equilibrium to respect angular symmetry and parity and to have arbitrary weights across free energy and particle number. Uniformity within those blocks still leaves a four-level distance above 0.00739 at area 0.005. This test requires a global measurement. Local equilibrium remains possible.
+
+These are conditional calculations. Additional conserved quantities, other particles and a real environment could change the comparison. The [higher-frequency cost](filter.md) grows sharply in the weak vacuum calculation. Neither a hot plasma nor an astronomical observation follows from the pair signal.
 
 ## Next test
 
