@@ -1100,6 +1100,42 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 #act-tests th,#act-tests td{padding:.46rem .34rem}
 #act-tests tr[aria-current=true]{background:var(--wash);color:var(--teal);font-weight:650}
 @media(max-width:430px){#act-tests{font-size:clamp(.7rem,3.6vw,.85rem)}#act-tests td,#act-tests th{padding-inline:.08rem}}
+#resonance{scroll-margin-top:1rem;align-items:center}
+#resonance figure{min-width:0}
+#res-controls label{font-size:.92rem;font-weight:620}
+#res-case{width:100%;font:inherit;font-weight:630;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:.4rem;padding:.52rem .36rem;margin:.24rem 0 1.25rem}
+.res-head,.res-readout,.res-buttons{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .6rem;flex-wrap:wrap}
+.res-head>div{color:var(--teal);font-size:.9rem;font-weight:640}
+.res-head>div+div{text-align:right;color:var(--warm)}
+.res-head strong{display:block;font:normal clamp(1.55rem,3.1vw,2.15rem)/1.23 Georgia,serif}
+#res-track{margin:1rem .5rem 2.75rem;height:.82rem;position:relative;background:repeating-linear-gradient(to right,var(--edge) 0 1px,transparent 1px calc(100% / 6));border-right:1px solid var(--edge)}
+#res-track:before,#res-track div{content:"";position:absolute;top:50%;transform:translateY(-50%);height:2px;background:var(--line);inset-inline:0}
+#res-track div{background:var(--sub);left:var(--lo);right:calc(100% - var(--hi))}
+#res-track i,#res-track b{position:absolute;top:50%;transform:translate(-50%,-50%);height:.98rem;width:.98rem;border-radius:50%;left:var(--lo);background:var(--teal);box-shadow:0 0 0 2px var(--panel)}
+#res-track b{left:var(--hi);background:var(--panel);border:3px solid var(--warm)}
+#res-track span{position:absolute;top:1.15rem;font-size:.8rem;color:var(--sub)}
+#res-track span:nth-of-type(2){left:33.33%;transform:translateX(-50%)}
+#res-track span:nth-of-type(3){left:66.67%;transform:translateX(-50%)}
+#res-track span:last-child{right:0}
+#res-pulse{grid-column:1/-1;display:grid;grid-template-columns:inherit;column-gap:inherit;row-gap:1rem;border-top:1px solid var(--line);padding-top:1.35rem;align-items:center}
+#resonance .key{gap:.28rem 1rem;font-size:.86rem;margin:.55rem 0}
+#resonance .res-empty{width:1.45rem;height:0;border-radius:0;border-top:2px dashed var(--warm)}
+.res-readout{font-size:.93rem}
+.res-readout strong{color:var(--teal);font-size:1.2rem}
+#res-chart{max-width:33rem;width:100%;margin:.5rem auto}
+#res-chart text{font-size:16px;font-weight:530}
+#res-adjust{margin-top:.76rem}
+.res-buttons{justify-content:flex-start}
+.res-buttons button{padding:.54rem .7rem}
+#res-fallback{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1rem;color:var(--sub);font-size:.9rem}
+@media(max-width:430px){
+ #res-case{font-size:.91rem}
+ .res-head>div{font-size:clamp(.73rem,3.6vw,.88rem)}
+ #res-track span{font-size:.72rem}
+ #res-chart text{font-size:17px} #res-chart text[data-res]{font-size:16px}
+ .res-buttons button{font-size:.82rem;padding:.55rem .46rem}
+}
+@media print{#res-controls,#res-adjust{display:none}#res-fallback{display:block!important}}
 </style>
 </head>
 <body>
@@ -1141,6 +1177,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#surface-field">Particle spectrum</a> · Can radiation appear before a plasma forms?</p>
 <p class="small"><a href="#induced-expansion">Vacuum fluctuations</a> · Which measurement separates the pulses best?</p>
 <p class="small"><a href="#activation">Active intervals</a> · Can the same expansion change hide a different interaction history?</p>
+<p class="small"><a href="#resonance">After release</a> · Can collisions make the lowest mode look thermal by radius 4?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2803,6 +2840,67 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <tbody><tr data-setting="lower"><th scope="row">0.902523</th><td>51.654%</td><td>≤57.570%</td><td>59.344%</td></tr><tr data-setting="middle"><th scope="row">0.910000</th><td>51.849%</td><td>≤53.588%</td><td>54.716%</td></tr><tr data-setting="upper" aria-current="true"><th scope="row">0.918844</th><td>51.336%</td><td>≤53.016%</td><td>53.666%</td></tr><tr data-setting="nominal"><th scope="row">1.000000</th><td>50.011%</td><td>≤50.081%</td><td>50.084%</td></tr></tbody>
 </table>
 </div>
+</section>
+<section id="resonance" class="panel conversion" aria-labelledby="res-title">
+<div>
+<div class="kicker">After release · Resonant collisions</div>
+<h2 id="res-title">Can the lowest mode look thermal by radius 4?</h2>
+<p>The lowest wave is uniform across the sphere. Initially, counting its quanta always gives an even number. A thermal field with the same mean energy would give <strong>odd counts about 34–42% of the time.</strong></p>
+<p>Give the field a quartic interaction λφ⁴/4! from the last switch-off to radius 4. First keep only resonant collisions, which conserve both particle count and free conformal energy. At |λ| = 1, even the upper bound on the chance of an odd count falls far short.</p>
+<p class="small">To come within 0.01 in total variation, the odd probability must reach at least the thermal value minus one percentage point. Meeting this condition alone would leave the rest of the distribution untested.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONANCE_20261229/resonance.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONANCE_20261229/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONANCE_20261229/projector.md">Speed limit</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONANCE_20261229/block.md">Exact example</a></p>
+</div>
+<figure aria-labelledby="res-caption">
+<div id="res-controls" hidden>
+<label for="res-case">Pulse and threshold factor <i>r</i> for both tests</label>
+<select id="res-case" aria-controls="res-odds res-response"><option value="A_nominal">A · Reference · 1</option><option value="A_lower">A · Lower · 0.902523</option><option value="A_middle">A · Intermediate · 0.91</option><option value="A_upper">A · Upper · 0.918844</option><option value="B_nominal">B · Reference · 1</option><option value="B_lower">B · Lower · 0.902523</option><option value="B_middle">B · Intermediate · 0.91</option><option value="B_upper" selected>B · Upper · 0.918844</option></select>
+</div>
+<div id="res-odds" aria-live="polite" aria-atomic="true">
+<div class="res-head"><div><span>Resonant ceiling</span><strong data-res="cap">0.05250%</strong></div><div><span>Required minimum</span><strong data-res="needed">39.94%</strong></div></div>
+<div id="res-track" aria-hidden="true" style="--lo:45.33526815435415%;--hi:93.35711898352358%">
+<div></div><i></i><b></b>
+<span>0.0001%</span><span>0.01%</span><span>1%</span><span>100%</span>
+</div>
+<dl>
+<div class="stat"><dt>Thermal odd probability</dt><dd data-res="target">40.94%</dd></div>
+<div class="stat"><dt>Conformal time Δη</dt><dd data-res="eta">0.04202</dd></div>
+<div class="stat"><dt>Necessary strength</dt><dd>|λ| &gt; <span data-res="strength">29.85</span></dd></div>
+</dl>
+</div>
+<figcaption id="res-caption">Odd counts at radius 4 on a logarithmic scale. Each tick increases the probability tenfold. The strength bound assumes the same expansion history even at large coupling.</figcaption>
+</figure>
+<div id="res-pulse">
+<div>
+<div class="kicker">Separate test · Finite pulse</div>
+<h3>Same counts, different phase</h3>
+<p>Now switch the interaction on and off smoothly over the same interval, keeping all frequencies and the same average coupling. The switch can supply energy. The curve shows the coefficient <i>D</i> in the weak-coupling approximation <strong>odd probability ≈ λ²<i>D</i></strong>. This approximation can fail at unit coupling.</p>
+<p>Rotate the lowest mode’s squeezing amplitude <i>z</i>₁ while holding every initial count probability fixed. Half a turn flips its sign. This changes how the different contributions interfere.</p>
+<p><strong>Does the effect require populated higher modes?</strong> Emptying all higher modes at the start reproduces the eight sign-flip ratios within 0.2%. The ratio alone tells us little about energy transfer between occupied modes.</p>
+<p class="small">Both tests use 320 radial cells and 512 harmonic levels. <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONANCE_20261229/switching.md">Finite pulse</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONANCE_20261229/rotation.csv">Phase data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESONANCE_20261229/triplets.md">Higher-mode check</a></p>
+</div>
+<figure id="res-response" aria-labelledby="res-phase-caption">
+<div class="res-readout"><b data-res="label">B · Upper · 0.918844</b><span>Sign-flip ratio <strong data-res="ratio">524.2×</strong></span></div>
+<div class="key"><span><i class="dot"></i>Pulse coefficient D</span><span><i class="res-empty"></i>Vacuum input</span></div>
+<svg id="res-chart" viewBox="0 0 430 195" role="img" aria-labelledby="res-desc">
+<title id="res-desc">Pulse coefficient for B · Upper · 0.918844. At 0° it is 0.0001319 and at 180° it is 0.0691332.</title>
+<path d="M60 18H400M60 88H400M60 158H400M60 18V158M145 18V158M230 18V158M315 18V158M400 18V158" stroke="var(--line)" fill="none"/>
+<g text-anchor="end"><text x="50" y="24" data-res="top">0.08</text><text x="50" y="94" data-res="middle">0.04</text><text x="50" y="164">0</text></g>
+<g text-anchor="middle"><text x="60" y="184">0°</text><text x="145" y="184">90°</text><text x="230" y="184">180°</text><text x="315" y="184">270°</text><text x="400" y="184">360°</text></g>
+<path id="res-area" d="M60.00 157.77 61.89 157.64 63.78 157.44 65.67 157.17 67.56 156.82 69.44 156.40 71.33 155.91 73.22 155.35 75.11 154.72 77.00 154.02 78.89 153.24 80.78 152.41 82.67 151.50 84.56 150.53 86.44 149.49 88.33 148.39 90.22 147.23 92.11 146.00 94.00 144.72 95.89 143.38 97.78 141.98 99.67 140.53 101.56 139.03 103.44 137.48 105.33 135.87 107.22 134.22 109.11 132.53 111.00 130.79 112.89 129.01 114.78 127.20 116.67 125.34 118.56 123.46 120.44 121.54 122.33 119.59 124.22 117.62 126.11 115.62 128.00 113.59 129.89 111.55 131.78 109.49 133.67 107.42 135.56 105.33 137.44 103.24 139.33 101.13 141.22 99.03 143.11 96.92 145.00 94.81 146.89 92.70 148.78 90.60 150.67 88.51 152.56 86.43 154.44 84.36 156.33 82.31 158.22 80.28 160.11 78.27 162.00 76.28 163.89 74.32 165.78 72.38 167.67 70.48 169.56 68.60 171.44 66.77 173.33 64.97 175.22 63.21 177.11 61.49 179.00 59.81 180.89 58.19 182.78 56.61 184.67 55.07 186.56 53.59 188.44 52.17 190.33 50.80 192.22 49.48 194.11 48.23 196.00 47.03 197.89 45.89 199.78 44.82 201.67 43.81 203.56 42.87 205.44 41.99 207.33 41.19 209.22 40.45 211.11 39.77 213.00 39.17 214.89 38.64 216.78 38.19 218.67 37.80 220.56 37.49 222.44 37.24 224.33 37.08 226.22 36.98 228.11 36.96 230.00 37.02 231.89 37.14 233.78 37.34 235.67 37.62 237.56 37.96 239.44 38.38 241.33 38.87 243.22 39.44 245.11 40.07 247.00 40.77 248.89 41.54 250.78 42.38 252.67 43.29 254.56 44.26 256.44 45.30 258.33 46.40 260.22 47.56 262.11 48.78 264.00 50.07 265.89 51.41 267.78 52.80 269.67 54.25 271.56 55.76 273.44 57.31 275.33 58.91 277.22 60.56 279.11 62.26 281.00 63.99 282.89 65.77 284.78 67.59 286.67 69.44 288.56 71.33 290.44 73.25 292.33 75.20 294.22 77.17 296.11 79.17 298.00 81.19 299.89 83.23 301.78 85.29 303.67 87.37 305.56 89.45 307.44 91.55 309.33 93.65 311.22 95.76 313.11 97.87 315.00 99.98 316.89 102.08 318.78 104.18 320.67 106.27 322.56 108.35 324.44 110.42 326.33 112.47 328.22 114.51 330.11 116.52 332.00 118.51 333.89 120.47 335.78 122.41 337.67 124.31 339.56 126.18 341.44 128.02 343.33 129.82 345.22 131.58 347.11 133.30 349.00 134.97 350.89 136.60 352.78 138.18 354.67 139.71 356.56 141.19 358.44 142.62 360.33 143.99 362.22 145.30 364.11 146.56 366.00 147.76 367.89 148.89 369.78 149.96 371.67 150.97 373.56 151.91 375.44 152.79 377.33 153.60 379.22 154.34 381.11 155.01 383.00 155.61 384.89 156.14 386.78 156.60 388.67 156.99 390.56 157.30 392.44 157.54 394.33 157.71 396.22 157.80 398.11 157.82 400.00 157.77L400 158H60Z" fill="var(--wash)" opacity=".72"/>
+<path id="res-vac" d="M60 152.5458H400" stroke="var(--warm)" stroke-width="2" stroke-dasharray="6 6"/>
+<path id="res-line" d="M60.00 157.77 61.89 157.64 63.78 157.44 65.67 157.17 67.56 156.82 69.44 156.40 71.33 155.91 73.22 155.35 75.11 154.72 77.00 154.02 78.89 153.24 80.78 152.41 82.67 151.50 84.56 150.53 86.44 149.49 88.33 148.39 90.22 147.23 92.11 146.00 94.00 144.72 95.89 143.38 97.78 141.98 99.67 140.53 101.56 139.03 103.44 137.48 105.33 135.87 107.22 134.22 109.11 132.53 111.00 130.79 112.89 129.01 114.78 127.20 116.67 125.34 118.56 123.46 120.44 121.54 122.33 119.59 124.22 117.62 126.11 115.62 128.00 113.59 129.89 111.55 131.78 109.49 133.67 107.42 135.56 105.33 137.44 103.24 139.33 101.13 141.22 99.03 143.11 96.92 145.00 94.81 146.89 92.70 148.78 90.60 150.67 88.51 152.56 86.43 154.44 84.36 156.33 82.31 158.22 80.28 160.11 78.27 162.00 76.28 163.89 74.32 165.78 72.38 167.67 70.48 169.56 68.60 171.44 66.77 173.33 64.97 175.22 63.21 177.11 61.49 179.00 59.81 180.89 58.19 182.78 56.61 184.67 55.07 186.56 53.59 188.44 52.17 190.33 50.80 192.22 49.48 194.11 48.23 196.00 47.03 197.89 45.89 199.78 44.82 201.67 43.81 203.56 42.87 205.44 41.99 207.33 41.19 209.22 40.45 211.11 39.77 213.00 39.17 214.89 38.64 216.78 38.19 218.67 37.80 220.56 37.49 222.44 37.24 224.33 37.08 226.22 36.98 228.11 36.96 230.00 37.02 231.89 37.14 233.78 37.34 235.67 37.62 237.56 37.96 239.44 38.38 241.33 38.87 243.22 39.44 245.11 40.07 247.00 40.77 248.89 41.54 250.78 42.38 252.67 43.29 254.56 44.26 256.44 45.30 258.33 46.40 260.22 47.56 262.11 48.78 264.00 50.07 265.89 51.41 267.78 52.80 269.67 54.25 271.56 55.76 273.44 57.31 275.33 58.91 277.22 60.56 279.11 62.26 281.00 63.99 282.89 65.77 284.78 67.59 286.67 69.44 288.56 71.33 290.44 73.25 292.33 75.20 294.22 77.17 296.11 79.17 298.00 81.19 299.89 83.23 301.78 85.29 303.67 87.37 305.56 89.45 307.44 91.55 309.33 93.65 311.22 95.76 313.11 97.87 315.00 99.98 316.89 102.08 318.78 104.18 320.67 106.27 322.56 108.35 324.44 110.42 326.33 112.47 328.22 114.51 330.11 116.52 332.00 118.51 333.89 120.47 335.78 122.41 337.67 124.31 339.56 126.18 341.44 128.02 343.33 129.82 345.22 131.58 347.11 133.30 349.00 134.97 350.89 136.60 352.78 138.18 354.67 139.71 356.56 141.19 358.44 142.62 360.33 143.99 362.22 145.30 364.11 146.56 366.00 147.76 367.89 148.89 369.78 149.96 371.67 150.97 373.56 151.91 375.44 152.79 377.33 153.60 379.22 154.34 381.11 155.01 383.00 155.61 384.89 156.14 386.78 156.60 388.67 156.99 390.56 157.30 392.44 157.54 394.33 157.71 396.22 157.80 398.11 157.82 400.00 157.77" fill="none" stroke="var(--teal)" stroke-width="3"/>
+<path id="res-guide" d="M230 158V37.02" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle id="res-marker" cx="230" cy="37.02" r="6" stroke="var(--panel)" stroke-width="2" fill="var(--teal)"/>
+</svg>
+<div id="res-adjust" hidden>
+<div class="tag"><label for="res-angle">Phase rotation</label><output for="res-angle" id="res-current"></output></div>
+<input type="range" id="res-angle" min="0" max="360" value="180" step="1">
+<div class="res-buttons"><button id="res-zero" type="button">Original · 0°</button><button id="res-turn" type="button">Flip sign · 180°</button></div>
+</div>
+<figcaption id="res-phase-caption">The coefficient changes from <strong data-res="original">0.0001319</strong> at the original phase to <strong data-res="flip">0.0691332</strong> after a half turn. The dashed line shows the coefficient for an initially empty field.</figcaption>
+</figure>
+</div>
+<div id="res-fallback"><h3>All eight preparations</h3><p>The figures above show B at the upper threshold match. Each entry compares odd-count probabilities in the resonant test, then the weak-pulse coefficient at 0° and 180°.</p><p><b>A · Reference · 1</b><br>Ceiling 0.000250% · Required ≈ 33.22% · Thermal 34.22%<br>Δη = 0.12962 · |λ| &gt; 419.02<br>Pulse coefficient 0.0004993 → 0.0025723 (5.2×)</p><p><b>A · Lower · 0.902523</b><br>Ceiling 0.03025% · Required ≈ 40.36% · Thermal 41.36%<br>Δη = 0.01794 · |λ| &gt; 39.58<br>Pulse coefficient 0.0017445 → 0.2938488 (168.4×)</p><p><b>A · Intermediate · 0.91</b><br>Ceiling 0.02965% · Required ≈ 40.62% · Thermal 41.62%<br>Δη = 0.02028 · |λ| &gt; 40.13<br>Pulse coefficient 0.0007815 → 0.1999521 (255.9×)</p><p><b>A · Upper · 0.918844</b><br>Ceiling 0.04531% · Required ≈ 39.87% · Thermal 40.87%<br>Δη = 0.03936 · |λ| &gt; 32.10<br>Pulse coefficient 0.0001483 → 0.0735334 (495.9×)</p><p><b>B · Reference · 1</b><br>Ceiling 0.000235% · Required ≈ 33.22% · Thermal 34.22%<br>Δη = 0.12575 · |λ| &gt; 431.70<br>Pulse coefficient 0.0005150 → 0.0026655 (5.2×)</p><p><b>B · Lower · 0.902523</b><br>Ceiling 0.03864% · Required ≈ 40.42% · Thermal 41.42%<br>Δη = 0.01985 · |λ| &gt; 35.04<br>Pulse coefficient 0.0015323 → 0.2665107 (173.9×)</p><p><b>B · Intermediate · 0.91</b><br>Ceiling 0.05232% · Required ≈ 40.71% · Thermal 41.71%<br>Δη = 0.02654 · |λ| &gt; 30.24<br>Pulse coefficient 0.0005346 → 0.1525762 (285.4×)</p><p><b>B · Upper · 0.918844</b><br>Ceiling 0.05250% · Required ≈ 39.94% · Thermal 40.94%<br>Δη = 0.04202 · |λ| &gt; 29.85<br>Pulse coefficient 0.0001319 → 0.0691332 (524.2×)</p></div>
 </section>
 </main>
 <footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
@@ -5456,6 +5554,49 @@ refresh();
   show();
   select.addEventListener('change',show);
   node('controls').hidden=false;
+  node('fallback').hidden=true;
+})();
+</script>
+<script>
+(()=>{
+  const cases={"B_nominal":{"fields":{"label":"B · Reference · 1","cap":"0.000235%","needed":"33.22%","target":"34.22%","eta":"0.12575","strength":"431.70","ratio":"5.2×","original":"0.0005150","flip":"0.0026655","top":"0.004","middle":"0.002"},"plot":{"x1":6.1740980625283655,"x2":92.02377384381477,"a":0.0015902355470142726,"b":-0.0010752434111176226,"c":-0.0007004459993747386,"max":0.004,"vacuum":0.000984906864705347}},"B_lower":{"fields":{"label":"B · Lower · 0.902523","cap":"0.03864%","needed":"40.42%","target":"41.42%","eta":"0.01985","strength":"35.04","ratio":"173.9×","original":"0.0015323","flip":"0.2665107","top":"0.3","middle":"0.15"},"plot":{"x1":43.116664301209404,"x2":93.44287474905535,"a":0.13402148249339352,"b":-0.1324891951992626,"c":0.019403805141396835,"max":0.3,"vacuum":0.0066677409517374}},"B_middle":{"fields":{"label":"B · Intermediate · 0.91","cap":"0.05232%","needed":"40.71%","target":"41.71%","eta":"0.02654","strength":"30.24","ratio":"285.4×","original":"0.0005346","flip":"0.1525762","top":"0.16","middle":"0.08"},"plot":{"x1":45.310577672541065,"x2":93.49483514512448,"a":0.07655540915329874,"b":-0.07602081072654472,"c":0.007969748792533662,"max":0.16,"vacuum":0.004974809736208923}},"B_upper":{"fields":{"label":"B · Upper · 0.918844","cap":"0.05250%","needed":"39.94%","target":"40.94%","eta":"0.04202","strength":"29.85","ratio":"524.2×","original":"0.0001319","flip":"0.0691332","top":"0.08","middle":"0.04"},"plot":{"x1":45.33526815435415,"x2":93.35711898352358,"a":0.034632534503017745,"b":-0.03450065354696684,"c":0.0014762217972546302,"max":0.08,"vacuum":0.0031167133422789345}},"A_nominal":{"fields":{"label":"A · Reference · 1","cap":"0.000250%","needed":"33.22%","target":"34.22%","eta":"0.12962","strength":"419.02","ratio":"5.2×","original":"0.0004993","flip":"0.0025723","top":"0.004","middle":"0.002"},"plot":{"x1":6.605174960616811,"x2":92.0238797015325,"a":0.001535831483756544,"b":-0.0010365055987693519,"c":-0.0006810058496765924,"max":0.004,"vacuum":0.0009525303970137386}},"A_lower":{"fields":{"label":"A · Lower · 0.902523","cap":"0.03025%","needed":"40.36%","target":"41.36%","eta":"0.01794","strength":"39.58","ratio":"168.4×","original":"0.0017445","flip":"0.2938488","top":"0.3","middle":"0.15"},"plot":{"x1":41.344156238917684,"x2":93.43234683288158,"a":0.14779665543308934,"b":-0.14605212539256057,"c":0.021730131349159465,"max":0.3,"vacuum":0.007382176272611097}},"A_middle":{"fields":{"label":"A · Intermediate · 0.91","cap":"0.02965%","needed":"40.62%","target":"41.62%","eta":"0.02028","strength":"40.13","ratio":"255.9×","original":"0.0007815","flip":"0.1999521","top":"0.22","middle":"0.11"},"plot":{"x1":41.19957493758897,"x2":93.47960774647579,"a":0.10036679221849307,"b":-0.09958532322772765,"c":0.011080497334655645,"max":0.22,"vacuum":0.006525189073819466}},"A_upper":{"fields":{"label":"A · Upper · 0.918844","cap":"0.04531%","needed":"39.87%","target":"40.87%","eta":"0.03936","strength":"32.10","ratio":"495.9×","original":"0.0001483","flip":"0.0735334","top":"0.08","middle":"0.04"},"plot":{"x1":44.26922620495392,"x2":93.34440676703713,"a":0.036840841721510004,"b":-0.03669257171252466,"c":0.0016644998908774827,"max":0.08,"vacuum":0.003332223843856712}}};
+  const node=id=>document.getElementById('res-'+id);
+  const select=node('case'), slider=node('angle');
+  function coefficient(t){
+    const p=cases[select.value].plot, a=t*Math.PI/180;
+    return p.a+p.b*Math.cos(a)+p.c*Math.sin(a);
+  }
+  const y=k=>158-140*k/cases[select.value].plot.max;
+  function adjust(){
+    const t=slider.valueAsNumber, k=coefficient(t), x=60+340*t/360;
+    node('marker').setAttribute('cx',x);
+    node('marker').setAttribute('cy',y(k));
+    node('guide').setAttribute('d','M'+x+' 158V'+y(k));
+    node('current').textContent=t+'° · D = '+k.toFixed(7);
+    slider.setAttribute('aria-valuetext',t+' degrees, coefficient '+k.toFixed(7));
+  }
+  function show(){
+    const {fields,plot}=cases[select.value];
+    for(const el of document.querySelectorAll('#resonance [data-res]')){
+      el.textContent=fields[el.dataset.res];
+    }
+    node('track').style.setProperty('--lo',plot.x1+'%');
+    node('track').style.setProperty('--hi',plot.x2+'%');
+    node('desc').textContent='Pulse coefficient for '+fields.label+'. At 0° it is '+fields.original+' and at 180° it is '+fields.flip+'.';
+    const curve='M'+Array.from({length:181},(_,j)=>(60+j*340/180).toFixed(2)+' '+y(coefficient(2*j)).toFixed(2)).join(' ');
+    node('line').setAttribute('d',curve);
+    node('area').setAttribute('d',curve+'L400 158H60Z');
+    node('vac').setAttribute('d','M60 '+y(plot.vacuum)+'H400');
+    adjust();
+  }
+  select.addEventListener('change',show);
+  slider.addEventListener('input',adjust);
+  for(const [id,t] of [['zero',0],['turn',180]]){
+    node(id).addEventListener('click',()=>{slider.value=t;adjust();});
+  }
+  show();
+  node('controls').hidden=false;
+  node('adjust').hidden=false;
   node('fallback').hidden=true;
 })();
 </script>

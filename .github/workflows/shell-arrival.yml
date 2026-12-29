@@ -36,6 +36,7 @@ on:
       - 'research/HDBLAST_SURFACE_FIELD_20261228/**'
       - 'research/HDBLAST_INDUCED_EXPANSION_20261228/**'
       - 'research/HDBLAST_ACTIVATION_20261228/**'
+      - 'research/HDBLAST_RESONANCE_20261229/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -86,6 +87,7 @@ jobs:
             /research/HDBLAST_SURFACE_FIELD_20261228/
             /research/HDBLAST_INDUCED_EXPANSION_20261228/
             /research/HDBLAST_ACTIVATION_20261228/
+            /research/HDBLAST_RESONANCE_20261229/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -355,3 +357,11 @@ jobs:
           python -IB phase_control.py
           python -IB single_mode.py
           python -IB audit.py
+
+      - name: Check resonant scattering, vacuum work and the phase control
+        working-directory: research/HDBLAST_RESONANCE_20261229
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB audit.py
+          python -IB vacuum_check.py
+          python -IB triplets.py
