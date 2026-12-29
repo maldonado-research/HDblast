@@ -1190,6 +1190,27 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 #pair th:first-child{text-align:left}
 #pair details{grid-column:1/-1;min-width:0}
 @media(max-width:530px){#pair details tbody tr{display:grid;grid-template-columns:auto auto;gap:.25rem 1rem}#pair details thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#pair details tr th{grid-column:1/-1}#pair details td{text-align:left}#pair details td:before{display:block;color:var(--sub);font-size:.8rem}#pair details td:nth-child(2):before{content:"Initial purity"}#pair details td:nth-child(3):before{content:"Final purity"}#pair details td:nth-child(4):before{content:"Added energy"}#pair details td:nth-child(5):before{content:"Mismatch"}}
+#probe14{scroll-margin-top:1rem;align-items:center}
+#probe14>*,#pr-inputs label{min-width:0}
+#pr-inputs{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.3rem 0}
+#pr-inputs label{flex:1 1 11rem;font-weight:650;font-size:.9rem}
+#pr-inputs select{display:block;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:.45rem;padding:.55rem .3rem;width:100%;margin-top:.3rem}
+#pr-finding{background:var(--wash);padding:1rem;border-radius:.6rem;margin:.85rem 0}
+#probe14 .stat{margin:.3rem 0;font-size:.93rem}
+#pr-finding p{font-size:.93rem}
+#probe14 table{width:100%;border-collapse:collapse;margin-top:.75rem;white-space:normal;font-size:.88rem}
+#probe14 th,#probe14 td{padding:.46rem .15rem;border-bottom:1px solid var(--line);white-space:normal;text-align:right;overflow-wrap:anywhere}
+#probe14 th:first-child{text-align:left}
+#probe14 details{grid-column:1/-1;min-width:0}
+#pr-key{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;font-weight:640;margin-top:.85rem}
+#probe14 figure svg{margin-top:.35rem;max-width:26rem}
+#probe14 figure text{font-size:14px}
+#probe14 .pr-pulse{stroke:var(--teal);fill:var(--teal)}
+#probe14 .pr-ground{stroke:var(--warm);fill:var(--warm)}
+#probe14 polyline{fill:none;stroke-width:2.3}
+#probe14 .pr-ground polyline{stroke-dasharray:6 4}
+#probe14 figcaption{margin-top:.8rem}
+#probe14 details table{max-width:40rem}
 </style>
 </head>
 <body>
@@ -1234,6 +1255,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#resonance">After release</a> · Can collisions make the lowest mode look thermal by radius 4?</p>
 <p class="small"><a href="#pump">A dynamical source</a> · Who pays for the new particles?</p>
 <p class="small"><a href="#pair">A quantum source</a> · Can energy rise while the center stays still?</p>
+<p class="small"><a href="#probe14">A local detector</a> · When does the pulse lower the signal?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -3046,6 +3068,40 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 </div>
 <details><summary>Compare all four quantum runs</summary>
 <table><thead><tr><th>Run</th><th>Initial purity</th><th>Final purity</th><th>Added energy</th><th>Mismatch</th></tr></thead><tbody><tr><th scope="row">Centered · One oscillator</th><td>94.45%</td><td>97.05%</td><td>0.2739</td><td>1.36%</td></tr><tr><th scope="row">Centered · Five oscillators</th><td>79.40%</td><td>87.40%</td><td>0.3031</td><td>4.81%</td></tr><tr><th scope="row">Offset · One oscillator</th><td>94.45%</td><td>86.18%</td><td>3.5912</td><td>0.00%</td></tr><tr><th scope="row">Offset · Five oscillators</th><td>79.40%</td><td>62.05%</td><td>3.5757</td><td>0.00%</td></tr></tbody></table>
+</details>
+</section>
+<section id="probe14" class="panel conversion" aria-labelledby="pr-title">
+<div>
+<div class="kicker">A local detector · Pulse B</div>
+<h2 id="pr-title">When does a pulse lower the signal?</h2>
+<p>A detector can respond to the act of switching off the interaction. To isolate the effect of the arriving wave, compare two experiments with the <strong>same switch</strong>. One receives the pulse. The other starts its release in the interacting ground state.</p>
+<div id="pr-inputs">
+<label>Spring center<select id="pr-shift" disabled><option value="0">Centered</option><option value="1">Offset</option></select></label>
+<label>Field oscillators<select id="pr-count" disabled><option value="1">1 · One level</option><option value="5">5 · Two levels</option><option value="14" selected>14 · Three levels</option></select></label>
+</div>
+<div id="pr-finding" aria-live="polite" aria-atomic="true">
+<strong data-value="name">Centered · 14 oscillators</strong>
+<p data-value="desc">The pulse raises the response at first, then lowers it. This reversal survives the changes in field cutoff tested here.</p>
+<div class="stat"><span>Initial difference</span><b data-value="first">0.0912</b></div>
+<div class="stat"><span>Last difference</span><b data-value="last">−0.6797</b></div>
+</div>
+<p class="small">Differences are pulse minus control in the chart units. The model uses coupling 10, a smooth switch lasting 0.15 and a detector window lasting 0.06 in conformal time. Each point uses a fresh preparation.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PROBE_20261229/probe.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PROBE_20261229/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PROBE_20261229/reversal.md">Reversal proof</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PROBE_20261229/detector.md">Other explanations</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PROBE_20261229/witness.md">Thermal tests</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PROBE_20261229/scattering.md">Scattering</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PROBE_20261229/clock.md">Time and energy</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PROBE_20261229/checks.md">Reproduce</a></p>
+</div>
+<figure>
+<h3>Response after release</h3>
+<div id="pr-key"><span class="teal">● Pulse</span><span class="warm">■ Switch alone</span></div>
+<svg viewBox="0 0 364 242" aria-hidden="true" focusable="false">
+<path d="M36,14 V199 H340" fill="none" stroke="var(--edge)"/>
+<g text-anchor="middle"><text x="20" y="204">0</text><text x="42" y="219">0</text><text x="114" y="219">0.06</text><text x="186" y="219">0.12</text><text x="330" y="219">0.24</text><text x="186" y="240">Delay</text></g>
+<g class="pr-ground"><polyline data-curve="ground" points="42,142.604 114,121.916 186,95.989 330,38.423"/><rect x="38" width="8" height="8" transform="translate(0,-4)" data-y="groundY0" y="142.604"/><rect x="110" width="8" height="8" transform="translate(0,-4)" data-y="groundY1" y="121.916"/><rect x="182" width="8" height="8" transform="translate(0,-4)" data-y="groundY2" y="95.989"/><rect x="326" width="8" height="8" transform="translate(0,-4)" data-y="groundY3" y="38.423"/></g><g class="pr-pulse"><polyline data-curve="pulse" points="42,139.436 114,123.517 186,104.083 330,62.022"/><circle r="4" cx="42" data-y="pulseY0" cy="139.436"/><circle r="4" cx="114" data-y="pulseY1" cy="123.517"/><circle r="4" cx="186" data-y="pulseY2" cy="104.083"/><circle r="4" cx="330" data-y="pulseY3" cy="62.022"/></g>
+</svg>
+<table aria-label="Detector response scaled by one thousand"><thead><tr><th>Delay</th><th>Pulse</th><th>Switch alone</th></tr></thead><tbody><tr><th scope="row">0.00</th><td data-value="pulse0">1.7155</td><td data-value="ground0">1.6243</td></tr><tr><th scope="row">0.06</th><td data-value="pulse1">2.1740</td><td data-value="ground1">2.2201</td></tr><tr><th scope="row">0.12</th><td data-value="pulse2">2.7337</td><td data-value="ground2">2.9668</td></tr><tr><th scope="row">0.24</th><td data-value="pulse3">3.9451</td><td data-value="ground3">4.6248</td></tr></tbody></table>
+<figcaption>Values are 1,000 times the leading weak detector response coefficient. The vertical scale adjusts to the selection. Lines connect the four calculated values. These simulations do not measure a cosmological event.</figcaption>
+</figure>
+<details><summary>Compare all six cases and check the energy cost</summary>
+<table><thead><tr><th>Case</th><th>At delay 0</th><th>At delay 0.24</th></tr></thead><tbody><tr><th scope="row">Centered · 1 oscillator</th><td>0.0239</td><td>−0.0283</td></tr><tr><th scope="row">Centered · 5 oscillators</th><td>0.0746</td><td>−0.2244</td></tr><tr><th scope="row">Centered · 14 oscillators</th><td>0.0912</td><td>−0.6797</td></tr><tr><th scope="row">Offset · 1 oscillator</th><td>0.0262</td><td>0.1381</td></tr><tr><th scope="row">Offset · 5 oscillators</th><td>0.1102</td><td>0.4688</td></tr><tr><th scope="row">Offset · 14 oscillators</th><td>0.1984</td><td>0.6301</td></tr></tbody></table>
+<p>For the selected case, the pulse leaves <b data-value="H">0.3425</b> units above the joint ground. The switch supplies another <b data-value="work">6.5054</b>. The free field then carries <b data-value="release">6.2494</b>, compared with <b data-value="control">10.5759</b> when the switch acts on the ground state. These are conformal energy units. The detector is sensitive to correlations as well as energy.</p>
 </details>
 </section>
 </main>
@@ -5793,6 +5849,21 @@ function show(){
 }
 for(const control of controls){control.disabled=false;control.addEventListener('change',show)}
 show();
+})();
+</script>
+<script>
+(()=>{
+ const panel=document.querySelector('#probe14');
+ const data={"0-1":{"name":"Centered \u00b7 1 oscillator","desc":"The pulse raises the response at first, then lowers it. This reversal survives the changes in field cutoff tested here.","H":"0.2739","work":"0.6478","release":"0.6332","control":"0.9796","first":"0.0239","last":"\u22120.0283","pulse":"42,136.744 114,121.626 186,101.854 330,49.551","pulse0":"0.1583","pulseY0":"136.744","pulse1":"0.1968","pulseY1":"121.626","pulse2":"0.2471","pulseY2":"101.854","pulse3":"0.3801","pulseY3":"49.551","ground":"42,146.161 114,128.633 186,104.589 330,38.423","ground0":"0.1344","groundY0":"146.161","ground1":"0.1790","groundY1":"128.633","ground2":"0.2401","groundY2":"104.589","ground3":"0.4084","groundY3":"38.423"},"0-5":{"name":"Centered \u00b7 5 oscillators","desc":"The pulse raises the response at first, then lowers it. This reversal survives the changes in field cutoff tested here.","H":"0.3019","work":"2.5696","release":"2.4750","control":"4.1503","first":"0.0746","last":"\u22120.2244","pulse":"42,138.907 114,123.853 186,104.673 330,57.704","pulse0":"0.6994","pulseY0":"138.907","pulse1":"0.8746","pulseY1":"123.853","pulse2":"1.0978","pulseY2":"104.673","pulse3":"1.6444","pulseY3":"57.704","ground":"42,145.318 114,126.493 186,101.572 330,38.423","ground0":"0.6248","groundY0":"145.318","ground1":"0.8438","groundY1":"126.493","ground2":"1.1339","groundY2":"101.572","ground3":"1.8688","groundY3":"38.423"},"0-14":{"name":"Centered \u00b7 14 oscillators","desc":"The pulse raises the response at first, then lowers it. This reversal survives the changes in field cutoff tested here.","H":"0.3425","work":"6.5054","release":"6.2494","control":"10.5759","first":"0.0912","last":"\u22120.6797","pulse":"42,139.436 114,123.517 186,104.083 330,62.022","pulse0":"1.7155","pulseY0":"139.436","pulse1":"2.1740","pulseY1":"123.517","pulse2":"2.7337","pulseY2":"104.083","pulse3":"3.9451","pulseY3":"62.022","ground":"42,142.604 114,121.916 186,95.989 330,38.423","ground0":"1.6243","groundY0":"142.604","ground1":"2.2201","groundY1":"121.916","ground2":"2.9668","groundY2":"95.989","ground3":"4.6248","groundY3":"38.423"},"1-1":{"name":"Offset \u00b7 1 oscillator","desc":"The pulse raises the response at all four delays. The increase grows as the detector waits longer.","H":"3.5912","work":"1.5831","release":"1.5386","control":"0.9796","first":"0.0262","last":"0.1381","pulse":"42,151.817 114,133.290 186,107.957 330,38.423","pulse0":"0.1606","pulseY0":"151.817","pulse1":"0.2236","pulseY1":"133.290","pulse2":"0.3099","pulseY2":"107.957","pulse3":"0.5465","pulseY3":"38.423","ground":"42,159.516 114,146.419 186,128.451 330,79.009","ground0":"0.1344","groundY0":"159.516","ground1":"0.1790","groundY1":"146.419","ground2":"0.2401","groundY2":"128.451","ground3":"0.4084","groundY3":"79.009"},"1-5":{"name":"Offset \u00b7 5 oscillators","desc":"The pulse raises the response at all four delays. The increase grows as the detector waits longer.","H":"3.5730","work":"6.3973","release":"6.2506","control":"4.1503","first":"0.1102","last":"0.4688","pulse":"42,148.516 114,129.000 186,103.299 330,38.423","pulse0":"0.7349","pulseY0":"148.516","pulse1":"1.0190","pulseY1":"129.000","pulse2":"1.3932","pulseY2":"103.299","pulse3":"2.3376","pulseY3":"38.423","ground":"42,156.084 114,141.035 186,121.112 330,70.628","ground0":"0.6248","groundY0":"156.084","ground1":"0.8438","groundY1":"141.035","ground2":"1.1339","groundY2":"121.112","ground3":"1.8688","groundY3":"70.628"},"1-14":{"name":"Offset \u00b7 14 oscillators","desc":"The pulse raises the response at all four delays. The increase grows as the detector waits longer.","H":"3.5302","work":"14.7076","release":"13.8833","control":"10.5759","first":"0.1984","last":"0.6301","pulse":"42,143.304 114,122.374 186,96.268 330,38.423","pulse0":"1.8227","pulseY0":"143.304","pulse1":"2.5076","pulseY1":"122.374","pulse2":"3.3619","pulseY2":"96.268","pulse3":"5.2549","pulseY3":"38.423","ground":"42,149.366 114,131.159 186,108.340 330,57.677","ground0":"1.6243","groundY0":"149.366","ground1":"2.2201","groundY1":"131.159","ground2":"2.9668","groundY2":"108.340","ground3":"4.6248","groundY3":"57.677"}};
+ const inputs=Array.from(panel.querySelectorAll('select'));
+ function refresh(){
+  const r=data[inputs.map(x=>x.value).join('-')];
+  for(const el of panel.querySelectorAll('[data-value]')) el.textContent=r[el.dataset.value];
+  for(const el of panel.querySelectorAll('[data-curve]')) el.setAttribute('points',r[el.dataset.curve]);
+  for(const el of panel.querySelectorAll('[data-y]')) el.setAttribute(el.localName==='circle'?'cy':'y',r[el.dataset.y]);
+ }
+ for(const el of inputs){el.disabled=false;el.addEventListener('change',refresh)}
+ refresh();
 })();
 </script>
 </body>
