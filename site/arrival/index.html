@@ -1211,6 +1211,28 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 #probe14 .pr-ground polyline{stroke-dasharray:6 4}
 #probe14 figcaption{margin-top:.8rem}
 #probe14 details table{max-width:40rem}
+#blocks{scroll-margin-top:1rem;align-items:center}
+#blocks>*,#bl-inputs label{min-width:0}
+#bl-inputs{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.3rem 0}
+#bl-inputs label{flex:1 1 11rem;font-weight:650;font-size:.9rem}
+#bl-inputs select{display:block;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:.45rem;padding:.55rem .3rem;width:100%;margin-top:.3rem}
+#bl-finding{background:var(--wash);padding:1rem;border-radius:.6rem;margin:.85rem 0}
+#blocks .stat{margin:.3rem 0;font-size:.93rem}
+#bl-finding p{font-size:.93rem}
+#blocks table{width:100%;border-collapse:collapse;margin-top:.75rem;white-space:normal;font-size:.88rem}
+#blocks th,#blocks td{padding:.46rem .15rem;border-bottom:1px solid var(--line);white-space:normal;text-align:right;overflow-wrap:anywhere}
+#blocks th:first-child{text-align:left}
+#blocks details{grid-column:1/-1;min-width:0}
+#bl-key{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;font-weight:640;margin-top:.85rem}
+#blocks figure svg{margin-top:.35rem;max-width:26rem}
+#blocks figure text{font-size:14px}
+#blocks .bl-pulse{stroke:var(--teal);fill:var(--teal)}
+#blocks .bl-ground{stroke:var(--warm);fill:var(--warm)}
+#blocks polyline{fill:none;stroke-width:2.3}
+#blocks .bl-ground polyline{stroke-dasharray:6 4}
+#blocks figcaption{margin-top:.8rem}
+#blocks details table{max-width:40rem}
+#blocks table{font-variant-numeric:tabular-nums}#blocks tbody td{padding-left:.5rem}#blocks figure svg{display:block;margin:.9rem auto 0}#blocks figure text{font-weight:620}#bl-finding p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -1256,6 +1278,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#pump">A dynamical source</a> · Who pays for the new particles?</p>
 <p class="small"><a href="#pair">A quantum source</a> · Can energy rise while the center stays still?</p>
 <p class="small"><a href="#probe14">A local detector</a> · When does the pulse lower the signal?</p>
+<p class="small"><a href="#blocks">After scattering</a> · Can the released field reach thermal equilibrium?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -3102,6 +3125,37 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <details><summary>Compare all six cases and check the energy cost</summary>
 <table><thead><tr><th>Case</th><th>At delay 0</th><th>At delay 0.24</th></tr></thead><tbody><tr><th scope="row">Centered · 1 oscillator</th><td>0.0239</td><td>−0.0283</td></tr><tr><th scope="row">Centered · 5 oscillators</th><td>0.0746</td><td>−0.2244</td></tr><tr><th scope="row">Centered · 14 oscillators</th><td>0.0912</td><td>−0.6797</td></tr><tr><th scope="row">Offset · 1 oscillator</th><td>0.0262</td><td>0.1381</td></tr><tr><th scope="row">Offset · 5 oscillators</th><td>0.1102</td><td>0.4688</td></tr><tr><th scope="row">Offset · 14 oscillators</th><td>0.1984</td><td>0.6301</td></tr></tbody></table>
 <p>For the selected case, the pulse leaves <b data-value="H">0.3425</b> units above the joint ground. The switch supplies another <b data-value="work">6.5054</b>. The free field then carries <b data-value="release">6.2494</b>, compared with <b data-value="control">10.5759</b> when the switch acts on the ground state. These are conformal energy units. The detector is sensitive to correlations as well as energy.</p>
+</details>
+</section>
+<section id="blocks" class="panel conversion" aria-labelledby="bl-title">
+<div>
+<div class="kicker">After scattering · 14 oscillators</div>
+<h2 id="bl-title">Does scattering erase the pulse?</h2>
+<p>The lowest mode starts with particles in pairs. Two quanta at frequency 2 can become one each at 1 and 3, or the reverse. This changes the chance of counting an odd number at frequency 1.</p>
+<div id="bl-inputs">
+<label>Phase before exchange<select id="bl-mode" disabled><option value="prepared">As released</option><option value="dephased">Random by level</option><option value="shifted">Quarter turn at level 1</option></select></label>
+<label>Interaction area<select id="bl-area" disabled><option value="1">0.05</option><option value="2">0.10</option><option value="3" selected>0.15</option><option value="4">0.20</option><option value="5">0.25</option><option value="6">0.30</option></select></label>
+</div>
+<div id="bl-finding" aria-live="polite" aria-atomic="true">
+<strong>Area <span data-value="area">0.15</span> · Offset pulse</strong>
+<p><b data-value="p2">17.68 to 17.93%</b> probability of an odd count.</p>
+<p data-value="desc">The pump leaves correlations between states of the same energy. Exchange can convert them into odd counts.</p>
+</div>
+<p class="small">Area means coupling integrated over conformal time. The shell has limited time after release. A physical source for these areas is unknown. The switch alone acts on an unexcited control.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BLOCKS_20261229/blocks.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BLOCKS_20261229/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BLOCKS_20261229/paths.csv">Data</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BLOCKS_20261229/dark.md">Phase test</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BLOCKS_20261229/higher.md">Higher modes</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BLOCKS_20261229/local.md">Local interaction</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_BLOCKS_20261229/checks.md">Reproduce</a></p>
+</div>
+<figure>
+<h3>Odd counts in the lowest mode</h3>
+<svg viewBox="0 0 356 209" aria-hidden="true" focusable="false">
+<g transform="translate(18 19)"><text x="0" y="0">Centered</text><rect y="9" width="320" height="17" fill="var(--wash)"/><rect y="9" data-size="upper0" width="135.14960" height="17" fill="var(--warm)"/><rect y="9" data-size="width0" width="134.94395" height="17" fill="var(--teal)"/></g><g transform="translate(18 78)"><text x="0" y="0">Switch alone</text><rect y="9" width="320" height="17" fill="var(--wash)"/><rect y="9" data-size="upper1" width="216.94331" height="17" fill="var(--warm)"/><rect y="9" data-size="width1" width="214.51151" height="17" fill="var(--teal)"/></g><g transform="translate(18 137)"><text x="0" y="0">Offset</text><rect y="9" width="320" height="17" fill="var(--wash)"/><rect y="9" data-size="upper2" width="286.82365" height="17" fill="var(--warm)"/><rect y="9" data-size="width2" width="282.95113" height="17" fill="var(--teal)"/></g>
+<path d="M18,178 h320" stroke="var(--edge)"/>
+<text x="18" y="199">0%</text><text x="178" y="199" text-anchor="middle" data-value="half">10%</text><text x="338" y="199" text-anchor="end" data-value="axis">20%</text>
+</svg>
+<table aria-label="Numerical bounds on the full grid"><thead><tr><th>Input</th><th>Odd count</th><th>Mean change</th></tr></thead><tbody><tr><th scope="row">Centered</th><td data-value="p0">8.43 to 8.45%</td><td data-value="n0">0.0101 to 0.0119</td></tr><tr><th scope="row">Switch alone</th><td data-value="p1">13.40 to 13.56%</td><td data-value="n1">0.0232 to 0.0449</td></tr><tr><th scope="row">Offset</th><td data-value="p2">17.68 to 17.93%</td><td data-value="n2">0.0387 to 0.0732</td></tr></tbody></table>
+<figcaption>Teal reaches the calculated lower value. The orange tip allows for omitted states, which can also affect the change in mean particle count. The ranges exclude preparation errors and additional interactions.</figcaption>
+</figure>
+<details><summary>Why odd counts do not establish thermal equilibrium</summary>
+<p>A separate test uses a particular two-particle state at frequency 2. With any number of initially empty higher harmonics, the offset preparation retains at least 7.18% probability there if it stays rotationally invariant in the singlet subspace and each particle-number and energy sector keeps its population. A mixture of free thermal states gives at most 2.20%. A short local interaction can change those sector populations. The model has yet to show whether it produces a plasma.</p>
 </details>
 </section>
 </main>
@@ -5861,6 +5915,20 @@ show();
   for(const el of panel.querySelectorAll('[data-value]')) el.textContent=r[el.dataset.value];
   for(const el of panel.querySelectorAll('[data-curve]')) el.setAttribute('points',r[el.dataset.curve]);
   for(const el of panel.querySelectorAll('[data-y]')) el.setAttribute(el.localName==='circle'?'cy':'y',r[el.dataset.y]);
+ }
+ for(const el of inputs){el.disabled=false;el.addEventListener('change',refresh)}
+ refresh();
+})();
+</script>
+<script>
+(()=>{
+ const panel=document.querySelector('#blocks');
+ const data={"prepared-1":{"desc":"The pump leaves correlations between states of the same energy. Exchange can convert them into odd counts.","axis":"20%","half":"10%","area":"0.05","width0":"50.91696","upper0":"51.12260","p0":"3.18 to 3.20%","n0":"\u22120.0006 to 0.0012","width1":"106.30656","upper1":"108.73836","p1":"6.64 to 6.80%","n1":"\u22120.0083 to 0.0134","width2":"153.08364","upper2":"156.95616","p2":"9.56 to 9.81%","n2":"\u22120.0126 to 0.0218"},"prepared-2":{"desc":"The pump leaves correlations between states of the same energy. Exchange can convert them into odd counts.","axis":"20%","half":"10%","area":"0.10","width0":"100.96950","upper0":"101.17515","p0":"6.31 to 6.33%","n0":"0.0028 to 0.0047","width1":"177.13402","upper1":"179.56582","p1":"11.07 to 11.23%","n1":"0.0045 to 0.0262","width2":"242.69813","upper2":"246.57065","p2":"15.16 to 15.42%","n2":"0.0090 to 0.0434"},"prepared-3":{"desc":"The pump leaves correlations between states of the same energy. Exchange can convert them into odd counts.","axis":"20%","half":"10%","area":"0.15","width0":"134.94395","upper0":"135.14960","p0":"8.43 to 8.45%","n0":"0.0101 to 0.0119","width1":"214.51151","upper1":"216.94331","p1":"13.40 to 13.56%","n1":"0.0232 to 0.0449","width2":"282.95113","upper2":"286.82365","p2":"17.68 to 17.93%","n2":"0.0387 to 0.0732"},"prepared-4":{"desc":"The pump leaves correlations between states of the same energy. Exchange can convert them into odd counts.","axis":"20%","half":"10%","area":"0.20","width0":"155.21705","upper0":"155.42270","p0":"9.70 to 9.72%","n0":"0.0183 to 0.0201","width1":"232.20723","upper1":"234.63903","p1":"14.51 to 14.67%","n1":"0.0381 to 0.0598","width2":"297.41615","upper2":"301.28867","p2":"18.58 to 18.84%","n2":"0.0609 to 0.0954"},"prepared-5":{"desc":"The pump leaves correlations between states of the same energy. Exchange can convert them into odd counts.","axis":"20%","half":"10%","area":"0.25","width0":"164.70346","upper0":"164.90910","p0":"10.29 to 10.31%","n0":"0.0255 to 0.0274","width1":"237.54946","upper1":"239.98126","p1":"14.84 to 15.00%","n1":"0.0473 to 0.0690","width2":"297.79090","upper2":"301.66342","p2":"18.61 to 18.86%","n2":"0.0732 to 0.1077"},"prepared-6":{"desc":"The pump leaves correlations between states of the same energy. Exchange can convert them into odd counts.","axis":"20%","half":"10%","area":"0.30","width0":"163.58326","upper0":"163.78890","p0":"10.22 to 10.24%","n0":"0.0314 to 0.0332","width1":"229.67544","upper1":"232.10724","p1":"14.35 to 14.51%","n1":"0.0531 to 0.0747","width2":"282.79798","upper2":"286.67050","p2":"17.67 to 17.92%","n2":"0.0797 to 0.1142"},"dephased-1":{"desc":"Randomizing the three level phases independently removes interference. Waiting for free evolution cannot do this.","axis":"20%","half":"10%","area":"0.05","width0":"29.01709","upper0":"29.18843","p0":"1.81 to 1.83%","n0":"\u22120.0009 to 0.0009","width1":"64.55611","upper1":"66.60239","p1":"4.03 to 4.17%","n1":"\u22120.0092 to 0.0121","width2":"94.26304","upper2":"97.52061","p2":"5.89 to 6.10%","n2":"\u22120.0139 to 0.0199"},"dephased-2":{"desc":"Randomizing the three level phases independently removes interference. Waiting for free evolution cannot do this.","axis":"20%","half":"10%","area":"0.10","width0":"59.34982","upper0":"59.52116","p0":"3.70 to 3.73%","n0":"0.0005 to 0.0023","width1":"110.85590","upper1":"112.90218","p1":"6.92 to 7.06%","n1":"\u22120.0032 to 0.0181","width2":"154.79255","upper2":"158.05013","p2":"9.67 to 9.88%","n2":"\u22120.0030 to 0.0308"},"dephased-3":{"desc":"Randomizing the three level phases independently removes interference. Waiting for free evolution cannot do this.","axis":"20%","half":"10%","area":"0.15","width0":"78.73273","upper0":"78.90407","p0":"4.92 to 4.94%","n0":"0.0037 to 0.0055","width1":"132.43635","upper1":"134.48263","p1":"8.27 to 8.41%","n1":"0.0059 to 0.0272","width2":"178.48054","upper2":"181.73811","p2":"11.15 to 11.36%","n2":"0.0125 to 0.0463"},"dephased-4":{"desc":"Randomizing the three level phases independently removes interference. Waiting for free evolution cannot do this.","axis":"20%","half":"10%","area":"0.20","width0":"88.83361","upper0":"89.00495","p0":"5.55 to 5.57%","n0":"0.0075 to 0.0093","width1":"140.04511","upper1":"142.09139","p1":"8.75 to 8.89%","n1":"0.0139 to 0.0352","width2":"183.58220","upper2":"186.83977","p2":"11.47 to 11.68%","n2":"0.0252 to 0.0590"},"dephased-5":{"desc":"Randomizing the three level phases independently removes interference. Waiting for free evolution cannot do this.","axis":"20%","half":"10%","area":"0.25","width0":"92.54498","upper0":"92.71632","p0":"5.78 to 5.80%","n0":"0.0111 to 0.0129","width1":"140.68182","upper1":"142.72810","p1":"8.79 to 8.93%","n1":"0.0197 to 0.0410","width2":"180.86501","upper2":"184.12259","p2":"11.30 to 11.51%","n2":"0.0340 to 0.0678"},"dephased-6":{"desc":"Randomizing the three level phases independently removes interference. Waiting for free evolution cannot do this.","axis":"20%","half":"10%","area":"0.30","width0":"91.53225","upper0":"91.70359","p0":"5.72 to 5.74%","n0":"0.0143 to 0.0161","width1":"136.57365","upper1":"138.61993","p1":"8.53 to 8.67%","n1":"0.0242 to 0.0455","width2":"173.34681","upper2":"176.60439","p2":"10.83 to 11.04%","n2":"0.0402 to 0.0740"},"shifted-1":{"desc":"A quarter turn of only the first oscillator places most of the field in states on which this exchange vanishes. The chart scale changes to show the remaining signal.","axis":"0.02%","half":"0.01%","area":"0.05","width0":"3.84768","upper0":"8.35345","p0":"0.00024 to 0.00053%","n0":"\u22120.0004 to \u22120.0002","width1":"2.28533","upper1":"79.35405","p1":"0.00014 to 0.00496%","n1":"\u22120.0010 to 0.0001","width2":"15.00796","upper2":"137.18942","p2":"0.00093 to 0.00858%","n2":"\u22120.0011 to 0.0010"},"shifted-2":{"desc":"A quarter turn of only the first oscillator places most of the field in states on which this exchange vanishes. The chart scale changes to show the remaining signal.","axis":"0.02%","half":"0.01%","area":"0.10","width0":"11.57826","upper0":"16.08404","p0":"0.00072 to 0.00101%","n0":"\u22120.0010 to \u22120.0009","width1":"7.11112","upper1":"84.17984","p1":"0.00044 to 0.00527%","n1":"\u22120.0017 to \u22120.0006","width2":"37.72562","upper2":"159.90708","p2":"0.00235 to 0.01000%","n2":"\u22120.0006 to 0.0014"},"shifted-3":{"desc":"A quarter turn of only the first oscillator places most of the field in states on which this exchange vanishes. The chart scale changes to show the remaining signal.","axis":"0.02%","half":"0.01%","area":"0.15","width0":"18.93855","upper0":"23.44433","p0":"0.00118 to 0.00147%","n0":"\u22120.0018 to \u22120.0017","width1":"11.95249","upper1":"89.02121","p1":"0.00074 to 0.00557%","n1":"\u22120.0025 to \u22120.0014","width2":"55.67068","upper2":"177.85213","p2":"0.00347 to 0.01112%","n2":"0.0000 to 0.0021"},"shifted-4":{"desc":"A quarter turn of only the first oscillator places most of the field in states on which this exchange vanishes. The chart scale changes to show the remaining signal.","axis":"0.02%","half":"0.01%","area":"0.20","width0":"24.08929","upper0":"28.59506","p0":"0.00150 to 0.00179%","n0":"\u22120.0026 to \u22120.0025","width1":"15.74330","upper1":"92.81202","p1":"0.00098 to 0.00581%","n1":"\u22120.0032 to \u22120.0021","width2":"66.68095","upper2":"188.86241","p2":"0.00416 to 0.01181%","n2":"0.0006 to 0.0026"},"shifted-5":{"desc":"A quarter turn of only the first oscillator places most of the field in states on which this exchange vanishes. The chart scale changes to show the remaining signal.","axis":"0.02%","half":"0.01%","area":"0.25","width0":"26.88414","upper0":"31.38991","p0":"0.00168 to 0.00197%","n0":"\u22120.0033 to \u22120.0031","width1":"18.23789","upper1":"95.30660","p1":"0.00113 to 0.00596%","n1":"\u22120.0038 to \u22120.0027","width2":"71.82045","upper2":"194.00191","p2":"0.00448 to 0.01213%","n2":"0.0010 to 0.0030"},"shifted-6":{"desc":"A quarter turn of only the first oscillator places most of the field in states on which this exchange vanishes. The chart scale changes to show the remaining signal.","axis":"0.02%","half":"0.01%","area":"0.30","width0":"27.83373","upper0":"32.33950","p0":"0.00173 to 0.00203%","n0":"\u22120.0038 to \u22120.0037","width1":"19.51748","upper1":"96.58619","p1":"0.00121 to 0.00604%","n1":"\u22120.0042 to \u22120.0031","width2":"72.96368","upper2":"195.14514","p2":"0.00456 to 0.01220%","n2":"0.0012 to 0.0033"}};
+ const inputs=Array.from(panel.querySelectorAll('select'));
+ function refresh(){
+  const r=data[inputs.map(x=>x.value).join('-')];
+  for(const el of panel.querySelectorAll('[data-value]')) el.textContent=r[el.dataset.value];
+  for(const el of panel.querySelectorAll("[data-size]")) el.setAttribute("width",r[el.dataset.size]);
  }
  for(const el of inputs){el.disabled=false;el.addEventListener('change',refresh)}
  refresh();
