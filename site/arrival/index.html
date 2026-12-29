@@ -1174,6 +1174,22 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
  #pump-fallback table{font-size:.74rem;line-height:1.35}
 }
 @media print{#pump-input,#pump-choose,#pump-suggest{display:none!important}#pump-fallback,#pump-fallback details>*{display:block!important}}
+#pair{scroll-margin-top:1rem;align-items:center}
+#pair>*,#pair-choose label{min-width:0}
+#pair-choose{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.3rem 0}
+#pair-choose label{flex:1 1 11rem;font-weight:650;font-size:.9rem}
+#pair-choose select{display:block;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:.45rem;padding:.55rem .3rem;width:100%;margin-top:.3rem}
+#pair-chart{background:var(--wash);padding:1rem;border-radius:.6rem;margin:.85rem 0}
+#pair .stat{margin:.3rem 0;font-size:.93rem}
+#pair-chart p{font-size:.93rem}
+.pair-track{height:.66rem;border-radius:.5rem;overflow:hidden;background:var(--panel);margin-bottom:.95rem}
+.pair-track div{height:100%;background:var(--teal);border-radius:inherit}
+.pair-track [data-width=initial]{background:var(--warm)}
+#pair table{width:100%;border-collapse:collapse;margin-top:.75rem;white-space:normal;font-size:.88rem}
+#pair th,#pair td{padding:.46rem .15rem;border-bottom:1px solid var(--line);white-space:normal;text-align:right;overflow-wrap:anywhere}
+#pair th:first-child{text-align:left}
+#pair details{grid-column:1/-1;min-width:0}
+@media(max-width:530px){#pair details tbody tr{display:grid;grid-template-columns:auto auto;gap:.25rem 1rem}#pair details thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#pair details tr th{grid-column:1/-1}#pair details td{text-align:left}#pair details td:before{display:block;color:var(--sub);font-size:.8rem}#pair details td:nth-child(2):before{content:"Initial purity"}#pair details td:nth-child(3):before{content:"Final purity"}#pair details td:nth-child(4):before{content:"Added energy"}#pair details td:nth-child(5):before{content:"Mismatch"}}
 </style>
 </head>
 <body>
@@ -1217,6 +1233,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <p class="small"><a href="#activation">Active intervals</a> · Can the same expansion change hide a different interaction history?</p>
 <p class="small"><a href="#resonance">After release</a> · Can collisions make the lowest mode look thermal by radius 4?</p>
 <p class="small"><a href="#pump">A dynamical source</a> · Who pays for the new particles?</p>
+<p class="small"><a href="#pair">A quantum source</a> · Can energy rise while the center stays still?</p>
 </div>
 <figure>
 <svg viewBox="0 0 376 224" role="img" aria-labelledby="ringsTitle ringsDesc">
@@ -2999,6 +3016,37 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <div id="pump-fallback"><h3>All simulated comparisons</h3>
 <p>Each table gives the field share at the two radii and the initial field power. The work figures above use proper energy divided by 10⁻⁴.</p>
 <details><summary>Pulse A · g = 1</summary><table><caption>Expansion +4.763 · Wave −3.972 · Pair 0.791<br>Combined conformal energy 3.16441 · Expansion rate 0.478441</caption><thead><tr><th>State</th><th>3.05</th><th>4</th><th>Power</th></tr></thead><tbody><tr><th scope="row">Original</th><td>0.08%</td><td>1.20%</td><td>+0.0694</td></tr><tr><th scope="row">Minimum power</th><td>0.08%</td><td>0.56%</td><td>−0.0874</td></tr><tr><th scope="row">Maximum power</th><td>0.08%</td><td>1.31%</td><td>+0.0890</td></tr><tr><th scope="row">Phases flipped</th><td>0.08%</td><td>0.67%</td><td>−0.0678</td></tr><tr><th scope="row">Dephased</th><td>0.08%</td><td>0.93%</td><td>+0.0008</td></tr><tr><th scope="row">Thermal field</th><td>0.08%</td><td>0.94%</td><td>+0.0020</td></tr><tr><th scope="row">All in pump</th><td>0.00%</td><td>0.84%</td><td>0.0000</td></tr><tr><th scope="row">All in field</th><td>100.00%</td><td>100.00%</td><td>0.0000</td></tr></tbody></table></details><details><summary>Pulse A · g = 3</summary><table><caption>Expansion +4.763 · Wave −3.973 · Pair 0.790<br>Combined conformal energy 3.16172 · Expansion rate 0.478441</caption><thead><tr><th>State</th><th>3.05</th><th>4</th><th>Power</th></tr></thead><tbody><tr><th scope="row">Original</th><td>5.80%</td><td>46.40%</td><td>+4.3844</td></tr><tr><th scope="row">Minimum power</th><td>5.80%</td><td>24.85%</td><td>−5.3948</td></tr><tr><th scope="row">Maximum power</th><td>5.80%</td><td>51.52%</td><td>+5.8952</td></tr><tr><th scope="row">Phases flipped</th><td>5.80%</td><td>31.16%</td><td>−3.8839</td></tr><tr><th scope="row">Dephased</th><td>5.80%</td><td>39.07%</td><td>+0.2502</td></tr><tr><th scope="row">Thermal field</th><td>5.80%</td><td>39.77%</td><td>+0.3819</td></tr><tr><th scope="row">All in pump</th><td>0.00%</td><td>34.38%</td><td>0.0000</td></tr><tr><th scope="row">All in field</th><td>100.00%</td><td>100.00%</td><td>0.0000</td></tr></tbody></table></details><details><summary>Pulse A · g = 6</summary><table><caption>Expansion +4.768 · Wave −3.986 · Pair 0.781<br>Combined conformal energy 3.12515 · Expansion rate 0.478441</caption><thead><tr><th>State</th><th>3.05</th><th>4</th><th>Power</th></tr></thead><tbody><tr><th scope="row">Original</th><td>54.86%</td><td>97.39%</td><td>+26.4636</td></tr><tr><th scope="row">Minimum power</th><td>54.86%</td><td>91.62%</td><td>−34.7938</td></tr><tr><th scope="row">Maximum power</th><td>54.86%</td><td>93.43%</td><td>+40.2733</td></tr><tr><th scope="row">Phases flipped</th><td>54.86%</td><td>96.08%</td><td>−20.9841</td></tr><tr><th scope="row">Dephased</th><td>54.86%</td><td>96.76%</td><td>+2.7397</td></tr><tr><th scope="row">Thermal field</th><td>54.86%</td><td>96.78%</td><td>+2.8287</td></tr><tr><th scope="row">All in pump</th><td>0.00%</td><td>94.55%</td><td>0.0000</td></tr><tr><th scope="row">All in field</th><td>100.00%</td><td>100.00%</td><td>0.0000</td></tr></tbody></table></details><details><summary>Pulse A · g = 10</summary><table><caption>Expansion +4.794 · Wave −4.064 · Pair 0.730<br>Combined conformal energy 2.92177 · Expansion rate 0.478441</caption><thead><tr><th>State</th><th>3.05</th><th>4</th><th>Power</th></tr></thead><tbody><tr><th scope="row">Original</th><td>98.46%</td><td>99.36%</td><td>−4.0799</td></tr><tr><th scope="row">Minimum power</th><td>98.46%</td><td>52.66%</td><td>−11.8144</td></tr><tr><th scope="row">Maximum power</th><td>98.46%</td><td>96.48%</td><td>+10.0710</td></tr><tr><th scope="row">Phases flipped</th><td>98.46%</td><td>94.45%</td><td>+2.3365</td></tr><tr><th scope="row">Dephased</th><td>98.46%</td><td>98.82%</td><td>−0.8717</td></tr><tr><th scope="row">Thermal field</th><td>98.46%</td><td>98.82%</td><td>−0.8742</td></tr><tr><th scope="row">All in pump</th><td>0.00%</td><td>84.35%</td><td>0.0000</td></tr><tr><th scope="row">All in field</th><td>100.00%</td><td>100.00%</td><td>0.0000</td></tr></tbody></table></details><details><summary>Pulse B · g = 1</summary><table><caption>Expansion +4.763 · Wave −3.972 · Pair 0.791<br>Combined conformal energy 3.16441 · Expansion rate 0.478644</caption><thead><tr><th>State</th><th>3.05</th><th>4</th><th>Power</th></tr></thead><tbody><tr><th scope="row">Original</th><td>0.08%</td><td>1.20%</td><td>+0.0694</td></tr><tr><th scope="row">Minimum power</th><td>0.08%</td><td>0.56%</td><td>−0.0874</td></tr><tr><th scope="row">Maximum power</th><td>0.08%</td><td>1.31%</td><td>+0.0890</td></tr><tr><th scope="row">Phases flipped</th><td>0.08%</td><td>0.67%</td><td>−0.0678</td></tr><tr><th scope="row">Dephased</th><td>0.08%</td><td>0.93%</td><td>+0.0008</td></tr><tr><th scope="row">Thermal field</th><td>0.08%</td><td>0.94%</td><td>+0.0020</td></tr><tr><th scope="row">All in pump</th><td>0.00%</td><td>0.84%</td><td>0.0000</td></tr><tr><th scope="row">All in field</th><td>100.00%</td><td>100.00%</td><td>0.0000</td></tr></tbody></table></details><details><summary>Pulse B · g = 3</summary><table><caption>Expansion +4.763 · Wave −3.973 · Pair 0.790<br>Combined conformal energy 3.16172 · Expansion rate 0.478644</caption><thead><tr><th>State</th><th>3.05</th><th>4</th><th>Power</th></tr></thead><tbody><tr><th scope="row">Original</th><td>5.80%</td><td>46.40%</td><td>+4.3844</td></tr><tr><th scope="row">Minimum power</th><td>5.80%</td><td>24.85%</td><td>−5.3948</td></tr><tr><th scope="row">Maximum power</th><td>5.80%</td><td>51.52%</td><td>+5.8952</td></tr><tr><th scope="row">Phases flipped</th><td>5.80%</td><td>31.16%</td><td>−3.8839</td></tr><tr><th scope="row">Dephased</th><td>5.80%</td><td>39.07%</td><td>+0.2502</td></tr><tr><th scope="row">Thermal field</th><td>5.80%</td><td>39.78%</td><td>+0.3819</td></tr><tr><th scope="row">All in pump</th><td>0.00%</td><td>34.38%</td><td>0.0000</td></tr><tr><th scope="row">All in field</th><td>100.00%</td><td>100.00%</td><td>0.0000</td></tr></tbody></table></details><details><summary>Pulse B · g = 6</summary><table><caption>Expansion +4.768 · Wave −3.986 · Pair 0.781<br>Combined conformal energy 3.12515 · Expansion rate 0.478644</caption><thead><tr><th>State</th><th>3.05</th><th>4</th><th>Power</th></tr></thead><tbody><tr><th scope="row">Original</th><td>54.86%</td><td>97.39%</td><td>+26.4636</td></tr><tr><th scope="row">Minimum power</th><td>54.86%</td><td>91.62%</td><td>−34.7938</td></tr><tr><th scope="row">Maximum power</th><td>54.86%</td><td>93.43%</td><td>+40.2733</td></tr><tr><th scope="row">Phases flipped</th><td>54.86%</td><td>96.08%</td><td>−20.9841</td></tr><tr><th scope="row">Dephased</th><td>54.86%</td><td>96.76%</td><td>+2.7397</td></tr><tr><th scope="row">Thermal field</th><td>54.86%</td><td>96.78%</td><td>+2.8287</td></tr><tr><th scope="row">All in pump</th><td>0.00%</td><td>94.55%</td><td>0.0000</td></tr><tr><th scope="row">All in field</th><td>100.00%</td><td>100.00%</td><td>0.0000</td></tr></tbody></table></details><details><summary>Pulse B · g = 10</summary><table><caption>Expansion +4.794 · Wave −4.064 · Pair 0.730<br>Combined conformal energy 2.92177 · Expansion rate 0.478644</caption><thead><tr><th>State</th><th>3.05</th><th>4</th><th>Power</th></tr></thead><tbody><tr><th scope="row">Original</th><td>98.46%</td><td>99.36%</td><td>−4.0799</td></tr><tr><th scope="row">Minimum power</th><td>98.46%</td><td>52.66%</td><td>−11.8144</td></tr><tr><th scope="row">Maximum power</th><td>98.46%</td><td>96.48%</td><td>+10.0710</td></tr><tr><th scope="row">Phases flipped</th><td>98.46%</td><td>94.45%</td><td>+2.3365</td></tr><tr><th scope="row">Dephased</th><td>98.46%</td><td>98.82%</td><td>−0.8717</td></tr><tr><th scope="row">Thermal field</th><td>98.46%</td><td>98.82%</td><td>−0.8742</td></tr><tr><th scope="row">All in pump</th><td>0.00%</td><td>84.35%</td><td>0.0000</td></tr><tr><th scope="row">All in field</th><td>100.00%</td><td>100.00%</td><td>0.0000</td></tr></tbody></table></details></div>
+</section>
+<section id="pair" class="panel conversion" aria-labelledby="pair-title">
+<div>
+<div class="kicker">A quantum source · Pulse B</div>
+<h2 id="pair-title">Can energy rise while the center stays still?</h2>
+<p>The wave changes the stiffness of a spring. A classical pump at rest on its center stays there. A quantum pump has a spread in position, so changing the stiffness can do work even when its center never moves.</p>
+<p>Now the pump and the field start in their shared quantum ground state. Change the offset or the number of field oscillators and watch how their correlations change.</p>
+<div id="pair-choose">
+<label>Spring center<select id="pair-shift" disabled><option value="0">Centered</option><option value="1">Offset</option></select></label>
+<label>Field levels<select id="pair-count" disabled><option value="1">1 · One oscillator</option><option value="2" selected>2 · Five oscillators</option></select></label>
+</div>
+<p class="small">Each comparison uses the same field cutoff and coupling <i>g</i> = 10. The classical pump starts at rest with the field in its free vacuum. Energies are in conformal units. The field share measures the change in its interacting energy divided by total added energy.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_20261229/pair.pdf">Illustrated report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_20261229/README.md">Results</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_20261229/model.md">Equations</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_20261229/mixing.md">Random drives</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_20261229/thermal.md">Thermal test</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_20261229/checks.md">Reproduce</a></p>
+</div>
+<div id="pair-results" aria-live="polite" aria-atomic="true">
+<h3 data-pair="case">Centered · Five oscillators</h3>
+<div id="pair-chart">
+<div class="kicker">Pump purity</div>
+<div class="stat"><span>At launch</span><strong data-pair="initial">79.40%</strong></div><div class="pair-track"><div data-width="initial" style="width:79.40%"></div></div><div class="stat"><span>At radius 4</span><strong data-pair="final">87.40%</strong></div><div class="pair-track"><div data-width="final" style="width:87.40%"></div></div>
+<div class="stat"><span>Minimum mismatch</span><strong data-pair="gap">4.81%</strong></div>
+<p data-pair="verdict">Purity rises. No random mixture of isolated pump evolutions can reproduce this endpoint from the same initial pump state.</p>
+</div>
+<div class="stat"><span>Final mean position</span><strong data-pair="mean">0.0000</strong></div>
+<table><thead><tr><th>Pump</th><th>Added energy</th><th>Field share</th></tr></thead>
+<tbody><tr><th scope="row">Classical</th><td data-pair="classical">0.0000</td><td data-pair="oldshare">No energy</td></tr>
+<tr><th scope="row">Quantum</th><td data-pair="energy">0.3031</td><td data-pair="share">29.06%</td></tr></tbody></table>
+<p class="small">Purity reaches 100% when a subsystem of this pure pair is unentangled. Mismatch is the minimum trace distance to any random mixture of pump-only unitary evolutions. These are finite simulations. They give no observation of a primordial blast or a thermal plasma.</p>
+</div>
+<details><summary>Compare all four quantum runs</summary>
+<table><thead><tr><th>Run</th><th>Initial purity</th><th>Final purity</th><th>Added energy</th><th>Mismatch</th></tr></thead><tbody><tr><th scope="row">Centered · One oscillator</th><td>94.45%</td><td>97.05%</td><td>0.2739</td><td>1.36%</td></tr><tr><th scope="row">Centered · Five oscillators</th><td>79.40%</td><td>87.40%</td><td>0.3031</td><td>4.81%</td></tr><tr><th scope="row">Offset · One oscillator</th><td>94.45%</td><td>86.18%</td><td>3.5912</td><td>0.00%</td></tr><tr><th scope="row">Offset · Five oscillators</th><td>79.40%</td><td>62.05%</td><td>3.5757</td><td>0.00%</td></tr></tbody></table>
+</details>
 </section>
 </main>
 <footer><a href="https://maldonado-research.github.io/HDblast/">HDblast home</a><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_SHELL_TIMING_20261218">Mathematical notes and code</a></footer>
@@ -5731,6 +5779,20 @@ refresh();
   show();
   for(const name of ['input','choose','suggest'])element(name).hidden=false;
   element('fallback').hidden=true;
+})();
+</script>
+<script>
+(()=>{
+const records={"01":{"case":"Centered \u00b7 One oscillator","initial":"94.45%","final":"97.05%","mean":"0.0000","energy":"0.2739","classical":"0.0000","share":"12.35%","oldshare":"No energy","gap":"1.36%","verdict":"Purity rises. No random mixture of isolated pump evolutions can reproduce this endpoint from the same initial pump state."},"02":{"case":"Centered \u00b7 Five oscillators","initial":"79.40%","final":"87.40%","mean":"0.0000","energy":"0.3031","classical":"0.0000","share":"29.06%","oldshare":"No energy","gap":"4.81%","verdict":"Purity rises. No random mixture of isolated pump evolutions can reproduce this endpoint from the same initial pump state."},"11":{"case":"Offset \u00b7 One oscillator","initial":"94.45%","final":"86.18%","mean":"0.7338","energy":"3.5912","classical":"3.1182","share":"3.20%","oldshare":"96.61%","gap":"0.00%","verdict":"Purity falls. A random mixture can match this endpoint to numerical precision. A single isolated pump evolution still fails."},"12":{"case":"Offset \u00b7 Five oscillators","initial":"79.40%","final":"62.05%","mean":"0.6714","energy":"3.5757","classical":"3.0832","share":"15.77%","oldshare":"66.05%","gap":"0.00%","verdict":"Purity falls. A random mixture can match this endpoint to numerical precision. A single isolated pump evolution still fails."}};
+const panel=document.querySelector('#pair');
+const controls=['#pair-shift','#pair-count'].map(x=>panel.querySelector(x));
+function show(){
+ const item=records[controls.map(el=>el.value).join('')];
+ for(const el of panel.querySelectorAll('[data-pair]')) el.textContent=item[el.dataset.pair];
+ for(const el of panel.querySelectorAll('[data-width]')) el.style.width=item[el.dataset.width];
+}
+for(const control of controls){control.disabled=false;control.addEventListener('change',show)}
+show();
 })();
 </script>
 </body>

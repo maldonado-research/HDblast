@@ -38,6 +38,7 @@ on:
       - 'research/HDBLAST_ACTIVATION_20261228/**'
       - 'research/HDBLAST_RESONANCE_20261229/**'
       - 'research/HDBLAST_PUMP_20261229/**'
+      - 'research/HDBLAST_PAIR_20261229/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -90,6 +91,7 @@ jobs:
             /research/HDBLAST_ACTIVATION_20261228/
             /research/HDBLAST_RESONANCE_20261229/
             /research/HDBLAST_PUMP_20261229/
+            /research/HDBLAST_PAIR_20261229/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -376,3 +378,12 @@ jobs:
           python -IB audit.py
           python -IB balance.py
           python -IB budget.py
+
+      - name: Check the quantum launch, work, spectra and thermal bounds
+        working-directory: research/HDBLAST_PAIR_20261229
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB audit.py
+          python -IB mixing.py
+          python -IB thermal.py
+          python -IB limits.py
