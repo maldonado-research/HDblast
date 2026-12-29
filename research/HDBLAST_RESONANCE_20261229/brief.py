@@ -39,7 +39,7 @@ def page(n, tag, heading):
     put(.495, .059, "Derivation", 9, teal, url=repo+"moments.md")
     put(.655, .059, "Checks", 9, teal, url=repo+"checks.md")
     put(.775, .059, "Site", 9, teal, url=site)
-    put(.91, .059, f"{n} / 4", 9, grey, True, ha="right")
+    put(.91, .059, f"{n} / 5", 9, grey, True, ha="right")
 
 
 def para(y, s):
@@ -178,7 +178,27 @@ with PdfPages(base/"resonance.pdf",metadata={"Title":title,"Author":"Ricardo Mal
     ax.set_xticks([.02,.03,.04,.06,.08,.1,.13],['.02','.03','.04','.06','.08','.10','.13'])
     ax.minorticks_off()
     caption("Green gives the lower bound and orange the finite-work pulse. Both axes are logarithmic.\nLines connect the simulated durations. Coefficients above one cannot be used as probabilities.")
-    section(.301,"A constraint on the next model","switching.md")
+    section(.301,"A constraint on the energy source","switching.md")
     para(.258,"At short durations the minimum coefficient grows as the inverse cube of the available\ntime. The minimizing shape has divergent mean work at this order. The smoother pulse\nused here has finite work. The controller must supply that energy in a closed model.")
-    put(.09,.155,"Next, let the controller lose energy as the field gains it. Repeat the empty-field and single-wave\ncontrols with that same source budget, including inverse reactions and gravity.",9.6,grey)
+    put(.09,.155,"The next test supplies energy from a finite quantum system. Its initial state determines both\nthe available energy and whether distinct energy transfers can interfere.",9.6,grey)
+    finish()
+
+    page(5,"ENERGY CONSERVATION","A high ratio can hide rare events")
+    para(.835,"Keep only the lowest wave excited. Replace the external drive with a finite quantum\nsystem that loses exactly what the field gains. If its energy levels lack mutual coherence,\nthe two squeeze signs give identical counts. A coherent source can distinguish them.")
+    key(.729,"Minimum highest energy level needed in the source",teal)
+    ax=axes("Preparation and receiver threshold","Conformal energy")
+    d=samples('battery')
+    y=values(d,'cap')
+    yy=values(d,'match_cap')
+    ax.bar(x-.17,y,width=.32,color=teal)
+    ax.bar(x+.17,yy,width=.32,color=rust)
+    groups(ax)
+    ax.set_ylim(0,610)
+    for k,v in enumerate(yy):
+        ax.text(k+.17,v+10,f"{v:.0f}",size=8,ha="center")
+        ax.text(k-.17,y[k]+10,f"{y[k]:.0f}",size=8,ha="center")
+    caption("Green requires at least the external phase ratio. Orange requires both response coefficients\nwithin 10% of the external values. Each test can choose its own initial controller state.")
+    section(.301,"Compare absolute responses too","battery.md")
+    para(.258,"For B at the upper threshold, energy levels through 50 allow a ratio near 595. Both\nresponses are then tiny. Matching their magnitudes needs levels through 270. These\nnumbers concern the highest available level. Mean expenditure is a separate question.")
+    put(.09,.155,"The controller uses a prescribed scattering operator. A local model must still generate those\ntransitions in time and account for the effect of the controller and field on gravity.",9.6,grey)
     finish()

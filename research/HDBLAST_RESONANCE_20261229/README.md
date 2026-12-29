@@ -36,6 +36,12 @@ At B's upper match, the [odd-count coefficient](rotation.csv) is 0.00013188. Rev
 
 The [decisive control](triplets.md) keeps just the squeezed homogeneous oscillator and empties every other wave. Those higher waves remain available for production. This changes the ratio by less than 0.175% across the 32 calculations. The residual effect requires no initial bath of higher modes. A single oscillator probes the entire sphere, and the phase reversal is a controlled preparation, with no established astronomical implementation.
 
+## Replace the external switch with a finite energy source
+
+The [quantum register test](battery.md) lets the field gain only what a finite controller loses, in units of free conformal energy. For the single populated oscillator control, a controller with no coherence between energies makes the phase-flip signal vanish exactly. A coherent controller with energy levels through 50 can reach the B upper ratio. Reproducing **both** response coefficients to within 10% requires levels through 270. The [explicit states](register.csv) and [smaller-cap exclusions](register_check.py) distinguish a large ratio from a large signal.
+
+This energy-conserving unitary imports the pulse spectrum by construction. It leaves open how a local source could generate those transitions in the available time.
+
 ## What would change the conclusion?
 
 A local measurement during production, extra species, an always-present interaction or a physical source of work can change the test. Next give the coupling a dynamical source with a finite energy budget. Compare each incident state to vacuum and to the single excited oscillator at the same initial source energy, evolving the geometry and the controller together. Check work, inverse production and local stress before using a thermal description. The present tests establish neither a plasma nor observational support for a higher-dimensional origin.

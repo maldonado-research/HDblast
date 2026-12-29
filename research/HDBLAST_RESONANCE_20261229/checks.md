@@ -10,20 +10,25 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -IB audit.py
 python3 -IB vacuum_check.py
 python3 -IB triplets.py
+python3 -IB register_check.py
 python3 -IB rates.py
 python3 -IB fock.py
 python3 -IB sectors.py
 python3 -IB block.py
 python3 -IB switching.py
 python3 -IB rotation.py
+python3 -IB battery.py
+python3 -IB battery_check.py
 ~~~
 
-The first three use the Python standard library and run in continuous integration. The remaining checks use NumPy and SciPy. Tested on Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. To regenerate numeric tables pass the option --write to rates.py, sectors.py, block.py, switching.py, rotation.py and triplets.py in that order, in a separate working copy. For the report use Matplotlib 3.10.8 and python3 -IB brief.py.
+The first four use the Python standard library and run in continuous integration. The remaining checks use NumPy and SciPy. Tested on Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. To regenerate numeric tables pass the option --write to rates.py, sectors.py, block.py, switching.py, rotation.py, triplets.py and battery.py in that order, in a separate working copy. For the report use Matplotlib 3.10.8 and python3 -IB brief.py.
 
 * [Direct sums](audit.py) check the clocks against endpoint bounds, the temperature matches, an explicit ordered resonant sum and numerical inequalities. [Cartesian oscillators](fock.md) check the angular weights, phases and variances independently. The [singlet](block.md) and [sector](projector.md) checks include matrix elements and count-conditioned generating functions.
 * [Switching](switching.py) enumerates triples and Fourier signs. [Rotation](rotation.py) independently uses time quadrature and character sums for the full response and total vacuum excitation. Its time orders are the integer part of $40+1.4ML$ and 17 higher. The imaginary residue before normalizing the real vacuum integral was checked relative to the integral, which can be large. [Vacuum tests](vacuum_check.py) check the spectral multiplicities and extremum, including direct Fourier sums, polynomial integration at high precision and 456 comparisons against the finite grids.
 * Grid labels are radial cells, frequency cutoff and time-step refinement. Reference 320_512_1 is compared with 640_512_1, 320_256_1 and 320_512_2. Inside each run the smaller cutoffs in [switching.csv](switching.csv) **trim the same state**. The 256-level history also changes the preceding gravitational simulation. Use the full cutoff per history in [rotation.csv](rotation.csv) and [triplets.csv](triplets.csv). Small numerical residuals do not measure truncation error or physical uncertainty. The work can be more sensitive to the cutoff than the parity ratio.
 * The earlier [number experiment](../HDBLAST_ACTIVATION_20261228/single_mode.md) used the same diagnostic tolerance. A homogeneous mode is a global observable. It is possible for local subsystems to equilibrate while a global test fails. The benchmark is a free Planck law at matched mean energy, with no chemical potential. Quartic resonance preserves count as well as energy. A fixed-count equilibrium would be a different target.
+
+* [Energy register](battery.md). Two independent constructions check the response. [Direct sums and positive pivots](register_check.py) test 64 supplied states and the exclusions for smaller registers. The [occupation calculation](battery_check.md) checks conservation and inverse evolution in small complete energy sectors.
 
 ## Regenerate the release intervals
 
