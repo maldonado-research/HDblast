@@ -37,6 +37,7 @@ on:
       - 'research/HDBLAST_INDUCED_EXPANSION_20261228/**'
       - 'research/HDBLAST_ACTIVATION_20261228/**'
       - 'research/HDBLAST_RESONANCE_20261229/**'
+      - 'research/HDBLAST_PUMP_20261229/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -88,6 +89,7 @@ jobs:
             /research/HDBLAST_INDUCED_EXPANSION_20261228/
             /research/HDBLAST_ACTIVATION_20261228/
             /research/HDBLAST_RESONANCE_20261229/
+            /research/HDBLAST_PUMP_20261229/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -366,3 +368,11 @@ jobs:
           python -IB vacuum_check.py
           python -IB triplets.py
           python -IB register_check.py
+
+      - name: Check shell work and quantum pump energy bounds
+        working-directory: research/HDBLAST_PUMP_20261229
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB audit.py
+          python -IB balance.py
+          python -IB budget.py
