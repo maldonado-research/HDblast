@@ -4,7 +4,7 @@
 
 ## Reproduce the tests
 
-Run here with assertions enabled. The first four Python scripts use only the standard library. The extended tests require NumPy and SciPy. Tested with Python 3.12, NumPy 2.3.5 and SciPy 1.17.0.
+Run here with assertions enabled. The first five Python scripts use only the standard library. The extended tests require NumPy and SciPy. Tested with Python 3.12, NumPy 2.3.5 and SciPy 1.17.0.
 
 ~~~sh
 sha256sum -c SHA256SUMS
@@ -12,6 +12,7 @@ python3 -IB audit.py
 python3 -IB mixing.py
 python3 -IB thermal.py
 python3 -IB limits.py
+python3 -IB loss.py
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python3 -IB limits.py --extended
 python3 -IB matrix.py
