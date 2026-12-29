@@ -41,6 +41,7 @@ on:
       - 'research/HDBLAST_PAIR_20261229/**'
       - 'research/HDBLAST_PROBE_20261229/**'
       - 'research/HDBLAST_BLOCKS_20261229/**'
+      - 'research/HDBLAST_UNMEASURED_20261229/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -96,6 +97,7 @@ jobs:
             /research/HDBLAST_PAIR_20261229/
             /research/HDBLAST_PROBE_20261229/
             /research/HDBLAST_BLOCKS_20261229/
+            /research/HDBLAST_UNMEASURED_20261229/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -417,3 +419,14 @@ jobs:
           python -IB dark.py
           python -IB intervals.py
           python -IB cartesian_blocks.py
+
+      - name: Check smooth propagation, clock draw and high-mode cost
+        working-directory: research/HDBLAST_UNMEASURED_20261229
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB speed.py
+          python -IB kick.py
+          python -IB uv.py
+          python -IB funding.py
+          python -IB paths.py
+          python -IB audit.py
