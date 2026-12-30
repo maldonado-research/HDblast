@@ -44,6 +44,7 @@ on:
       - 'research/HDBLAST_UNMEASURED_20261229/**'
       - 'research/HDBLAST_FOURTH_LEVEL_20261229/**'
       - 'research/HDBLAST_ACTIVE_20261230/**'
+      - 'research/HDBLAST_SUPPLY_20261230/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -102,6 +103,7 @@ jobs:
             /research/HDBLAST_UNMEASURED_20261229/
             /research/HDBLAST_FOURTH_LEVEL_20261229/
             /research/HDBLAST_ACTIVE_20261230/
+            /research/HDBLAST_SUPPLY_20261230/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -457,3 +459,13 @@ jobs:
           python -IB score.py
           python -IB distance.py
           python -IB two_readings.py
+
+      - name: Check pulse loading, charge, release work and the field speed limit
+        working-directory: research/HDBLAST_SUPPLY_20261230
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB identities.py
+          python -IB check.py
+          python -IB charge.py
+          python -IB speed.py
+          python -IB current.py

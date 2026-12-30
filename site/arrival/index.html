@@ -1311,6 +1311,41 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media(max-width:860px){#ac-extra{grid-template-columns:minmax(0,1fr)}#active figure>svg{max-width:33rem}}
 @media(max-width:420px){#active table{font-size:.79rem}#active figure text{font-size:16px}#active figure th svg{width:1.2rem;margin-right:.15rem}#ac-inputs label{flex-basis:100%}}
 @media(forced-colors:active){#active svg path,#active svg polyline,#active svg circle{stroke:CanvasText}#active svg text{fill:CanvasText}}
+#supply{scroll-margin-top:1rem;align-items:center}
+#supply>*,#sp-more>*{min-width:0}
+#sp-observation{padding:.88rem 1rem;background:var(--wash);border-radius:.62rem;margin:1rem 0}
+#sp-off{color:var(--teal)}
+#sp-observation p{font-size:.93rem;margin-top:.3rem}
+#sp-head,#sp-head>div,#sp-axis,#sp-live .sp-label{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+#sp-head label,#sp-tabs label,#sp-key,.sp-label{font-size:.9rem;font-weight:620}
+#sp-grid{min-width:6rem;min-height:2.75rem;padding:.42rem .45rem;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:.5rem;font:600 .9rem system-ui}
+#sp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;gap:.2rem;background:var(--paper);border:1px solid var(--line);border-radius:.55rem;padding:.23rem;margin:.72rem 0 .85rem}
+#sp-tabs input,#sp-tabs legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#sp-tabs label{display:grid;place-items:center;min-height:2.75rem;border-radius:.38rem;color:var(--sub);cursor:pointer}
+#sp-tabs label:hover{color:var(--warm)}
+#sp-tabs input:checked+label{color:var(--panel);background:var(--teal)}
+#sp-tabs input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+#sp-tabs input:disabled+label{cursor:default}
+#sp-key{display:flex;gap:.3rem 1rem;flex-wrap:wrap;color:var(--sub)}
+#sp-key span{display:inline-flex;align-items:center;gap:.42rem}
+#sp-key span:before{content:"";width:.99rem;height:.66rem;border-radius:.12rem}
+#sp-key span:first-child:before,.sp-bar i{background:var(--teal)}
+#sp-key span+span:before,.sp-bar b{background:repeating-linear-gradient(-55deg,var(--warm) 0 2px,var(--panel) 2px 4px);border:1px solid var(--warm)}
+#sp-live .sp-label{margin-top:.82rem;line-height:1.35;gap:.15rem .3rem}
+.sp-label span{font-weight:530;color:var(--sub)}
+#sp-live .sp-bar{display:flex;height:1.05rem;margin-top:.25rem;background:var(--paper);border-radius:.16rem;overflow:hidden}
+.sp-bar b[hidden]{display:none}
+#sp-axis{margin-top:.24rem;color:var(--sub);font-size:.8rem}
+#sp-note{margin-top:.48rem}
+#supply table{font-size:.9rem;margin-top:.6rem}
+#supply th,#supply td{padding:.42rem .1rem;white-space:normal}
+#supply tr>*:last-child{font-weight:710;color:var(--teal)}
+#supply details{grid-column:1/-1;margin-top:0}
+#sp-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.38rem clamp(1.5rem,4.2vw,3.3rem);margin:1.1rem 0 .4rem}
+@media(max-width:860px){#sp-more{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){#sp-key,.sp-label,#supply table,#sp-tabs label{font-size:.8rem}#sp-head>div{flex:1}#sp-grid{flex:1}}
+@media(forced-colors:active){#sp-tabs input:checked+label{outline:2px solid Highlight}#sp-key span:before,.sp-bar i,.sp-bar b{forced-color-adjust:none}}
+@media print{#sp-tabs label,.sp-bar,#sp-key span{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1327,6 +1362,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <h1>When should a pulse reach an expanding shell?</h1>
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+<p class="small"><a href="#supply">Powering the release</a> · Where does the energy come from?</p>
 <p class="small"><a href="#active">Four populated levels</a> · Can two pulses give the same score?</p>
 <p class="small"><a href="#ripples">New stability test</a> · Can a stable radius hide a growing distortion?</p>
 <p class="small"><a href="#reply">Signal timing test</a> · Can a reply catch the expanding shell?</p>
@@ -1389,6 +1425,67 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <figcaption>Three sizes of the same shell in the reference case. Arrows show radiation reaching the shell from inside.</figcaption>
 </figure>
 </header>
+<section id="supply" class="panel conversion" aria-labelledby="sp-title">
+<div>
+<div class="kicker">Pulse energy · Storage and release</div>
+<h2 id="sp-title">Can the incoming wave pay for the release?</h2>
+<p>Yes, in this shell model. A reservoir starts at rest and takes energy from the wave as it passes. The connection closes while the wave is still present. Later, the reservoir powers a switch that gradually uncouples a quantum field from its source.</p>
+<div id="sp-observation" aria-live="polite" aria-atomic="true">
+<strong id="sp-off">The free field carries 17.89 units with the direct drive off.</strong>
+<p>The wave still fills the reservoir. Even without a direct push on the quantum source, work by the switch creates excitations.</p>
+</div>
+<p class="small">All three runs start with the same wave data. The centered drive stiffens the source. The offset drive also shifts its center. <span id="sp-time">The same clock stroke of 0.145 takes 0.091 to 0.104 conformal time units.</span></p>
+<p class="small">This model describes a coherent reservoir. It gives no evidence for a hot plasma or a cosmic origin.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SUPPLY_20261230/supply.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SUPPLY_20261230/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SUPPLY_20261230/reservoir.md">Reservoir equations</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SUPPLY_20261230/results.csv">Data</a></p>
+</div>
+<figure aria-labelledby="sp-ledger">
+<div id="sp-head"><h3 id="sp-ledger">Where does the energy go?</h3>
+<div><label for="sp-grid">Grid</label><select id="sp-grid" disabled><option value="pilot">Pilot</option><option value="time">Time</option><option value="mesh">Mesh</option><option value="middle">Middle</option><option value="shift" selected>Shift</option></select></div></div>
+<fieldset id="sp-tabs">
+<legend>Choose a stage to compare</legend>
+<input type="radio" name="sp-stage" id="sp-store" value="0" disabled checked><label for="sp-store">Stored</label>
+<input type="radio" name="sp-stage" id="sp-enter" value="1" disabled><label for="sp-enter">Inputs</label>
+<input type="radio" name="sp-stage" id="sp-exit" value="2" disabled><label for="sp-exit">Outputs</label>
+</fieldset>
+<noscript><p class="small">This view shows stored energy. Changing the stage or grid requires JavaScript.</p></noscript>
+<div id="sp-live" aria-live="polite" aria-atomic="true">
+<p id="sp-key"><span>Spent by switch</span><span>Still stored</span></p>
+<div class="sp-label">Off<span id="sp-values0">19.21 + 18.32 ≈ 37.53</span></div>
+<div class="sp-bar" aria-hidden="true"><i id="sp-a0" style="width:48.035622%"></i><b id="sp-b0" style="width:45.800970%"></b></div>
+<div class="sp-label">Centered<span id="sp-values1">8.93 + 28.37 ≈ 37.30</span></div>
+<div class="sp-bar" aria-hidden="true"><i id="sp-a1" style="width:22.330956%"></i><b id="sp-b1" style="width:70.924865%"></b></div>
+<div class="sp-label">Offset<span id="sp-values2">26.74 + 8.60 ≈ 35.34</span></div>
+<div class="sp-bar" aria-hidden="true"><i id="sp-a2" style="width:66.839369%"></i><b id="sp-b2" style="width:21.510842%"></b></div>
+<div id="sp-axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+<p class="small" id="sp-note">The bars show what the reservoir held when release began.</p>
+</div>
+<table aria-label="Conformal energy by direct drive">
+<thead><tr><th scope="col">Drive</th><th scope="col">Stored</th><th scope="col">Spent</th><th scope="col">Free field</th></tr></thead>
+<tbody><tr><th scope="row">Off</th><td id="sp-c0-0">37.53</td><td id="sp-c0-1">19.21</td><td id="sp-c0-2">17.89</td></tr>
+<tr><th scope="row">Centered</th><td id="sp-c1-0">37.30</td><td id="sp-c1-1">8.93</td><td id="sp-c1-2">8.37</td></tr>
+<tr><th scope="row">Offset</th><td id="sp-c2-0">35.34</td><td id="sp-c2-1">26.74</td><td id="sp-c2-2">25.88</td></tr>
+</tbody>
+</table>
+<figcaption>Conformal energy units. Values are rounded separately. Changing resolution or basis shifts the field energy substantially.</figcaption>
+</figure>
+<details>
+<summary>Why does waiting until radius four change the answer?</summary>
+<div id="sp-more">
+<div>
+<h3>Taking energy all at once</h3>
+<p class="small">In the <a href="#active">earlier calculation</a>, much of the surface field’s kinetic energy sustains an internal rotation. At radius four, keeping the field continuous and conserving its charge leaves <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SUPPLY_20261230/charge.md">less than 0.45</a> for an instantaneous transfer to a neutral switch in the cases checked.</p>
+<p class="small">The earlier centered preparations need <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SUPPLY_20261230/speed.md">more than 0.95</a> in peak extra energy for release within 0.15 conformal time, even if the timing changes. A single withdrawal under those rules falls short.</p>
+</div>
+<div>
+<h3>Storing energy during the wave</h3>
+<p class="small">Here the reservoir reacts back on the wave while it charges. If the connection stayed open through the pulse and the surface field returned to zero, the reservoir would return everything it took. Closing early lets it retain energy.</p>
+<p class="small">The switch spends some of this reserve. That work and the prior excitation together supply the free field and the remaining source energy. Release begins at clock position 0.640. As the reservoir does work, its speed changes. The coupling and the clock are model assumptions. The calculation treats a uniform reservoir on a round shell.</p>
+<p class="small">On the Pilot and Mesh grids, the shell <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_SUPPLY_20261230/current.md">returns more scalar energy than it receives</a> during release. That separate calculation uses proper energy and leaves open whether the waves return again.</p>
+</div>
+</div>
+</details>
+</section>
+
 <section id="active" class="panel conversion" aria-labelledby="ac-title">
 <div>
 <div class="kicker">Four populated levels · Timing test</div>
@@ -6368,6 +6465,42 @@ show();
  });
  plot.addEventListener('pointermove',e=>{if(plot.hasPointerCapture(e.pointerId)) seek(e);});
  redraw();
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const [stages, data, scale] = [[["Spent by switch","Still stored","The bars show what the reservoir held when release began."],["Switch work","Prior excitation","The switch adds energy to the excitation already present."],["Free field","Source","After release the free field and its source share the input energy."]],{"pilot":[{"parts":[[28.38140587656812,9.153230806522703],[28.38140587656812,0.0],[26.937028314576096,1.444357102317904]],"total":[37.534636683090824,28.38140587656812,28.381385416894002],"cells":[37.534636683090824,28.38140587656812,26.937028314576096],"time":0.10204560409121204},{"parts":[[13.715544936185534,23.460207966727967],[13.715544936185534,0.8035882627548325],[13.341734906059912,1.1773926958055718]],"total":[37.1757529029135,14.519133198940366,14.519127601865485],"cells":[37.1757529029135,13.715544936185534,13.341734906059912],"time":0.09260333408216212},{"parts":[[31.411773204389885,3.8134378683419605],[31.411773204389885,4.908556285847782],[30.685859478436853,5.63444926803308]],"total":[35.225211072731845,36.32032949023767,36.320308746469934],"cells":[35.225211072731845,31.411773204389885,30.685859478436853],"time":0.11214628447595272}],"time":[{"parts":[[28.381399800553087,9.153236882537737],[28.381399800553087,0.0],[26.93704511978551,1.4443533679913334]],"total":[37.534636683090824,28.381399800553087,28.381398487776842],"cells":[37.534636683090824,28.381399800553087,26.93704511978551],"time":0.10204559174474319},{"parts":[[13.71498015791854,23.46077361319358],[13.71498015791854,0.8036728234080908],[13.341221908022035,1.177429629808824]],"total":[37.17575377111212,14.51865298132663,14.51865153783086],"cells":[37.17575377111212,13.71498015791854,13.341221908022035],"time":0.09260309186043},{"parts":[[31.411252472941573,3.8139594458798847],[31.411252472941573,4.908587558959615],[30.68541023628292,5.634427881209564]],"total":[35.22521191882146,36.31984003190119,36.31983811749248],"cells":[35.22521191882146,31.411252472941573,30.68541023628292],"time":0.11214480690048473}],"mesh":[{"parts":[[28.38140571424319,9.153225177489691],[28.38140571424319,0.0],[26.93702813046842,1.4443571241011675]],"total":[37.53463089173288,28.38140571424319,28.381385254569587],"cells":[37.53463089173288,28.38140571424319,26.93702813046842],"time":0.10204561285760944},{"parts":[[13.715539427818925,23.460205134878407],[13.715539427818925,0.8035888343116815],[13.341729892354223,1.1773927727386861]],"total":[37.17574456269733,14.519128262130607,14.51912266509291],"cells":[37.17574456269733,13.715539427818925,13.341729892354223],"time":0.09260333824119282},{"parts":[[31.411799782839832,3.813404145960863],[31.411799782839832,4.908571559503306],[30.68589286318813,5.634457735171118]],"total":[35.225203928800696,36.32037134234314,36.32035059835925],"cells":[35.225203928800696,31.411799782839832,30.68589286318813],"time":0.11214638259119115}],"middle":[{"parts":[[25.445738580686704,12.08889810240412],[25.445738580686704,0.0],[24.04645551025716,1.3992668634072207]],"total":[37.534636683090824,25.445738580686704,25.44572237366438],"cells":[37.534636683090824,25.445738580686704,24.04645551025716],"time":0.09912111557184577},{"parts":[[11.879006984827072,25.328202625100545],[11.879006984827072,0.7540381298175556],[11.453210792311026,1.1798251279920515]],"total":[37.20720960992762,12.633045114644627,12.633035920303078],"cells":[37.20720960992762,11.879006984827072,11.453210792311026],"time":0.09177517269567789},{"parts":[[29.812253553590327,5.441508242134365],[29.812253553590327,4.8319999577902575],[29.0159197725813,5.628326635775244]],"total":[35.25376179572469,34.64425351138058,34.644246408356544],"cells":[35.25376179572469,29.812253553590327,29.0159197725813],"time":0.10841413748791737}],"shift":[{"parts":[[19.214248810088264,18.32038787300256],[19.214248810088264,0.0],[17.888999835368608,1.325242229885012]],"total":[37.534636683090824,19.214248810088264,19.21424206525362],"cells":[37.534636683090824,19.214248810088264,17.888999835368608],"time":0.09486977834701553},{"parts":[[8.93238259557156,28.36994586975063],[8.93238259557156,0.5852412924096915],[8.370515884805883,1.1471096458175913]],"total":[37.30232846532219,9.517623887981252,9.517625530623475],"cells":[37.30232846532219,8.93238259557156,8.370515884805883],"time":0.09054180457934971},{"parts":[[26.735747471668283,8.604336706320048],[26.735747471668283,4.584168061383586],[25.875489521997352,5.4444189129853635]],"total":[35.34008417798833,31.31991553305187,31.319908434982715],"cells":[35.34008417798833,26.735747471668283,25.875489521997352],"time":0.10358045621263118}]},40];
+  const panel = document.getElementById('supply');
+  const get = suffix => panel.querySelector('#sp-' + suffix);
+  const grid = get('grid');
+  const radios = Array.from(panel.querySelectorAll('input[name="sp-stage"]'));
+  const fixed = x => x.toFixed(2);
+  function show() {
+    const rows = data[grid.value];
+    const stage = Number(radios.find(radio => radio.checked).value);
+    const [first, second, note] = stages[stage];
+    get('key').children[0].textContent = first;
+    get('key').children[1].textContent = second;
+    get('note').textContent = note;
+    const time = rows.map(r => r.time);
+    get('time').textContent = 'The same clock stroke of 0.145 takes ' + Math.min(...time).toFixed(3) + ' to ' + Math.max(...time).toFixed(3) + ' conformal time units.';
+    const finding = 'The free field carries ' + fixed(rows[0].cells[2]) + ' units with the direct drive off.';
+    if (get('off').textContent !== finding) get('off').textContent = finding;
+    rows.forEach((row, i) => {
+      const [a,b] = row.parts[stage];
+      get('values'+i).textContent = fixed(a) + ' + ' + fixed(b) + ' ≈ ' + fixed(row.total[stage]);
+      get('a'+i).style.width = (100*a/scale) + '%';
+      get('b'+i).hidden = !b;
+      get('b'+i).style.width = (100*b/scale) + '%';
+      row.cells.forEach((x,j) => { get('c'+i+'-'+j).textContent = fixed(x); });
+    });
+  }
+  for (const input of [grid, ...radios]) {
+    input.disabled = false;
+    input.addEventListener('change', show);
+  }
+  show();
 })();
 </script>
 </body>
