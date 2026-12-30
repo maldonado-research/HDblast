@@ -43,6 +43,7 @@ on:
       - 'research/HDBLAST_BLOCKS_20261229/**'
       - 'research/HDBLAST_UNMEASURED_20261229/**'
       - 'research/HDBLAST_FOURTH_LEVEL_20261229/**'
+      - 'research/HDBLAST_ACTIVE_20261230/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -100,6 +101,7 @@ jobs:
             /research/HDBLAST_BLOCKS_20261229/
             /research/HDBLAST_UNMEASURED_20261229/
             /research/HDBLAST_FOURTH_LEVEL_20261229/
+            /research/HDBLAST_ACTIVE_20261230/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -442,3 +444,14 @@ jobs:
           python -IB filter.py
           python -IB pair.py
           python -IB audit.py
+
+      - name: Check the four-level launch, delay tests and entanglement bounds
+        working-directory: research/HDBLAST_ACTIVE_20261230
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB check.py
+          python -IB odd.py
+          python -IB work.py
+          python -IB high.py
+          python -IB budget.py
+          python -IB score.py
