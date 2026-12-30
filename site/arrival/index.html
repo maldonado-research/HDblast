@@ -1488,6 +1488,64 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media(max-width:420px){#bs-view label{font-size:.86rem}#bs-view table{font-size:.8rem}#bs-view .bs-title{margin-bottom:1.1rem}#bs-view .bs-chart{height:9rem;margin-left:3.04rem}}
 @media(forced-colors:active){#bs-view input:checked+label{outline:2px solid Highlight}#bs-view .bs-chart path{stroke:CanvasText}}
 @media print{#bs-view label{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#crosscones{scroll-margin-top:1rem;align-items:center}
+#crosscones>*{min-width:0}
+#crosscones .cc-nav{line-height:1.8}
+#crosscones .cc-nav a{white-space:nowrap}
+#crosscones details{grid-column:1/-1;margin-top:0}
+#crosscones details p{max-width:93ch}
+#cc-view{margin:.82rem 0 0;padding:0;min-width:0;border:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#cc-view input,#cc-view legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#cc-view label{display:grid;place-items:center;min-height:2.75rem;cursor:pointer;font-weight:650;font-size:.94rem;background:var(--paper);color:var(--sub);border:1px solid var(--line)}
+#cc-view label:first-of-type{border-radius:.48rem 0 0 .48rem}
+#cc-view label:last-of-type{border-radius:0 .48rem .48rem 0}
+#cc-view label:hover{color:var(--warm)}
+#cc-view input:checked+label{background:var(--teal);color:var(--panel);border-color:var(--teal)}
+#cc-view input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px;position:relative}
+#cc-view>div{display:none;grid-column:1/-1;min-width:0}
+#cc-B:checked~#cc-case-B,#cc-T92:checked~#cc-case-T92,#cc-T94:checked~#cc-case-T94,#cc-T96:checked~#cc-case-T96,#cc-T98:checked~#cc-case-T98{display:block}
+#cc-view .cc-pairs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1rem;margin:1rem 0}
+#cc-view .cc-pair{display:flex;gap:.45rem;align-items:center;justify-content:center;font-size:.83rem;line-height:1.5}
+#cc-view .cc-pair svg{width:36%;max-width:5rem;min-width:0;flex-shrink:1;margin:0}
+#cc-view .cc-pair div{flex-shrink:0;color:var(--sub)}
+#cc-view .cc-pair b{display:flex;gap:.38rem;align-items:center;font-size:.91rem}
+#cc-view .cc-pair b::before{content:"";width:1.55rem;border-top:3px solid currentColor}
+#cc-view .cc-pair b.warm::before{border-top-style:dashed}
+#cc-view .cc-pair span{display:block}
+#cc-view .cc-pair .cc-axis{stroke:var(--edge);fill:none;stroke-width:1.3}
+#cc-view .cc-pair line{stroke:currentColor;stroke-width:2.8}
+#cc-view .cc-pair polygon,#cc-view .cc-pair circle{fill:currentColor}
+#cc-view .cc-heading{display:flex;gap:.3rem;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:.93rem;font-weight:620;margin:.5rem 0 1.1rem}
+#cc-view .cc-heading span{font-size:.81rem;font-weight:480;color:var(--sub)}
+#cc-view .cc-chart{height:10.7rem;position:relative;margin:0 1.3rem 0 3.3rem}
+#cc-view .cc-chart svg{width:100%;height:100%;max-width:none;overflow:visible;position:absolute;inset:0}
+#cc-view .cc-chart path{stroke-width:2.65;stroke:var(--teal);fill:none;vector-effect:non-scaling-stroke}
+#cc-view .cc-chart path+path{stroke-width:2.1;stroke:var(--warm);stroke-dasharray:5 5}
+#cc-view .cc-chart span{font-size:.77rem;color:var(--sub);position:absolute}
+#cc-view .cc-h{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+#cc-view .cc-h.cc-zero{border-top-color:var(--ink)}
+#cc-view .cc-h span{right:calc(100% + .48rem);transform:translateY(-54%)}
+#cc-view .cc-x{top:calc(100% + .35rem);transform:translateX(-50%)}
+#cc-view .cc-x::before{content:"";height:.27rem;position:absolute;bottom:calc(100% + .06rem);left:50%;border-left:1px solid var(--edge)}
+#cc-view .cc-end{position:absolute;right:0;transform:translate(50%,-50%);width:.55rem;height:.55rem;border-radius:50%;background:currentColor;outline:1.5px solid var(--panel)}
+#cc-view .cc-age{margin:1.82rem 1.3rem .7rem 3.3rem;color:var(--sub);font-size:.81rem;text-align:center}
+#cc-view table{table-layout:fixed}
+#cc-view th,#cc-view td{padding:.29rem 0}
+#cc-view th:first-child{width:43%;color:var(--sub);font-weight:500}
+#cc-view tbody td:first-of-type{color:var(--teal);font-weight:650}
+#cc-view .cc-note{padding:.6rem .88rem;font-size:.9rem;background:var(--wash);border-radius:.51rem;margin-top:.75rem}
+@media(max-width:486px){
+#cc-view .cc-pairs{column-gap:.4rem}
+#cc-view .cc-pair{flex-direction:column;gap:.2rem}
+#cc-view .cc-pair svg{width:4.4rem}
+#cc-view .cc-chart{height:9rem;margin-left:3rem}
+#cc-view .cc-age{margin-left:3rem}
+#cc-view label{font-size:.85rem}
+#cc-view table{font-size:.8rem}
+#cc-view .cc-heading{margin-bottom:1rem}
+}
+@media(forced-colors:active){#cc-view input:checked+label{outline:2px solid Highlight}#cc-view .cc-chart path{stroke:CanvasText}}
+@media print{#cc-view label{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1504,6 +1562,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <h1>When should a pulse reach an expanding shell?</h1>
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+<p class="small"><a href="#crosscones">Two return angles</a> · Can matched pressures hide opposite recoil?</p>
 <p class="small"><a href="#backscatter">Reflection angle</a> · How does an angled return change recoil?</p>
 <p class="small"><a href="#streams">Returning particles</a> · Can particles deliver the same pulse?</p>
 <p class="small"><a href="#mixture">Fluid and particles</a> · How long can a mixture imitate the wave?</p>
@@ -1571,6 +1630,226 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <figcaption>Three sizes of the same shell in the reference case. Arrows show radiation reaching the shell from inside.</figcaption>
 </figure>
 </header>
+<section id="crosscones" class="panel conversion" aria-labelledby="cc-title">
+<div>
+<div class="kicker">Two return angles · Gravity</div>
+<h2 id="cc-title">Can matched pressures hide opposite recoil?</h2>
+<p>An inner shell sends a pulse of massless particles to an expanding outer shell. The outer shell absorbs half the power and reflects the rest at two angles. The returning particles push on the inner shell when they reach it.</p>
+<p>At a given incident intensity, <strong>every pattern gives the same radiation energy density, net flux and pressures</strong> at reflection. The particles take different routes back, so the timing of the push changes.</p>
+<p>At age 0.516 the emitter moves <strong class="warm">inward in A</strong> and <strong class="teal">outward in B</strong>. The energy absorbed by the outer shell differs by less than 0.1%.</p>
+<p class="small">Measure angles from straight inward (0°) in the outer shell’s frame. Choose the smaller angle. The larger angle and both shares of reflected power adjust to keep the local match. Try 23.1° and 19.9° to see where the final motion changes direction.</p>
+<p class="small cc-nav"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CROSSING_20261230/report.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CROSSING_20261230/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CROSSING_20261230/evolution.md">Gravity</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CROSSING_20261230/inverse.md">Three angles</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CROSSING_20261230/clock.md">Clock test</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CROSSING_20261230/recapture.md">Recapture</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CROSSING_20261230/opening.md">First signal</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_CROSSING_20261230/runs.csv">Data</a></p>
+</div>
+<figure aria-labelledby="cc-compare">
+<h3 id="cc-compare">Choose the smaller return angle</h3>
+<fieldset id="cc-view">
+<legend>Smaller angle of the reflected pair to compare with A</legend>
+<input type="radio" id="cc-B" name="cc-angle" value="B" aria-controls="cc-case-B" checked><label for="cc-B">25.8°</label>
+<input type="radio" id="cc-T92" name="cc-angle" value="T92" aria-controls="cc-case-T92"><label for="cc-T92">23.1°</label>
+<input type="radio" id="cc-T94" name="cc-angle" value="T94" aria-controls="cc-case-T94"><label for="cc-T94">19.9°</label>
+<input type="radio" id="cc-T96" name="cc-angle" value="T96" aria-controls="cc-case-T96"><label for="cc-T96">16.3°</label>
+<input type="radio" id="cc-T98" name="cc-angle" value="T98" aria-controls="cc-case-T98"><label for="cc-T98">11.5°</label>
+<div id="cc-case-B">
+<div class="cc-pairs"><div class="cc-pair teal">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(25.841933 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(78.463041 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="teal">Case B</b><span>96.43% at 25.8°</span><span>3.57% at 78.5°</span></div>
+</div><div class="cc-pair warm">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(0.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(60.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="warm">Case A</b><span>75% at 0°</span><span>25% at 60°</span></div>
+</div></div>
+<div class="cc-heading">Emitter velocity<span>Positive means outward</span></div>
+<div class="cc-chart" role="img" aria-label="Emitter velocity from age 0.4 to 0.516. Case B peaks at a sampled +0.018214 at age 0.494 and ends at +0.003443. Case A peaks at a sampled +0.011623 at age 0.494 and ends at −0.004012.">
+<div class="cc-h" style="top:0.0000%"><span>0.02</span></div>
+<div class="cc-h" style="top:20.0000%"><span>0.01</span></div>
+<div class="cc-h cc-zero" style="top:40.0000%"><span>0</span></div>
+<div class="cc-h" style="top:60.0000%"><span>−0.01</span></div>
+<div class="cc-h" style="top:80.0000%"><span>−0.02</span></div>
+<div class="cc-h" style="top:100.0000%"><span>−0.03</span></div>
+<span class="cc-x" style="left:0.0000%">0.40</span>
+<span class="cc-x" style="left:34.4828%">0.44</span>
+<span class="cc-x" style="left:68.9655%">0.48</span>
+<span class="cc-x" style="left:100.0000%">0.516</span>
+<svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0.00 239.21 17.24 241.87 34.48 243.97 51.72 245.48 68.97 246.39 86.21 246.68 103.45 246.38 120.69 245.57 137.93 244.46 155.17 242.98 172.41 239.88 189.66 235.83 206.90 231.09 224.14 225.72 241.38 219.78 258.62 213.32 275.86 206.39 293.10 199.04 310.34 191.34 327.59 183.34 344.83 175.12 362.07 166.73 379.31 158.24 396.55 149.70 413.79 141.17 431.03 132.72 448.28 124.39 465.52 116.23 482.76 108.28 500.00 100.57 517.24 93.13 534.48 85.96 551.72 79.07 568.97 72.45 586.21 66.09 603.45 59.97 620.69 54.06 637.93 48.36 655.17 42.86 672.41 37.57 689.66 32.52 706.90 27.76 724.14 23.36 741.38 19.42 758.62 16.05 775.86 13.39 793.10 11.57 810.34 10.72 827.59 10.96 844.83 12.37 862.07 14.92 879.31 18.38 896.55 22.31 913.79 27.88 931.03 37.36 948.28 49.68 965.52 64.20 982.76 80.78 1000.00 99.34"/><path d="M0.00 254.25 17.24 257.34 34.48 259.88 51.72 261.83 68.97 263.19 86.21 263.94 103.45 264.11 120.69 263.76 137.93 263.12 155.17 262.12 172.41 259.51 189.66 255.94 206.90 251.69 224.14 246.83 241.38 241.39 258.62 235.44 275.86 229.02 293.10 222.19 310.34 215.01 327.59 207.55 344.83 199.85 362.07 192.00 379.31 184.04 396.55 176.04 413.79 168.06 431.03 160.16 448.28 152.38 465.52 144.77 482.76 137.38 500.00 130.22 517.24 123.33 534.48 116.72 551.72 110.39 568.97 104.33 586.21 98.53 603.45 92.97 620.69 87.62 637.93 82.48 655.17 77.53 672.41 72.80 689.66 68.30 706.90 64.09 724.14 60.23 741.38 56.84 758.62 54.01 775.86 51.88 793.10 50.59 810.34 50.26 827.59 51.03 844.83 52.95 862.07 56.00 879.31 59.95 896.55 64.37 913.79 70.42 931.03 80.36 948.28 93.14 965.52 108.09 982.76 125.10 1000.00 144.07"/></svg>
+<i class="cc-end teal" style="top:33.1134%"></i></div>
+<div class="cc-age">Emitter age in AdS units</div>
+<table aria-label="Emitter and receiver readings for cases B and A">
+<thead><tr><th scope="col">Readings</th><th scope="col" class="teal">B</th><th scope="col" class="warm">A</th></tr></thead>
+<tbody>
+<tr><th scope="row">Front age</th><td>0.27131</td><td>0.22245</td></tr>
+<tr><th scope="row">Final velocity</th><td>+0.003443</td><td>−0.004012</td></tr>
+<tr><th scope="row">Energy absorbed</th><td>0.149151</td><td>0.149295</td></tr>
+</tbody></table>
+<p class="cc-note">In B the front arrives 22.0% later than in A. The emitter ends moving <strong>outward</strong>.</p>
+</div>
+<div id="cc-case-T92">
+<div class="cc-pairs"><div class="cc-pair teal">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(23.073918 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(72.542397 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="teal">Case T92</b><span>92.74% at 23.1°</span><span>7.26% at 72.5°</span></div>
+</div><div class="cc-pair warm">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(0.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(60.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="warm">Case A</b><span>75% at 0°</span><span>25% at 60°</span></div>
+</div></div>
+<div class="cc-heading">Emitter velocity<span>Positive means outward</span></div>
+<div class="cc-chart" role="img" aria-label="Emitter velocity from age 0.4 to 0.516. Case T92 peaks at a sampled +0.016624 at age 0.494 and ends at +0.001548. Case A peaks at a sampled +0.011623 at age 0.494 and ends at −0.004012.">
+<div class="cc-h" style="top:0.0000%"><span>0.02</span></div>
+<div class="cc-h" style="top:20.0000%"><span>0.01</span></div>
+<div class="cc-h cc-zero" style="top:40.0000%"><span>0</span></div>
+<div class="cc-h" style="top:60.0000%"><span>−0.01</span></div>
+<div class="cc-h" style="top:80.0000%"><span>−0.02</span></div>
+<div class="cc-h" style="top:100.0000%"><span>−0.03</span></div>
+<span class="cc-x" style="left:0.0000%">0.40</span>
+<span class="cc-x" style="left:34.4828%">0.44</span>
+<span class="cc-x" style="left:68.9655%">0.48</span>
+<span class="cc-x" style="left:100.0000%">0.516</span>
+<svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0.00 242.12 17.24 244.88 34.48 247.08 51.72 248.69 68.97 249.71 86.21 250.11 103.45 249.92 120.69 249.22 137.93 248.23 155.17 246.86 172.41 243.88 189.66 239.94 206.90 235.33 224.14 230.09 241.38 224.27 258.62 217.94 275.86 211.13 293.10 203.92 310.34 196.35 327.59 188.49 344.83 180.41 362.07 172.15 379.31 163.80 396.55 155.40 413.79 147.02 431.03 138.72 448.28 130.54 465.52 122.53 482.76 114.73 500.00 107.17 517.24 99.88 534.48 92.87 551.72 86.13 568.97 79.67 586.21 73.47 603.45 67.51 620.69 61.76 637.93 56.23 655.17 50.89 672.41 45.76 689.66 40.88 706.90 36.28 724.14 32.05 741.38 28.28 758.62 25.08 775.86 22.59 793.10 20.93 810.34 20.26 827.59 20.67 844.83 22.25 862.07 24.97 879.31 28.59 896.55 32.70 913.79 38.43 931.03 48.08 948.28 60.57 965.52 75.25 982.76 91.99 1000.00 110.71"/><path d="M0.00 254.25 17.24 257.34 34.48 259.88 51.72 261.83 68.97 263.19 86.21 263.94 103.45 264.11 120.69 263.76 137.93 263.12 155.17 262.12 172.41 259.51 189.66 255.94 206.90 251.69 224.14 246.83 241.38 241.39 258.62 235.44 275.86 229.02 293.10 222.19 310.34 215.01 327.59 207.55 344.83 199.85 362.07 192.00 379.31 184.04 396.55 176.04 413.79 168.06 431.03 160.16 448.28 152.38 465.52 144.77 482.76 137.38 500.00 130.22 517.24 123.33 534.48 116.72 551.72 110.39 568.97 104.33 586.21 98.53 603.45 92.97 620.69 87.62 637.93 82.48 655.17 77.53 672.41 72.80 689.66 68.30 706.90 64.09 724.14 60.23 741.38 56.84 758.62 54.01 775.86 51.88 793.10 50.59 810.34 50.26 827.59 51.03 844.83 52.95 862.07 56.00 879.31 59.95 896.55 64.37 913.79 70.42 931.03 80.36 948.28 93.14 965.52 108.09 982.76 125.10 1000.00 144.07"/></svg>
+<i class="cc-end teal" style="top:36.9045%"></i></div>
+<div class="cc-age">Emitter age in AdS units</div>
+<table aria-label="Emitter and receiver readings for cases T92 and A">
+<thead><tr><th scope="col">Readings</th><th scope="col" class="teal">T92</th><th scope="col" class="warm">A</th></tr></thead>
+<tbody>
+<tr><th scope="row">Front age</th><td>0.26011</td><td>0.22245</td></tr>
+<tr><th scope="row">Final velocity</th><td>+0.001548</td><td>−0.004012</td></tr>
+<tr><th scope="row">Energy absorbed</th><td>0.149197</td><td>0.149295</td></tr>
+</tbody></table>
+<p class="cc-note">In T92 the front arrives 16.9% later than in A. The emitter ends moving <strong>outward</strong>.</p>
+</div>
+<div id="cc-case-T94">
+<div class="cc-pairs"><div class="cc-pair teal">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(19.948444 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(68.196252 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="teal">Case T94</b><span>88.57% at 19.9°</span><span>11.43% at 68.2°</span></div>
+</div><div class="cc-pair warm">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(0.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(60.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="warm">Case A</b><span>75% at 0°</span><span>25% at 60°</span></div>
+</div></div>
+<div class="cc-heading">Emitter velocity<span>Positive means outward</span></div>
+<div class="cc-chart" role="img" aria-label="Emitter velocity from age 0.4 to 0.516. Case T94 peaks at a sampled +0.015148 at age 0.494 and ends at −0.000164. Case A peaks at a sampled +0.011623 at age 0.494 and ends at −0.004012.">
+<div class="cc-h" style="top:0.0000%"><span>0.02</span></div>
+<div class="cc-h" style="top:20.0000%"><span>0.01</span></div>
+<div class="cc-h cc-zero" style="top:40.0000%"><span>0</span></div>
+<div class="cc-h" style="top:60.0000%"><span>−0.01</span></div>
+<div class="cc-h" style="top:80.0000%"><span>−0.02</span></div>
+<div class="cc-h" style="top:100.0000%"><span>−0.03</span></div>
+<span class="cc-x" style="left:0.0000%">0.40</span>
+<span class="cc-x" style="left:34.4828%">0.44</span>
+<span class="cc-x" style="left:68.9655%">0.48</span>
+<span class="cc-x" style="left:100.0000%">0.516</span>
+<svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0.00 245.16 17.24 248.01 34.48 250.31 51.72 252.03 68.97 253.14 86.21 253.65 103.45 253.56 120.69 252.96 137.93 252.07 155.17 250.82 172.41 247.95 189.66 244.12 206.90 239.62 224.14 234.49 241.38 228.79 258.62 222.57 275.86 215.88 293.10 208.79 310.34 201.34 327.59 193.60 344.83 185.64 362.07 177.51 379.31 169.28 396.55 161.02 413.79 152.76 431.03 144.59 448.28 136.54 465.52 128.66 482.76 120.99 500.00 113.56 517.24 106.41 534.48 99.53 551.72 92.93 568.97 86.60 586.21 80.54 603.45 74.71 620.69 69.10 637.93 63.70 655.17 58.51 672.41 53.52 689.66 48.77 706.90 44.31 724.14 40.22 741.38 36.59 758.62 33.53 775.86 31.17 793.10 29.65 810.34 29.11 827.59 29.66 844.83 31.37 862.07 34.23 879.31 37.99 896.55 42.22 913.79 48.09 931.03 57.86 948.28 70.48 965.52 85.28 982.76 102.14 1000.00 120.99"/><path d="M0.00 254.25 17.24 257.34 34.48 259.88 51.72 261.83 68.97 263.19 86.21 263.94 103.45 264.11 120.69 263.76 137.93 263.12 155.17 262.12 172.41 259.51 189.66 255.94 206.90 251.69 224.14 246.83 241.38 241.39 258.62 235.44 275.86 229.02 293.10 222.19 310.34 215.01 327.59 207.55 344.83 199.85 362.07 192.00 379.31 184.04 396.55 176.04 413.79 168.06 431.03 160.16 448.28 152.38 465.52 144.77 482.76 137.38 500.00 130.22 517.24 123.33 534.48 116.72 551.72 110.39 568.97 104.33 586.21 98.53 603.45 92.97 620.69 87.62 637.93 82.48 655.17 77.53 672.41 72.80 689.66 68.30 706.90 64.09 724.14 60.23 741.38 56.84 758.62 54.01 775.86 51.88 793.10 50.59 810.34 50.26 827.59 51.03 844.83 52.95 862.07 56.00 879.31 59.95 896.55 64.37 913.79 70.42 931.03 80.36 948.28 93.14 965.52 108.09 982.76 125.10 1000.00 144.07"/></svg>
+<i class="cc-end teal" style="top:40.3287%"></i></div>
+<div class="cc-age">Emitter age in AdS units</div>
+<table aria-label="Emitter and receiver readings for cases T94 and A">
+<thead><tr><th scope="col">Readings</th><th scope="col" class="teal">T94</th><th scope="col" class="warm">A</th></tr></thead>
+<tbody>
+<tr><th scope="row">Front age</th><td>0.24968</td><td>0.22245</td></tr>
+<tr><th scope="row">Final velocity</th><td>−0.000164</td><td>−0.004012</td></tr>
+<tr><th scope="row">Energy absorbed</th><td>0.149235</td><td>0.149295</td></tr>
+</tbody></table>
+<p class="cc-note">In T94 the front arrives 12.2% later than in A. The emitter ends moving <strong>inward</strong>.</p>
+</div>
+<div id="cc-case-T96">
+<div class="cc-pairs"><div class="cc-pair teal">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(16.260205 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(64.849337 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="teal">Case T96</b><span>84.11% at 16.3°</span><span>15.89% at 64.8°</span></div>
+</div><div class="cc-pair warm">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(0.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(60.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="warm">Case A</b><span>75% at 0°</span><span>25% at 60°</span></div>
+</div></div>
+<div class="cc-heading">Emitter velocity<span>Positive means outward</span></div>
+<div class="cc-chart" role="img" aria-label="Emitter velocity from age 0.4 to 0.516. Case T96 peaks at a sampled +0.013814 at age 0.494 and ends at −0.001666. Case A peaks at a sampled +0.011623 at age 0.494 and ends at −0.004012.">
+<div class="cc-h" style="top:0.0000%"><span>0.02</span></div>
+<div class="cc-h" style="top:20.0000%"><span>0.01</span></div>
+<div class="cc-h cc-zero" style="top:40.0000%"><span>0</span></div>
+<div class="cc-h" style="top:60.0000%"><span>−0.01</span></div>
+<div class="cc-h" style="top:80.0000%"><span>−0.02</span></div>
+<div class="cc-h" style="top:100.0000%"><span>−0.03</span></div>
+<span class="cc-x" style="left:0.0000%">0.40</span>
+<span class="cc-x" style="left:34.4828%">0.44</span>
+<span class="cc-x" style="left:68.9655%">0.48</span>
+<span class="cc-x" style="left:100.0000%">0.516</span>
+<svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0.00 248.25 17.24 251.19 34.48 253.57 51.72 255.38 68.97 256.59 86.21 257.18 103.45 257.19 120.69 256.69 137.93 255.90 155.17 254.74 172.41 251.97 189.66 248.24 206.90 243.83 224.14 238.81 241.38 233.21 258.62 227.09 275.86 220.51 293.10 213.52 310.34 206.18 327.59 198.55 344.83 190.69 362.07 182.67 379.31 174.55 396.55 166.39 413.79 158.25 431.03 150.18 448.28 142.24 465.52 134.47 482.76 126.91 500.00 119.60 517.24 112.55 534.48 105.79 551.72 99.30 568.97 93.09 586.21 87.13 603.45 81.42 620.69 75.92 637.93 70.63 655.17 65.54 672.41 60.67 689.66 56.03 706.90 51.68 724.14 47.70 741.38 44.17 758.62 41.22 775.86 38.97 793.10 37.55 810.34 37.11 827.59 37.76 844.83 39.58 862.07 42.53 879.31 46.39 896.55 50.72 913.79 56.68 931.03 66.54 948.28 79.24 965.52 94.13 982.76 111.08 1000.00 130.00"/><path d="M0.00 254.25 17.24 257.34 34.48 259.88 51.72 261.83 68.97 263.19 86.21 263.94 103.45 264.11 120.69 263.76 137.93 263.12 155.17 262.12 172.41 259.51 189.66 255.94 206.90 251.69 224.14 246.83 241.38 241.39 258.62 235.44 275.86 229.02 293.10 222.19 310.34 215.01 327.59 207.55 344.83 199.85 362.07 192.00 379.31 184.04 396.55 176.04 413.79 168.06 431.03 160.16 448.28 152.38 465.52 144.77 482.76 137.38 500.00 130.22 517.24 123.33 534.48 116.72 551.72 110.39 568.97 104.33 586.21 98.53 603.45 92.97 620.69 87.62 637.93 82.48 655.17 77.53 672.41 72.80 689.66 68.30 706.90 64.09 724.14 60.23 741.38 56.84 758.62 54.01 775.86 51.88 793.10 50.59 810.34 50.26 827.59 51.03 844.83 52.95 862.07 56.00 879.31 59.95 896.55 64.37 913.79 70.42 931.03 80.36 948.28 93.14 965.52 108.09 982.76 125.10 1000.00 144.07"/></svg>
+<i class="cc-end teal" style="top:43.3327%"></i></div>
+<div class="cc-age">Emitter age in AdS units</div>
+<table aria-label="Emitter and receiver readings for cases T96 and A">
+<thead><tr><th scope="col">Readings</th><th scope="col" class="teal">T96</th><th scope="col" class="warm">A</th></tr></thead>
+<tbody>
+<tr><th scope="row">Front age</th><td>0.23995</td><td>0.22245</td></tr>
+<tr><th scope="row">Final velocity</th><td>−0.001666</td><td>−0.004012</td></tr>
+<tr><th scope="row">Energy absorbed</th><td>0.149264</td><td>0.149295</td></tr>
+</tbody></table>
+<p class="cc-note">In T96 the front arrives 7.9% later than in A. The emitter ends moving <strong>inward</strong>.</p>
+</div>
+<div id="cc-case-T98">
+<div class="cc-pairs"><div class="cc-pair teal">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(11.478341 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(62.181861 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="teal">Case T98</b><span>79.55% at 11.5°</span><span>20.45% at 62.2°</span></div>
+</div><div class="cc-pair warm">
+<svg viewBox="0 0 88 85" aria-hidden="true">
+<path class="cc-axis" d="M78 4V82 M6 76H78 M16 76A62 62 0 0 1 78 14" stroke-dasharray="3 3"/>
+<g transform="rotate(0.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><g transform="rotate(60.000000 78 76)"><line x1="78" y1="76" x2="18" y2="76"/><polygon points="9,76 20,71.5 20,80.5"/></g><circle cx="78" cy="76" r="3.6"/>
+</svg>
+<div><b class="warm">Case A</b><span>75% at 0°</span><span>25% at 60°</span></div>
+</div></div>
+<div class="cc-heading">Emitter velocity<span>Positive means outward</span></div>
+<div class="cc-chart" role="img" aria-label="Emitter velocity from age 0.4 to 0.516. Case T98 peaks at a sampled +0.012638 at age 0.494 and ends at −0.002948. Case A peaks at a sampled +0.011623 at age 0.494 and ends at −0.004012.">
+<div class="cc-h" style="top:0.0000%"><span>0.02</span></div>
+<div class="cc-h" style="top:20.0000%"><span>0.01</span></div>
+<div class="cc-h cc-zero" style="top:40.0000%"><span>0</span></div>
+<div class="cc-h" style="top:60.0000%"><span>−0.01</span></div>
+<div class="cc-h" style="top:80.0000%"><span>−0.02</span></div>
+<div class="cc-h" style="top:100.0000%"><span>−0.03</span></div>
+<span class="cc-x" style="left:0.0000%">0.40</span>
+<span class="cc-x" style="left:34.4828%">0.44</span>
+<span class="cc-x" style="left:68.9655%">0.48</span>
+<span class="cc-x" style="left:100.0000%">0.516</span>
+<svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0.00 251.30 17.24 254.32 34.48 256.78 51.72 258.67 68.97 259.96 86.21 260.64 103.45 260.73 120.69 260.31 137.93 259.60 155.17 258.53 172.41 255.84 189.66 252.20 206.90 247.88 224.14 242.94 241.38 237.43 258.62 231.40 275.86 224.91 293.10 218.01 310.34 210.76 327.59 203.22 344.83 195.45 362.07 187.52 379.31 179.49 396.55 171.42 413.79 163.37 431.03 155.39 448.28 147.54 465.52 139.86 482.76 132.40 500.00 125.17 517.24 118.22 534.48 111.54 551.72 105.14 568.97 99.01 586.21 93.15 603.45 87.52 620.69 82.11 637.93 76.91 655.17 71.90 672.41 67.11 689.66 62.55 706.90 58.29 724.14 54.38 741.38 50.93 758.62 48.06 775.86 45.88 793.10 44.54 810.34 44.17 827.59 44.89 844.83 46.78 862.07 49.79 879.31 53.71 896.55 58.10 913.79 64.12 931.03 74.04 948.28 86.80 965.52 101.73 982.76 118.72 1000.00 137.69"/><path d="M0.00 254.25 17.24 257.34 34.48 259.88 51.72 261.83 68.97 263.19 86.21 263.94 103.45 264.11 120.69 263.76 137.93 263.12 155.17 262.12 172.41 259.51 189.66 255.94 206.90 251.69 224.14 246.83 241.38 241.39 258.62 235.44 275.86 229.02 293.10 222.19 310.34 215.01 327.59 207.55 344.83 199.85 362.07 192.00 379.31 184.04 396.55 176.04 413.79 168.06 431.03 160.16 448.28 152.38 465.52 144.77 482.76 137.38 500.00 130.22 517.24 123.33 534.48 116.72 551.72 110.39 568.97 104.33 586.21 98.53 603.45 92.97 620.69 87.62 637.93 82.48 655.17 77.53 672.41 72.80 689.66 68.30 706.90 64.09 724.14 60.23 741.38 56.84 758.62 54.01 775.86 51.88 793.10 50.59 810.34 50.26 827.59 51.03 844.83 52.95 862.07 56.00 879.31 59.95 896.55 64.37 913.79 70.42 931.03 80.36 948.28 93.14 965.52 108.09 982.76 125.10 1000.00 144.07"/></svg>
+<i class="cc-end teal" style="top:45.8963%"></i></div>
+<div class="cc-age">Emitter age in AdS units</div>
+<table aria-label="Emitter and receiver readings for cases T98 and A">
+<thead><tr><th scope="col">Readings</th><th scope="col" class="teal">T98</th><th scope="col" class="warm">A</th></tr></thead>
+<tbody>
+<tr><th scope="row">Front age</th><td>0.23089</td><td>0.22245</td></tr>
+<tr><th scope="row">Final velocity</th><td>−0.002948</td><td>−0.004012</td></tr>
+<tr><th scope="row">Energy absorbed</th><td>0.149284</td><td>0.149295</td></tr>
+</tbody></table>
+<p class="cc-note">In T98 the front arrives 3.8% later than in A. The emitter ends moving <strong>inward</strong>.</p>
+</div>
+</fieldset>
+<figcaption>The arrows show the two directions in a cross section. The front marks the first possible return, when the returning power is still zero. The other readings are at age 0.516.</figcaption>
+</figure>
+<details>
+<summary>Which measurements agree at reflection?</summary>
+<p class="small">Every particle moves at light speed. Its inward component μ is the cosine of its angle in units with light speed equal to one. In A, a quarter of the reflected power has μ = 0.5 and the rest has μ = 1. In B, one twenty-eighth has μ = 0.2 and the rest has μ = 0.9.</p>
+<p class="small">Weighting by reflected power gives a mean μ of 7/8 and a mean 1/μ of 5/4 for every pair. For incident intensity <i>I</i> the incident and newly reflected particles together have energy density 13<i>I</i>/8, net outward flux <i>I</i>/2, normal pressure 23<i>I</i>/16 and pressure <i>I</i>/16 in each tangential direction. The intensity itself can vary between runs.</p>
+<p class="small">Only particles from the smaller angle reach the emitter by the end of these runs. Particles from both angles contribute to gravity in the gap. The table counts energy absorbed on both faces of the receiver per unit solid angle before expansion work. Each simulation uses 4,128 time steps in a five-dimensional gravity model.</p>
+<p class="small"><strong>What if the first return time also agrees?</strong> With three angles, two patterns share the same radial front and the same leading clock correction. Their final velocities still have opposite signs. At emitter age 0.300 the inward case has delivered 32.35% more energy back to the emitter. The three-angle study explains which measurement breaks the tie.</p>
+</details>
+</section>
 <section id="backscatter" class="panel conversion" aria-labelledby="bs-title">
 <div>
 <div class="kicker">Particle returns · Gravity</div>

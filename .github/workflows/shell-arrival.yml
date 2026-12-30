@@ -49,6 +49,7 @@ on:
       - 'research/HDBLAST_MIXTURE_20261230/**'
       - 'research/HDBLAST_STREAMS_20261230/**'
       - 'research/HDBLAST_BACKSCATTER_20261230/**'
+      - 'research/HDBLAST_CROSSING_20261230/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -112,6 +113,7 @@ jobs:
             /research/HDBLAST_MIXTURE_20261230/
             /research/HDBLAST_STREAMS_20261230/
             /research/HDBLAST_BACKSCATTER_20261230/
+            /research/HDBLAST_CROSSING_20261230/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -520,3 +522,13 @@ jobs:
           python -IB check.py
           python -IB run.py --check
           python -IB four.py --check
+
+      - name: Check overlapping return directions, clocks and recoil
+        working-directory: research/HDBLAST_CROSSING_20261230
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB clock.py
+          python -IB opening.py
+          python -IB recapture.py
+          python -IB check.py
+          python -IB run.py --check
