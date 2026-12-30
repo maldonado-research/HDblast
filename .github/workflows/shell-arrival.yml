@@ -45,6 +45,7 @@ on:
       - 'research/HDBLAST_FOURTH_LEVEL_20261229/**'
       - 'research/HDBLAST_ACTIVE_20261230/**'
       - 'research/HDBLAST_SUPPLY_20261230/**'
+      - 'research/HDBLAST_ECHO_TEST_20261230/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -104,6 +105,7 @@ jobs:
             /research/HDBLAST_FOURTH_LEVEL_20261229/
             /research/HDBLAST_ACTIVE_20261230/
             /research/HDBLAST_SUPPLY_20261230/
+            /research/HDBLAST_ECHO_TEST_20261230/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -470,3 +472,13 @@ jobs:
           python -IB speed.py
           python -IB current.py
           python -IB stress.py
+
+      - name: Check moving probes, transfer failures, thermal rank and collision limits
+        working-directory: research/HDBLAST_ECHO_TEST_20261230
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB check_primal.py
+          python -IB test_tracks.py
+          python -IB check_wall.py
+          python -IB thermal.py
+          python -IB collision.py
