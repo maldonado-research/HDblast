@@ -47,6 +47,7 @@ on:
       - 'research/HDBLAST_SUPPLY_20261230/**'
       - 'research/HDBLAST_ECHO_TEST_20261230/**'
       - 'research/HDBLAST_MIXTURE_20261230/**'
+      - 'research/HDBLAST_STREAMS_20261230/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -108,6 +109,7 @@ jobs:
             /research/HDBLAST_SUPPLY_20261230/
             /research/HDBLAST_ECHO_TEST_20261230/
             /research/HDBLAST_MIXTURE_20261230/
+            /research/HDBLAST_STREAMS_20261230/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -493,3 +495,13 @@ jobs:
           python -IB exchange.py
           python -IB transport.py
           python -IB compatibility.py
+
+      - name: Check the two clocks, opening bounds and self-gravitating particle returns
+        working-directory: research/HDBLAST_STREAMS_20261230
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB onset.py
+          python -IB broad.py
+          python -IB front.py
+          python -IB check.py
+          python -IB run.py --check

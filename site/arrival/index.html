@@ -1415,6 +1415,38 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media(max-width:420px){#mx-view label,#mixture .mx-label{font-size:.84rem}#mixture .mx-axis{font-size:.73rem}}
 @media(forced-colors:active){#mx-view input:checked+label{outline:2px solid Highlight}#mixture .mx-bar *,#mixture .mx-key i{forced-color-adjust:none}}
 @media print{#mx-view label,#mixture .mx-bar,#mixture .mx-key i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#streams{scroll-margin-top:1rem;align-items:center}
+#streams>*{min-width:0}
+#streams .ns-nav{line-height:1.8}
+#streams .ns-nav a{white-space:nowrap}
+#streams details{grid-column:1/-1;margin-top:0}
+#streams details p{max-width:92ch}
+#ns-view{padding:0;margin:.78rem 0 0;min-width:0;border:0}
+#ns-view input,#ns-view legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#ns-view label{cursor:pointer;display:inline-grid;place-items:center;width:calc(100% / 3);min-height:2.75rem;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:.94rem;font-weight:630}
+#ns-view label:first-of-type{border-radius:.48rem 0 0 .48rem}
+#ns-view label:last-of-type{border-radius:0 .48rem .48rem 0}
+#ns-view label:hover{color:var(--warm)}
+#ns-view input:checked+label{background:var(--teal);color:var(--panel);border-color:var(--teal)}
+#ns-view input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px;position:relative}
+#ns-view>div{display:none}
+#ns-r0:checked~#ns-case0,#ns-r50:checked~#ns-case50,#ns-r100:checked~#ns-case100{display:block}
+#ns-view .ns-metric{font-size:.92rem;font-weight:600;margin-top:1rem}
+#ns-view .ns-caption{display:flex;justify-content:space-between;gap:.3rem;align-items:baseline;font-size:.92rem;margin-top:.45rem}
+#ns-view .ns-bar{height:.95rem;overflow:hidden;border-radius:.14rem;background:var(--paper);margin-top:.15rem}
+#ns-view .ns-bar i{display:block;height:100%;background:var(--teal)}
+#ns-view .ns-bar .ns-wave{background:repeating-linear-gradient(-55deg,var(--warm) 0 2px,var(--panel) 2px 4px);border:1px solid var(--warm)}
+#ns-view .ns-axis{display:flex;justify-content:space-between;margin-top:.2rem;color:var(--sub);font-size:.77rem}
+#ns-view .ns-axis span{width:0;display:flex;justify-content:center}
+#ns-view .ns-axis span:first-child{justify-content:start}
+#ns-view .ns-axis span:last-child{justify-content:end}
+#ns-view table{margin-top:.8rem;table-layout:fixed}
+#ns-view th,#ns-view td{padding:.4rem 0}
+#ns-view th:first-child{width:42%}
+#ns-view .ns-note{background:var(--wash);border-radius:.55rem;padding:.78rem .94rem;font-size:.93rem;line-height:1.46;margin-top:.86rem}
+@media(max-width:420px){#ns-view table{font-size:.8rem}#ns-view .ns-caption{font-size:.86rem}}
+@media(forced-colors:active){#ns-view input:checked+label{outline:2px solid Highlight}#ns-view .ns-bar i{forced-color-adjust:none}}
+@media print{#ns-view label,#ns-view .ns-bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1431,6 +1463,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <h1>When should a pulse reach an expanding shell?</h1>
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+<p class="small"><a href="#streams">Returning particles</a> · Can particles deliver the same pulse?</p>
 <p class="small"><a href="#mixture">Fluid and particles</a> · How long can a mixture imitate the wave?</p>
 <p class="small"><a href="#echo-test">Two moving probes</a> · Can echoes distinguish a wave from particles?</p>
 <p class="small"><a href="#supply">Powering the release</a> · Where does the energy come from?</p>
@@ -1496,6 +1529,77 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <figcaption>Three sizes of the same shell in the reference case. Arrows show radiation reaching the shell from inside.</figcaption>
 </figure>
 </header>
+<section id="streams" class="panel conversion" aria-labelledby="ns-title">
+<div>
+<div class="kicker">Two moving shells · Gravitational response</div>
+<h2 id="ns-title">Can particles deliver the same pulse?</h2>
+<p>Start with an empty gap between the shells. Replace the scalar wave with massless particles moving radially in both directions. Give the emitter the wave run’s schedules for net power, charge transfer and the ratio of surface pressure to density. Let each system evolve under its own gravity.</p>
+<p>When the receiver reflects <strong class="teal">half the particle power</strong>, its final radius comes within 0.1% of the wave result. Yet the particles deposit <strong>4.57 times as much energy</strong>, and the emitter is moving inward as the wave’s emitter moves outward.</p>
+<p class="small">The particle receiver stores absorbed energy as radiation. The wave couples to a field on the shell with the direct drive off. Both the traveling matter and the receiver response change in this comparison.</p>
+<p class="small ns-nav"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_STREAMS_20261230/report.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_STREAMS_20261230/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_STREAMS_20261230/evolution.md">Evolution</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_STREAMS_20261230/onset.md">First arrival</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_STREAMS_20261230/broad.md">General bound</a></p>
+</div>
+<figure aria-labelledby="ns-compare">
+<h3 id="ns-compare">How much does the receiver reflect?</h3>
+<fieldset id="ns-view">
+<legend>Fraction of incident particle power reflected at the receiver</legend>
+<input type="radio" name="ns-refl" id="ns-r0" value="0"><label for="ns-r0">0%</label><input type="radio" name="ns-refl" id="ns-r50" value="0.5" checked><label for="ns-r50">50%</label><input type="radio" name="ns-refl" id="ns-r100" value="1"><label for="ns-r100">100%</label>
+<div id="ns-case0">
+<p class="ns-metric">Net energy deposited at the receiver</p>
+<div class="ns-caption">Particles<strong class="teal">0.29909</strong></div>
+<div class="ns-bar" aria-hidden="true"><i class="ns-particles" style="width:99.697376%"></i></div>
+<div class="ns-caption">Wave<strong class="warm">0.03265</strong></div>
+<div class="ns-bar" aria-hidden="true"><i class="ns-wave" style="width:10.883273%"></i></div>
+<div class="ns-axis" aria-hidden="true"><span>0</span><span>0.10</span><span>0.20</span><span>0.30</span></div>
+<table aria-label="Shell positions and velocities at 0% reflection">
+<thead><tr><th scope="col">At 0.516</th><th scope="col">Particles</th><th scope="col">Wave</th></tr></thead>
+<tbody>
+<tr><th scope="row">Receiver radius</th><td>5.21736</td><td>5.26660</td></tr>
+<tr><th scope="row">Emitter velocity</th><td>+0.01851</td><td>+0.00516</td></tr>
+</tbody>
+</table>
+<p class="ns-note">Absorption gives the largest energy transfer of the three particle runs. Both emitters end moving outward.</p>
+</div>
+<div id="ns-case50">
+<p class="ns-metric">Net energy deposited at the receiver</p>
+<div class="ns-caption">Particles<strong class="teal">0.14933</strong></div>
+<div class="ns-bar" aria-hidden="true"><i class="ns-particles" style="width:49.776276%"></i></div>
+<div class="ns-caption">Wave<strong class="warm">0.03265</strong></div>
+<div class="ns-bar" aria-hidden="true"><i class="ns-wave" style="width:10.883273%"></i></div>
+<div class="ns-axis" aria-hidden="true"><span>0</span><span>0.10</span><span>0.20</span><span>0.30</span></div>
+<table aria-label="Shell positions and velocities at 50% reflection">
+<thead><tr><th scope="col">At 0.516</th><th scope="col">Particles</th><th scope="col">Wave</th></tr></thead>
+<tbody>
+<tr><th scope="row">Receiver radius</th><td>5.26198</td><td>5.26660</td></tr>
+<tr><th scope="row">Emitter velocity</th><td>−0.01138</td><td>+0.00516</td></tr>
+</tbody>
+</table>
+<p class="ns-note">The two receivers reach nearly the same radius. The emitters end moving in opposite directions.</p>
+</div>
+<div id="ns-case100">
+<p class="ns-metric">Net energy deposited at the receiver</p>
+<div class="ns-caption">Particles<strong class="teal">0.00000</strong></div>
+<div class="ns-bar" aria-hidden="true"><i class="ns-particles" style="width:0.000000%"></i></div>
+<div class="ns-caption">Wave<strong class="warm">0.03265</strong></div>
+<div class="ns-bar" aria-hidden="true"><i class="ns-wave" style="width:10.883273%"></i></div>
+<div class="ns-axis" aria-hidden="true"><span>0</span><span>0.10</span><span>0.20</span><span>0.30</span></div>
+<table aria-label="Shell positions and velocities at 100% reflection">
+<thead><tr><th scope="col">At 0.516</th><th scope="col">Particles</th><th scope="col">Wave</th></tr></thead>
+<tbody>
+<tr><th scope="row">Receiver radius</th><td>5.30900</td><td>5.26660</td></tr>
+<tr><th scope="row">Emitter velocity</th><td>−0.04018</td><td>+0.00516</td></tr>
+</tbody>
+</table>
+<p class="ns-note">Full reflection transfers momentum at the receiver even though no net particle energy enters it.</p>
+</div>
+</fieldset>
+<figcaption>Compare outcomes at emitter age 0.516 in AdS units. Energy sums the net transfer across both faces per unit solid angle before expansion work. Positive emitter velocity means outward motion.</figcaption>
+</figure>
+<details>
+<summary>Can a different particle distribution fix the early mismatch?</summary>
+<p class="small">The first moments of the pulse provide a separate test. The wave predicts a faster drop in a ratio built from received pressure, net flux, shell sizes and clock rates than the particle bound permits under the full matching conditions. That bound allows massive particles and motion at an angle. It requires regular, collisionless travel from an empty gap and uses the bulk energy density at the receiver. The shell radius alone cannot settle the question.</p>
+<p class="small">The numerical comparison uses 4,128 time steps per particle run and 16,512 in the reference wave run. Returning particles reach the emitter and are sent out again. The calculation tracks a signed charge with them. These model tests provide no observation of a higher-dimensional event.</p>
+</details>
+</section>
 <section id="mixture" class="panel conversion" aria-labelledby="mx-title">
 <div>
 <div class="kicker">Wave stress · A competing model</div>
