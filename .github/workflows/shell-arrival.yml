@@ -46,6 +46,7 @@ on:
       - 'research/HDBLAST_ACTIVE_20261230/**'
       - 'research/HDBLAST_SUPPLY_20261230/**'
       - 'research/HDBLAST_ECHO_TEST_20261230/**'
+      - 'research/HDBLAST_MIXTURE_20261230/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -106,6 +107,7 @@ jobs:
             /research/HDBLAST_ACTIVE_20261230/
             /research/HDBLAST_SUPPLY_20261230/
             /research/HDBLAST_ECHO_TEST_20261230/
+            /research/HDBLAST_MIXTURE_20261230/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -482,3 +484,12 @@ jobs:
           python -IB check_wall.py
           python -IB thermal.py
           python -IB collision.py
+
+      - name: Check the local match, wall exchange, rapidity and mixed derivatives
+        working-directory: research/HDBLAST_MIXTURE_20261230
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB minimum.py
+          python -IB exchange.py
+          python -IB transport.py
+          python -IB compatibility.py

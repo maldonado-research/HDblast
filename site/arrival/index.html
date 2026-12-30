@@ -1379,6 +1379,42 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media(max-width:420px){#et-choices label,#et-choices table{font-size:.81rem}#et-choices .et-legend:before{width:.67rem;margin-right:.22rem}}
 @media(forced-colors:active){#et-choices input:checked+label{outline:2px solid Highlight}.et-track i,.et-track b,#et-choices .et-legend:before{forced-color-adjust:none}}
 @media print{#et-choices label,.et-track span,#et-choices .et-legend:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#mixture{scroll-margin-top:1rem;align-items:center}
+#mixture>*{min-width:0}
+#mixture .mx-limit{color:var(--teal)}
+#mixture .mx-nav{line-height:1.8}
+#mixture .mx-nav a{white-space:nowrap}
+#mixture .mx-note{background:var(--wash);border-radius:.55rem;padding:.82rem .94rem;font-size:.93rem;line-height:1.46;margin-top:1rem}
+#mixture details{grid-column:1/-1;margin-top:0}
+#mixture details p{max-width:92ch}
+#mx-view{padding:0;margin:.78rem 0 0;min-width:0;border:0}
+#mx-view input,#mx-view legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#mx-view label{cursor:pointer;display:inline-grid;place-items:center;width:50%;min-height:2.75rem;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:.92rem;font-weight:630}
+#mx-view label:first-of-type{border-radius:.48rem 0 0 .48rem}
+#mx-view label:last-of-type{border-radius:0 .48rem .48rem 0}
+#mx-view input:checked+label{background:var(--teal);color:var(--panel);border-color:var(--teal)}
+#mx-view input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px;position:relative}
+#mx-view label:hover{color:var(--warm)}
+#mx-view>div{display:none}
+#mx-time:checked~#mx-duration,#mx-point:checked~#mx-energy{display:block}
+#mixture .mx-label{display:flex;justify-content:space-between;align-items:baseline;gap:.08rem .4rem;flex-wrap:wrap;font-size:.94rem;margin-top:1.08rem}
+#mixture .mx-label strong{font-weight:700}
+#mixture .mx-key{font-size:.86rem;line-height:1.5;display:flex;flex-wrap:wrap;gap:.3rem .95rem;align-items:center;color:var(--sub);margin:.8rem 0 0}
+#mixture .mx-key span{display:inline-flex;align-items:center;gap:.4rem}
+#mixture .mx-key i{width:.92rem;height:.63rem;border-radius:.1rem}
+#mixture .mx-bar{display:flex;height:1.2rem;border-radius:.17rem;overflow:hidden;background:var(--paper);margin-top:.28rem}
+#mixture .mx-bar i,#mixture .mx-key i{background:var(--teal)}
+#mixture .mx-bar b,#mixture .mx-key span+span i{background:repeating-linear-gradient(-55deg,var(--warm) 0 2px,var(--panel) 2px 4px);border:1px solid var(--warm)}
+#mixture .mx-axis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 0;font-size:.79rem;color:var(--sub);margin:.24rem 0 0}
+#mixture .mx-axis span{position:relative;width:max-content;transform:translateX(-50%)}
+#mixture .mx-axis span:first-child{transform:none}
+#mixture .mx-axis span:last-child{transform:translateX(-100%)}
+#mixture .mx-axis span:before{position:absolute;content:"";height:.32rem;left:50%;bottom:100%;border-left:1px solid var(--edge)}
+#mixture .mx-axis span:first-child:before{left:0}
+#mixture .mx-axis span:last-child:before{left:100%}
+@media(max-width:420px){#mx-view label,#mixture .mx-label{font-size:.84rem}#mixture .mx-axis{font-size:.73rem}}
+@media(forced-colors:active){#mx-view input:checked+label{outline:2px solid Highlight}#mixture .mx-bar *,#mixture .mx-key i{forced-color-adjust:none}}
+@media print{#mx-view label,#mixture .mx-bar,#mixture .mx-key i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1395,6 +1431,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <h1>When should a pulse reach an expanding shell?</h1>
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+<p class="small"><a href="#mixture">Fluid and particles</a> · How long can a mixture imitate the wave?</p>
 <p class="small"><a href="#echo-test">Two moving probes</a> · Can echoes distinguish a wave from particles?</p>
 <p class="small"><a href="#supply">Powering the release</a> · Where does the energy come from?</p>
 <p class="small"><a href="#active">Four populated levels</a> · Can two pulses give the same score?</p>
@@ -1459,6 +1496,46 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <figcaption>Three sizes of the same shell in the reference case. Arrows show radiation reaching the shell from inside.</figcaption>
 </figure>
 </header>
+<section id="mixture" class="panel conversion" aria-labelledby="mx-title">
+<div>
+<div class="kicker">Wave stress · A competing model</div>
+<h2 id="mx-title">How long can a mixture imitate the wave?</h2>
+<p>At each of <strong>5,732 simulated events</strong>, a gas of massless particles and a stiff fluid can reproduce the wave’s energy density, flow and every pressure. A stiff fluid has pressure equal to its rest energy density.</p>
+<p>Keeping the match throughout a region next to the shell is harder. Suppose the gas and a single radial fluid conserve energy and momentum separately. The fluid would have to change speed so quickly that it leaves the allowed range in <strong class="mx-limit">less than 0.050 units of shell time</strong> if the sampled bounds persist.</p>
+<p class="small">The simulations cannot guarantee those bounds between samples or in the continuum. Interacting components and models matching only data on the shell remain open.</p>
+<p class="small mx-nav"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_MIXTURE_20261230/report.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_MIXTURE_20261230/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_MIXTURE_20261230/transport.md">Time bound</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_MIXTURE_20261230/exchange.md">Energy exchange</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_MIXTURE_20261230/compatibility.md">Local test</a></p>
+</div>
+<figure aria-labelledby="mx-compare">
+<h3 id="mx-compare">Two ways to test the mixture</h3>
+<fieldset id="mx-view">
+<legend>Compare the duration or the energy at one event</legend>
+<input type="radio" id="mx-time" name="mx-view" value="time" checked><label for="mx-time">Over time</label><input type="radio" id="mx-point" name="mx-view" value="point"><label for="mx-point">One event</label>
+<div id="mx-duration">
+<div class="mx-label">Possible match<strong class="warm">Less than 0.050</strong></div>
+<div class="mx-bar" aria-hidden="true"><b style="width:14.285714%"></b></div>
+<div class="mx-label">Each simulated interval<strong class="teal">More than 0.350</strong></div>
+<div class="mx-bar" aria-hidden="true"><i style="width:100%"></i></div>
+<div class="mx-axis" aria-hidden="true"><span>0</span><span>0.05</span><span>0.10</span><span>0.15</span><span>0.20</span><span>0.25</span><span>0.30</span><span>0.35</span></div>
+<p class="small">The bars show an upper limit for a continuous match and a lower limit for the sampled span. Both use the shell’s clock in AdS units.</p>
+<p class="mx-note"><strong>Why so short?</strong> Rapidity measures the fluid’s motion relative to the shell. It must stay between −0.27 and +0.27 while falling by more than 11 per unit time. Crossing the full range takes less than 0.54 ÷ 11, or about 0.0491.</p>
+</div>
+<div id="mx-energy">
+<p class="mx-key"><span><i aria-hidden="true"></i>Stiff fluid</span><span><i aria-hidden="true"></i>Massless gas</span></p>
+<div class="mx-label">Radius 4.0002<strong>61.95% fluid · 38.05% gas</strong></div>
+<div class="mx-bar" aria-hidden="true"><i style="width:61.951436%"></i><b style="width:38.048564%"></b></div>
+<div class="mx-label">Radius 4.3616<strong>71.26% fluid · 28.74% gas</strong></div>
+<div class="mx-bar" aria-hidden="true"><i style="width:71.258741%"></i><b style="width:28.741259%"></b></div>
+<p class="small">Each bar divides the bulk energy measured by the shell at one event. The two extremes both occur on the coarser grid with the offset drive.</p>
+<p class="mx-note"><strong>How much must come from beyond free particles?</strong> The minimum share ranges from 61.95% to 71.26% across the samples, assuming the remaining matter meets the dominant energy condition. A stiff fluid at rest relative to the shell reaches that minimum.</p>
+</div>
+</fieldset>
+<figcaption>Six runs follow the shell from radius 4 to 4.75 with three drive settings on two grids.</figcaption>
+</figure>
+<details>
+<summary>Could the mixture also reproduce the launch?</summary>
+<p class="small">When the receiver starts empty, any nontrivial regular launch in this model produces negative pressure parallel to the shell at some stage just inside it. Both the gas and a stiff fluid with positive energy have nonnegative pressure in every direction. This rules out a match over the entire launch.</p>
+</details>
+</section>
 <section id="echo-test" class="panel conversion" aria-labelledby="et-title">
 <div>
 <div class="kicker">Gravity · Two moving probes</div>
