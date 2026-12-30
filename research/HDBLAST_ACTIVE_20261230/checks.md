@@ -2,7 +2,7 @@
 
 [Study](README.md) · [Launch](launch.md) · [Timing](timing.md) · [Coherence](high.md) · [Entanglement](pairs.md) · [Clock](budget.md)
 
-Run in this directory with the sibling research folders present. Keep assertions enabled. Python 3.12.14 on x86-64 Linux was used. The first six checks use the standard library.
+Run in this directory with the sibling research folders present. Keep assertions enabled. Python 3.12.14 on x86-64 Linux was used. The first eight checks use the standard library.
 
 ~~~sh
 sha256sum -c SHA256SUMS
@@ -12,15 +12,19 @@ python3 -IB work.py
 python3 -IB high.py
 python3 -IB budget.py
 python3 -IB score.py
+python3 -IB distance.py
+python3 -IB two_readings.py
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -IB odd_source.py
 python3 -IB work_source.py
 python3 -IB verify.py
+python3 -IB validate_distance.py
 ~~~
 
 * [Ledger](check.py) checks 12 coupled launches, 18 releases and the numerical conclusions. It calls the [rational verifier](jitter.py) for every [two-qubit matrix](pairs.csv).
 * [Odd](odd.py) reconstructs signed frequencies from [5,148 complex Gram entries](odd_gram.csv) and compares with time quadrature. [Work](work.py) uses [648 entries](work_modes.csv) and checks the [separate contributions](work.csv). These recover earlier empty-fourth-level results. [High](high.py) checks the leading coherence term at two delays and two durations using the 15 phase settings.
 * [Budget](budget.py) checks 24 wall and preparation combinations including both control assignments. [Score](score.py) rebuilds the scores, crossings and matched control estimates.
+* [Three versus two](readout.md) checks a continuous separation by rational subdivision and verifies ambiguity examples. The extra optimizer checks the four-coordinate distances independently.
 * The extra tests use NumPy 2.3.5 and SciPy 1.17.0. They check synthetic states, unconstrained intermediate pair states, independent Laguerre integrals and the numerical search for the critical delay.
 
 ## Slower reconstruction

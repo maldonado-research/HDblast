@@ -22,7 +22,7 @@ The [auxiliary wall](budget.md) allows $0\le d\le0.15$ for either duration. Use 
 
 Previously, at zero delay and period 0.20, only the offset state returned energy to first order. Now all three do on wide. For the centered preparation the sign reverses on every tested grid relative to the previous positive result. Other signs are sensitive to basis choice. In particular $L_{0.15}(0)$ of the control ranges from about −7.18 to +26.74.
 
-**Even exactly synchronized trials can coincide.** On wide, centered and offset give 26.61173 at $d=0.07714647$. Centered and control give 33.39037 at $d=0.06699443$. The historical vacuum gives 22.043095 independently of delay. Each of the three preparations crosses that value on every grid. The [table](crossings.csv) stores a sign-changing bracket for each reported crossing and a bisection estimate. The series are continuous. A missing row alone does not exclude a root. These examples refute classification by the scalar score. They leave open whether all four uncompressed readings jointly distinguish the inputs.
+**Even exactly synchronized trials can coincide.** On wide, centered and offset give 26.61173 at $d=0.07714647$. Centered and control give 33.39037 at $d=0.06699443$. The historical vacuum gives 22.043095 independently of delay. Each of the three preparations crosses that value on every grid. The [table](crossings.csv) stores a sign-changing bracket for each reported crossing and a bisection estimate. The series are continuous. A missing row alone does not exclude a root. These examples refute classification by the scalar score. A [separate test](readout.md) checks what can be recovered by retaining individual readings.
 
 ## Match one mean energy
 
