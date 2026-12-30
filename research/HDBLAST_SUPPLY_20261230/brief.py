@@ -119,7 +119,7 @@ assert res.keys() == wall.keys() == {g+"_"+c for g in grids for c in cases}
 assert all(0 < float(r["neutral"]) < .45 < float(r["old_work"]) for r in charge.values())
 with (root/"share.csv").open() as source:
     shares = list(csv.DictReader(source))
-assert {r["run"] for r in shares} == {g+"_"+c for g in ("pilot", "time") for c in cases}
+assert {r["run"] for r in shares} == {g+"_"+c for g in ("pilot", "time", "middle", "shift") for c in cases}
 for r in shares:
     assert r["status"] == ("complete" if r["run"].endswith("_centered") else "boundary")
 with (root/"moments.csv").open() as source:
@@ -281,7 +281,7 @@ with PdfPages(here/"supply.pdf", metadata=meta) as pdf:
         f"sampled reserve is {floor:.2f}. The largest recorded mismatch in the combined energy\n"
         f"during release is about {defect:.6f}. The grids vary time steps, mesh or basis.")
     put(.085,.33,
-        "Give the switch half the reserve at the same initial speed. On the pilot and time grids,\n"
+        "Give the switch half the reserve at the same initial speed. On four grids,\n"
         "only the centered run finishes. In the other runs a numerical step loses positive speed.\n"
         "The method stops there. This test cannot prove that the exact motion stalls.",
         9.8,gray,url=repo+"share.csv")

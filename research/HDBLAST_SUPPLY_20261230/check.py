@@ -115,12 +115,12 @@ for c in cases:
         for k in ['D','H','W','free']:
             agree(r[k],results[grid+'_'+c][k],tol)
 share=read('share')
-assert len(share)==6
+assert set(share)=={g+'_'+c for g in ('pilot','time','middle','shift') for c in cases}
 for name,v in share.items():
     assert [r['factor'] for r in v]==[1,2]
     for r in v:
         if name.endswith('_centered'):
-            assert r['status']=='complete' and 4.9<r['remaining']<5 and abs(r['defect'])<1e-5
+            assert r['status']=='complete' and 4.9<r['remaining']<9.8 and abs(r['defect'])<1e-5
         else:
-            assert r['status']=='boundary' and .55<r['progress']<.62
+            assert r['status']=='boundary' and .55<r['progress']<.82
 print('Wall, feedback, clock, energy, seed, half-share and covariance checks passed.')

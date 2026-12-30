@@ -54,7 +54,7 @@ In [results.csv](results.csv), **H** is the excitation at the trigger, **D** the
 
 The [seed control](seed.csv) gives the pilot initial speed 0.001, hence initial energy $5\times10^{-12}$, including it in the initial junction. Changes in stored and free energy stay below 0.015 and 0.005. This probes a nearby timelike launch. The kinetic theory remains degenerate exactly at rest and may be unstable to spatial perturbations.
 
-For [half allocation](share.csv) use two independent, equally weighted copies of the receiver. Each has half the kinetic and loading coefficient. Their initial conditions and motion agree before release. The total reaction and stress are unchanged. Only the first copy controls $g$ afterward. The other coasts with its share, keeping that energy gravitationally active. The table records either completion or the last accepted node before a proposed kick loses positive momentum. The coarsest offset accepted-node energy discrepancy reaches 0.052 near this singular boundary. A [separate second-order method](positive.md) tests the classification with positive steps. No state is evolved through zero momentum.
+For [half allocation](share.csv) use two independent, equally weighted copies of the receiver. Each has half the kinetic and loading coefficient. Their initial conditions and motion agree before release. The total reaction and stress are unchanged. Only the first copy controls $g$ afterward. The other coasts with its share, keeping that energy gravitationally active. The table records either completion or the last accepted node before a proposed kick loses positive momentum. The coarsest offset accepted-node energy discrepancy reaches 0.052 near this singular boundary. A [separate second-order method](positive.md) tests the classification with positive steps. No state is evolved through zero momentum. After the pilot and time trials we repeated the test on Middle and Shift. The classifications agree on all four grids. Timing remains sensitive. For instance the last accepted step before the disabled case loses positive momentum reaches about 61% on the refined time trial and 81% on the refined Shift trial.
 
 ## How far from a free thermal state?
 
@@ -80,7 +80,7 @@ Shift changes the radial reference frequencies at the same dimensions as Middle.
 
 ## Reproduction
 
-Use Python 3.12 with assertions enabled. The first five checks use only the standard library. The extended checks use NumPy 2.3.5 and SciPy 1.17.0. Rebuilding the [report](brief.py) uses Matplotlib 3.10.8. Run in this directory with the sibling studies present.
+Use Python 3.12 with assertions enabled. The first six checks use only the standard library. The extended checks use NumPy 2.3.5 and SciPy 1.17.0. Rebuilding the [report](brief.py) uses Matplotlib 3.10.8. Run in this directory with the sibling studies present.
 
 ~~~sh
 sha256sum -c SHA256SUMS
@@ -89,6 +89,7 @@ python3 -IB check.py
 python3 -IB charge.py
 python3 -IB speed.py
 python3 -IB current.py
+python3 -IB stress.py
 python3 -IB verify.py
 python3 -IB positive.py
 ~~~
@@ -101,9 +102,11 @@ export XLA_FLAGS='--xla_cpu_multi_thread_eigen=false --xla_force_host_platform_d
 python3 -B collect_wave.py CACHE pilot time mesh middle shift
 python3 -B discharge.py CACHE pilot time mesh middle shift
 python3 -B seed.py CACHE
-python3 -B share.py CACHE pilot time
+python3 -B share.py CACHE pilot time middle shift
 python3 -IB gather.py CACHE OUTPUT
 python3 -IB current.py CACHE
+python3 -IB stress.py CACHE
+python3 -B direct.py CACHE
 python3 -IB verify.py CACHE
 python3 -B charge.py --replay
 python3 -B positive.py CACHE

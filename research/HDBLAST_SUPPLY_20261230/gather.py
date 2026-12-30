@@ -42,7 +42,7 @@ def gather(folder,out,tags=tags):
     if (folder/'seed/seed.csv').is_file():
         merged['seed']=read(folder/'seed/seed.csv')
     if (folder/'time_share.csv').is_file():
-        merged['share']=read(folder/'pilot_share.csv')+read(folder/'time_share.csv')
+        merged['share']=[r for g in ('pilot','time','middle','shift') for r in read(folder/(g+'_share.csv'))]
     out.mkdir(exist_ok=True,parents=True)
     for name,table in merged.items():
         save(out/(name+'.csv'),table)
