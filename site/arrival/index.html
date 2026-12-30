@@ -1346,6 +1346,39 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 @media(max-width:420px){#sp-key,.sp-label,#supply table,#sp-tabs label{font-size:.8rem}#sp-head>div{flex:1}#sp-grid{flex:1}}
 @media(forced-colors:active){#sp-tabs input:checked+label{outline:2px solid Highlight}#sp-key span:before,.sp-bar i,.sp-bar b{forced-color-adjust:none}}
 @media print{#sp-tabs label,.sp-bar,#sp-key span{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#echo-test{scroll-margin-top:1rem;align-items:center}
+#echo-test>*{min-width:0}
+#echo-test .et-note{font-size:.93rem;line-height:1.5;background:var(--wash);border-radius:.6rem;padding:.85rem 1rem;margin-top:.95rem}
+#echo-test .et-note strong{color:var(--teal)}
+#echo-test .et-limits{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.94rem;margin:0;max-width:none}
+#et-choices{margin:1rem 0 0;padding:0;border:0;min-width:0}
+#et-choices legend{padding:0;margin-bottom:.48rem;font-size:.9rem;font-weight:630}
+#et-choices input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#et-choices label{cursor:pointer;display:inline-grid;place-items:center;width:33.3333%;min-height:2.75rem;padding:.3rem 0;background:var(--paper);color:var(--sub);border:1px solid var(--line);font-weight:630;font-size:.91rem}
+#et-choices label:first-of-type{border-radius:.45rem 0 0 .45rem}
+#et-choices label:last-of-type{border-radius:0 .45rem .45rem 0}
+#et-choices input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px;position:relative}
+#et-choices input:checked+label{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+#et-choices label:hover{color:var(--warm)}
+#et-choices .et-result{display:none}
+#et-disabled:checked~#et-view-disabled,#et-centered:checked~#et-view-centered,#et-offset:checked~#et-view-offset{display:block}
+#et-choices table{font-size:.91rem;margin-top:.9rem}
+#et-choices caption{margin-bottom:.3rem}
+#et-choices th,#et-choices td{padding:.36rem 0}
+#et-choices thead th{font-weight:600}
+#et-choices tbody th{font-weight:520}
+#et-choices tbody td:nth-child(2){color:var(--teal);font-weight:700}
+#et-choices .et-track{padding:0 0 .65rem;border-bottom:1px solid var(--line);background:transparent}
+#et-choices tbody tr:nth-child(odd)>*{border-bottom:none}
+.et-track span{display:block;height:.54rem;border-radius:.12rem;background:var(--paper)}
+.et-track span+span{margin-top:.15rem}
+.et-track i,.et-track b{display:block;height:100%;border-radius:.12rem;background:var(--teal)}
+.et-track b{background:repeating-linear-gradient(-55deg,var(--warm) 0 2px,var(--panel) 2px 4px);border:1px solid var(--warm)}
+#et-choices .et-legend:before{content:"";display:inline-block;width:.9rem;height:.6rem;margin-right:.36rem;vertical-align:middle;border-radius:.12rem;background:var(--teal)}
+#et-choices .et-hatch:before{background:repeating-linear-gradient(-55deg,var(--warm) 0 2px,var(--panel) 2px 4px);border:1px solid var(--warm)}
+@media(max-width:420px){#et-choices label,#et-choices table{font-size:.81rem}#et-choices .et-legend:before{width:.67rem;margin-right:.22rem}}
+@media(forced-colors:active){#et-choices input:checked+label{outline:2px solid Highlight}.et-track i,.et-track b,#et-choices .et-legend:before{forced-color-adjust:none}}
+@media print{#et-choices label,.et-track span,#et-choices .et-legend:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1362,6 +1395,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <h1>When should a pulse reach an expanding shell?</h1>
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+<p class="small"><a href="#echo-test">Two moving probes</a> · Can echoes distinguish a wave from particles?</p>
 <p class="small"><a href="#supply">Powering the release</a> · Where does the energy come from?</p>
 <p class="small"><a href="#active">Four populated levels</a> · Can two pulses give the same score?</p>
 <p class="small"><a href="#ripples">New stability test</a> · Can a stable radius hide a growing distortion?</p>
@@ -1425,6 +1459,70 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <figcaption>Three sizes of the same shell in the reference case. Arrows show radiation reaching the shell from inside.</figcaption>
 </figure>
 </header>
+<section id="echo-test" class="panel conversion" aria-labelledby="et-title">
+<div>
+<div class="kicker">Gravity · Two moving probes</div>
+<h2 id="et-title">Can echoes distinguish a wave from particles?</h2>
+<p>Free particles can match the wave’s energy density and its pressure against the shell. A genuinely positive <strong>stress trace</strong> excludes a source made solely of freely streaming particles. In this model the trace is the sum of four pressures minus the energy density.</p>
+<p>Launch two massive probes from the shell at the same inward speed. Give one a sideways push as well. By timing light reflected from each probe and tracking its own expansion and stress, the shell can estimate the trace just inside it.</p>
+<p class="small">The simulation assumes calibrated launch speeds, synchronized receivers and instant reflections. Light paths alone leave the trace ambiguous. At radius 4.125, even a locally particle-compatible example gives a false positive on the coarse grid.</p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ECHO_TEST_20261230/report.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ECHO_TEST_20261230/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ECHO_TEST_20261230/witness.md">Probe equations</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ECHO_TEST_20261230/inference.csv">Data</a></p>
+</div>
+<figure aria-labelledby="et-chart">
+<h3 id="et-chart">How accurate is the estimate?</h3>
+<fieldset id="et-choices">
+<legend>Direct drive on the quantum source</legend>
+<input type="radio" name="et-drive" id="et-disabled" value="disabled" checked><label for="et-disabled">Off</label><input type="radio" name="et-drive" id="et-centered" value="centered"><label for="et-centered">Centered</label><input type="radio" name="et-drive" id="et-offset" value="offset"><label for="et-offset">Offset</label>
+<div id="et-view-disabled" class="et-result">
+<table>
+<caption>Stress trace at launch · Finer grid · AdS units</caption>
+<thead><tr><th scope="col">Radius</th><th scope="col" class="et-legend">Echo fit</th><th scope="col" class="et-legend et-hatch">Wave model</th></tr></thead>
+<tbody>
+<tr><th scope="row">4.125</th><td>0.002401</td><td>0.003637</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:48.02266%"></i></span><span><b style="width:72.73423%"></b></span></td></tr>
+<tr><th scope="row">4.5</th><td>0.002046</td><td>0.002051</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:40.92303%"></i></span><span><b style="width:41.02989%"></b></span></td></tr>
+<tr><th scope="row">4.625</th><td>0.001710</td><td>0.001716</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:34.20851%"></i></span><span><b style="width:34.32229%"></b></span></td></tr>
+</tbody>
+</table>
+<p class="et-note"><strong>The fit falls 34% short at radius 4.125.</strong> A zero-trace control gives −0.001236 here and a false positive on the coarser grid. The bias changes sign, so this radius needs further testing.</p>
+</div>
+<div id="et-view-centered" class="et-result">
+<table>
+<caption>Stress trace at launch · Finer grid · AdS units</caption>
+<thead><tr><th scope="col">Radius</th><th scope="col" class="et-legend">Echo fit</th><th scope="col" class="et-legend et-hatch">Wave model</th></tr></thead>
+<tbody>
+<tr><th scope="row">4</th><td>0.004118</td><td>0.004133</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:82.36034%"></i></span><span><b style="width:82.65777%"></b></span></td></tr>
+<tr><th scope="row">4.375</th><td>0.002516</td><td>0.002520</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:50.32782%"></i></span><span><b style="width:50.40730%"></b></span></td></tr>
+<tr><th scope="row">4.75</th><td>0.001427</td><td>0.001431</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:28.53750%"></i></span><span><b style="width:28.61581%"></b></span></td></tr>
+</tbody>
+</table>
+<p class="et-note"><strong>All three estimates are within 0.4%.</strong> The centered run samples different radii. Switch the drive off or choose Offset to see what goes wrong at radius 4.125.</p>
+</div>
+<div id="et-view-offset" class="et-result">
+<table>
+<caption>Stress trace at launch · Finer grid · AdS units</caption>
+<thead><tr><th scope="col">Radius</th><th scope="col" class="et-legend">Echo fit</th><th scope="col" class="et-legend et-hatch">Wave model</th></tr></thead>
+<tbody>
+<tr><th scope="row">4.125</th><td>0.002342</td><td>0.003509</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:46.83836%"></i></span><span><b style="width:70.17783%"></b></span></td></tr>
+<tr><th scope="row">4.5</th><td>0.002125</td><td>0.002131</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:42.49987%"></i></span><span><b style="width:42.61071%"></b></span></td></tr>
+<tr><th scope="row">4.625</th><td>0.001782</td><td>0.001787</td></tr>
+<tr aria-hidden="true"><td colspan="3" class="et-track"><span><i style="width:35.63261%"></i></span><span><b style="width:35.74754%"></b></span></td></tr>
+</tbody>
+</table>
+<p class="et-note"><strong>The fit falls 33% short at radius 4.125.</strong> A zero-trace control gives −0.001167 here and a false positive on the coarser grid. The bias changes sign, so this radius needs further testing.</p>
+</div>
+</fieldset>
+<figcaption>Each fit uses six pairs of echoes. On a shared scale from 0 to 0.005, the top bar shows the fit and the bottom bar shows the wave calculation.</figcaption>
+</figure>
+<p class="small et-limits"><strong>Does the released field reach equilibrium?</strong> When the field and simulated pump share a pure state, the size of the pump caps the field’s rank at 63 or 79. In all 15 runs the whole field stays more than 0.729 in trace distance from the free Gibbs state at the recorded energy. Individual modes could still equilibrate. <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_ECHO_TEST_20261230/thermal.md">See the thermal bounds</a>.</p>
+</section>
 <section id="supply" class="panel conversion" aria-labelledby="sp-title">
 <div>
 <div class="kicker">Pulse energy · Storage and release</div>
