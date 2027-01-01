@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Can a pulse push a field without bouncing back? · HDblast</title>
-<meta name="description" content="Explore how much power a reciprocal receiver must return, then compare an ideal one-way junction with seven response times in an expanding shell model.">
+<meta name="description" content="Compare reflected power and seven response times on an expanding shell. Explore how preparing a quantum reservoir changes the energy cost and the field fluctuations.">
 <link rel="canonical" href="https://maldonado-research.github.io/HDblast/coupling/">
 <style>
 :root {
@@ -84,6 +84,20 @@ td.bar {width:61%; padding-right:.8rem}
 .bar .track {height:.7rem; margin:0}
 .note {border-top:1px solid var(--line); padding:1.5rem 0}
 .note p {max-width:82ch}
+#reservoir {margin-bottom:2rem}
+#reservoir .reading .pair {margin-top:1rem}
+#prep-work {color:var(--warm)}
+#prep-variance,#prep-det {color:var(--teal)}
+.curve {position:relative; color:var(--teal); margin:.65rem .42rem .36rem; border-bottom:1px solid var(--edge);
+  background:linear-gradient(transparent 49%,var(--line) 49%,var(--line) 50%,transparent 50%)}
+.curve.energy {color:var(--warm)}
+.curve svg {width:100%; height:4.65rem; display:block; overflow:visible; fill:none; stroke:currentColor; stroke-width:2.6}
+.curve i {position:absolute; width:.8rem; height:.8rem; transform:translate(-50%,-50%); border-radius:50%;
+  background:currentColor; border:2px solid var(--panel); outline:1px solid currentColor}
+.curve + .scale {margin-top:.3rem}
+#prep-results {font-variant-numeric:tabular-nums}
+#reservoir .actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#reservoir .actions button {padding-inline:.25rem}
 footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 [hidden] {display:none!important}
 @media(max-width:900px){
@@ -119,6 +133,8 @@ footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 @media(forced-colors:active){
  .track {outline:1px solid CanvasText}
  .track i,#separate {forced-color-adjust:none; background:Highlight}
+ .curve svg {stroke:CanvasText}
+ .curve i {background:Highlight; border-color:Canvas; outline-color:CanvasText}
  figure text {fill:CanvasText}
  figure .go,figure .back,figure .line {stroke:CanvasText}
  button[aria-pressed=true] {border:3px double ButtonText}
@@ -137,6 +153,7 @@ footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 <nav aria-label="Study navigation">
 <a class="brand" href="https://maldonado-research.github.io/HDblast/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M6 6L17 16L28 6"/><circle cx="6" cy="6" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="28" cy="6" r="4"/></svg>HDblast</a>
 <time datetime="2027-01-01">1 January 2027</time>
+<a href="#reservoir">Quantum reservoir</a>
 <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_COUPLING_20270101">Study and calculations</a>
 </nav>
 <main>
@@ -249,10 +266,77 @@ footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 <p class="small">Bars span 0 to 70 e-folds. The response time <i>τ</i> is measured on the shell in units of the light travel time across the anti-de Sitter length. The last two <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COUPLING_20270101/response.csv">samples</a> shown here illustrate that the result can rise again.</p>
 </div>
 </section>
-<section class="note" aria-labelledby="scope">
-<h3>Do the fluctuations obey quantum uncertainty?</h3>
-<p>The original classical noise calculation falls below the quantum uncertainty limit in all 32 examples with a specified starting momentum. A <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_STATE_TEST_20270101">different noise model</a> preserves that limit but changes the inferred physical scale. The source of the extra noise remains an open question.</p>
+<section class="note" aria-labelledby="uncertainty">
+<h3 id="uncertainty">Do the fluctuations obey quantum uncertainty?</h3>
+<p>The original classical noise calculation falls below the quantum uncertainty limit in all 32 examples with a specified starting momentum. A <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_STATE_TEST_20270101">different noise model</a> preserves that limit but changes the inferred physical scale. What could supply the fluctuations?</p>
 <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COUPLING_20270101/report.pdf">Read the five-page illustrated report</a></p>
+</section>
+
+<section class="panel" id="reservoir" aria-labelledby="reservoir-title">
+<div class="compare">
+<div>
+<div class="kicker">Quantum reservoir · Illustrative only</div>
+<h2 id="reservoir-title">What does a quieter start cost?</h2>
+<p>Even a perfectly coherent pulse carries quantum fluctuations. In the circulator, the incoming bulk wave shakes the spring. Noise arriving from the bath travels back into the bulk.</p>
+<p>In a separate model of the expanding shell, two sets of oscillators couple to the field’s velocity. One represents the bulk vacuum and the other a warm source of friction. Correlating their momenta with the field can quiet its initial motion.</p>
+<div class="control">
+<div class="pair"><label for="alpha">Preparation strength <i>α</i></label><output for="alpha" id="alpha-value">0</output></div>
+<div id="prep-controls" hidden>
+<input id="alpha" type="range" min="0" max="1" step="any" value="0" aria-describedby="prep-guide" aria-controls="prep-results">
+<div class="scale" aria-hidden="true"><span>0 · Independent</span><span>1 · Quietest start</span></div>
+<div class="actions" role="group" aria-label="Preparation settings">
+<button type="button" data-prep="independent" aria-pressed="true">Independent</button>
+<button type="button" data-prep="energy" aria-pressed="false">Least energy</button>
+<button type="button" data-prep="variance" aria-pressed="false">Least late variance</button>
+<button type="button" data-prep="quiet" aria-pressed="false">Quietest start</button>
+</div>
+</div>
+<p id="prep-guide" class="small">At 0 the field and oscillators start independently. At 1 their initial correlations cancel all the extra velocity noise. The field still has its own quantum fluctuations.</p>
+<noscript><p class="small">The figures show the independent start. With full cancellation the energy rises to 11,513.93 and the late variance falls to 0.83298. Enable JavaScript to compare other preparations.</p></noscript>
+</div>
+</div>
+<div class="reading">
+<h3>One mode, two different minima</h3>
+<p class="small">Each curve spans the same range of <i>α</i>. The dots mark your choice. Energy is measured per real mode in the model’s units.</p>
+<div id="prep-results" aria-live="polite" aria-atomic="true">
+<div class="pair"><span>Startup energy</span><span class="percent" id="prep-work">82.58</span></div>
+<div class="curve energy" aria-hidden="true">
+<svg viewBox="0 0 400 70" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 69.518267 Q200 70 400 2.835383"/></svg>
+<i id="work-dot" style="left:0;top:99.3118%"></i>
+</div>
+<div class="scale" aria-hidden="true"><span>α = 0</span><span>Energy scale 0–12,000</span><span>1</span></div>
+<div class="pair"><span>Late field variance <i>S</i></span><span class="percent" id="prep-variance">4.72053</span></div>
+<div class="curve" aria-hidden="true">
+<svg viewBox="0 0 400 70" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 3.912535 Q200 63.720913 400 58.338232"/></svg>
+<i id="variance-dot" style="left:0;top:5.58934%"></i>
+</div>
+<div class="scale" aria-hidden="true"><span>α = 0</span><span>Variance scale 0–5</span><span>1</span></div>
+<div class="pair"><span>Initial covariance determinant</span><span class="percent" id="prep-det">104.228</span></div>
+</div>
+<p class="small">The determinant measures the joint uncertainty of the field and its velocity. Its lower limit here is 1. Energy is lowest near <i>α</i> = 0.0071 and late variance is lowest near <i>α</i> = 0.9174.</p>
+</div>
+</div>
+<details>
+<summary>Which quantities change with preparation?</summary>
+<p>All oscillator frequencies use the same momentum shift fraction <i>α</i>. The fixed example uses expansion rate <i>H</i> = 0.282, response time <i>τ</i> = 0.00343, starting momentum twice the expansion rate, and bath temperatures 0 and 72 in Hubble units. Neither slider changes the background here.</p>
+<p>Startup energy is the excess above the uncoupled input energy. It includes both residual velocity noise and the energy in shifted oscillator momenta. The late variance measures the spread of the field after evolution.</p>
+<p class="equation">Energy ≈ ½ [165.16545 (1 − α)² + 23,027.86859 α²]<br>
+Initial determinant ≈ 1 + 103.22840 (1 − α)²<br>
+S ≈ 4.720533 − 8.544054 α + 4.656504 α²</p>
+<p>Within these preparations the minimum startup energy is <strong>81.99</strong>. Choosing the shift separately at each frequency lowers it to <strong>65.58</strong>. That more flexible preparation lies outside the slider’s family. The model leaves open how a physical device would produce these correlations.</p>
+</details>
+<h3>What if each frequency starts differently?</h3>
+<p>For a separate test, use the smallest length allowed by the two scale benchmarks for <i>τ</i> = 0.00343. At this point the warm bath has a temperature of 44.20 in Hubble units and the proxy for the measured power needs <i>S</i> = 1.25917. The starting momentum is twice the physical Hubble rate.</p>
+<p>Even with a separate shift for every frequency, the initial determinant must reach at least <strong>4.19</strong> to supply this much power. With a startup budget of 100 units per real mode, it must reach <strong>54.13</strong>. Both are model limits at this one length. The choice of 100 is illustrative. Each unit is half the physical Hubble rate in natural units.</p>
+<p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESERVOIR_20270101/report.pdf">Illustrated reservoir report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESERVOIR_20270101/bound.md">Derivation and energy limits</a></p>
+<p class="small"><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_RESERVOIR_20270101">Read the reservoir study and reproduce the calculations</a></p>
+<h3>Does expansion tell us how hot the shell is?</h3>
+<p>In a separate example, a fully open thermal channel lets heat escape after acceleration ends. The shell reaches nearly the same expansion rate at nearly the same time. Yet the <strong>bulk supplies 99.81%</strong> of the gravitational constraint at that point. Visible comoving energy falls to 0.181% of its starting value.</p>
+<p>This example neglects returning radiation. Rays that skim the shell can strike it again. A weak-emission calculation estimates their first return. Strong emission would also change the space they travel through.</p>
+<p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESERVOIR_20270101/feedback.md">How escaping heat gravitates</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESERVOIR_20270101/return.md">Which rays return?</a></p>
+</section>
+
+<section class="note" aria-labelledby="scope">
 <h3 id="scope">What this test can tell us</h3>
 <p>These are model calculations for a shell that is already expanding. The source follows the same pressure schedule in each run. The depth of the field potential is 0.039. A run stops early if the fractional expansion rate falls to 0.01. The 60 e-fold crossing is local to this choice of parameters.</p>
 <p>The biased junction is an idealized construction. How it would work on a growing shell, how the bath comes to thermal equilibrium and how the coherent pulse forms are open questions. This study offers no observational evidence for a higher-dimensional origin of the universe.</p>
@@ -292,6 +376,40 @@ footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
   }));
   render();
   byId("slider").hidden = false;
+
+  // Coefficients from transfer.py at H=.282, tau=.00343, X=2, Theta=72.
+  const alpha = byId("alpha");
+  const noise = 165.16544780733727, shift = 23027.86858777658;
+  const s0 = 4.720533182562965, s1 = -8.544053890361335, s2 = 4.656504141847314;
+  const presets = {independent:0, energy:noise/(noise+shift), variance:-s1/(2*s2), quiet:1};
+  const choices = document.querySelectorAll("#reservoir [data-prep]");
+  const energyFormat = new Intl.NumberFormat("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+  function showPrep() {
+    const a = alpha.valueAsNumber;
+    const extra = noise * (1-a)**2;
+    const energy = (extra + shift * a**2)/2;
+    const variance = s0 + a*(s1 + s2*a);
+    const value = String(Number(a.toFixed(6)));
+    byId("alpha-value").value = value;
+    alpha.setAttribute("aria-valuetext", value + " out of 1");
+    byId("prep-work").textContent = energyFormat.format(energy);
+    byId("prep-variance").textContent = variance.toFixed(5);
+    byId("prep-det").textContent = (1 + .625*extra).toFixed(3);
+    function dot(id, fraction) {
+      byId(id).style.left = (100*a) + "%";
+      byId(id).style.top = (100*(1-fraction)) + "%";
+    }
+    dot("work-dot", energy/12000);
+    dot("variance-dot", variance/5);
+    choices.forEach(b => b.setAttribute("aria-pressed", String(Math.abs(a-presets[b.dataset.prep]) < 1e-12)));
+  }
+  alpha.addEventListener("input", showPrep);
+  choices.forEach(b => b.addEventListener("click", () => {
+    alpha.value = presets[b.dataset.prep];
+    showPrep();
+  }));
+  showPrep();
+  byId("prep-controls").hidden = false;
 })();
 </script>
 </body>
