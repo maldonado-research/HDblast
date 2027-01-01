@@ -1583,6 +1583,45 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 }
 @media(forced-colors:active){#dp-view input:checked+label{outline:2px solid Highlight}#dp-view .dp-track{border:1px solid CanvasText}#dp-view .dp-track span{background:Highlight;forced-color-adjust:none}}
 @media print{#dp-view label,#dp-view .dp-track{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#ignition{scroll-margin-top:1rem;align-items:center}
+#ignition>*{min-width:0}
+#ignition .ig-nav{line-height:1.8}
+#ignition .ig-nav a{white-space:nowrap}
+#ignition details{grid-column:1/-1;margin-top:0}
+#ignition details p{max-width:93ch}
+#ig-view{position:relative;border:0;padding:0;min-width:0;margin:1.1rem 0 0}
+#ig-view input,#ig-view legend,#ig-view .ig-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#ig-view .ig-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 .6rem;font-size:.86rem;color:var(--sub);font-weight:620}
+#ig-view label{display:grid;grid-template-columns:4.95rem 1fr 3.7rem;gap:.55rem;align-items:center;min-height:2.88rem;margin-top:.3rem;padding:.15rem .55rem;border:.1rem solid var(--line);border-radius:.48rem;cursor:pointer;font-weight:600}
+#ig-view label strong{text-align:right}
+#ig-view .ig-strength{display:flex;align-items:center;gap:.48rem}
+#ig-view .ig-ring{display:block;width:1rem;height:1rem;border:1.5px solid var(--edge);border-radius:50%}
+#ig-view .ig-track{display:block;background:var(--paper);height:.82rem;border-radius:.2rem;overflow:hidden}
+#ig-view .ig-track span{display:block;height:100%;background:var(--sub)}
+#ig-view label:hover{border-color:var(--warm)}
+#ig-view input:checked+label{border-color:var(--teal);color:var(--teal);background:var(--wash)}
+#ig-view input:checked+label .ig-ring{border-color:var(--teal);background:var(--teal);box-shadow:inset 0 0 0 3px var(--panel)}
+#ig-view input:checked+label .ig-track span{background:var(--teal)}
+#ig-view input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px;position:relative}
+#ig-view .ig-case{display:none;margin-top:1.1rem}
+#ig-540:checked~#ig-at-540,#ig-550:checked~#ig-at-550,#ig-552:checked~#ig-at-552{display:block}
+#ig-view .ig-factor{display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;justify-content:space-between;padding:.68rem .84rem;background:var(--wash);border-radius:.48rem;font-size:.94rem;font-weight:600}
+#ig-view .ig-factor strong{font:normal 1.88rem/1.1 Georgia,serif;color:var(--teal)}
+#ig-view .ig-factor sup{font-size:.63em}
+#ig-view dl{margin:.4rem 0 0}
+#ig-view dl>div{display:flex;justify-content:space-between;gap:.25rem .55rem;flex-wrap:wrap;padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.91rem;color:var(--sub)}
+#ig-view dd{font-weight:670;color:var(--ink)}
+@media(max-width:420px){
+#ig-view label{grid-template-columns:4.3rem 1fr 3.25rem;gap:.4rem;font-size:.89rem}
+#ig-view dl>div{font-size:.84rem}
+#ig-view .ig-factor{padding:.68rem}
+}
+@media(forced-colors:active){
+#ig-view input:checked+label .ig-ring{outline:2px solid Highlight;background:Highlight;forced-color-adjust:none}
+#ig-view .ig-track{border:1px solid CanvasText}
+#ig-view .ig-track span,#ig-view input:checked+label .ig-track span{background:CanvasText;forced-color-adjust:none}
+}
+@media print{#ig-view label,#ig-view .ig-track{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1599,6 +1638,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <h1>When should a pulse reach an expanding shell?</h1>
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+<p class="small"><a href="#ignition">Pulse strength</a> · Can a pulse start a radiation era?</p>
 <p class="small"><a href="#decay">Pair decay</a> · Do the two particles come back together?</p>
 <p class="small"><a href="#crosscones">Two return angles</a> · Can matched pressures hide opposite recoil?</p>
 <p class="small"><a href="#backscatter">Reflection angle</a> · How does an angled return change recoil?</p>
@@ -1668,6 +1708,80 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <figcaption>Three sizes of the same shell in the reference case. Arrows show radiation reaching the shell from inside.</figcaption>
 </figure>
 </header>
+<section id="ignition" class="panel conversion" aria-labelledby="ig-title">
+<div>
+<div class="kicker">Finite pulse · Accelerated expansion</div>
+<h2 id="ig-title">Can a pulse start a radiation era?</h2>
+<p>In this model, a brief pulse pushes a field on the expanding shell up a slope. The farther the field climbs onto the nearly level part, the longer the shell can accelerate. As the field rolls back and oscillates, it feeds radiation.</p>
+<p>Raising the pulse strength from 0.550 to 0.552 adds about 14 e-folds of accelerated expansion, from <strong class="teal">50.499</strong> to <strong class="teal">64.526</strong>. Each e-fold multiplies the radius by about 2.718.</p>
+<p>For the stronger pulse, the linear radiation term supplies <strong>99.99994%</strong> of the expansion budget when the calculation stops at time 500. The share must then stay above 99.9999% for at least <strong>another 59 e-folds</strong> if the homogeneous matter content and equations stay unchanged and no new flux arrives.</p>
+<p class="small ig-nav"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/report.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/model.md">Model</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/ceiling.md">Limits</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/tail.md">Next 59 e-folds</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/events.csv">Events</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/audit.md">Checks</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/ruler.md">Scales</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_IGNITION_20270101/scan.md">Scan</a></p>
+</div>
+<figure aria-labelledby="ig-heading">
+<h3 id="ig-heading">Growth during acceleration</h3>
+<p class="small">Choose a pulse strength to compare how much the radius grows, when acceleration ends and how much mass remains.</p>
+<fieldset id="ig-view">
+<legend>Pulse strength and accelerating e-folds</legend>
+<div class="ig-head" aria-hidden="true"><span>Strength <i>A</i></span><span>E-folds</span></div>
+<input type="radio" id="ig-540" name="ig-pulse" value="0.540" aria-controls="ig-at-540" aria-describedby="ig-at-540">
+<label for="ig-540">
+<span class="ig-strength"><span class="ig-ring" aria-hidden="true"></span>0.540</span>
+<span class="ig-track" aria-hidden="true"><span style="width:20.02991281%"></span></span>
+<strong>14.021<span class="ig-sr"> e-folds</span></strong>
+</label>
+<input type="radio" id="ig-550" name="ig-pulse" value="0.550" aria-controls="ig-at-550" aria-describedby="ig-at-550">
+<label for="ig-550">
+<span class="ig-strength"><span class="ig-ring" aria-hidden="true"></span>0.550</span>
+<span class="ig-track" aria-hidden="true"><span style="width:72.14199015%"></span></span>
+<strong>50.499<span class="ig-sr"> e-folds</span></strong>
+</label>
+<input type="radio" id="ig-552" name="ig-pulse" value="0.552" aria-controls="ig-at-552" aria-describedby="ig-at-552" checked>
+<label for="ig-552">
+<span class="ig-strength"><span class="ig-ring" aria-hidden="true"></span>0.552</span>
+<span class="ig-track" aria-hidden="true"><span style="width:92.17998638%"></span></span>
+<strong>64.526<span class="ig-sr"> e-folds</span></strong>
+</label>
+<div class="ig-case" id="ig-at-540">
+<div class="ig-factor"><span>Radius grows by a factor of</span>
+<strong aria-hidden="true">1.23 × 10<sup>6</sup></strong>
+<span class="ig-sr">1.23 times ten to the power of 6</span></div>
+<dl>
+<div><dt>Acceleration ends at</dt><dd><i>t</i> = 31.63</dd></div>
+<div><dt>Bulk mass left per side</dt><dd>0.866 of 8</dd></div>
+</dl>
+</div>
+<div class="ig-case" id="ig-at-550">
+<div class="ig-factor"><span>Radius grows by a factor of</span>
+<strong aria-hidden="true">8.54 × 10<sup>21</sup></strong>
+<span class="ig-sr">8.54 times ten to the power of 21</span></div>
+<dl>
+<div><dt>Acceleration ends at</dt><dd><i>t</i> = 111.26</dd></div>
+<div><dt>Bulk mass left per side</dt><dd>0.600 of 8</dd></div>
+</dl>
+</div>
+<div class="ig-case" id="ig-at-552">
+<div class="ig-factor"><span>Radius grows by a factor of</span>
+<strong aria-hidden="true">1.06 × 10<sup>28</sup></strong>
+<span class="ig-sr">1.06 times ten to the power of 28</span></div>
+<dl>
+<div><dt>Acceleration ends at</dt><dd><i>t</i> = 141.87</dd></div>
+<div><dt>Bulk mass left per side</dt><dd>0.547 of 8</dd></div>
+</dl>
+</div>
+</fieldset>
+<figcaption>Each bar starts at zero on a scale of 70 e-folds. We count the first uninterrupted period of acceleration after the pulse. Time is measured on the shell in AdS units.</figcaption>
+</figure>
+<details>
+<summary>Where does the energy come from?</summary>
+<p class="small">The shell begins at radius 2 with no matter above its tension. The bulk mass starts at 8 on each side. A radial pulse acts on the field until time 0.05. The bulk loses mass through energy transfer and the work of normal pressure. At strength 0.580 the prescribed pulse runs out of mass before it ends, so that run is inadmissible.</p>
+<p class="small">At strength 0.552 the radiation share first passes 99% near time 255.46. The field oscillates, the share dips back below 99%, then it passes 99% again near 255.61. The budget includes the bulk term and the correction quadratic in the shell density.</p>
+</details>
+<details>
+<summary>Why does the shell tension matter?</summary>
+<p class="small">At tension 9/8 a positive constant contributes to expansion. Even if the shell stores energy for as long as needed before release, the radius can grow by at most a factor of 1.17132 while the total matter pressure is at least a third of its density and the changing terms outweigh or equal the constant. This bound assumes a nonnegative bulk mass and normal pressure, and matter obeying the null energy condition.</p>
+<p class="small">These runs use tension 1, which cancels the constant. They also assume a particular field potential, pulse shape and damping rate. The large change in growth over a narrow range of pulse strengths shows why those choices matter. The model assumes energy transfer into a radiation fluid. Establishing thermal equilibrium and predicting observable fluctuations require further work.</p>
+</details>
+</section>
 <section id="decay" class="panel conversion" aria-labelledby="dp-title">
 <div>
 <div class="kicker">Pair decay · Return timing</div>
