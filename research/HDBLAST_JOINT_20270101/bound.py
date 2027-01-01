@@ -39,6 +39,14 @@ def check():
     assert 0 < epsilon < cut
     assert (start-epsilon)/(cut-epsilon) < s2
 
+    # noise.md. Maximum of the loss in local clamped force variance.
+    floor, tau, log_cap = Q(111), Q('.00343'), Q('1.587')
+    q = lag*floor
+    assert sum(log_cap**i/factorial(i) for i in range(12)) > 1+q
+    loss=(1+30*(tau*floor)**2)*(Q(1,4)+pi_hi*log_cap)/(24*(1+Q(1,32))*q**4)
+    assert loss < Q('.00497')
+    assert start**2+z2<Q('.017')
+    print('Local clamped force variance ratio exceeds', float(1-loss))
     for multiplier, w_low, share_low in (
         (Q(1), Q('.99511'), Q('.99503')),
         (Q(3, 2), Q('.99267'), Q('.99257')),
@@ -48,6 +56,8 @@ def check():
         V = max(bulk, S*rate/2)+2*S*residual
         W = 1-rate*(s2**2-1)/(4*r0)
         share = 1-V/cut**2-(cut**2+z2)/4
+        min_twice_r=cut**2-V-cut**4/4
+        assert 90*ell**2*min_twice_r > floor**4*pi_hi**2*g
         assert W > w_low > Q('.99')
         assert share > share_low > Q('.99')
         print('Multiplier, V upper, W lower, 2r/E lower',

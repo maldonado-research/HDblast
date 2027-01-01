@@ -221,14 +221,15 @@ def fifth():
         'specified opening state, regular expansion, nonnegative bulk energy, no further\n'
         'coherent forcing and an upper limit on instantaneous thermal emission.',9.3,GRAY)
     section(.391,'The critical unknown comes earlier')
-    put(.084,.349,'Heat reflected inside the receiver can still shake the field. A small outward\n'
-        'flux does not tell us how strong those fluctuations are. They could change\n'
-        'the time spent accelerating and move the shell outside the allowed range.',10.3)
+    put(.084,.349,'In a stationary test with filter time 0.035 and temperature 112 in bulk units,\n'
+        'the clamped field sees 99.83% of the local force variance from a fully reflected\n'
+        'hot input. For a spatially uniform wave it sees 72.33%. The fluctuations of a\n'
+        'moving field could change how long the shell accelerates.',9.9)
     box(.084,.144,.832,.096,PEACH)
     put(.1,.224,'Next test     Evolve the field, thermal noise and bulk reflections together.\n'
         'Check whether the shell still reaches the required temperature and radius\n'
         'before applying the late bounds.',9.5,RUST,True)
-    references(('Late proof','bound.md'),('Angular test','cone.md'),('Reproduction','README.md'))
+    references(('Late proof','bound.md'),('Force variance','noise.md'),('Reproduction','README.md'))
     save()
 
 

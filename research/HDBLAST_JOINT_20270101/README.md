@@ -33,6 +33,8 @@ Four of twelve filter times pass at $\gamma=12$. Three of seven additional coupl
 
 ## Most important unresolved test
 
+A [stationary force calculation](noise.md) shows how much noise can reach the field even when very little heat escapes. For the .035 filter at temperature 112 in bulk units, a clamped endpoint receives 99.83% of the reference local force variance from the dump and 72.33% for a spatially uniform mode. The reference is a fully reflecting filter and the same hot input. These ratios do not determine how far a moving field fluctuates.
+
 The numerical histories treat heat loss as a local average and omit returns. Even with little leakage, reflected thermal waves can shake the field that controls acceleration. A decisive next test is to propagate thermal fluctuations and coherent reflections together through the biased junction and the curved bulk, conserve stress and energy, and check the opening state again. The theorem covers only the late interval under its stated conditions. Bias, the incident phase, thermalization, stability and a global spacetime producing the pulse remain unestablished.
 
 ## Reproduction

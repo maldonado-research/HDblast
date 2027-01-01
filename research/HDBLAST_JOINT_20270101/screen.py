@@ -57,7 +57,40 @@ def rates(fine):
     return J_and_P
 
 
+def noise():
+    """Check thermal force variance ratios with the endpoint held fixed."""
+    from scipy.integrate import quad
+    tau,d=.00343,.035
+    b=tau/d
+    for temp,f,local,uniform in [(112,.00056042,.998339,.723263),
+                                 (200,.00007558,.999549,.794243),
+                                 (400,.00000634,.999895,.842923)]:
+        def measure(u):
+            return u/np.expm1(u)/(1+(tau*temp*u)**2) if u else 1.
+        def reflected(u):
+            x=d*temp*u
+            return measure(u)*x**4/(4+x**4)
+        direct=quad(reflected,0,60,epsabs=1e-12)[0]/quad(measure,0,60,epsabs=1e-12)[0]
+        for alt in (False,True):
+            u,w,a,wa=weights(320,72,alt)
+            x2=(d*temp*u[:,None])**2
+            transmission=(4*a/((1+a-x2)**2+(1+a)**2*x2))@wa
+            B=1/(1+(tau*temp*u)**2)
+            f_calc=w@transmission
+            local_calc=1-((B*w)@transmission)/(B@w)
+            weight=w*B/u**3
+            uniform_calc=(weight@(1-4/(4+(d*temp*u)**4)))/weight.sum()
+            assert abs(f_calc-f)<5e-9 and abs(local_calc-local)<5e-7
+            assert abs(uniform_calc-direct)<1e-10 and abs(uniform_calc-uniform)<5e-7
+        print('Temperature, leakage, local and uniform variance ratios',temp,f_calc,local_calc,direct)
+    numerical=2*b/pi*quad(lambda x: x**4/(4+x**4)/(1+(b*x)**2),0,np.inf,
+                         epsabs=1e-12,epsrel=1e-12)[0]
+    assert abs(numerical-(1+b)/(1+2*b+2*b*b))<1e-12
+    assert direct<numerical<.9035491
+
+
 def check():
+    noise()
     # Solve incoming and outgoing flux amplitudes using the two local balances.
     for a in [1.,.99,.5,.001,1.e-7]:
         for x in [0.,.01,1.,2.,100.,30000.]:
