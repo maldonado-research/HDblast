@@ -1546,6 +1546,43 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 }
 @media(forced-colors:active){#cc-view input:checked+label{outline:2px solid Highlight}#cc-view .cc-chart path{stroke:CanvasText}}
 @media print{#cc-view label{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#decay{scroll-margin-top:1rem;align-items:center}
+#decay>*{min-width:0}
+#decay .dp-nav{line-height:1.8}
+#decay .dp-nav a{white-space:nowrap}
+#decay details{grid-column:1/-1;margin-top:0}
+#decay details p{max-width:93ch}
+#dp-view{position:relative;margin:.85rem 0 0;padding:0;min-width:0;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#dp-view input,#dp-view legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#dp-view label{display:grid;place-items:center;min-height:2.75rem;cursor:pointer;font-weight:650;font-size:.95rem;background:var(--paper);color:var(--sub);border:1px solid var(--line)}
+#dp-view label:first-of-type{border-radius:.48rem 0 0 .48rem}
+#dp-view label:last-of-type{border-radius:0 .48rem .48rem 0}
+#dp-view label:hover{color:var(--warm)}
+#dp-view input:checked+label{background:var(--teal);color:var(--panel);border-color:var(--teal)}
+#dp-view input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px;position:relative}
+#dp-view>div{display:none;grid-column:1/-1;min-width:0}
+#dp-300:checked~#dp-at-300,#dp-516:checked~#dp-at-516{display:block}
+#dp-view .dp-title{font-size:.96rem;font-weight:650;margin-top:1.1rem}
+#dp-view .dp-bar{margin:.72rem 0 .94rem}
+#dp-view .dp-caption{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem .85rem;flex-wrap:wrap;font-size:.92rem}
+#dp-view .dp-caption b{font-size:1.18rem;color:var(--teal)}
+#dp-view .dp-caption span:last-child{margin-left:auto;color:var(--sub);font-size:.85rem}
+#dp-view .dp-track{background:repeating-linear-gradient(125deg,var(--line) 0 2px,var(--paper) 2px 6px);height:1.05rem;overflow:hidden;border-radius:.26rem;margin-top:.25rem}
+#dp-view .dp-track span{display:block;background:var(--teal);height:100%;box-shadow:2px 0 0 var(--panel)}
+#dp-view table{table-layout:fixed;margin-top:1.4rem}
+#dp-view th,#dp-view td{padding:.36rem 0}
+#dp-view th:first-child{width:42%}
+#dp-view tbody th{color:var(--sub);font-weight:500}
+#dp-view tbody tr:nth-child(2) td{color:var(--teal);font-weight:700}
+#dp-view .dp-contrast{padding:.65rem .9rem;font-size:.9rem;background:var(--wash);border-radius:.5rem;margin-top:.88rem}
+@media(max-width:420px){
+#dp-view .dp-caption{font-size:.86rem;column-gap:.53rem}
+#dp-view .dp-caption b{font-size:1rem}
+#dp-view .dp-caption span:last-child{font-size:.77rem}
+#dp-view table{font-size:.8rem}
+}
+@media(forced-colors:active){#dp-view input:checked+label{outline:2px solid Highlight}#dp-view .dp-track{border:1px solid CanvasText}#dp-view .dp-track span{background:Highlight;forced-color-adjust:none}}
+@media print{#dp-view label,#dp-view .dp-track{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1562,6 +1599,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <h1>When should a pulse reach an expanding shell?</h1>
 <p>Imagine a shell that grows from radius 2 to radius 6. It absorbs one brief pulse of radiation along the way. When should the pulse arrive to leave the greatest radiation density at radius 6?</p>
 <p>For a starting mass parameter of 8 on each side, the best arrival is at <strong>radius 4</strong>. The final density is <strong>14.54% higher</strong> than if the pulse arrived at the start.</p>
+<p class="small"><a href="#decay">Pair decay</a> · Do the two particles come back together?</p>
 <p class="small"><a href="#crosscones">Two return angles</a> · Can matched pressures hide opposite recoil?</p>
 <p class="small"><a href="#backscatter">Reflection angle</a> · How does an angled return change recoil?</p>
 <p class="small"><a href="#streams">Returning particles</a> · Can particles deliver the same pulse?</p>
@@ -1630,6 +1668,75 @@ footer{border-top:1px solid var(--line);border-bottom:none;align-items:baseline;
 <figcaption>Three sizes of the same shell in the reference case. Arrows show radiation reaching the shell from inside.</figcaption>
 </figure>
 </header>
+<section id="decay" class="panel conversion" aria-labelledby="dp-title">
+<div>
+<div class="kicker">Pair decay · Return timing</div>
+<h2 id="dp-title">Do the two particles come back together?</h2>
+<p>A pulse from the inner shell reaches the outer shell. A particle at rest there can decay into two massless particles. Their sideways momenta cancel, and both head back into the gap. One can take a much more direct route home.</p>
+<p>Count a pair as complete if <strong>both particles reach the inner shell by the deadline</strong>. They can arrive at different times. Among pairs with at least one return by age 0.516, the fraction complete rises from <strong class="teal">24.41%</strong> to <strong class="teal">40.22%</strong> when the wall parameter <i>h</i> rises from 0.1 to 1.</p>
+<p>The change favors more direct paths but slows the decay into pairs. At fixed coupling the rate falls from <strong>51.0%</strong> to <strong>0.564%</strong> of its value at <i>h</i> = 0.</p>
+<p class="small">Compare deadlines to see how many partners are still missing. The bars count only pairs with a return. The table includes the whole pulse.</p>
+<p class="small dp-nav"><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_DECAY_20270101/report.pdf">Report</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_DECAY_20270101/README.md">Study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_DECAY_20270101/decay.md">Decay law</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_DECAY_20270101/symmetry.md">Sphere</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_DECAY_20270101/resonance.md">Resonance</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_DECAY_20270101/arrival.md">Returns</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_DECAY_20270101/inference.md">Inference</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_PAIR_DECAY_20270101/arrival.csv">Data</a></p>
+</div>
+<figure aria-labelledby="dp-heading">
+<h3 id="dp-heading">Choose a deadline in emitter age</h3>
+<fieldset id="dp-view">
+<legend>Deadline in emitter age, in AdS units</legend>
+<input type="radio" id="dp-300" name="dp-age" value="300" aria-controls="dp-at-300"><label for="dp-300">Age 0.300</label>
+<input type="radio" id="dp-516" name="dp-age" value="516" aria-controls="dp-at-516" checked><label for="dp-516">Age 0.516</label>
+<div id="dp-at-300">
+<div class="dp-title">Among pairs with a return</div>
+<div class="dp-bar">
+<div class="dp-caption"><strong><i>h</i> = 0.1</strong><span><b>14.63%</b> both</span><span>85.37% one</span></div>
+<div class="dp-track" aria-hidden="true"><span style="width:14.6267508%"></span></div>
+</div><div class="dp-bar">
+<div class="dp-caption"><strong><i>h</i> = 1</strong><span><b>25.34%</b> both</span><span>74.66% one</span></div>
+<div class="dp-track" aria-hidden="true"><span style="width:25.3449368%"></span></div>
+</div>
+<table aria-label="Shares over the whole pulse by age 0.300">
+<thead><tr><th scope="col">Whole pulse</th><th scope="col"><i>h</i> = 0.1</th><th scope="col"><i>h</i> = 1</th></tr></thead>
+<tbody>
+<tr><th scope="row">At least one</th><td>0.01387%</td><td>0.02475%</td></tr>
+<tr><th scope="row">Both</th><td>0.00203%</td><td>0.00627%</td></tr>
+<tr><th scope="row">Both, shuffled</th><td>0.00074%</td><td>0.00278%</td></tr>
+<tr><th scope="row">Launch energy</th><td>0.01055%</td><td>0.01893%</td></tr>
+</tbody></table>
+<p class="dp-contrast">Keeping the original partners gives <strong>2.75 times</strong> as many complete pairs as shuffling at <i>h</i> = 0.1 and <strong>2.26 times</strong> as many at <i>h</i> = 1.</p>
+</div>
+<div id="dp-at-516">
+<div class="dp-title">Among pairs with a return</div>
+<div class="dp-bar">
+<div class="dp-caption"><strong><i>h</i> = 0.1</strong><span><b>24.41%</b> both</span><span>75.59% one</span></div>
+<div class="dp-track" aria-hidden="true"><span style="width:24.4143579%"></span></div>
+</div><div class="dp-bar">
+<div class="dp-caption"><strong><i>h</i> = 1</strong><span><b>40.22%</b> both</span><span>59.78% one</span></div>
+<div class="dp-track" aria-hidden="true"><span style="width:40.2204651%"></span></div>
+</div>
+<table aria-label="Shares over the whole pulse by age 0.516">
+<thead><tr><th scope="col">Whole pulse</th><th scope="col"><i>h</i> = 0.1</th><th scope="col"><i>h</i> = 1</th></tr></thead>
+<tbody>
+<tr><th scope="row">At least one</th><td>2.33467%</td><td>3.69175%</td></tr>
+<tr><th scope="row">Both</th><td>0.56999%</td><td>1.48484%</td></tr>
+<tr><th scope="row">Both, shuffled</th><td>0.37890%</td><td>1.14047%</td></tr>
+<tr><th scope="row">Launch energy</th><td>1.75324%</td><td>2.92413%</td></tr>
+</tbody></table>
+<p class="dp-contrast">Keeping the original partners gives <strong>1.50 times</strong> as many complete pairs as shuffling at <i>h</i> = 0.1 and <strong>1.30 times</strong> as many at <i>h</i> = 1.</p>
+</div>
+</fieldset>
+<figcaption>Both deadlines use the full pulse through age 0.516. The energy row counts the share of launch energy carried by particles that make it back in time.</figcaption>
+</figure>
+<details>
+<summary>What changes when we shuffle the partners?</summary>
+<p class="small">The two particles share the parent’s energy, and their momenta along the wall cancel exactly. For the shuffled comparison, keep each pair’s departure time and draw each particle independently from the same distribution of individual directions by count. This loses the momentum constraint. It gives fewer complete pairs at both deadlines for both walls.</p>
+<p class="small">We prepare pairs over the pulse from age 0 to 0.516, weighting the emitter luminosity by the inverse receiver clock rate. The wall parameter <i>h</i> is the Robin boundary coefficient divided by the parent mass. The comparison holds the number of prepared pairs fixed. Predicting an actual yield also requires a model of conversion and decay times.</p>
+<p class="small">We trace geometric rays on a fixed five-dimensional background computed for an absorbing outer shell. The particles do not change the geometry. We omit recapture by the outer shell. Emitter ages use AdS units.</p>
+</details>
+<details>
+<summary>Can the earliest returns identify the wall?</summary>
+<p class="small">In the flat continuum emission model, just after the first possible return at age 0.22245062, the fraction complete among pairs with a return approaches 6.1272% for <i>h</i> = 0.1 and 13.0597% for <i>h</i> = 1. A finite sphere can also have an exactly radial channel.</p>
+<p class="small">In this early continuum limit the largest possible fraction is about <strong>13.1374%</strong>, at <i>h</i> ≈ 0.78204. Exactly two settings give 13%, near 0.599543 and 1.102583. After correcting for radial redshift, the mean energies per arriving particle are 0.706240 and 0.706699 in units of the parent mass. Together the count fraction and mean energy uniquely determine a positive <i>h</i> in this ideal model. The 13.1374% limit applies only at the leading edge. Both deadlines above allow more time for partners to arrive.</p>
+</details>
+</section>
 <section id="crosscones" class="panel conversion" aria-labelledby="cc-title">
 <div>
 <div class="kicker">Two return angles · Gravity</div>
