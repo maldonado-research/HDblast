@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Can a pulse push a field without bouncing back? · HDblast</title>
-<meta name="description" content="Compare reflected power and seven response times on an expanding shell. Explore how preparing a quantum reservoir changes the energy cost and the field fluctuations.">
+<meta name="description" content="Compare reflected power and response times on an expanding shell. Explore the cost of preparing a quantum reservoir and see how much escaping heat returns.">
 <link rel="canonical" href="https://maldonado-research.github.io/HDblast/coupling/">
 <style>
 :root {
@@ -84,7 +84,7 @@ td.bar {width:61%; padding-right:.8rem}
 .bar .track {height:.7rem; margin:0}
 .note {border-top:1px solid var(--line); padding:1.5rem 0}
 .note p {max-width:82ch}
-#reservoir {margin-bottom:2rem}
+#reservoir,#returns {margin-bottom:2rem}
 #reservoir .reading .pair {margin-top:1rem}
 #prep-work {color:var(--warm)}
 #prep-variance,#prep-det {color:var(--teal)}
@@ -98,6 +98,14 @@ td.bar {width:61%; padding-right:.8rem}
 #prep-results {font-variant-numeric:tabular-nums}
 #reservoir .actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #reservoir .actions button {padding-inline:.25rem}
+#returns {scroll-margin-top:1rem}
+#returns .actions {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+#returns button {padding-inline:.34rem}
+#ray-results .percent {color:var(--teal)}
+#ray-results .result:first-child .percent {color:var(--warm)}
+#ray-incident-bar {background:var(--warm)}
+#ray-results .track {height:.78rem}
+#returns .control {padding-top:1.35rem}
 footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 [hidden] {display:none!important}
 @media(max-width:900px){
@@ -154,6 +162,7 @@ footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 <a class="brand" href="https://maldonado-research.github.io/HDblast/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M6 6L17 16L28 6"/><circle cx="6" cy="6" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="28" cy="6" r="4"/></svg>HDblast</a>
 <time datetime="2027-01-01">1 January 2027</time>
 <a href="#reservoir">Quantum reservoir</a>
+<a href="#returns">Returning heat</a>
 <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_COUPLING_20270101">Study and calculations</a>
 </nav>
 <main>
@@ -336,6 +345,49 @@ S ≈ 4.720533 − 8.544054 α + 4.656504 α²</p>
 <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESERVOIR_20270101/feedback.md">How escaping heat gravitates</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESERVOIR_20270101/return.md">Which rays return?</a></p>
 </section>
 
+<section class="panel" id="returns" aria-labelledby="returns-title">
+<div class="compare">
+<div>
+<div class="kicker">Returning heat · Weak emission</div>
+<h2 id="returns-title">How much heat comes back?</h2>
+<p>As expansion slows, rays that skim the shell can catch up with it. At each visit the shell absorbs some of the energy and reflects the rest. A reflected ray can strike again at a shallower angle.</p>
+<p>Compare two reciprocal receivers. In one, the hot bath responds immediately. In the other, its response takes as long as the spring on the bulk side. That delay changes which rays the shell emits and how much it absorbs.</p>
+<div class="actions" id="ray-controls" role="group" aria-label="Hot bath response" hidden>
+<button type="button" data-receiver="direct" aria-controls="ray-results" aria-pressed="true">Immediate</button>
+<button type="button" data-receiver="delayed" aria-controls="ray-results" aria-pressed="false">Delayed</button>
+</div>
+<noscript><p class="small">With a delayed response, 6.77% reaches the shell on first visits. The shell absorbs 0.85% of the emitted energy on those visits and 1.33% through visit 128.</p></noscript>
+</div>
+<div class="reading">
+<h3>Share of emitted energy</h3>
+<p class="small">Each receiver emits a different amount. The bars use its own total as the denominator and span 0% to 16%.</p>
+<div id="ray-results" aria-live="polite" aria-atomic="true">
+<div class="result">
+<div class="pair"><span>Reaches shell on first visits</span><span class="percent" id="ray-incident">14.82%</span></div>
+<span class="track" aria-hidden="true"><i id="ray-incident-bar" style="width:92.625%"></i></span>
+</div>
+<div class="result">
+<div class="pair"><span>Absorbed on first visits</span><span class="percent" id="ray-first">8.75%</span></div>
+<span class="track" aria-hidden="true"><i id="ray-first-bar" style="width:54.6875%"></i></span>
+</div>
+<div class="result">
+<div class="pair"><span>Absorbed through visit 128</span><span class="percent" id="ray-total">10.34%</span></div>
+<span class="track" aria-hidden="true"><i id="ray-total-bar" style="width:64.625%"></i></span>
+</div>
+<p id="ray-summary">With an immediate response, repeated visits raise the heat recovered by about <strong>18%</strong> over the first visits alone.</p>
+</div>
+</div>
+</div>
+<p class="small">These estimates hold the shell’s expansion and temperature history fixed, as appropriate for weak emission. We count rays from shell time 228 until the expansion rate <i>H</i> reaches 0.01. Energy is measured in comoving units to account for expansion. Visits beyond 128 could add less than 0.0001 percentage points in either example.</p>
+<div class="control">
+<h3>Can the shell keep 99% of its radiation?</h3>
+<p id="retention">A separate calculation allows the expansion and temperature to change. Take one thermal channel with the same transmission <i>ε</i> at every frequency and angle. Bounds on the geometry limit which rays can return, even when their exact paths are unknown. Under the model assumptions the shell retains <strong>at least 99%</strong> of its starting comoving radiation energy by the cut for every <i>ε</i> from 0 to 0.000657. It falls below 99% for every <i>ε</i> from 0.000660 to 1. The narrow interval between these ranges remains unresolved.</p>
+<p>With the <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RETURNS_20270101/channels.md">directional receiver</a> above, the hot bath’s response time matters. Allowing gravity and temperature to change, the immediate receiver keeps <strong>less than 98.79%</strong> of its starting comoving radiation energy. The delayed receiver keeps <strong>more than 99.38%</strong> at a delay of 0.00343 in bulk time units. These bounds allow repeated reflections. They assume a regular expanding solution and a local thermal emission law throughout the test.</p>
+<p class="small">We chose 99% to compare receiver designs. This is a theoretical test of late heat loss. Whether either design can also absorb the original pulse remains open.</p>
+<p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RETURNS_20270101/report.pdf">Returning heat report (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_RETURNS_20270101">Study, assumptions and calculations</a></p>
+</div>
+</section>
+
 <section class="note" aria-labelledby="scope">
 <h3 id="scope">What this test can tell us</h3>
 <p>These are model calculations for a shell that is already expanding. The source follows the same pressure schedule in each run. The depth of the field potential is 0.039. A run stops early if the fractional expansion rate falls to 0.01. The 60 e-fold crossing is local to this choice of parameters.</p>
@@ -410,6 +462,28 @@ S ≈ 4.720533 − 8.544054 α + 4.656504 α²</p>
   }));
   showPrep();
   byId("prep-controls").hidden = false;
+
+  // Percentages from visits.py. The three bars share a scale to 16%.
+  const receivers = {
+    direct: {incident:14.82, first:8.75, total:10.34, response:"an immediate", increase:18},
+    delayed: {incident:6.77, first:0.85, total:1.33, response:"a delayed", increase:57}
+  };
+  const receiverButtons = document.querySelectorAll("#returns [data-receiver]");
+  function showReceiver(key) {
+    const view = receivers[key];
+    for (const field of ["incident", "first", "total"]) {
+      byId("ray-" + field).textContent = view[field].toFixed(2) + "%";
+      byId("ray-" + field + "-bar").style.width = (view[field]*100/16) + "%";
+    }
+    const gain = document.createElement("strong");
+    gain.textContent = view.increase + "%";
+    byId("ray-summary").replaceChildren("With " + view.response +
+      " response, repeated visits raise the heat recovered by about ", gain,
+      " over the first visits alone.");
+    receiverButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.receiver === key)));
+  }
+  receiverButtons.forEach(b => b.addEventListener("click", () => showReceiver(b.dataset.receiver)));
+  byId("ray-controls").hidden = false;
 })();
 </script>
 </body>
