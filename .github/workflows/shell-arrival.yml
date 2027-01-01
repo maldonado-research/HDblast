@@ -51,6 +51,7 @@ on:
       - 'research/HDBLAST_BACKSCATTER_20261230/**'
       - 'research/HDBLAST_CROSSING_20261230/**'
       - 'research/HDBLAST_PAIR_DECAY_20270101/**'
+      - 'research/HDBLAST_IGNITION_20270101/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -116,6 +117,7 @@ jobs:
             /research/HDBLAST_BACKSCATTER_20261230/
             /research/HDBLAST_CROSSING_20261230/
             /research/HDBLAST_PAIR_DECAY_20270101/
+            /research/HDBLAST_IGNITION_20270101/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -544,3 +546,13 @@ jobs:
           python -IB resonance.py
           python -IB arrival.py
           python -IB inference.py
+
+      - name: Check closed-shell energy limits, field evolution and physical scales
+        working-directory: research/HDBLAST_IGNITION_20270101
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB ceiling.py
+          python -IB climb.py
+          python -IB tail.py
+          python -IB ruler.py
+          python -IB scan.py
