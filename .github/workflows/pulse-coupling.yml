@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths: &inputs
       - 'research/HDBLAST_COUPLING_20270101/**'
+      - 'research/HDBLAST_STATE_TEST_20270101/**'
       - 'site/coupling/**'
       - '.github/workflows/pulse-coupling.yml'
   push:
@@ -28,6 +29,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/HDBLAST_COUPLING_20270101/
+            /research/HDBLAST_STATE_TEST_20270101/
       - name: Install authenticated numerical wheels
         run: |
           cat > "$RUNNER_TEMP/numerical-requirements.txt" <<'WHEELS'
@@ -51,3 +53,13 @@ jobs:
           python -IB crosscheck.py
           python -IB spectator.py
           python -IB seed.py
+      - name: Check uncertainty and the Gaussian channel
+        working-directory: research/HDBLAST_STATE_TEST_20270101
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB check_state.py
+          python -IB channel.py
+          python -IB verify_cp.py
