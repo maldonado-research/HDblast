@@ -1,0 +1,22 @@
+# Prior work and what the comparison tests
+
+This is a targeted review of public abstracts, project pages and study files through 1 January 2027 UTC. It establishes context for the calculation. No priority claim or exhaustive literature search is implied.
+
+## When energy leaves a brane
+
+* [Chang and Moss, *Brane inflation with dark reheating*](https://arxiv.org/abs/hep-ph/0411021) already considered damping by a massless bulk scalar and dark radiation. That motivates resolving wall radiation separately from the bulk contribution in [the reciprocal test](drive.md). [Harko and collaborators](https://arxiv.org/abs/0805.1792) study a phenomenological bulk transfer and reheating scenario with different matter channels.
+* [Binétruy, Bucher and Carvalho](https://arxiv.org/abs/hep-th/0403154) address dissipation and nonlocality from propagating bulk degrees of freedom. [Koyama, Mennim and Wands](https://arxiv.org/abs/hep-th/0504201) find a coupling-dependent instability for boundary and bulk fields in anti-de Sitter space. A positive local storage law does not settle the stability of a gravitating spacetime.
+* [George](https://arxiv.org/abs/hep-th/0412067) studies scattering and localized states for a Klein–Gordon field with a boundary oscillator. [Lepri and Pikovsky](https://arxiv.org/abs/1407.6555) treat nonlinear wave scattering by string-coupled oscillators. The [equal-lag bound](passivity.md) uses a special common response and a single driven combination. A multi-oscillator, asymmetric nonlinear system need not have that structure.
+* [Langlois and Sorbo](https://arxiv.org/abs/hep-th/0306281) consider repeated contacts of bulk gravitons. See [the earlier study](../HDBLAST_RETURNS_20270101/sources.md) for further transport references. The late comparison here needs only restrictions on total powers, pressure and bulk energy. It supplies no existence proof for a radiating bulk.
+
+## What recent thermal work changes
+
+* [Masdemont, Legendre and Papadakis, 2026](https://arxiv.org/abs/2602.17313) analyze circulating radiative heat fluxes in a nonreciprocal cavity. Tracking the fate of the thermal wave is important even when the coherent reflection reaches the dump. This motivates the [filter on both paths](filter.md).
+* [Christiansen and collaborators, 2026](https://arxiv.org/abs/2611.07564) report nonreciprocal emission with a biased semiconductor structure. Direction, polarization and the bias matter. Such experiments cannot establish the existence of an analogous cosmological receiver. Our one-channel result in [cone.md](cone.md) sums the other hot inputs in a fixed scattering block.
+* [Mann, Sounas and Alù, 2026](https://arxiv.org/abs/2607.24985) analyze frequency conversion and exchange with a modulation drive. Switching a receiver in time would require a new work budget and thermal calculation. Even for fixed parameters, applying a stationary response during rapid expansion needs a separate error analysis.
+
+## Project provenance
+
+Start from the [HDblast question](https://maldonado-research.github.io/HDblast/) and [preceding archive](https://doi.org/10.5281/zenodo.25862805). Earlier [junction work](https://zenodo.org/records/23111008) showed how a candidate background can fail a scalar boundary condition. The [thermal routing study](https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_THERMAL_ROUTING_20261227) shows why transmitted power alone misses storage and reflection phase. Here we keep the filter states throughout the pulse. The [biased junction](../HDBLAST_COUPLING_20270101/junction.md), [quantum state check](../HDBLAST_STATE_TEST_20270101/README.md) and [radiation normalization](../HDBLAST_RESERVOIR_20270101/heat.md) fix the reference conventions.
+
+Across the author's projects, [horizon response](https://github.com/maldonado-research/black-holes-hrf) motivates testing several response laws under common conditions, and [DMDE](https://github.com/maldonado-research/dmde-research) and the [unified theory program](https://maldonado-research.github.io/projects/unified-theory-of-everything/) motivate stating which radiation is thermalized and visible. The [antimatter](https://github.com/maldonado-research/AntiMatter), [propagation](https://github.com/maldonado-research/faster-than-light) and [Yang–Mills](https://github.com/maldonado-research/Millennium-Prize-Problems) projects supply no additional physical parameters for this receiver. None of these project comparisons counts as independent evidence for HDblast.

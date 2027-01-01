@@ -106,6 +106,26 @@ td.bar {width:61%; padding-right:.8rem}
 #ray-incident-bar {background:var(--warm)}
 #ray-results .track {height:.78rem}
 #returns .control {padding-top:1.35rem}
+#joint {margin-bottom:2rem; scroll-margin-top:1rem}
+#joint .actions {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.32rem}
+#joint button {padding-inline:.1rem; font-size:clamp(.79rem,1.56vw,.92rem)}
+#joint button[aria-pressed=true] {text-decoration:underline; text-underline-offset:.22em}
+#joint-results .percent,#joint-verdict {color:var(--teal)}
+#joint-results .miss .percent,#joint-verdict.miss {color:var(--warm)}
+#joint-verdict {font-weight:680; margin-top:.45rem}
+.joint-axis {margin:.65rem .5rem 0; --target:50%}
+.joint-axis .track {position:relative; height:.6rem; border-radius:.12rem}
+.joint-axis .track:before {content:""; position:absolute; left:var(--target); top:-.25rem;
+  bottom:-.25rem; border-left:2px solid var(--ink); transform:translateX(-50%)}
+.joint-axis .track i {position:absolute; top:50%; transform:translate(-50%,-50%); width:.88rem; height:.88rem;
+  border-radius:50%; border:2px solid var(--panel); color:var(--teal); background:currentColor; outline:1px solid}
+.miss .joint-axis .track i {color:var(--warm)}
+.joint-axis .scale {margin-top:.4rem; position:relative}
+.joint-axis .scale b {position:absolute; left:var(--target); transform:translateX(-50%); white-space:nowrap}
+#joint-table :is(th,td):not(:first-child) {text-align:right}
+#joint-table {font-size:clamp(.79rem,1.6vw,.94rem)}
+#joint-table th:first-child {padding-right:.18rem}
+#joint-table :is(th,td) {white-space:nowrap}
 footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 [hidden] {display:none!important}
 @media(max-width:900px){
@@ -150,6 +170,8 @@ footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 @media print{
  :root {font-size:12px; color-scheme:light}
  body {width:100%}
+ #joint-controls,#joint-results {display:none}
+ #joint-table[hidden] {display:table!important}
  .actions,.skip,input,.scale,summary {display:none!important}
  .panel,.response {break-inside:avoid}
  .track,.route,figure {print-color-adjust:exact; -webkit-print-color-adjust:exact}
@@ -162,6 +184,7 @@ footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
 <a class="brand" href="https://maldonado-research.github.io/HDblast/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M6 6L17 16L28 6"/><circle cx="6" cy="6" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="28" cy="6" r="4"/></svg>HDblast</a>
 <time datetime="2027-01-01">1 January 2027</time>
 <a href="#reservoir">Quantum reservoir</a>
+<a href="#joint">Acceleration and heat</a>
 <a href="#returns">Returning heat</a>
 <a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_COUPLING_20270101">Study and calculations</a>
 </nav>
@@ -345,6 +368,69 @@ S ≈ 4.720533 − 8.544054 α + 4.656504 α²</p>
 <p><a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESERVOIR_20270101/feedback.md">How escaping heat gravitates</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_RESERVOIR_20270101/return.md">Which rays return?</a></p>
 </section>
 
+<section class="panel" id="joint" aria-labelledby="joint-title">
+<div class="compare">
+<div>
+<div class="kicker">One receiver · Two tests</div>
+<h2 id="joint-title">Can the shell accelerate and still keep its heat?</h2>
+<p>A mass and a spring filter the pulse before it reaches a biased receiver. In these five simulations, a slower filter lets less heat escape and shortens the period of acceleration.</p>
+<p>We ask for <strong>60 consecutive e-folds</strong> of accelerated expansion and <strong>99% retention</strong> of the shell’s comoving radiation. These are model benchmarks.</p>
+<div class="control" id="joint-controls" hidden>
+<div class="pair"><span id="joint-label">Filter time <i>d</i></span><span>Coupling <i>γ</i> = 12</span></div>
+<div class="actions" role="group" aria-labelledby="joint-label" aria-describedby="joint-guide">
+<button type="button" data-d="0.020" aria-controls="joint-results" aria-pressed="false">0.020</button>
+<button type="button" data-d="0.025" aria-controls="joint-results" aria-pressed="false">0.025</button>
+<button type="button" data-d="0.035" aria-controls="joint-results" aria-pressed="true">0.035</button>
+<button type="button" data-d="0.040" aria-controls="joint-results" aria-pressed="false">0.040</button>
+<button type="button" data-d="0.050" aria-controls="joint-results" aria-pressed="false">0.050</button>
+</div>
+<p class="small" id="joint-guide">Time is measured in units of the light travel time across the bulk curvature length. Try the two extremes to see which target each misses.</p>
+</div>
+</div>
+<div class="reading">
+<table id="joint-table">
+<caption>Five filter times at coupling <i>γ</i> = 12. The middle three settings meet both targets.</caption>
+<thead><tr><th scope="col">Time <i>d</i></th><th scope="col">E-folds</th><th scope="col">Kept <i>W</i></th><th scope="col">2<i>r</i>/<i>E</i></th></tr></thead>
+<tbody>
+<tr><th scope="row">0.020</th><td>68.93</td><td>98.23%</td><td>98.24%</td></tr>
+<tr><th scope="row">0.025</th><td>66.79</td><td>99.15%</td><td>99.15%</td></tr>
+<tr><th scope="row">0.035</th><td>62.79</td><td>99.73%</td><td>99.73%</td></tr>
+<tr><th scope="row">0.040</th><td>60.91</td><td>99.83%</td><td>99.83%</td></tr>
+<tr><th scope="row">0.050</th><td>57.34</td><td>99.92%</td><td>99.92%</td></tr>
+</tbody>
+</table>
+<div id="joint-results" aria-live="polite" aria-atomic="true" hidden>
+<h3>At filter time <i>d</i> = <span id="joint-d"></span></h3>
+<p id="joint-verdict"></p>
+<div class="result">
+<div class="pair"><span>Accelerated e-folds</span><span class="percent" id="joint-gain"></span></div>
+<div class="joint-axis" aria-hidden="true" style="--target:33.333333%">
+<span class="track"><i id="joint-gain-dot"></i></span>
+<div class="scale"><span>55</span><b>60 target</b><span>70</span></div>
+</div>
+</div>
+<div class="result">
+<div class="pair"><span>Radiation retained <i>W</i></span><span class="percent" id="joint-w"></span></div>
+<div class="joint-axis" aria-hidden="true">
+<span class="track"><i id="joint-w-dot"></i></span>
+<div class="scale"><span>98%</span><b>99% target</b><span>100%</span></div>
+</div>
+</div>
+<div class="pair control"><span>Radiation share 2<i>r</i>/<i>E</i></span><span class="percent" id="joint-share"></span></div>
+</div>
+<p class="small">Retention <i>W</i> compares radiation energy as the expansion rate <i>H</i> falls from 0.12886 to 0.01, correcting for dilution. The share 2<i>r</i>/<i>E</i> measures the linear radiation term in the final expansion constraint. The two percentages can round to the same value.</p>
+</div>
+</div>
+<p class="small"><strong>Scope of the simulations.</strong> Each run assumes a coherent pulse, a fixed bias and a local thermal emission law. These runs omit later encounters with escaped radiation. A <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_20270101/bound.md">separate bound</a> allows repeated absorption and pressure after the shell reaches a specified state.</p>
+<p class="small"><strong>Two more limits on size.</strong> A shell that is too small today would show too much curvature. One that is too large would put the chosen short wavelength above the assumed momentum limit at launch. Of these five examples, only 0.035 meets the two targets above, a 99% radiation share and <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_20270101/ruler.md">both size checks</a>. Seven of 19 selected settings meet all five tests at a fixed reference length. The study assumes conserved visible entropy after the cut and does not fit observations.</p>
+<details>
+<summary>Why use a biased receiver?</summary>
+<p>For a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_20270101/passivity.md">reciprocal receiver with equal response times</a>, at most <strong>1.98015%</strong> of a normally incident pulse’s energy reaches the hot line, including energy stored in its spring. This bound holds even for a nonlinear passive field starting at rest with no available energy. It uses couplings 10 and 0.05 and no other incoming wave.</p>
+<p>The biased receiver routes the field’s outgoing wave into the bath. The filter in front of it limits how much thermal power escapes back through that connection. Its response also changes how the pulse drives the field.</p>
+</details>
+<p><a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_JOINT_20270101">Joint study</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_20270101/report.pdf">Report (PDF)</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_20270101/filter.md">Filter equations</a> · <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_JOINT_20270101/scan.csv">Simulation data (CSV)</a></p>
+</section>
+
 <section class="panel" id="returns" aria-labelledby="returns-title">
 <div class="compare">
 <div>
@@ -484,6 +570,39 @@ S ≈ 4.720533 − 8.544054 α + 4.656504 α²</p>
   }
   receiverButtons.forEach(b => b.addEventListener("click", () => showReceiver(b.dataset.receiver)));
   byId("ray-controls").hidden = false;
+
+  // Use the same five simulated samples for the table and interactive view.
+  const jointTable = byId("joint-table");
+  const jointButtons = document.querySelectorAll("#joint [data-d]");
+  const simulations = new Map(Array.from(jointTable.tBodies[0].rows, row => {
+    const [d, ...values] = Array.from(row.cells, cell => cell.textContent);
+    return [d, values];
+  }));
+  function showJoint(d) {
+    const [gain, kept, share] = simulations.get(d);
+    function mark(key, text, low, high, target) {
+      const value = parseFloat(text);
+      const readout = byId("joint-" + key);
+      readout.textContent = text;
+      readout.closest(".result").classList.toggle("miss", value < target);
+      byId("joint-" + key + "-dot").style.left = 100*(value-low)/(high-low) + "%";
+      return value >= target;
+    }
+    byId("joint-d").textContent = d;
+    const longEnough = mark("gain", gain, 55, 70, 60);
+    const hotEnough = mark("w", kept, 98, 100, 99);
+    byId("joint-share").textContent = share;
+    const verdict = byId("joint-verdict");
+    verdict.classList.toggle("miss", !(longEnough && hotEnough));
+    verdict.textContent = longEnough && hotEnough ? "Both targets met." :
+      longEnough ? "Retention falls below 99%." : "Acceleration ends before 60 e-folds.";
+    jointButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.d === d)));
+  }
+  jointButtons.forEach(b => b.addEventListener("click", () => showJoint(b.dataset.d)));
+  showJoint("0.035");
+  jointTable.hidden = true;
+  byId("joint-results").hidden = false;
+  byId("joint-controls").hidden = false;
 })();
 </script>
 </body>
