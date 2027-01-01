@@ -50,6 +50,7 @@ on:
       - 'research/HDBLAST_STREAMS_20261230/**'
       - 'research/HDBLAST_BACKSCATTER_20261230/**'
       - 'research/HDBLAST_CROSSING_20261230/**'
+      - 'research/HDBLAST_PAIR_DECAY_20270101/**'
       - 'site/arrival/**'
       - '.github/workflows/shell-arrival.yml'
   push:
@@ -114,6 +115,7 @@ jobs:
             /research/HDBLAST_STREAMS_20261230/
             /research/HDBLAST_BACKSCATTER_20261230/
             /research/HDBLAST_CROSSING_20261230/
+            /research/HDBLAST_PAIR_DECAY_20270101/
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/holdout.json
             /research/HDBLAST_EMITTER_INTERFERENCE_20261203/runs/plateau.json
       - name: Verify all ten standard-library checks
@@ -532,3 +534,13 @@ jobs:
           python -IB recapture.py
           python -IB check.py
           python -IB run.py --check
+
+      - name: Check emission of particle pairs and first arrivals
+        working-directory: research/HDBLAST_PAIR_DECAY_20270101
+        run: |
+          sha256sum -c SHA256SUMS
+          python -IB decay.py
+          python -IB symmetry.py
+          python -IB resonance.py
+          python -IB arrival.py
+          python -IB inference.py
