@@ -6,6 +6,8 @@
 
 These are internal tests of a chosen thermal history, cutoff and fluctuation prescription. Fitting one amplitude cannot determine whether the model explains the microwave background.
 
+**Quantum interpretation.** A [separate check](../HDBLAST_STATE_TEST_20270101/README.md) finds that the classical evolution used below violates canonical quantum uncertainty in all 32 finite-momentum examples. See that study for a completely positive alternative and recalculated lengths.
+
 ## A lower bound independent of the duration
 
 Use natural units and the [previous entropy ruler](https://github.com/maldonado-research/HDblast/blob/23c7ddc689e03138950bdf55bbd9e502b4a18e25/research/HDBLAST_IGNITION_20270101/ruler.md). Identify the shell with the complete closed spatial section. The physical radius is $RL$, $L$ is the bulk length, $\ell=\bar M_4 L$ and $H_{\rm phys}=H/L$. Assume the radiation at $H=.01$ is visible and thermal with $g_s=g_\rho=106.75$. In these 16 aligned runs the ratio $2r/E$ exceeds .9999 at that cut. The calculation assumes conservation of visible entropy thereafter. With $\theta(r)=[180r/(\pi^2g_\rho)]^{1/4}$ this gives today's radius

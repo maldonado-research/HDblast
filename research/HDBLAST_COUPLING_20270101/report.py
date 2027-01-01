@@ -49,7 +49,7 @@ def page(label, title):
     fig = plt.figure(figsize=(8.27, 10.8), dpi=100)
     n = pdf.get_pagecount()+1
     put(.084, .947, 'HDBLAST     /     '+label, 9.5, TEAL, True)
-    put(.916, .947, f'1 JANUARY 2027 UTC     /     {n} OF 4', 9.1, GRAY, True, ha='right')
+    put(.916, .947, f'1 JANUARY 2027 UTC     /     {n} OF 5', 9.1, GRAY, True, ha='right')
     rule(.914)
     put(.081, .892, title, 19, INK, True)
     rule(.067)
@@ -215,6 +215,38 @@ def fourth():
     save()
 
 
+def fifth():
+    page('05   /   QUANTUM CONSISTENCY','The original noise model fails a quantum test')
+    put(.084,.831,'The previous page treats the fluctuations classically. If they describe a canonical quantum\n'
+                   'mode, its field and momentum must obey an uncertainty bound at every time. Starting in\n'
+                   'the assumed vacuum is insufficient. The evolution must maintain the bound.')
+    box(.084,.616,.832,.11,PEACH)
+    put(.107,.705,'32 of 32',21,RUST,True)
+    put(.351,.710,'All finite-momentum examples fall below the bound\n'
+                   'after 0.05 e-fold. At response time 0.00343 and initial\n'
+                   'momentum twice the expansion rate, the normalized\n'
+                   'determinant falls to 0.436. It must be at least 1.',9.2,INK,True)
+    section(.587,'A different noise law changes the inferred length')
+    put(.084,.546,'We add a second pair of quantum variables to represent the delayed force and supply\n'
+                   'noise to both field and momentum. A matrix identity proves that the new Gaussian\n'
+                   'evolution is completely positive. The mean drift of the field still follows the same law.')
+    box(.084,.332,.832,.112,FAINT)
+    ends=[.105,.55,.717,.895]
+    cells(.427,['At response time 0.00343','Length¹','Curvature','Momentum²'],ends,True,size=9.1)
+    cells(.393,['Classical prescription','2.97','0.000530','0.900'],ends)
+    cells(.360,['One consistent Gaussian model','4.24','0.000371','0.848'],ends,emphasis=True)
+    put(.084,.314,'¹ Dimensionless length in millions.   ² In units of the trial bulk Planck scale at launch.\n'
+                   'Each row fits the same reference amplitude with initial momentum twice the expansion rate.',8.7,GRAY)
+    section(.245,'What remains open')
+    put(.084,.208,'This example shows how to maintain uncertainty. The new noise has an energy cost.\n'
+                   'It still needs a physical source compatible with absorption, and the stress it creates\n'
+                   'must be included in the gravitational equations. The example provides no detection.',9.6)
+    base=REPO.replace('HDBLAST_COUPLING_20270101','HDBLAST_STATE_TEST_20270101')
+    put(.084,.101,'Proof and derivation  ↗',9,TEAL,True,url=base)
+    put(.398,.101,'Data  ↗',9,TEAL,True,url=base.replace('/tree/','/blob/')+'/state.csv')
+    save()
+
+
 if __name__=='__main__':
     with PdfPages(STUDY/'report.pdf',metadata={'Title':TITLE,'Author':'Ricardo Maldonado',
                                              'CreationDate':None}) as pdf:
@@ -222,3 +254,4 @@ if __name__=='__main__':
         second()
         third()
         fourth()
+        fifth()
