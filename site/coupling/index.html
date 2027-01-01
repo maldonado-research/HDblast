@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a pulse push a field without bouncing back? · HDblast</title>
+<meta name="description" content="Explore how much power a reciprocal receiver must return, then compare an ideal one-way junction with seven response times in an expanding shell model.">
+<link rel="canonical" href="https://maldonado-research.github.io/HDblast/coupling/">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper:#f6f6f0; --panel:#fff; --ink:#142f37; --sub:#435e65; --teal:#00675e; --wash:#dff1ed;
+  --line:#c9d6d3; --edge:#829b9d; --warm:#a84017; --focus:#6948ad;
+}
+@media(prefers-color-scheme:dark){
+  :root {--paper:#0c1d24; --panel:#122b31; --ink:#f4f8f4; --sub:#bcd2d1; --teal:#7ae0cf;
+    --wash:#1b4243; --line:#3a565b; --edge:#749299; --warm:#ffae7e; --focus:#cebbff}
+}
+* {box-sizing:border-box}
+body {width:min(92%,68rem); margin:auto; font:1rem/1.55 system-ui,sans-serif; color:var(--ink);
+  background:var(--paper); font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+h1,h2,h3,p,figure,dl,dt,dd {margin:0}
+h1,h2,h3 {font:normal clamp(1.75rem,3vw,2.1rem)/1.12 Georgia,"Times New Roman",serif;
+  letter-spacing:-.025em; text-wrap:balance}
+h1 {font-size:clamp(2.35rem,4.8vw,3.78rem); line-height:1.04}
+h3 {font-size:1.52rem}
+p {margin-top:.78rem}
+a {color:var(--teal); text-underline-offset:.19em; text-decoration-thickness:.075em}
+a:hover {color:var(--warm)}
+:focus-visible {outline:3px solid var(--focus); outline-offset:4px}
+.skip {position:absolute; left:4%; top:-10rem; background:var(--panel); padding:.8rem}
+.skip:focus {top:1rem}
+nav,footer,.brand,.actions,.pair {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem}
+nav,footer {font-size:.92rem; color:var(--sub); padding:1.1rem 0; border-bottom:1px solid var(--line)}
+.brand {gap:.62rem; font-size:1.08rem; font-weight:730; text-decoration:none; color:var(--ink)}
+.brand svg {fill:var(--teal); stroke:var(--teal); stroke-width:2}
+header,.compare,.response {display:grid; gap:clamp(1.5rem,4.4vw,3.5rem); align-items:center; grid-template-columns:minmax(0,1.19fr) minmax(0,1fr)}
+header {padding:clamp(1.6rem,4vw,3.25rem) 0}
+header p {font-size:1.07rem; max-width:54ch}
+.kicker {color:var(--warm); font-weight:720; font-size:.79rem; text-transform:uppercase; letter-spacing:.12em; margin-bottom:.65rem}
+.small,figcaption {font-size:.9rem; line-height:1.5; color:var(--sub)}
+strong,output {color:var(--teal)}
+figure svg {display:block; width:100%; max-width:28rem; margin:auto; stroke-linecap:round; stroke-linejoin:round}
+figure text {font:630 16px system-ui,sans-serif; fill:var(--ink)}
+figure .go {stroke:var(--teal)}
+figure .back {stroke:var(--warm)}
+figure .line {stroke:var(--edge)}
+figure figcaption {margin:.25rem auto 0; max-width:43ch; text-align:center; text-wrap:balance}
+.panel {background:var(--panel); border:1px solid var(--line); border-radius:.8rem; padding:clamp(1rem,3vw,2.15rem)}
+.compare {align-items:start; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.reading {padding-left:clamp(1.4rem,3vw,2.6rem); border-left:1px solid var(--line)}
+.pair {align-items:baseline; font-size:.95rem; font-weight:620; gap:.25rem .7rem}
+.pair label {font-weight:670}
+.control {margin-top:1.2rem; border-top:1px solid var(--line); padding-top:.9rem}
+output,.percent {font:normal 1.68rem/1.13 Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+input[type=range] {display:block; width:100%; height:2.75rem; margin:0; cursor:pointer; accent-color:var(--teal)}
+.scale {display:flex; justify-content:space-between; font-size:.83rem; color:var(--sub); margin-top:-.2rem}
+.actions {justify-content:flex-start; gap:.52rem; margin-top:.88rem}
+button {font:630 .9rem/1.25 system-ui,sans-serif; color:var(--teal); background:var(--panel);
+  border:1px solid var(--edge); border-radius:.4rem; padding:.5rem .9rem; cursor:pointer; min-height:2.75rem}
+button:hover,button[aria-pressed=true] {background:var(--teal); color:var(--panel); border-color:var(--teal)}
+.result {margin-top:1.2rem}
+.track {display:block; background:var(--wash); width:100%; height:.95rem; margin:.4rem 0 .25rem}
+.track i {display:block; background:var(--teal); height:100%}
+#fixed,#separate {color:var(--warm)}
+#separate {background:repeating-linear-gradient(-50deg,currentColor,currentColor 2.6px,transparent 2.6px,transparent 5.7px);
+  box-shadow:inset 0 1px,inset 0 -1px}
+#pooled {color:var(--teal)}
+.result p {margin-top:.28rem}
+.hint {margin-top:1rem}
+details {margin-top:1.25rem; border-top:1px solid var(--line)}
+summary {cursor:pointer; font-weight:655; padding-top:.96rem; min-height:2.8rem}
+details p {max-width:78ch}
+.equation {font:1.12rem/1.65 Georgia,serif; color:var(--teal)}
+.response {margin:clamp(2rem,4.2vw,3.4rem) 0; align-items:start; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.route {background:var(--wash); color:var(--teal); font-weight:670; text-align:center; border-radius:.45rem; padding:.85rem .55rem; margin:1rem 0}
+table {width:100%; border-collapse:collapse; text-align:right; font-size:.94rem}
+caption {text-align:left; margin:.55rem 0; color:var(--sub); font-size:.89rem}
+th,td {border-bottom:1px solid var(--line); padding:.46rem 0; font-weight:600}
+th {text-align:left}
+td:last-child, thead th:last-child {text-align:right}
+th:first-child {padding-right:.65rem}
+td.bar {width:61%; padding-right:.8rem}
+.bar .track {height:.7rem; margin:0}
+.note {border-top:1px solid var(--line); padding:1.5rem 0}
+.note p {max-width:82ch}
+footer {border-top:1px solid var(--line); border-bottom:0; padding-bottom:2rem}
+[hidden] {display:none!important}
+@media(max-width:900px){
+ .compare,.response {gap:1.5rem}
+ .reading {padding-left:1.35rem}
+ .panel {padding:1.28rem}
+ .pair {font-size:.89rem}
+ .response {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:760px){
+ body {width:min(92%,36rem)}
+ header,.compare,.response {grid-template-columns:minmax(0,1fr)}
+ .reading {padding:1.3rem 0 0; border-left:0; border-top:1px solid var(--line)}
+ figure svg {max-width:23rem}
+ nav,footer {font-size:.85rem}
+ .compare,.response {gap:1.3rem}
+}
+@media(max-width:510px){
+ nav time {order:3; width:100%}
+ header p {font-size:1rem}
+ .panel {padding:1rem}
+ h1 {font-size:clamp(2.13rem,8.65vw,2.55rem)}
+ .pair {gap:.27rem}
+ .percent,output {font-size:1.54rem}
+ .small,figcaption {font-size:.86rem}
+ td.bar {width:54%}
+}
+@media(max-width:365px){
+ .panel {padding:.91rem .78rem}
+ .pair {font-size:.86rem}
+ .percent,output {font-size:1.3rem}
+}
+@media(forced-colors:active){
+ .track {outline:1px solid CanvasText}
+ .track i,#separate {forced-color-adjust:none; background:Highlight}
+ figure text {fill:CanvasText}
+ figure .go,figure .back,figure .line {stroke:CanvasText}
+ button[aria-pressed=true] {border:3px double ButtonText}
+}
+@media print{
+ :root {font-size:12px; color-scheme:light}
+ body {width:100%}
+ .actions,.skip,input,.scale,summary {display:none!important}
+ .panel,.response {break-inside:avoid}
+ .track,.route,figure {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#return">Skip to the power comparison</a>
+<nav aria-label="Study navigation">
+<a class="brand" href="https://maldonado-research.github.io/HDblast/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M6 6L17 16L28 6"/><circle cx="6" cy="6" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="28" cy="6" r="4"/></svg>HDblast</a>
+<time datetime="2027-01-01">1 January 2027</time>
+<a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_COUPLING_20270101">Study and calculations</a>
+</nav>
+<main>
+<header>
+<div>
+<div class="kicker">Expanding shell · Model calculation</div>
+<h1>Can a pulse push a field without bouncing back?</h1>
+<p>Imagine a pulse travelling through an extra dimension to an expanding shell. A field on the shell can store the pulse’s energy, much as a ball gains energy when pushed uphill. If the field reaches a plateau, the shell can accelerate for a long time.</p>
+<p>In a <strong>reciprocal receiver</strong>, a wave that pushes the field opens a path for field motion to send a wave back. How much power has to return?</p>
+</div>
+<figure>
+<svg viewBox="0 0 400 218" role="img" aria-labelledby="wave-title wave-desc">
+<title id="wave-title">An incoming pulse and a possible return</title>
+<desc id="wave-desc">The pulse reaches a field on the shell. A wave can travel back into the surrounding space, also called the bulk.</desc>
+<defs>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+    <path d="M0 0V5" stroke-width="1.2" class="line"/>
+  </pattern>
+</defs>
+<path d="M337 13 Q414 109 337 205 H317 Q394 109 317 13Z" fill="url(#hatch)" class="line"/>
+<path d="M317 13 Q394 109 317 205" class="go" stroke-width="3" fill="none"/>
+<path d="M8 84H349 M8 145H349" stroke-dasharray="3 6" fill="none" class="line"/>
+<g fill="none" stroke-width="2.9">
+  <path d="M9 84H41 C56 84 57 75 66 75 S78 103 86 103 S99 53 110 53 S124 112 134 112 S149 70 158 70 S171 91 177 91 S189 84 205 84 H329 M317 76L329 84 317 92" class="go"/>
+  <path d="M334 145H291 C277 145 275 138 266 138 S253 160 245 160 S230 122 221 122 S208 167 197 167 S183 134 172 134 S162 151 151 151 S140 145 131 145 H21 M33 137L21 145 33 153" class="back"/>
+</g>
+<circle cx="355" cy="111" r="7.5" fill="var(--teal)" stroke="var(--paper)" stroke-width="2"/>
+<path d="M267 38H299L348 102" class="line" fill="none"/>
+<text x="11" y="33">Incident pulse</text>
+<text x="178" y="42">Shell field</text>
+<text x="11" y="196">Return to the bulk</text>
+</svg>
+<figcaption>The surrounding space is called the bulk. The sketch shows one of two identical faces.</figcaption>
+</figure>
+</header>
+
+<section class="panel" id="return" aria-labelledby="return-title">
+<div class="compare">
+<div>
+<div class="kicker">Reciprocal receiver</div>
+<h2 id="return-title">How strong a push?</h2>
+<p>Hold the field still to isolate the direct reflection. Choose a percentage of the force used in the <a href="https://github.com/maldonado-research/HDblast/blob/23c7ddc689e03138950bdf55bbd9e502b4a18e25/research/HDBLAST_PULSE_SOURCE_20270101/source/README.md">slower pulse model</a>. The incoming power stays fixed.</p>
+<div class="control">
+<div class="pair"><label for="drive">Requested force</label><output id="requested" for="drive">100%</output></div>
+<div id="slider" hidden>
+<input id="drive" type="range" min="0" max="100" step=".01" value="100" aria-describedby="guide" aria-controls="results">
+<div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+<div class="actions" aria-label="Force settings" role="group">
+<button type="button" data-value="70" aria-pressed="false">70%</button>
+<button type="button" data-value="90" aria-pressed="false">90%</button>
+<button type="button" data-value="100" aria-pressed="true">100%</button>
+</div>
+<p id="guide" class="small">Try 70% to remove the need for direct reflection. The arrow keys adjust the slider by 0.01 percentage points.</p>
+</div>
+<noscript><p class="small">The values shown use the full force. At 70% both minima are zero. Enable JavaScript to explore other settings.</p></noscript>
+</div>
+</div>
+<div class="reading">
+<h3>Minimum power returned</h3>
+<p class="small">Each bar measures the fraction of incoming power that must go back into the bulk at rest, from 0% to 100%.</p>
+<div id="results" aria-live="polite" aria-atomic="true">
+<div class="result">
+<div class="pair"><span>Separate drag</span><span class="percent" id="fixed">100%</span></div>
+<span class="track" aria-hidden="true"><i id="separate" style="width:100%"></i></span>
+<p class="small">Damping resists field motion. Here 10 units are available to the receiver. The remaining 0.05 heats the shell independently.</p>
+</div>
+<div class="result">
+<div class="pair"><span>Shared drag</span><span class="percent" id="pooled">98.02%</span></div>
+<span class="track" aria-hidden="true"><i id="shared" style="width:98.01985099378729%"></i></span>
+<p class="small">The receiver can use all 10.05 units of damping to couple the wave to the field.</p>
+</div>
+</div>
+<p class="hint"><strong>Once the field moves,</strong> it can radiate even if the direct reflection is zero. The two waves can also interfere.</p>
+</div>
+</div>
+<p class="small"><strong>What if the pulse and field motion are known in advance?</strong> A <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COUPLING_20270101/schedule.md">preprogrammed reciprocal receiver</a> can reproduce the original force with zero return for that one history. Its coupling varies and needs up to 20 units of damping, twice the original 10. The comparison above keeps the drag fixed.</p>
+<details>
+<summary>How the two bounds work</summary>
+<p>Damping is the force opposing each unit of field velocity. Here <i>g</i> is the damping available to the receiver. The fraction of the original drive is <i>η</i>, so 90% means <i>η</i> = 0.9. For a real wave of amplitude <i>l</i> and power <i>l</i>² across both faces, the force at rest is 2√10 <i>ηl</i>.</p>
+<p class="equation">Minimum direct power fraction = [max(0, 20<i>η</i>² / <i>g</i> − 1)]²</p>
+<p>This is a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COUPLING_20270101/reciprocity.md">sharp bound</a> for a linear, instantaneous, passive reciprocal junction with no other input. Zero direct return allows at most 70.71% of the force for <i>g</i> = 10 and 70.89% for <i>g</i> = 10.05, rounded. With the original coupling, after the pulse ends, a field moving at velocity <i>v</i> returns at least 10<i>v</i>² in power. A calculation with this outgoing radiation would have to evolve the bulk as well.</p>
+</details>
+</section>
+
+<section class="response" id="response" aria-labelledby="response-title">
+<div>
+<div class="kicker">Biased receiver</div>
+<h2 id="response-title">Can the return go elsewhere?</h2>
+<p>A device called a <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COUPLING_20270101/junction.md">circulator</a> directs waves around three ports in a fixed order. A bias sets the direction of travel and breaks reciprocity. The bath is the part of the shell that receives the leftover energy.</p>
+<div class="route">Bulk → Field → Bath → Bulk</div>
+<p>With a quiet bath, this ideal receiver can deliver the full push and send nothing back into the bulk. A wave entering from the bath would escape. The model assumes a bias and a prepared wave with a definite phase.</p>
+<p>Now let the force take time to build up. A spring stores some energy while the force adjusts. The slower response can shorten the period of accelerated expansion.</p>
+<p>At a response time near <strong>0.0116914</strong>, this example crosses 60 e-folds. One e-fold multiplies the radius by about 2.718.</p>
+</div>
+<div class="panel">
+<h3>How long does acceleration last?</h3>
+<table id="runs">
+<caption>Longest uninterrupted acceleration at the full drive setting. The slider above only changes the reciprocal comparison.</caption>
+<thead><tr><th scope="col">Time <i>τ</i></th><th scope="col" aria-label="Bar chart"></th><th scope="col">E-folds</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td class="bar"><span class="track"><i style="width:91.00028%"></i></span></td><td>63.700</td></tr>
+<tr><th scope="row">0.01</th><td class="bar"><span class="track"><i style="width:86.51751%"></i></span></td><td>60.562</td></tr>
+<tr><th scope="row">0.05</th><td class="bar"><span class="track"><i style="width:64.96185%"></i></span></td><td>45.473</td></tr>
+<tr><th scope="row">0.1</th><td class="bar"><span class="track"><i style="width:34.74237%"></i></span></td><td>24.320</td></tr>
+<tr><th scope="row">0.2</th><td class="bar"><span class="track"><i style="width:0.77222%"></i></span></td><td>0.541</td></tr>
+<tr><th scope="row">0.5</th><td class="bar"><span class="track"><i style="width:0%"></i></span></td><td>0.000</td></tr>
+<tr><th scope="row">1</th><td class="bar"><span class="track"><i style="width:0.16589%"></i></span></td><td>0.116</td></tr>
+</tbody>
+</table>
+<p class="small">Bars span 0 to 70 e-folds. The response time <i>τ</i> is measured on the shell in units of the light travel time across the anti-de Sitter length. The last two <a href="https://github.com/maldonado-research/HDblast/blob/main/research/HDBLAST_COUPLING_20270101/response.csv">samples</a> shown here illustrate that the result can rise again.</p>
+</div>
+</section>
+<section class="note" aria-labelledby="scope">
+<h3 id="scope">What this test can tell us</h3>
+<p>These are model calculations for a shell that is already expanding. The source follows the same pressure schedule in each run. The depth of the field potential is 0.039. A run stops early if the fractional expansion rate falls to 0.01. The 60 e-fold crossing is local to this choice of parameters.</p>
+<p>The biased junction is an idealized construction. How it would work on a growing shell, how the bath comes to thermal equilibrium and how the coherent pulse forms are open questions. This study offers no observational evidence for a higher-dimensional origin of the universe.</p>
+</section>
+</main>
+<footer>
+<a href="../arrival/#ignition">Earlier pulse model</a>
+<span>Ricardo Maldonado · AI-assisted research</span>
+<a href="https://github.com/maldonado-research/HDblast/tree/main/research/HDBLAST_COUPLING_20270101">Equations and code</a>
+</footer>
+<script>
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const drive = byId("drive");
+  const buttons = document.querySelectorAll("[data-value]");
+  const percent = value => value > 0 && value < .005 ? "<0.01%" :
+    value < 100 && value > 99.995 ? ">99.99%" : Number(value.toFixed(2)) + "%";
+  function render() {
+    const setting = drive.valueAsNumber;
+    const eta = setting / 100;
+    const minimum = g => 100 * Math.max(0, 20 * eta * eta / g - 1) ** 2;
+    const show = (label, bar, value) => {
+      byId(label).textContent = percent(value);
+      byId(bar).style.width = value + "%";
+    };
+    byId("requested").value = percent(setting);
+    drive.setAttribute("aria-valuetext", percent(setting) + " of the original force");
+    show("fixed", "separate", minimum(10));
+    show("pooled", "shared", minimum(10.05));
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.value) === setting)));
+  }
+  drive.addEventListener("input", render);
+  buttons.forEach(b => b.addEventListener("click", () => {
+    drive.value = b.dataset.value;
+    render();
+  }));
+  render();
+  byId("slider").hidden = false;
+})();
+</script>
+</body>
+</html>
